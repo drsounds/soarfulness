@@ -1078,6 +1078,10 @@ export type SettingsPanelProps = {
   setRaytracedStrength: Dispatch<SetStateAction<number>>;
   waterOpacity: number;
   setWaterOpacity: Dispatch<SetStateAction<number>>;
+  waterMaterialTintColor: string;
+  setWaterMaterialTintColor: Dispatch<SetStateAction<string>>;
+  waterMaterialTintOpacity: number;
+  setWaterMaterialTintOpacity: Dispatch<SetStateAction<number>>;
   waterColorAlpha: number;
   setWaterColorAlpha: Dispatch<SetStateAction<number>>;
   waveBgCustomColor: string;
@@ -2057,6 +2061,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setWakeLock,
     waterColorIdx,
     setWaterColorIdx,
+    waterMaterialTintColor,
+    setWaterMaterialTintColor,
+    waterMaterialTintOpacity,
+    setWaterMaterialTintOpacity,
     waterColorAlpha,
     setWaterColorAlpha,
     waveBgCustomColor,
@@ -4426,6 +4434,33 @@ export function SettingsPanel(props: SettingsPanelProps) {
           step={0.05}
           onDec={() => setWaterOpacity((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
           onInc={() => setWaterOpacity((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
+        />
+        <Findable label={t("dial.water.surfaceTint")}>
+          <div className="flex items-center gap-2 rounded-full border ui-line-1 ui-surface py-1 pl-3 pr-1 backdrop-blur-md">
+            <label className="flex items-center gap-2">
+              <span className="text-[9px] font-light tracking-[0.28em] ui-ink-muted">
+                {t("dial.water.surfaceTint")}
+              </span>
+              <input
+                type="color"
+                value={waterMaterialTintColor}
+                onChange={(e) => setWaterMaterialTintColor(e.target.value)}
+                className="h-7 w-9 cursor-pointer rounded-full border ui-line-2 bg-transparent p-0"
+              />
+            </label>
+          </div>
+        </Findable>
+        <SettingRow
+          label={t("dial.water.surfaceTintOpacity")}
+          mode="number"
+          value={`${Math.round(waterMaterialTintOpacity * 100)}%`}
+          rawValue={waterMaterialTintOpacity}
+          onSet={setWaterMaterialTintOpacity}
+          min={0}
+          max={1}
+          step={0.05}
+          onDec={() => setWaterMaterialTintOpacity((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+          onInc={() => setWaterMaterialTintOpacity((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
         />
         <Findable label={t("dial.water.waveBgCustomColor")}>
           <div className="flex items-center gap-2 rounded-full border ui-line-1 ui-surface py-1 pl-3 pr-1 backdrop-blur-md">

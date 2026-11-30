@@ -555,6 +555,8 @@
       },
       "surfBright": "PINNAN VALO",
       "surfSat": "PINNAN KYLLÄISYYS",
+      "surfaceTint": "PINTAMATERIAALIN SÄVY",
+      "surfaceTintOpacity": "SÄVYN PEITTÄVYYS",
       "turbidity": "SAMEUS",
       "waveBgOpacity": "TAUSTAN PEITTÄVYYS",
       "waveBgNatural": "LUONNOLLINEN",

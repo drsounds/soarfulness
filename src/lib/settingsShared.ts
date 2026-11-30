@@ -372,6 +372,9 @@ export type Persisted = {
   waterSoundIdx: number;
   waterColorIdx: number;
   waterOpacity: number;
+  // Color and strength of the tint applied to the shaded water surface.
+  waterMaterialTintColor: string;
+  waterMaterialTintOpacity: number;
   // Blends the flat WATER_COLORS tint directly over the fully lit/reflected/
   // textured result (see uWaterColorAlpha in the ocean fragment shader) —
   // independent of waterOpacity (translucency to whatever's behind the
@@ -818,6 +821,8 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "raytracedMaterial",
     "raytracedStrength",
     "waterOpacity",
+    "waterMaterialTintColor",
+    "waterMaterialTintOpacity",
     "waterColorAlpha",
     "waveBgCustomColor",
     "waveBgOpacity",
