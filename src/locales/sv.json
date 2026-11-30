@@ -555,6 +555,8 @@
       },
       "surfBright": "YT-LJUS",
       "surfSat": "YT-MÄTTNAD",
+      "surfaceTint": "YTMATERIALTON",
+      "surfaceTintOpacity": "TONOPACITET",
       "turbidity": "GRUMLIGHET",
       "waveBgOpacity": "BAKGRUNDENS OPACITET",
       "waveBgNatural": "NATURLIG",

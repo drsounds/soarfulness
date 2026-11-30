@@ -555,6 +555,8 @@
       },
       "surfBright": "OVERFLATE-LYS",
       "surfSat": "OVERFLATE-METNING",
+      "surfaceTint": "OVERFLATEMATERIALEFARGE",
+      "surfaceTintOpacity": "FARGEOPASITET",
       "turbidity": "GRUMSETHET",
       "waveBgOpacity": "BAKGRUNNSOPASITET",
       "waveBgNatural": "NATURLIG",

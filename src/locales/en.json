@@ -555,6 +555,8 @@
       },
       "surfBright": "SURFACE LIGHT",
       "surfSat": "SURFACE SATURATION",
+      "surfaceTint": "SURFACE MATERIAL TINT",
+      "surfaceTintOpacity": "TINT OPACITY",
       "turbidity": "TURBIDITY",
       "waveBgOpacity": "BACKGROUND OPACITY",
       "waveBgNatural": "NATURAL",
