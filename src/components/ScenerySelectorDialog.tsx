@@ -4,6 +4,7 @@ import { Mountain } from "lucide-react";
 import type { AppSceneryPreset, SavedSceneryPreset, SceneryData } from "@/lib/sceneryPresets";
 import { SettingRow } from "@/components/SettingRow";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { SKYBOX_SURFACE_ID } from "@/lib/waterReflection";
 
 // "SCENERY": lets the player freely combine a scene, environment(+era/time)
 // and water-surface reflection sourced from ANY installed app (apps are a
@@ -218,24 +219,38 @@ function ScenerySelectorDialog({
               )}
             </>
           )}
-          {surfaces.length > 0 && (
-            <SettingRow
-              label={t("dial.water.reflection")}
-              value={
-                surfaceId
+          <SettingRow
+            label={t("dial.water.reflection")}
+            value={
+              surfaceId === SKYBOX_SURFACE_ID
+                ? t("dial.water.skyboxReflection")
+                : surfaceId
                   ? (() => {
                       const s = surfaces.find((s) => s.id === surfaceId);
                       return s ? labelWithApp(apps, s) : surfaceId;
                     })()
                   : t("common.off")
-              }
-              options={[t("common.off"), ...surfaces.map((s) => labelWithApp(apps, s))]}
-              selectedIndex={surfaceId ? 1 + surfaces.findIndex((s) => s.id === surfaceId) : 0}
-              onSelectIndex={(i) => setSurfaceId(i === 0 ? null : (surfaces[i - 1]?.id ?? null))}
-              onDec={() => cycleSurface(-1)}
-              onInc={() => cycleSurface(1)}
-            />
-          )}
+            }
+            options={[
+              t("common.off"),
+              t("dial.water.skyboxReflection"),
+              ...surfaces.map((s) => labelWithApp(apps, s)),
+            ]}
+            selectedIndex={
+              surfaceId === SKYBOX_SURFACE_ID
+                ? 1
+                : surfaceId
+                  ? 2 + surfaces.findIndex((s) => s.id === surfaceId)
+                  : 0
+            }
+            onSelectIndex={(i) =>
+              setSurfaceId(
+                i === 0 ? null : i === 1 ? SKYBOX_SURFACE_ID : (surfaces[i - 2]?.id ?? null),
+              )
+            }
+            onDec={() => cycleSurface(-1)}
+            onInc={() => cycleSurface(1)}
+          />
         </div>
 
         <div className="mb-1 mt-3 flex w-full flex-wrap items-center justify-center gap-1.5">

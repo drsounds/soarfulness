@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { cycleWaterReflection, SKYBOX_SURFACE_ID } from "@/lib/waterReflection";
 import { Capacitor } from "@capacitor/core";
 import {
   Suspense,
@@ -3195,6 +3196,8 @@ export function Aquafulness() {
   // dial multiplies it. Effective uReflMix = reflBase * reflStrength.
   const reflBaseRef = useRef(0);
   const reflStrengthRef = useRef(reflStrength);
+  const surfaceIdRef = useRef(surfaceId);
+  surfaceIdRef.current = surfaceId;
   const bottomColorRef = useRef(bottomColor);
   const sphereMaterialRef = useRef(sphereMaterial);
   const waterCloudsOnRef = useRef(waterCloudsOn);
@@ -6663,12 +6666,8 @@ export function Aquafulness() {
     envEra,
   ]);
 
-  // Step through the reflection surfaces, including an "AV" (gradient-only) slot.
   const cycleSurface = (dir: number) => {
-    const options: (string | null)[] = [null, ...surfaces.map((s) => s.id)];
-    const cur = options.indexOf(surfaceId ?? null);
-    const idx = cur < 0 ? 0 : cur;
-    setSurfaceId(options[(idx + dir + options.length) % options.length]);
+    setSurfaceId(cycleWaterReflection(surfaceId, surfaces, dir));
   };
 
   // Push the effective reflection blend (surface base × live strength) into the
@@ -9699,7 +9698,8 @@ export function Aquafulness() {
         iblTarget = null;
         iblSource = null;
       }
-      if (betterLighting && envDayTex) {
+      const skyboxReflection = surfaceIdRef.current === SKYBOX_SURFACE_ID && !lowEnd;
+      if (envDayTex) {
         uniforms.uEnvTex.value = envDayTex;
         uniforms.uEnvRotY.value = envRotOf(envDayTex);
         uniforms.uEnvTint.value.copy(envTint);
@@ -9716,7 +9716,13 @@ export function Aquafulness() {
         uniforms.uEnvReflMix.value = 0;
       }
       uniforms.uEnvReflMix.value +=
-        ((betterLighting && envTex ? Math.min(1, 0.85 * reflStrength) : 0) -
+        ((envTex
+          ? skyboxReflection
+            ? Math.min(1, Math.max(0, reflStrengthRef.current))
+            : betterLighting
+              ? Math.min(1, 0.85 * reflStrength)
+              : 0
+          : 0) -
           uniforms.uEnvReflMix.value) *
         Math.min(1, dt * 4);
 
@@ -11942,7 +11948,14 @@ export function Aquafulness() {
         ((waterCloudsOnRef.current ? 1 : 0) - uniforms.uCloudSurface.value) * Math.min(1, dt * 3);
       // LOW GRAPHICS MODE skips the RAYTRACED material's offscreen passes.
       uniforms.uRtMix.value +=
-        ((raytracedMaterialRef.current && !lowEnd ? raytracedStrengthRef.current : 0) -
+        ((!lowEnd
+          ? Math.max(
+              raytracedMaterialRef.current ? raytracedStrengthRef.current : 0,
+              surfaceIdRef.current === SKYBOX_SURFACE_ID && depth > 0
+                ? Math.min(1, Math.max(0, reflStrengthRef.current))
+                : 0,
+            )
+          : 0) -
           uniforms.uRtMix.value) *
         Math.min(1, dt * 6);
       uniforms.uTrochoid.value +=
@@ -12556,7 +12569,7 @@ export function Aquafulness() {
     };
 
     const surfaceEntry = surfaceId ? surfaces.find((s) => s.id === surfaceId) : null;
-    if (!surfaceId || !surfaceEntry) {
+    if (!surfaceId || surfaceId === SKYBOX_SURFACE_ID || !surfaceEntry) {
       revert();
       setSurfaceBootSettled(true);
       return;

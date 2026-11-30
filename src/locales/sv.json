@@ -537,6 +537,7 @@
       "hue": "TON",
       "pickColor": "VÄLJ FÄRG",
       "reflection": "SPEGLING",
+      "skyboxReflection": "HIMMELSMILJÖ",
       "reflStrength": "STYRKA",
       "saturation": "MÄTTNAD",
       "sineAmp": "SINUS AMP",
