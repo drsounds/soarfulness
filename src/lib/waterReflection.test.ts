@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { cycleWaterReflection, SKYBOX_SURFACE_ID, waterReflectionOptions } from "./waterReflection";
+import {
+  availableWaterReflection,
+  cycleWaterReflection,
+  SKYBOX_SURFACE_ID,
+  waterReflectionOptions,
+} from "./waterReflection";
 
 describe("water reflection selection", () => {
   test("offers skybox even without installed surface photos", () => {
@@ -15,5 +20,13 @@ describe("water reflection selection", () => {
     expect(cycleWaterReflection("vanern", surfaces, -1)).toBe(SKYBOX_SURFACE_ID);
     expect(cycleWaterReflection(null, surfaces, -1)).toBe("other");
     expect(cycleWaterReflection("missing", surfaces, 1)).toBe(SKYBOX_SURFACE_ID);
+  });
+
+  test("preserves built-in and installed selections when the catalog loads", () => {
+    const surfaces = [{ id: "vanern" }];
+    expect(availableWaterReflection(SKYBOX_SURFACE_ID, [])).toBe(SKYBOX_SURFACE_ID);
+    expect(availableWaterReflection("vanern", surfaces)).toBe("vanern");
+    expect(availableWaterReflection("missing", surfaces)).toBeNull();
+    expect(availableWaterReflection(null, surfaces)).toBeNull();
   });
 });
