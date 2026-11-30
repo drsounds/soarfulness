@@ -1507,6 +1507,8 @@ const DEFAULTS: Persisted = {
   waterSoundIdx: 2,
   waterColorIdx: 4,
   waterOpacity: 1,
+  waterMaterialTintColor: "#2a89b8",
+  waterMaterialTintOpacity: 0,
   waterColorAlpha: 0,
   waveBgCustomColor: "",
   waveBgOpacity: 0.5,
@@ -2014,6 +2016,12 @@ export function Aquafulness() {
   const [waterSoundIdx, setWaterSoundIdx] = useState(initial.waterSoundIdx);
   const [waterColorIdx, setWaterColorIdx] = useState(initial.waterColorIdx);
   const [waterOpacity, setWaterOpacity] = useState(initial.waterOpacity);
+  const [waterMaterialTintColor, setWaterMaterialTintColor] = useState(
+    initial.waterMaterialTintColor,
+  );
+  const [waterMaterialTintOpacity, setWaterMaterialTintOpacity] = useState(
+    initial.waterMaterialTintOpacity,
+  );
   const [waterColorAlpha, setWaterColorAlpha] = useState(initial.waterColorAlpha);
   const [waveBgCustomColor, setWaveBgCustomColor] = useState(initial.waveBgCustomColor);
   const [waveBgOpacity, setWaveBgOpacity] = useState(initial.waveBgOpacity);
@@ -3307,6 +3315,8 @@ export function Aquafulness() {
     waterSoundIdx,
     waterColorIdx,
     waterOpacity,
+    waterMaterialTintColor,
+    waterMaterialTintOpacity,
     waterColorAlpha,
     waveBgCustomColor,
     waveBgOpacity,
@@ -3710,6 +3720,8 @@ export function Aquafulness() {
     waterSoundIdx,
     waterColorIdx,
     waterOpacity,
+    waterMaterialTintColor,
+    waterMaterialTintOpacity,
     waterColorAlpha,
     waveBgCustomColor,
     waveBgOpacity,
@@ -4270,6 +4282,8 @@ export function Aquafulness() {
   const surgeVelRef = useRef({ x: 0, z: 0 });
   const waterColorRef = useRef(waterColorIdx);
   const waterOpacityRef = useRef(waterOpacity);
+  const waterMaterialTintColorRef = useRef(waterMaterialTintColor);
+  const waterMaterialTintOpacityRef = useRef(waterMaterialTintOpacity);
   const waterColorAlphaRef = useRef(waterColorAlpha);
   const waveBgCustomColorRef = useRef(waveBgCustomColor);
   const waveBgOpacityRef = useRef(waveBgOpacity);
@@ -4586,6 +4600,12 @@ export function Aquafulness() {
   useEffect(() => {
     waterOpacityRef.current = waterOpacity;
   }, [waterOpacity]);
+  useEffect(() => {
+    waterMaterialTintColorRef.current = waterMaterialTintColor;
+  }, [waterMaterialTintColor]);
+  useEffect(() => {
+    waterMaterialTintOpacityRef.current = waterMaterialTintOpacity;
+  }, [waterMaterialTintOpacity]);
   useEffect(() => {
     waterColorAlphaRef.current = waterColorAlpha;
   }, [waterColorAlpha]);
@@ -5525,6 +5545,8 @@ export function Aquafulness() {
     setWaterSoundIdx(DEFAULTS.waterSoundIdx);
     setWaterColorIdx(DEFAULTS.waterColorIdx);
     setWaterOpacity(DEFAULTS.waterOpacity);
+    setWaterMaterialTintColor(DEFAULTS.waterMaterialTintColor);
+    setWaterMaterialTintOpacity(DEFAULTS.waterMaterialTintOpacity);
     setWaterColorAlpha(DEFAULTS.waterColorAlpha);
     setWaveBgCustomColor(DEFAULTS.waveBgCustomColor);
     setWaveBgOpacity(DEFAULTS.waveBgOpacity);
@@ -5780,6 +5802,10 @@ export function Aquafulness() {
     if (patch.waterSoundIdx !== undefined) setWaterSoundIdx(patch.waterSoundIdx);
     if (patch.waterColorIdx !== undefined) setWaterColorIdx(patch.waterColorIdx);
     if (patch.waterOpacity !== undefined) setWaterOpacity(patch.waterOpacity);
+    if (patch.waterMaterialTintColor !== undefined)
+      setWaterMaterialTintColor(patch.waterMaterialTintColor);
+    if (patch.waterMaterialTintOpacity !== undefined)
+      setWaterMaterialTintOpacity(patch.waterMaterialTintOpacity);
     if (patch.waterColorAlpha !== undefined) setWaterColorAlpha(patch.waterColorAlpha);
     if (patch.waveBgCustomColor !== undefined) setWaveBgCustomColor(patch.waveBgCustomColor);
     if (patch.waveBgOpacity !== undefined) setWaveBgOpacity(patch.waveBgOpacity);
@@ -7269,6 +7295,8 @@ export function Aquafulness() {
       uWaterColor: { value: new THREE.Vector3(1, 1, 1) },
       uOverlayColor: { value: new THREE.Vector3(1, 0, 0) },
       uOpacity: { value: 1 },
+      uSurfaceTintColor: { value: new THREE.Vector3(0.165, 0.537, 0.722) },
+      uSurfaceTintOpacity: { value: 0 },
       uWaterColorAlpha: { value: 0 },
       // The wave surface's background fill (the transmitted water body the
       // reflections/glints/foam "texture" sits on) — VÅGBAKGRUND / BAKGRUNDENS
@@ -7707,6 +7735,8 @@ export function Aquafulness() {
       // the always-on WATER preset tint multiplier.
       uniform vec3 uOverlayColor;
       uniform float uOpacity;
+      uniform vec3 uSurfaceTintColor;
+      uniform float uSurfaceTintOpacity;
       // Independent alpha for the flat overlay color blended in below (see
       // the "Water color overlay" block) — separate from uOpacity
       // (translucency to whatever's behind the water).
@@ -8171,6 +8201,10 @@ export function Aquafulness() {
           cloudCover = 0.2 + 0.8 * smoothstep(0.1, 0.65, puff);
           col = mix(col, cloudCol, uCloudSurface);
         }
+
+        // Optional tint of the shaded material, distinct from the wave
+        // background fill and the flat color-picker overlay below.
+        col = mix(col, uSurfaceTintColor, clamp(uSurfaceTintOpacity, 0.0, 1.0));
 
         // The color picker's flat uOverlayColor and the whitecap foam are
         // *not* folded into col here — they're composited as their own
@@ -9746,6 +9780,16 @@ export function Aquafulness() {
       // flat overlay below (uWaterColorAlpha / "COLOR STRENGTH").
       const waterColor = WATER_COLORS[waterColorRef.current] ?? WATER_COLORS[0];
       uniforms.uWaterColor.value.set(waterColor.rgb[0], waterColor.rgb[1], waterColor.rgb[2]);
+      const materialTintRgb = hexToRgbNorm(waterMaterialTintColorRef.current);
+      uniforms.uSurfaceTintColor.value.x +=
+        (materialTintRgb[0] - uniforms.uSurfaceTintColor.value.x) * Math.min(1, dt * 6);
+      uniforms.uSurfaceTintColor.value.y +=
+        (materialTintRgb[1] - uniforms.uSurfaceTintColor.value.y) * Math.min(1, dt * 6);
+      uniforms.uSurfaceTintColor.value.z +=
+        (materialTintRgb[2] - uniforms.uSurfaceTintColor.value.z) * Math.min(1, dt * 6);
+      uniforms.uSurfaceTintOpacity.value +=
+        (waterMaterialTintOpacityRef.current - uniforms.uSurfaceTintOpacity.value) *
+        Math.min(1, dt * 6);
       const pickedOverlayColor = hsvToRgb(waterHueRef.current, 1, 1);
       uniforms.uOverlayColor.value.x +=
         (pickedOverlayColor[0] - uniforms.uOverlayColor.value.x) * Math.min(1, dt * 6);
@@ -13130,6 +13174,10 @@ export function Aquafulness() {
     setWakeLock,
     waterColorIdx,
     setWaterColorIdx,
+    waterMaterialTintColor,
+    setWaterMaterialTintColor,
+    waterMaterialTintOpacity,
+    setWaterMaterialTintOpacity,
     waterColorAlpha,
     setWaterColorAlpha,
     waveBgCustomColor,
