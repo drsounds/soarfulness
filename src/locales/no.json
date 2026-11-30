@@ -537,6 +537,7 @@
       "hue": "NYANSE",
       "pickColor": "VELG FARGE",
       "reflection": "REFLEKSJON",
+      "skyboxReflection": "HIMMELMILJØ",
       "reflStrength": "STYRKE",
       "saturation": "METNING",
       "sineAmp": "SINUS AMP",

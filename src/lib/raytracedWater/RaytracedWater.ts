@@ -175,6 +175,31 @@ export const RT_WATER_GLSL = /* glsl */ `
   const float RT_IOR_AIR = 1.0;
   const float RT_IOR_WATER = 1.333;
 
+  vec3 rtEnvironment(vec3 ray) {
+    float cr = cos(uEnvRotY);
+    float sr = sin(uEnvRotY);
+    vec3 d = normalize(vec3(cr * ray.x - sr * ray.z, ray.y, sr * ray.x + cr * ray.z));
+    vec2 uv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
+    vec3 col = pow(texture2D(uEnvTex, uv).rgb, vec3(1.0 / 2.2)) * uEnvTint;
+    if (uEnvNightMix > 0.001) {
+      float cn = cos(uEnvRotYNight);
+      float sn = sin(uEnvRotYNight);
+      vec3 n = normalize(vec3(cn * ray.x - sn * ray.z, ray.y, sn * ray.x + cn * ray.z));
+      vec2 nuv = vec2(atan(n.z, n.x) * 0.15915494 + 0.5, asin(clamp(n.y, -1.0, 1.0)) * 0.31830989 + 0.5);
+      vec3 night = pow(texture2D(uEnvTexNight, nuv).rgb, vec3(1.0 / 2.2)) * uEnvTintNight;
+      col = mix(col, night, uEnvNightMix);
+    }
+    if (uEnvSunTint > 0.001) {
+      float toward = max(dot(normalize(ray.xz + 1e-4), normalize(uSunDir.xz + 1e-4)), 0.0);
+      float horizon = 1.0 - abs(ray.y);
+      float shape = (0.35 + 0.65 * toward * toward) * (0.4 + 0.6 * horizon * horizon);
+      float k = min(1.0, uEnvSunTint * mix(shape, 1.0, uEnvSunTintSpread));
+      col *= mix(vec3(1.0), uEnvSunTintColor, k);
+      col += uEnvSunTintColor * uEnvSunTint * pow(max(dot(normalize(ray), normalize(uSunDir)), 0.0), mix(12.0, 3.0, uEnvSunTintSpread)) * 0.35;
+    }
+    return col;
+  }
+
   // Per-pixel normal: the analytic wave normal plus the heightfield sim's
   // gradient, nudged along the gradient a few times to make the ripples look
   // more "peaked" (the coord += info.ba loop in renderer.js).
@@ -200,6 +225,7 @@ export const RT_WATER_GLSL = /* glsl */ `
       float daylight = clamp(uSunDir.y + 0.35, 0.12, 1.15);
       col = mix(col, mix(col, photo * daylight, 0.75), uReflMix);
     }
+    if (uEnvReflMix > 0.001) col = mix(col, rtEnvironment(ray), uEnvReflMix);
     vec3 L = normalize(uSunDir);
     float sunVis = clamp(L.y * 6.0 + 0.3, 0.0, 1.0);
     col += uSunColor * (pow(max(0.0, dot(L, ray)), 5000.0) * 8.0
@@ -231,7 +257,7 @@ export const RT_WATER_GLSL = /* glsl */ `
   // so an item 0.5 m under the surface shifts a little and one at 5 m
   // shifts a lot, the progressive bend of a stick in water. Without depth
   // (or with no hit), everything is assumed fallbackDist away.
-  vec4 rtRefractScene(vec3 origin, vec3 ray, float fallbackDist, float maxDist, out float dist) {
+  vec4 rtRefractScene(vec3 origin, vec3 ray, float fallbackDist, float maxDist, bool requireHit, out float dist) {
     dist = fallbackDist;
     if (uRtSceneOn < 0.5) return vec4(0.0);
     vec3 o = (viewMatrix * vec4(origin, 1.0)).xyz;
@@ -264,6 +290,8 @@ export const RT_WATER_GLSL = /* glsl */ `
         }
         p = rtProjectUv(o + r * tHit);
         dist = tHit;
+      } else if (requireHit) {
+        return vec4(0.0);
       }
       // A ray refracted down can only reach things below the surface (and
       // one refracted up, from underwater, only things above it). If the
@@ -313,9 +341,12 @@ export const RT_WATER_GLSL = /* glsl */ `
   // solid floor, 0.5 = cloud floor: plane only, 0 = none: open water), and
   // the colour comes from the frame copy where the ray lands on screen, or
   // from the analytic caustic-lit floor where it doesn't.
-  vec3 rtTraceWater(vec3 origin, vec3 ray, vec3 scatter) {
+  vec3 rtTraceWater(vec3 origin, vec3 ray, vec3 scatter, bool requireHit) {
     float t = 30.0;
     vec3 behind = scatter;
+    if (uRtFloorOn < 0.25 && ray.y < 0.0 && uEnvReflMix > 0.001) {
+      behind = mix(behind, rtEnvironment(ray), uEnvReflMix);
+    }
     if (uRtFloorOn > 0.25 && ray.y < -0.001) {
       float floorY = uRtLevel - uFloorDepth;
       float tf = (floorY - origin.y) / ray.y;
@@ -330,7 +361,7 @@ export const RT_WATER_GLSL = /* glsl */ `
     float seenDist;
     // A floor bounds the search; open water looks up to 80 m deep.
     float fallback = min(t, 80.0);
-    vec4 seen = rtRefractScene(origin, ray, fallback, fallback * 1.25 + 1.0, seenDist);
+    vec4 seen = rtRefractScene(origin, ray, fallback, fallback * 1.25 + 1.0, requireHit, seenDist);
     behind = mix(behind, seen.rgb, seen.a);
     // With depth, absorb over the real path to whatever was hit, so items
     // just under the surface stay clear and deep ones fade into the blue.
@@ -355,8 +386,8 @@ export const RT_WATER_GLSL = /* glsl */ `
       // A reflected ray that still points down has hit the next wave over.
       vec3 reflectedColor = reflectedRay.y > 0.0
         ? rtSky(reflectedRay)
-        : rtTraceWater(pos, refract(reflectedRay, normal, RT_IOR_AIR / RT_IOR_WATER), scatter);
-      vec3 refractedColor = rtTraceWater(pos, refractedRay, scatter);
+        : rtTraceWater(pos, refract(reflectedRay, normal, RT_IOR_AIR / RT_IOR_WATER), scatter, false);
+      vec3 refractedColor = rtTraceWater(pos, refractedRay, scatter, false);
       return mix(refractedColor, reflectedColor * ao, fresnel);
     }
     // Underwater: looking up at the surface from below.
@@ -364,15 +395,18 @@ export const RT_WATER_GLSL = /* glsl */ `
     vec3 reflectedRay = reflect(incomingRay, normal);
     vec3 refractedRay = refract(incomingRay, normal, RT_IOR_WATER / RT_IOR_AIR);
     float fresnel = mix(0.5, 1.0, pow(1.0 - clamp(dot(normal, -incomingRay), 0.0, 1.0), 3.0));
-    vec3 reflectedColor = rtTraceWater(pos, reflectedRay, scatter) * ao;
+    vec3 reflectedColor = rtTraceWater(pos, reflectedRay, scatter, true) * ao;
     // refract() returns 0 past the critical angle: total internal reflection
     // everywhere outside Snell's window.
     // Through Snell's window: whatever is above the water (sky, backdrop,
     // models), from the frame copy, else the analytic sky.
-    float aboveDist;
-    vec4 seenAbove = rtRefractScene(pos, refractedRay, 200.0, 200.0, aboveDist);
-    vec3 refractedColor = mix(rtSky(refractedRay), seenAbove.rgb, seenAbove.a) * vec3(0.8, 1.0, 1.1);
-    vec3 col = mix(reflectedColor, refractedColor, (1.0 - fresnel) * length(refractedRay));
+    vec3 col = reflectedColor;
+    if (dot(refractedRay, refractedRay) > 0.0001) {
+      float aboveDist;
+      vec4 seenAbove = rtRefractScene(pos, refractedRay, 200.0, 200.0, false, aboveDist);
+      vec3 refractedColor = mix(rtSky(refractedRay), seenAbove.rgb, seenAbove.a) * vec3(0.8, 1.0, 1.1);
+      col = mix(reflectedColor, refractedColor, 1.0 - fresnel);
+    }
     return rtAbsorb(col, length(pos - eye), scatter);
   }
 `;

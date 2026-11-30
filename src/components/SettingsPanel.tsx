@@ -61,6 +61,7 @@ import {
 import { StringLightsPanel } from "@/apps/string-lights/StringLightsPanel";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { hsvToRgb, tintToCss } from "@/lib/waterTint";
+import { SKYBOX_SURFACE_ID } from "@/lib/waterReflection";
 import {
   WATER_COLORS,
   WATER_COLOR_LABEL_KEYS,
@@ -4313,21 +4314,35 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onDec={() => setWaterColorIdx((i) => (i - 1 + WATER_COLORS.length) % WATER_COLORS.length)}
           onInc={() => setWaterColorIdx((i) => (i + 1) % WATER_COLORS.length)}
         />
-        {surfaces.length > 0 && (
-          <SettingRow
-            label={t("dial.water.reflection")}
-            value={
-              surfaceId
+        <SettingRow
+          label={t("dial.water.reflection")}
+          value={
+            surfaceId === SKYBOX_SURFACE_ID
+              ? t("dial.water.skyboxReflection")
+              : surfaceId
                 ? (surfaces.find((s) => s.id === surfaceId)?.name ?? surfaceId)
                 : t("common.off")
-            }
-            options={[t("common.off"), ...surfaces.map((s) => s.name)]}
-            selectedIndex={surfaceId ? 1 + surfaces.findIndex((s) => s.id === surfaceId) : 0}
-            onSelectIndex={(i) => setSurfaceId(i === 0 ? null : (surfaces[i - 1]?.id ?? null))}
-            onDec={() => cycleSurface(-1)}
-            onInc={() => cycleSurface(1)}
-          />
-        )}
+          }
+          options={[
+            t("common.off"),
+            t("dial.water.skyboxReflection"),
+            ...surfaces.map((s) => s.name),
+          ]}
+          selectedIndex={
+            surfaceId === SKYBOX_SURFACE_ID
+              ? 1
+              : surfaceId
+                ? 2 + surfaces.findIndex((s) => s.id === surfaceId)
+                : 0
+          }
+          onSelectIndex={(i) =>
+            setSurfaceId(
+              i === 0 ? null : i === 1 ? SKYBOX_SURFACE_ID : (surfaces[i - 2]?.id ?? null),
+            )
+          }
+          onDec={() => cycleSurface(-1)}
+          onInc={() => cycleSurface(1)}
+        />
         {surfaceId && (
           <SettingRow
             label={t("dial.water.reflStrength")}

@@ -537,6 +537,7 @@
       "hue": "HUE",
       "pickColor": "PICK COLOR",
       "reflection": "REFLECTION",
+      "skyboxReflection": "SKYBOX",
       "reflStrength": "STRENGTH",
       "saturation": "SATURATION",
       "sineAmp": "SINE AMP",
