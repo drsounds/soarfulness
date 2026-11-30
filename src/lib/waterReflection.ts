@@ -4,6 +4,13 @@ export function waterReflectionOptions(surfaces: { id: string }[]): (string | nu
   return [null, SKYBOX_SURFACE_ID, ...surfaces.map((surface) => surface.id)];
 }
 
+export function availableWaterReflection(
+  current: string | null,
+  surfaces: { id: string }[],
+): string | null {
+  return current && waterReflectionOptions(surfaces).includes(current) ? current : null;
+}
+
 export function cycleWaterReflection(
   current: string | null,
   surfaces: { id: string }[],

@@ -260,6 +260,7 @@ export const RT_WATER_GLSL = /* glsl */ `
   vec4 rtRefractScene(vec3 origin, vec3 ray, float fallbackDist, float maxDist, bool requireHit, out float dist) {
     dist = fallbackDist;
     if (uRtSceneOn < 0.5) return vec4(0.0);
+    if (requireHit && uRtDepthOn < 0.5) return vec4(0.0);
     vec3 o = (viewMatrix * vec4(origin, 1.0)).xyz;
     vec3 r = normalize((viewMatrix * vec4(ray, 0.0)).xyz);
     vec3 p = rtProjectUv(o + r * fallbackDist);
@@ -344,7 +345,7 @@ export const RT_WATER_GLSL = /* glsl */ `
   vec3 rtTraceWater(vec3 origin, vec3 ray, vec3 scatter, bool requireHit) {
     float t = 30.0;
     vec3 behind = scatter;
-    if (uRtFloorOn < 0.25 && ray.y < 0.0 && uEnvReflMix > 0.001) {
+    if (requireHit && uRtFloorOn < 0.75 && ray.y < 0.0 && uEnvReflMix > 0.001) {
       behind = mix(behind, rtEnvironment(ray), uEnvReflMix);
     }
     if (uRtFloorOn > 0.25 && ray.y < -0.001) {

@@ -1,5 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { cycleWaterReflection, SKYBOX_SURFACE_ID } from "@/lib/waterReflection";
+import {
+  availableWaterReflection,
+  cycleWaterReflection,
+  SKYBOX_SURFACE_ID,
+} from "@/lib/waterReflection";
 import { Capacitor } from "@capacitor/core";
 import {
   Suspense,
@@ -6982,7 +6986,7 @@ export function Aquafulness() {
         );
         setEnvironments(catalog.environments);
         setSurfaces(catalog.surfaces);
-        setSurfaceId((cur) => (cur && !catalog.surfaces.some((s) => s.id === cur) ? null : cur));
+        setSurfaceId((cur) => availableWaterReflection(cur, catalog.surfaces));
         setAppAudioTracks(catalog.audio);
       })
       .catch(() => {
@@ -9698,7 +9702,7 @@ export function Aquafulness() {
         iblTarget = null;
         iblSource = null;
       }
-      const skyboxReflection = surfaceIdRef.current === SKYBOX_SURFACE_ID && !lowEnd;
+      const skyboxReflection = surfaceIdRef.current === SKYBOX_SURFACE_ID;
       if (envDayTex) {
         uniforms.uEnvTex.value = envDayTex;
         uniforms.uEnvRotY.value = envRotOf(envDayTex);
