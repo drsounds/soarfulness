@@ -55,9 +55,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -110,12 +107,12 @@ jobs:
 
       # Store the built image under a run-specific tag so the publish job can
       # promote this exact digest on retry without rebuilding or using artifacts.
-      - name: Build multi-arch image
+      - name: Build and push image
         id: build
         uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           push: true
           sbom: true
           provenance: mode=max

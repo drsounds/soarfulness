@@ -118,7 +118,7 @@ another host port. To bake the Google Analytics ID into a build, pass
 
 The [Docker image workflow](.github/workflows/docker-image.yml) is
 manual (Actions tab, "Run workflow"). It smoke-tests the image and publishes
-a multi-arch (amd64/arm64) image with an SBOM and build provenance to
+an amd64 image with an SBOM and build provenance to
 [GitHub Container Registry](https://github.com/drsounds/soarfulness/pkgs/container/soarfulness):
 
 ```sh

@@ -21,14 +21,12 @@
 ARG NODE_VERSION=22
 ARG BUN_VERSION=1
 
-FROM --platform=$BUILDPLATFORM oven/bun:${BUN_VERSION}-slim AS bun
+FROM oven/bun:${BUN_VERSION}-slim AS bun
 
 # ---- dependencies -------------------------------------------------------
 # Node is installed alongside Bun on purpose (as in CI): vite and the build
 # scripts run on Node, Bun only installs packages and runs scripts.
-# Runs on the builder's native platform (never under QEMU): the Nitro output
-# is platform-independent JS, so only the tiny runtime stage is per-arch.
-FROM --platform=$BUILDPLATFORM node:${NODE_VERSION}-bookworm-slim AS deps
+FROM node:${NODE_VERSION}-bookworm-slim AS deps
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
 WORKDIR /app
