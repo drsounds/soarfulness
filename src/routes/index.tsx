@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { formatBuildAge } from "@/lib/buildInfo";
 import {
   availableWaterReflection,
   cycleWaterReflection,
@@ -307,6 +308,12 @@ import {
 // src/assets/*.asset.json files) so the logo also shows inside the offline
 // Capacitor app, where only files shipped in the APK resolve.
 import appIconUrl from "@/assets/AppIconBlack.png";
+
+declare const __BUILD_INFO__: {
+  buildNumber: string;
+  commit: string;
+  builtAt: string;
+};
 
 // The settings dialog (and every app panel in it) is only needed once it is
 // opened, so it loads as its own chunk instead of weighing on the first paint.
@@ -1849,6 +1856,13 @@ function SplashScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [starting, setStarting] = useState(false);
+  const [buildNow, setBuildNow] = useState(() => Date.now());
+  const [showFullBuildDate, setShowFullBuildDate] = useState(false);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setBuildNow(Date.now()), 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   const startBath = async (settingsOverride?: Partial<Record<string, unknown>>) => {
     if (starting) return;
@@ -1913,6 +1927,38 @@ function SplashScreen() {
       </div>
 
       <div className="relative z-10 mt-auto pt-6 pb-[calc(env(safe-area-inset-bottom,0px)+1.25rem)] text-center text-xs text-[#0b3d5c]/70">
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <button
+            type="button"
+            title={`Copy build number ${__BUILD_INFO__.buildNumber}`}
+            onClick={() => void navigator.clipboard?.writeText(__BUILD_INFO__.buildNumber).catch(() => {})}
+            className="cursor-pointer underline decoration-dotted underline-offset-2"
+          >
+            Build #{__BUILD_INFO__.buildNumber}
+          </button>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            title={`Copy commit ${__BUILD_INFO__.commit}`}
+            onClick={() => void navigator.clipboard?.writeText(__BUILD_INFO__.commit).catch(() => {})}
+            className="cursor-pointer underline decoration-dotted underline-offset-2"
+          >
+            Commit {__BUILD_INFO__.commit.slice(0, 7)}
+          </button>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            title={showFullBuildDate ? "Show relative build age" : "Show full build date and time"}
+            onClick={() => setShowFullBuildDate((showFull) => !showFull)}
+            className="cursor-pointer underline decoration-dotted underline-offset-2"
+          >
+            <time dateTime={__BUILD_INFO__.builtAt} suppressHydrationWarning>
+              {showFullBuildDate
+                ? new Date(__BUILD_INFO__.builtAt).toLocaleString()
+                : `Built ${formatBuildAge(__BUILD_INFO__.builtAt, buildNow)}`}
+            </time>
+          </button>
+        </div>
         {t("splash.copyright", {
           year: new Date().getFullYear(),
           name: t("about.sections.trader.name"),
