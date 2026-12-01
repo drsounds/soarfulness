@@ -4351,6 +4351,7 @@ export function Aquafulness() {
   // loop only calls setState when the re-derived display value actually
   // moved (yaw changed) instead of every single frame.
   const driftDisplayRef = useRef({ x: 0, y: 0 });
+  const waveDirDisplayRef = useRef({ x: 0, y: 0 });
   const swayDisplayRef = useRef({ x: 0, y: 0 });
   const noclipDriftDisplayRef = useRef({ x: 0, y: 0 });
   const surgeDisplayRef = useRef({ x: 0, y: 0 });
@@ -5478,16 +5479,6 @@ export function Aquafulness() {
       window.clearInterval(id);
     };
   }, [intervalSessionOn]);
-  // Håll VÅGRIKT-spakens visuella läge synkat med waveDir (t.ex. när dialen ändras
-  // eller vid uppstart), men bara när spaken själv står i vila.
-  useEffect(() => {
-    setWaveDirStick((s) => {
-      if (Math.hypot(s.x, s.y) > 0.15) return s;
-      const rad = (waveDir * Math.PI) / 180;
-      return { x: Math.sin(rad), y: Math.cos(rad) };
-    });
-  }, [waveDir]);
-
   // Set STRÖM/SVAJ's real direction to an exact bearing (keeping whatever
   // magnitude/strength it already had, defaulting to full if it was at
   // rest), then immediately re-derive the knob's on-screen position for it —
@@ -11767,6 +11758,17 @@ export function Aquafulness() {
         driftDisplayRef.current = driftDisp;
         setDriftStick(driftDisp);
       }
+      const waveDirMagnitude =
+        Math.hypot(waveDirDisplayRef.current.x, waveDirDisplayRef.current.y) || 1;
+      const waveDirWorld = bearingToWorldXZ(waveDirRef.current, waveDirMagnitude);
+      const waveDirDisp = worldXZToPad(waveDirWorld.x, waveDirWorld.z, yawRef.current);
+      if (
+        Math.abs(waveDirDisp.x - waveDirDisplayRef.current.x) > 0.0015 ||
+        Math.abs(waveDirDisp.y - waveDirDisplayRef.current.y) > 0.0015
+      ) {
+        waveDirDisplayRef.current = waveDirDisp;
+        setWaveDirStick(waveDirDisp);
+      }
       const swayDisp = worldXZToPad(swayWorldRef.current.x, swayWorldRef.current.z, yawRef.current);
       if (
         Math.abs(swayDisp.x - swayDisplayRef.current.x) > 0.0015 ||
@@ -13551,9 +13553,11 @@ export function Aquafulness() {
     waveDirStick,
     onWaveDirChange: (v) => {
       setWaveDirStick(v);
+      waveDirDisplayRef.current = v;
       const m = Math.hypot(v.x, v.y);
       if (m > 0.15) {
-        const deg = (Math.atan2(v.x, v.y) * 180) / Math.PI;
+        const world = padToWorldXZ(v.x, v.y, yawRef.current);
+        const deg = worldXZBearing(world.x, world.z);
         setWaveDir(((deg % 360) + 360) % 360);
       }
     },
