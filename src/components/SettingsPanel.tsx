@@ -1126,6 +1126,8 @@ export type SettingsPanelProps = {
   setFloorDepth: Dispatch<SetStateAction<number>>;
   floorTexture: boolean;
   setFloorTexture: Dispatch<SetStateAction<boolean>>;
+  floorLighting: boolean;
+  setFloorLighting: Dispatch<SetStateAction<boolean>>;
   floorCloudsAnimated: boolean;
   setFloorCloudsAnimated: Dispatch<SetStateAction<boolean>>;
   depthSineOn: boolean;
@@ -2206,6 +2208,8 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setFloorDepth,
     floorTexture,
     setFloorTexture,
+    floorLighting,
+    setFloorLighting,
     floorCloudsAnimated,
     setFloorCloudsAnimated,
     depthSineOn,
@@ -4791,6 +4795,12 @@ export function SettingsPanel(props: SettingsPanelProps) {
           value={onOff(floorTexture)}
           onDec={() => setFloorTexture(false)}
           onInc={() => setFloorTexture(true)}
+        />
+        <SettingRow
+          label={t("dial.water.floorLighting")}
+          value={onOff(floorLighting)}
+          onDec={() => setFloorLighting(false)}
+          onInc={() => setFloorLighting(true)}
         />
         <SettingRow
           label={t("dial.water.depthSine")}

@@ -86,6 +86,7 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "floatLift", label: "dial.wave.floatLift", min: 0, max: 4, step: 0.1 },
   { key: "floorCloudsAnimated", label: "dial.water.floorCloudsAnimate", bool: true },
   { key: "floorDepth", label: "dial.water.depth", min: 1, max: 60, step: 0.5 },
+  { key: "floorLighting", label: "dial.water.floorLighting", bool: true },
   { key: "floorTexture", label: "common.texture", bool: true },
   { key: "foamAmount", label: "dial.water.foam", min: 0, max: 2, step: 0.05 },
   { key: "foamCoverage", label: "dial.water.foamCoverage", min: 0, max: 1, step: 0.05 },

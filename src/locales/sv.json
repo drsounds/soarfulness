@@ -534,6 +534,7 @@
       "detailWaves": "DETALJVÅGOR",
       "detailSize": "DETALJVÅGSTORLEK",
       "floorTexture": "TEXTUR",
+      "floorLighting": "BOTTENBELYSNING",
       "hue": "TON",
       "pickColor": "VÄLJ FÄRG",
       "reflection": "SPEGLING",
