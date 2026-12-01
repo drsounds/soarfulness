@@ -194,5 +194,5 @@ jobs:
             -H "Authorization: Bearer ${COOLIFY_API_TOKEN}" \
             -H "Content-Type: application/json" \
             -d "{\"docker_registry_image_tag\": \"${IMAGE_TAG}\"}"
-          curl -fsS -X GET "${COOLIFY_BASE_URL}/api/v1/deploy?uuid=${COOLIFY_APP_UUID}&force=false" \
+          curl -fsS -X POST "${COOLIFY_BASE_URL}/api/v1/deploy?uuid=${COOLIFY_APP_UUID}&force=false" \
             -H "Authorization: Bearer ${COOLIFY_API_TOKEN}"
