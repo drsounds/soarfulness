@@ -8,7 +8,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 import { liveUpdateManifest } from "./scripts/vite-plugin-live-update-manifest";
 
-export default defineConfig({
+const lovableConfig = defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
@@ -79,3 +79,23 @@ export default defineConfig({
     ],
   },
 });
+
+// Vite 8 resolves tsconfig paths natively. Lovable's config still adds
+// vite-tsconfig-paths, which accounted for ~89% of plugin time in CI builds,
+// so swap it for `resolve.tsconfigPaths`.
+const isTsconfigPathsPlugin = (plugin: unknown): boolean =>
+  !!plugin && typeof plugin === "object" && (plugin as { name?: string }).name === "vite-tsconfig-paths";
+
+const withoutTsconfigPathsPlugin = (plugins: unknown): unknown =>
+  Array.isArray(plugins)
+    ? plugins.filter((p) => !isTsconfigPathsPlugin(p)).map(withoutTsconfigPathsPlugin)
+    : plugins;
+
+export default async (env: Parameters<typeof lovableConfig>[0]) => {
+  const config = await lovableConfig(env);
+  return {
+    ...config,
+    plugins: withoutTsconfigPathsPlugin(config.plugins) as typeof config.plugins,
+    resolve: { ...config.resolve, tsconfigPaths: true },
+  };
+};
