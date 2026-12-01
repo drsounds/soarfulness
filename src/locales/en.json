@@ -534,6 +534,7 @@
       "detailWaves": "DETAIL WAVES",
       "detailSize": "DETAIL WAVE SIZE",
       "floorTexture": "TEXTURE",
+      "floorLighting": "FLOOR LIGHTING",
       "hue": "HUE",
       "pickColor": "PICK COLOR",
       "reflection": "REFLECTION",

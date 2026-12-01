@@ -534,6 +534,7 @@
       "detailWaves": "PIENAALLOT",
       "detailSize": "PIENAALTOJEN KOKO",
       "floorTexture": "TEKSTUURI",
+      "floorLighting": "POHJAN VALAISTUS",
       "hue": "SÄVY",
       "pickColor": "VALITSE VÄRI",
       "reflection": "HEIJASTUS",

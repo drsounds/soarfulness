@@ -534,6 +534,7 @@
       "detailWaves": "DETALJBØLGER",
       "detailSize": "DETALJBØLGESTØRRELSE",
       "floorTexture": "TEKSTUR",
+      "floorLighting": "BUNNBELYSNING",
       "hue": "NYANSE",
       "pickColor": "VELG FARGE",
       "reflection": "REFLEKSJON",

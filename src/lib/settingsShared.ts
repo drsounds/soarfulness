@@ -462,6 +462,7 @@ export type Persisted = {
   waveDir: number;
   floorDepth: number;
   floorTexture: boolean;
+  floorLighting: boolean;
   // BOTTOM "clouds" mode's cloud layer used to always drift slowly over
   // time; that drift is now opt-in (default off, so the clouds sit still)
   // via this toggle instead of always animating.
@@ -842,6 +843,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "bottomColor",
     "floorDepth",
     "floorTexture",
+    "floorLighting",
     "floorCloudsAnimated",
     "depthSineOn",
     "depthSineAmp",

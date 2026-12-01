@@ -116,6 +116,7 @@ import {
 import { collectIndoorAreas, isInsideIndoorArea } from "@/lib/indoorAreas";
 import { applyNeonAccent } from "@/apps/neon/neonAccent";
 import { relativeDaylightTint } from "@/apps/day-night/daylightTint";
+import { floorLightingAmount } from "@/lib/floorLighting";
 import {
   DAY_TIME_ID,
   NIGHT_TIME_ID,
@@ -1589,6 +1590,7 @@ const DEFAULTS: Persisted = {
   waveDir: 265.8681519256307,
   floorDepth: 28,
   floorTexture: true,
+  floorLighting: true,
   floorCloudsAnimated: false,
   depthSineOn: false,
   depthSineAmp: 2,
@@ -2280,6 +2282,7 @@ export function Aquafulness() {
   const [waveDir, setWaveDir] = useState(initial.waveDir);
   const [floorDepth, setFloorDepth] = useState(initial.floorDepth);
   const [floorTexture, setFloorTexture] = useState(initial.floorTexture);
+  const [floorLighting, setFloorLighting] = useState(initial.floorLighting);
   const [floorCloudsAnimated, setFloorCloudsAnimated] = useState(initial.floorCloudsAnimated);
   const [depthSineOn, setDepthSineOn] = useState(initial.depthSineOn);
   const [depthSineAmp, setDepthSineAmp] = useState(initial.depthSineAmp);
@@ -3485,6 +3488,7 @@ export function Aquafulness() {
     waveDir,
     floorDepth,
     floorTexture,
+    floorLighting,
     floorCloudsAnimated,
     depthSineOn,
     depthSineAmp,
@@ -3890,6 +3894,7 @@ export function Aquafulness() {
     waveDir,
     floorDepth,
     floorTexture,
+    floorLighting,
     floorCloudsAnimated,
     depthSineOn,
     depthSineAmp,
@@ -4441,6 +4446,7 @@ export function Aquafulness() {
   const waveDirRef = useRef(waveDir);
   const floorDepthRef = useRef(floorDepth);
   const floorTextureRef = useRef(floorTexture);
+  const floorLightingRef = useRef(floorLighting);
   const floorCloudsAnimatedRef = useRef(floorCloudsAnimated);
   const tornadoOnRef = useRef(tornadoOn);
   const tornadoRadialSpeedRef = useRef(tornadoRadialSpeed);
@@ -4796,6 +4802,9 @@ export function Aquafulness() {
   useEffect(() => {
     floorTextureRef.current = floorTexture;
   }, [floorTexture]);
+  useEffect(() => {
+    floorLightingRef.current = floorLighting;
+  }, [floorLighting]);
   useEffect(() => {
     floorCloudsAnimatedRef.current = floorCloudsAnimated;
   }, [floorCloudsAnimated]);
@@ -5647,6 +5656,7 @@ export function Aquafulness() {
     setWaveDir(DEFAULTS.waveDir);
     setFloorDepth(DEFAULTS.floorDepth);
     setFloorTexture(DEFAULTS.floorTexture);
+    setFloorLighting(DEFAULTS.floorLighting);
     setFloorCloudsAnimated(DEFAULTS.floorCloudsAnimated);
     setDepthSineOn(DEFAULTS.depthSineOn);
     setDepthSineAmp(DEFAULTS.depthSineAmp);
@@ -5906,6 +5916,7 @@ export function Aquafulness() {
     if (patch.waveDir !== undefined) setWaveDir(patch.waveDir);
     if (patch.floorDepth !== undefined) setFloorDepth(patch.floorDepth);
     if (patch.floorTexture !== undefined) setFloorTexture(patch.floorTexture);
+    if (patch.floorLighting !== undefined) setFloorLighting(patch.floorLighting);
     if (patch.floorCloudsAnimated !== undefined) setFloorCloudsAnimated(patch.floorCloudsAnimated);
     if (patch.depthSineOn !== undefined) setDepthSineOn(patch.depthSineOn);
     if (patch.depthSineAmp !== undefined) setDepthSineAmp(patch.depthSineAmp);
@@ -8482,6 +8493,7 @@ export function Aquafulness() {
     const floorUniforms = {
       uColor: { value: new THREE.Color(0xd8c078) },
       uTextured: { value: 0 },
+      uLighting: { value: 1 },
       uClouds: { value: 0 },
       uCloudScale: { value: 1 },
       uCloudScroll: { value: new THREE.Vector2(0, 0) },
@@ -8535,6 +8547,7 @@ export function Aquafulness() {
         varying vec3 vWorld;
         uniform vec3 uColor;
         uniform float uTextured;
+        uniform float uLighting;
         uniform float uClouds;
         uniform vec2 uCloudScroll;
         uniform float uCloudScale;
@@ -8724,6 +8737,7 @@ export function Aquafulness() {
           if (uRtMix > 0.001) {
             base *= mix(vec3(1.0), rtFloorLight(vWorld, uSunDir, uSunColor), uRtMix);
           }
+          base *= uLighting;
           base = applyTurbidity(base);
           gl_FragColor = vec4(base, 1.0);
         }
@@ -9998,6 +10012,10 @@ export function Aquafulness() {
         uniforms.uFloorDepth.value = floorSurfaceGap;
         floor.position.y = -effectiveDepth;
         floorUniforms.uTime.value = t;
+        floorUniforms.uLighting.value = floorLightingAmount(
+          uniforms.uSunDir.value.y,
+          floorLightingRef.current,
+        );
         floorUniforms.uCausticDepth.value = floorSurfaceGap;
         floorUniforms.uCausticAmp.value = ampRef.current;
         floorUniforms.uCausticFreq.value = uniforms.uFreq.value;
@@ -13350,6 +13368,8 @@ export function Aquafulness() {
     setFloorDepth,
     floorTexture,
     setFloorTexture,
+    floorLighting,
+    setFloorLighting,
     floorCloudsAnimated,
     setFloorCloudsAnimated,
     depthSineOn,
