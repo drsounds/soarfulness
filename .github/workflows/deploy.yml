@@ -139,6 +139,7 @@ jobs:
             echo ""
             echo "\`${REGISTRY}/${IMAGE_NAME}@${DIGEST}\`"
             echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Update image tag and trigger Coolify deploy
         run: |
@@ -153,4 +154,3 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.COOLIFY_API_TOKEN }}"
             echo "Tags:"
             printf '%s\n' "$TAGS" | sed 's/^/- /'
-          } >> "$GITHUB_STEP_SUMMARY"
