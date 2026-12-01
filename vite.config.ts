@@ -4,9 +4,24 @@
 //     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { execFileSync } from "node:child_process";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 import { liveUpdateManifest } from "./scripts/vite-plugin-live-update-manifest";
+
+const getGitCommit = () => {
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  } catch {
+    return "unknown";
+  }
+};
+
+const buildInfo = {
+  buildNumber: process.env.VITE_BUILD_NUMBER || process.env.GITHUB_RUN_NUMBER || "local",
+  commit: process.env.VITE_COMMIT_HASH || process.env.GITHUB_SHA || getGitCommit(),
+  builtAt: new Date().toISOString(),
+};
 
 const lovableConfig = defineConfig({
   tanstackStart: {
@@ -15,6 +30,7 @@ const lovableConfig = defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    define: { __BUILD_INFO__: JSON.stringify(buildInfo) },
     server: {
         allowedHosts: ['soarfulness.app.spacify.se']
     },
