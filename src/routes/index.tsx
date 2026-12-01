@@ -38,6 +38,7 @@ import { TORUS_RINGS_DEFAULTS } from "@/apps/torus-rings/settings";
 import type { TorusRingsRuntime } from "@/apps/torus-rings/TorusRingsRuntime";
 import { RETRO_PALETTE_INDEX, RETRO_SHADER } from "@/apps/retro/retroShader";
 import { limitMax, useExtremeLimits, type LimitedControl } from "@/lib/extremeLimits";
+import { swayHeaveNorm } from "@/lib/sway";
 import neonApp from "@/apps/neon/app";
 import { cloneEdgeFilter, sanitizeEdgeFilter, type EdgeFilter } from "@/lib/edgeSelect";
 import auroraApp from "@/apps/aurora/app";
@@ -11316,7 +11317,7 @@ export function Aquafulness() {
         // clamp) keeps the curve continuously rounded through the crest and
         // trough rather than clipping flat, so both the SVAJ dial wander and
         // the SVAJ pad below always peak together with the heave.
-        const heaveNorm = amp > 0.0001 ? Math.tanh(surfaceY / (amp * 2.2)) : 0;
+        const heaveNorm = swayHeaveNorm(surfaceY, amp);
 
         const swAmp = swayAmpRef.current;
         let swayTargetX = 0,
@@ -11411,7 +11412,7 @@ export function Aquafulness() {
           swayTargetZ = 0;
         if (stillNow && noclipSwayOnRef.current) {
           const amp = ampRef.current;
-          const heaveNorm = amp > 0.0001 ? Math.tanh(surfaceY / (amp * 2.2)) : 0;
+          const heaveNorm = swayHeaveNorm(surfaceY, amp);
           const swAmp = swayAmpRef.current;
           if (swAmp > 0.001) {
             const ws = swaySpeedRef.current;
