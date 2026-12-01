@@ -1394,7 +1394,19 @@
     "urlPlaceholder": "Verkko-osoite"
   },
   "presets": {
+    "auditLoadConfirm": "Tämä korvaa nykyiset asetuksesi, sijaintisi ja suuntasi. Tallentamattomat muutokset menetetään.",
+    "auditLoadConfirmTitle": "Palautetaanko tämä tilannekuva?",
+    "auditNamePrompt": "Anna tilannekuvalle nimi:",
+    "auditReasons": {
+      "automatic": "Automaattinen",
+      "export": "Viety",
+      "resume": "Palattiin sovellukseen",
+      "session": "Istunto alkoi",
+      "share": "Jaettu"
+    },
+    "auditTrail": "MUUTOSHISTORIA",
     "all": "KAIKKI ASETUKSET",
+    "chooseAuditEntry": "VALITSE TILANNEKUVA…",
     "choosePreset": "VALITSE TALLENNETTU…",
     "chooseState": "VALITSE TALLENNETTU…",
     "copied": "KOPIOITU!",
@@ -1404,6 +1416,7 @@
     "deleteStateConfirm": "Poistetaanko tallennettu tila?",
     "export": "VIE",
     "exportAll": "VIE KAIKKI",
+    "exportAuditTrail": "VIE HISTORIA",
     "generateLink": "LUO LINKKI",
     "generating": "LUODAAN…",
     "import": "TUO",
@@ -1417,9 +1430,11 @@
     "loadConfirmTitle": "Ladataanko tämä esiasetus?",
     "loadStateConfirm": "Tämä korvaa nykyiset asetuksesi, sijaintisi, katseesi ja virtauksen. Tallentamattomat muutokset menetetään.",
     "loadStateConfirmTitle": "Ladataanko tämä tila?",
+    "nameAuditEntry": "NIMEÄ",
     "save": "TALLENNA",
     "savePromptTitle": "Tallenna nimellä:",
     "saveStatePromptTitle": "Tallenna tila nimellä:",
+    "restoreAuditEntry": "PALAUTA",
     "scope": {
       "kamera": "KAMERA-ESIASETUS",
       "ljud": "ÄÄNI-ESIASETUS",

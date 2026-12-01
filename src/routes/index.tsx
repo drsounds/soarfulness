@@ -241,6 +241,14 @@ import {
   replaceSavedPresets,
   replaceSavedStates,
 } from "@/lib/presets";
+import {
+  addAuditSnapshot,
+  buildAuditTrailFile,
+  loadAuditTrail,
+  nameAuditEntry as setAuditEntryName,
+  type AuditEntry,
+  type AuditReason,
+} from "@/lib/auditTrail";
 import { pickFileFromDevice, saveFileToDevice } from "@/lib/deviceFiles";
 import {
   USER_SCENE_APP_ID,
@@ -3065,6 +3073,10 @@ export function Aquafulness() {
   // direction) — see buildFullStateSnapshot/applyFullState below and
   // src/lib/presets.ts's separate "state" file kind/localStorage list.
   const [savedStates, setSavedStates] = useState<SavedState[]>(() => loadSavedStates());
+  const [auditTrail, setAuditTrail] = useState<AuditEntry[]>(() => loadAuditTrail());
+  const auditTrailRef = useRef(auditTrail);
+  auditTrailRef.current = auditTrail;
+  const auditRecordRef = useRef<(reason: AuditReason, force?: boolean) => AuditEntry[]>(() => []);
   // Named "scenery" presets (scene + environment/era/time + surface only) —
   // see src/lib/sceneryPresets.ts and the ScenerySelectorDialog this backs.
   // Separate from savedPresets above (a different, narrower field set than
@@ -6136,6 +6148,7 @@ export function Aquafulness() {
   // EXPORTERA: downloads the current settings (all tabs, or just one) as a
   // JSON file via the File API.
   const exportSettingsFile = (scope: PresetScope) => {
+    recordAuditSnapshot("export", true);
     const snapshot = buildPersistedSnapshot();
     const data = pickFields(snapshot, fieldsForScope(scope));
     const payload = buildPresetFilePayload(scope, data);
@@ -6267,6 +6280,32 @@ export function Aquafulness() {
     runtime: buildRuntimeSnapshot(),
   });
 
+  const recordAuditSnapshot = (reason: AuditReason, force = false): AuditEntry[] => {
+    const next = addAuditSnapshot(auditTrailRef.current, buildFullStateSnapshot(), reason, {
+      force,
+    });
+    auditTrailRef.current = next;
+    setAuditTrail(next);
+    return next;
+  };
+  auditRecordRef.current = recordAuditSnapshot;
+
+  useEffect(() => {
+    auditRecordRef.current("session", true);
+    const interval = window.setInterval(() => auditRecordRef.current("automatic"), 10_000);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") auditRecordRef.current("resume", true);
+    };
+    const onPageHide = () => auditRecordRef.current("automatic", true);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, []);
+
   // Applies a full state object: every recognized Persisted field, plus
   // (if present and well-formed) the runtime position/look/current/sway.
   const applyFullState = (data: Record<string, unknown>) => {
@@ -6278,6 +6317,7 @@ export function Aquafulness() {
   // TILLSTÅND EXPORTERA: downloads the full live state (settings + player
   // position/look + current/sway) as a JSON file via the File API.
   const exportStateFile = () => {
+    recordAuditSnapshot("export", true);
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
     downloadJsonFile(
       `aquafulness-state-${stamp}.json`,
@@ -6315,10 +6355,29 @@ export function Aquafulness() {
     setSavedStates((list) => removeSavedState(list, id));
   };
 
+  const nameAuditSnapshot = (id: string, name: string) => {
+    const next = setAuditEntryName(auditTrailRef.current, id, name);
+    auditTrailRef.current = next;
+    setAuditTrail(next);
+  };
+  const loadAuditSnapshot = (id: string) => {
+    const entry = auditTrailRef.current.find((item) => item.id === id);
+    if (entry) applyFullState(entry.data);
+  };
+  const exportAuditHistory = () => {
+    const entries = recordAuditSnapshot("export", true);
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    void downloadJsonFile(
+      `aquafulness-audit-trail-${stamp}.json`,
+      buildAuditTrailFile(entries),
+    );
+  };
+
   // EXPORTERA ALLA SPARADE: every named preset, full state and scenery
   // preset saved on this device in one file (src/lib/presets.ts's library
   // file kind).
   const exportLibraryFile = () => {
+    recordAuditSnapshot("export", true);
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
     void downloadJsonFile(
       `aquafulness-saved-${stamp}.json`,
@@ -6371,6 +6430,7 @@ export function Aquafulness() {
   // which decodes it back and seeds STORAGE_KEY/CAMERA_STORAGE_KEY before
   // this same component mounts again).
   const buildBathLink = async (title: string, description: string): Promise<string> => {
+    recordAuditSnapshot("share", true);
     const payload: BathPayload = {
       v: 1,
       s: {
@@ -12783,6 +12843,10 @@ export function Aquafulness() {
     saveStateAs,
     loadSavedStateById,
     deleteSavedState,
+    auditTrail,
+    nameAuditEntry: nameAuditSnapshot,
+    loadAuditEntry: loadAuditSnapshot,
+    exportAuditTrail: exportAuditHistory,
     exportLibraryFile,
     importLibraryFile,
     buildBathLink,

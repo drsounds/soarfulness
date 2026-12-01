@@ -109,6 +109,7 @@ import {
 } from "@/lib/settingsShared";
 import { pickJsonFile, type PresetScope, type SavedPreset, type SavedState } from "@/lib/presets";
 import { changeLanguage, SUPPORTED_LANGUAGES, LANGUAGE_NAMES, type LanguageCode } from "@/lib/i18n";
+import type { AuditEntry } from "@/lib/auditTrail";
 import {
   useUiTheme,
   usesColorScheme,
@@ -546,6 +547,11 @@ export type SettingsPanelProps = {
   saveStateAs: (name: string) => void;
   loadSavedStateById: (id: string) => void;
   deleteSavedState: (id: string) => void;
+
+  auditTrail: AuditEntry[];
+  nameAuditEntry: (id: string, name: string) => void;
+  loadAuditEntry: (id: string) => void;
+  exportAuditTrail: () => void;
 
   // Every named preset/state saved on this device, exported to (and merged
   // back in from) one combined file — see routes/index.tsx's
@@ -1511,6 +1517,81 @@ function LibraryControls({
   );
 }
 
+function AuditTrailControls({
+  entries,
+  nameEntry,
+  loadEntry,
+  exportTrail,
+}: {
+  entries: AuditEntry[];
+  nameEntry: (id: string, name: string) => void;
+  loadEntry: (id: string) => void;
+  exportTrail: () => void;
+}) {
+  const { t } = useTranslation();
+  const [selected, setSelected] = useState("");
+  const [confirmLoadOpen, setConfirmLoadOpen] = useState(false);
+  const activeId = entries.some((entry) => entry.id === selected) ? selected : "";
+  const btnClass =
+    "rounded-full border ui-line-1 ui-tint-1 px-2.5 py-0.5 text-[9px] font-light tracking-wider ui-ink-muted transition active:scale-95 ui-press disabled:opacity-30";
+  const orderedEntries = [...entries].reverse();
+
+  return (
+    <div className="mb-2 flex w-full flex-wrap items-center justify-center gap-1.5">
+      <span className="text-[9px] font-light tracking-[0.28em] ui-ink-faint">
+        {t("presets.auditTrail")}
+      </span>
+      <select
+        value={activeId}
+        onChange={(event) => setSelected(event.target.value)}
+        className="max-w-56 rounded-full border ui-line-1 ui-surface px-2 py-0.5 text-[9px] ui-ink-muted"
+      >
+        <option value="" disabled>
+          {t("presets.chooseAuditEntry")}
+        </option>
+        {orderedEntries.map((entry) => (
+          <option key={entry.id} value={entry.id}>
+            {entry.name || t(`presets.auditReasons.${entry.reason}`)} ·{" "}
+            {new Date(entry.savedAt).toLocaleString()}
+          </option>
+        ))}
+      </select>
+      <button
+        disabled={!activeId}
+        onClick={() => {
+          const name = window.prompt(t("presets.auditNamePrompt"));
+          if (activeId && name?.trim()) nameEntry(activeId, name.trim());
+        }}
+        className={btnClass}
+      >
+        {t("presets.nameAuditEntry")}
+      </button>
+      <button
+        disabled={!activeId}
+        onClick={() => setConfirmLoadOpen(true)}
+        className={btnClass}
+      >
+        {t("presets.restoreAuditEntry")}
+      </button>
+      <button disabled={entries.length === 0} onClick={exportTrail} className={btnClass}>
+        {t("presets.exportAuditTrail")}
+      </button>
+      <ConfirmDialog
+        open={confirmLoadOpen}
+        title={t("presets.auditLoadConfirmTitle")}
+        message={t("presets.auditLoadConfirm")}
+        confirmLabel={t("presets.restoreAuditEntry")}
+        cancelLabel={t("common.cancel")}
+        onCancel={() => setConfirmLoadOpen(false)}
+        onConfirm={() => {
+          setConfirmLoadOpen(false);
+          if (activeId) loadEntry(activeId);
+        }}
+      />
+    </div>
+  );
+}
+
 // Optional "Sign in with Spacify" (src/lib/spacify.ts): once signed in, the
 // saved presets, states and scenery presets sync to the user's Spacify
 // account (use-spacify-sync.ts). Hidden when no OAuth client is configured
@@ -1625,6 +1706,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
     saveStateAs,
     loadSavedStateById,
     deleteSavedState,
+    auditTrail,
+    nameAuditEntry,
+    loadAuditEntry,
+    exportAuditTrail,
     exportLibraryFile,
     importLibraryFile,
     apps,
@@ -2308,6 +2393,12 @@ export function SettingsPanel(props: SettingsPanelProps) {
             saveStateAs={saveStateAs}
             loadSavedStateById={loadSavedStateById}
             deleteSavedState={deleteSavedState}
+          />
+          <AuditTrailControls
+            entries={auditTrail}
+            nameEntry={nameAuditEntry}
+            loadEntry={loadAuditEntry}
+            exportTrail={exportAuditTrail}
           />
           <LibraryControls
             exportLibraryFile={exportLibraryFile}
