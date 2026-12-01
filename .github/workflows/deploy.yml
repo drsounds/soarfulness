@@ -1,65 +1,156 @@
-name: Deploy
+name: Docker image
 
+# Builds the production container image (see Dockerfile), smoke-tests it,
+# and publishes it to GitHub Container Registry (ghcr.io) with an SBOM and
+# build provenance attached to the image as attestations.
+#
+# Runs on pushes to main, on v* tags, and manually via workflow_dispatch.
+#
+# Artifact storage: earlier automatic runs repeatedly hit "Artifact storage
+# quota has been hit". Two things filled it, and neither happens here now:
+#   - docker/build-push-action@v6 uploads a build record (.dockerbuild) as a
+#     workflow artifact for every build. DOCKER_BUILD_RECORD_UPLOAD=false
+#     turns that off. The job summary is still written.
+#   - the SBOM used to be uploaded with actions/upload-artifact. It is now
+#     attached to the image in the registry (`sbom: true`).
+# The `type=gha` layer cache uses the separate Actions cache store, which
+# evicts old entries automatically, so it is not affected by this quota.
 on:
-  # Every push to main (merged pull requests included) refreshes the
-  # self-hosted instance at soarfulness.app.spacify.se.
   push:
     branches: [main]
-  # GitHub occasionally doesn't start a push run for a merge; "Run workflow"
-  # from the Actions tab redeploys the current main without a new commit.
-  workflow_dispatch:
+    tags: ["v*"]
+    # Skip image builds for changes that cannot affect the image. Path
+    # filters don't apply to tag pushes, so releases always build.
+    paths-ignore:
+      - "docs/**"
+      - "website/**"
+      - "android/**"
+      - "native/**"
+      - "resources/**"
+      - "**/*.md"
+  workflow_dispatch: {}
+
+# A newer push to the same ref supersedes an in-flight build.
+concurrency:
+  group: docker-image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+  TEST_IMAGE: soarfulness-ci:test
+  DOCKER_BUILD_RECORD_UPLOAD: false
 
 jobs:
-  deploy:
-    name: Deploy to soarfulness.app.spacify.se
-    if: github.ref == 'refs/heads/main'
-    # A self-hosted runner on the server itself, registered to this
-    # repository with the `soarfulness` label.
-    runs-on: [self-hosted, soarfulness]
-    concurrency:
-      group: deploy-soarfulness
-      cancel-in-progress: false
-    # Deliberately does not use actions/checkout: the runner's own workspace
-    # is scratch space, but the app runs out of a persistent checkout at
-    # /www/docs/soarfulness (WorkingDirectory of the soarfulness.service
-    # systemd unit), so the deploy operates on that checkout directly.
-    env:
-      DEPLOY_DIR: /www/docs/soarfulness
-      SERVICE: soarfulness.service
+  build:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
     steps:
-      - name: Pull latest main
-        run: |
-          cd "$DEPLOY_DIR"
-          git fetch origin main
-          git reset --hard origin/main
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          cd "$DEPLOY_DIR"
-          bun install --frozen-lockfile
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
 
-      # build:prod, not build: the default build targets Cloudflare Workers,
-      # which serve.mjs can't load (see serve.mjs's header comment).
-      - name: Build
-        run: |
-          cd "$DEPLOY_DIR"
-          bun run build:prod
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      - name: Restart app service
-        run: systemctl restart "$SERVICE"
+      # Single-platform build loaded into the local Docker daemon so it can
+      # be smoke-tested before anything is published.
+      - name: Build image for smoke test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: ${{ env.TEST_IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-      - name: Verify app is responding
+      - name: Smoke test container
         run: |
-          cd "$DEPLOY_DIR"
-          port="$(sed -n 's/^PORT=//p' .env.production | tail -n1)"
-          port="${port:-3000}"
-          for i in $(seq 1 15); do
-            if curl -fsS -o /dev/null "http://127.0.0.1:$port/"; then
-              echo "App is responding on port $port"
-              exit 0
+          set -eu
+          docker run -d --name soarfulness -p 3000:3000 "$TEST_IMAGE"
+          ok=""
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ -o /dev/null; then
+              ok=1
+              break
             fi
             sleep 1
           done
-          systemctl status "$SERVICE" --no-pager || true
-          echo "::error::The app didn't respond on port $port after the restart."
-          exit 1
+          docker logs soarfulness
+          [ -n "$ok" ] || { echo "Server did not respond in time" >&2; exit 1; }
+          echo "Server responded OK"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,format=long
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push multi-arch image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          sbom: true
+          provenance: mode=max
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+      - name: Image summary
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### Docker image published"
+            echo ""
+            echo "\`${REGISTRY}/${IMAGE_NAME}@${DIGEST}\`"
+            echo ""
+
+      - name: Update image tag and trigger Coolify deploy
+        run: |
+          # 1. Uppdatera docker_registry_image_tag i Coolify
+          curl -f -X PATCH "${{ secrets.COOLIFY_BASE_URL }}/api/v1/applications/${{ secrets.COOLIFY_APP_UUID }}" \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"docker_registry_image_tag": "${{ github.ref_name }}"}'
+
+          # 2. Trigga deployment av den uppdaterade versionen
+          curl -f -X GET "${{ secrets.COOLIFY_BASE_URL }}/api/v1/deploy?uuid=${{ secrets.COOLIFY_APP_UUID }}&force=false" \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_API_TOKEN }}"
+            echo "Tags:"
+            printf '%s\n' "$TAGS" | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
