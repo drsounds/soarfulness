@@ -1394,7 +1394,19 @@
     "urlPlaceholder": "Web address"
   },
   "presets": {
+    "auditLoadConfirm": "This replaces your current settings, position and look. Unsaved changes will be lost.",
+    "auditLoadConfirmTitle": "Restore this snapshot?",
+    "auditNamePrompt": "Name snapshot as:",
+    "auditReasons": {
+      "automatic": "Automatic",
+      "export": "Exported",
+      "resume": "Returned to app",
+      "session": "Session started",
+      "share": "Shared"
+    },
+    "auditTrail": "AUDIT TRAIL",
     "all": "ALL SETTINGS",
+    "chooseAuditEntry": "CHOOSE SNAPSHOT…",
     "choosePreset": "CHOOSE SAVED…",
     "chooseState": "CHOOSE SAVED…",
     "copied": "COPIED!",
@@ -1404,6 +1416,7 @@
     "deleteStateConfirm": "Delete this saved state?",
     "export": "EXPORT",
     "exportAll": "EXPORT ALL",
+    "exportAuditTrail": "EXPORT HISTORY",
     "generateLink": "GENERATE LINK",
     "generating": "GENERATING…",
     "import": "IMPORT",
@@ -1417,9 +1430,11 @@
     "loadConfirmTitle": "Load this preset?",
     "loadStateConfirm": "This replaces your current settings, position, look and current. Unsaved changes will be lost.",
     "loadStateConfirmTitle": "Load this state?",
+    "nameAuditEntry": "NAME",
     "save": "SAVE",
     "savePromptTitle": "Save as:",
     "saveStatePromptTitle": "Save state as:",
+    "restoreAuditEntry": "RESTORE",
     "scope": {
       "kamera": "CAMERA PRESET",
       "ljud": "SOUND PRESET",

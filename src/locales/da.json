@@ -1394,7 +1394,19 @@
     "urlPlaceholder": "Webadresse"
   },
   "presets": {
+    "auditLoadConfirm": "Dette erstatter dine nuværende indstillinger, position og retning. Ikke-gemte ændringer går tabt.",
+    "auditLoadConfirmTitle": "Gendan dette øjebliksbillede?",
+    "auditNamePrompt": "Navngiv øjebliksbillede:",
+    "auditReasons": {
+      "automatic": "Automatisk",
+      "export": "Eksporteret",
+      "resume": "Vendte tilbage til appen",
+      "session": "Session startet",
+      "share": "Delt"
+    },
+    "auditTrail": "ÆNDRINGSHISTORIK",
     "all": "ALLE INDSTILLINGER",
+    "chooseAuditEntry": "VÆLG ØJEBLIKSBILLEDE…",
     "choosePreset": "VÆLG GEMT…",
     "chooseState": "VÆLG GEMT…",
     "copied": "KOPIERET!",
@@ -1404,6 +1416,7 @@
     "deleteStateConfirm": "Slet gemt tilstand?",
     "export": "EKSPORTÉR",
     "exportAll": "EKSPORTÉR ALT",
+    "exportAuditTrail": "EKSPORTÉR HISTORIK",
     "generateLink": "OPRET LINK",
     "generating": "OPRETTER…",
     "import": "IMPORTÉR",
@@ -1417,9 +1430,11 @@
     "loadConfirmTitle": "Indlæs denne forudindstilling?",
     "loadStateConfirm": "Dette erstatter dine nuværende indstillinger, position, retning og strøm. Ikke-gemte ændringer går tabt.",
     "loadStateConfirmTitle": "Indlæs denne tilstand?",
+    "nameAuditEntry": "NAVNGIV",
     "save": "GEM",
     "savePromptTitle": "Gem som:",
     "saveStatePromptTitle": "Gem tilstand som:",
+    "restoreAuditEntry": "GENDAN",
     "scope": {
       "kamera": "KAMERA-PRESET",
       "ljud": "LYD-PRESET",

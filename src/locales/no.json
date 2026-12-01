@@ -1394,7 +1394,19 @@
     "urlPlaceholder": "Nettadresse"
   },
   "presets": {
+    "auditLoadConfirm": "Dette erstatter de nåværende innstillingene, posisjonen og blikket ditt. Ulagrede endringer går tapt.",
+    "auditLoadConfirmTitle": "Gjenopprett dette øyeblikksbildet?",
+    "auditNamePrompt": "Gi øyeblikksbildet et navn:",
+    "auditReasons": {
+      "automatic": "Automatisk",
+      "export": "Eksportert",
+      "resume": "Tilbake i appen",
+      "session": "Økt startet",
+      "share": "Delt"
+    },
+    "auditTrail": "ENDRINGSLOGG",
     "all": "ALLE INNSTILLINGER",
+    "chooseAuditEntry": "VELG ØYEBLIKKSBILDE…",
     "choosePreset": "VELG LAGRET…",
     "chooseState": "VELG LAGRET…",
     "copied": "KOPIERT!",
@@ -1404,6 +1416,7 @@
     "deleteStateConfirm": "Slette lagret tilstand?",
     "export": "EKSPORTER",
     "exportAll": "EKSPORTER ALT",
+    "exportAuditTrail": "EKSPORTER HISTORIKK",
     "generateLink": "OPPRETT LENKE",
     "generating": "OPPRETTER…",
     "import": "IMPORTER",
@@ -1417,9 +1430,11 @@
     "loadConfirmTitle": "Laste inn denne forhåndsinnstillingen?",
     "loadStateConfirm": "Dette erstatter dine nåværende innstillinger, posisjon, retning og strøm. Ulagrede endringer går tapt.",
     "loadStateConfirmTitle": "Laste inn denne tilstanden?",
+    "nameAuditEntry": "GI NAVN",
     "save": "LAGRE",
     "savePromptTitle": "Lagre som:",
     "saveStatePromptTitle": "Lagre tilstand som:",
+    "restoreAuditEntry": "GJENOPPRETT",
     "scope": {
       "kamera": "KAMERA-PRESET",
       "ljud": "LYD-PRESET",
