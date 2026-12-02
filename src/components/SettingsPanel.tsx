@@ -63,6 +63,11 @@ import {
 import { StringLightsPanel } from "@/apps/string-lights/StringLightsPanel";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { hsvToRgb, tintToCss } from "@/lib/waterTint";
+import {
+  DEFAULT_CUSTOM_WATER_TYPE_COLOR,
+  MAX_CUSTOM_WATER_TYPES,
+  type CustomWaterType,
+} from "@/lib/waterTypes";
 import { SKYBOX_SURFACE_ID } from "@/lib/waterReflection";
 import {
   WATER_COLORS,
@@ -1069,6 +1074,8 @@ export type SettingsPanelProps = {
   // Vatten
   waterColorIdx: number;
   setWaterColorIdx: Dispatch<SetStateAction<number>>;
+  customWaterTypes: CustomWaterType[];
+  setCustomWaterTypes: Dispatch<SetStateAction<CustomWaterType[]>>;
   surfaces: NamedOption[];
   surfaceId: string | null;
   setSurfaceId: Dispatch<SetStateAction<string | null>>;
@@ -2151,6 +2158,8 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setWakeLock,
     waterColorIdx,
     setWaterColorIdx,
+    customWaterTypes,
+    setCustomWaterTypes,
     waterMaterialTintColor,
     setWaterMaterialTintColor,
     waterMaterialTintOpacity,
@@ -2352,6 +2361,41 @@ export function SettingsPanel(props: SettingsPanelProps) {
   } = props;
 
   const { t } = useTranslation();
+  const selectedCustomWaterIndex = waterColorIdx - WATER_COLORS.length;
+  const selectedCustomWaterType = customWaterTypes[selectedCustomWaterIndex];
+  const waterColorOptions = [
+    ...WATER_COLORS.map((water) => t(WATER_COLOR_LABEL_KEYS[water.id])),
+    ...customWaterTypes.map((water) => water.name),
+  ];
+  const updateSelectedCustomWaterType = (changes: Partial<CustomWaterType>) =>
+    setCustomWaterTypes((types) =>
+      types.map((type, index) =>
+        index === selectedCustomWaterIndex ? { ...type, ...changes } : type,
+      ),
+    );
+  const setSelectedWaterOpacity = (opacity: number) => {
+    if (selectedCustomWaterType) updateSelectedCustomWaterType({ opacity });
+    else setWaterOpacity(opacity);
+  };
+  const addCustomWaterType = () => {
+    if (customWaterTypes.length >= MAX_CUSTOM_WATER_TYPES) return;
+    setCustomWaterTypes((types) => [
+      ...types,
+      {
+        name: t("dial.water.customNameDefault", { number: types.length + 1 }),
+        color: DEFAULT_CUSTOM_WATER_TYPE_COLOR,
+        opacity: 1,
+      },
+    ]);
+    setWaterColorIdx(WATER_COLORS.length + customWaterTypes.length);
+  };
+  const removeSelectedCustomWaterType = () => {
+    if (!selectedCustomWaterType) return;
+    setCustomWaterTypes((types) =>
+      types.filter((_, index) => index !== selectedCustomWaterIndex),
+    );
+    setWaterColorIdx(Math.max(0, waterColorIdx - 1));
+  };
   const onOff = (v: boolean) => (v ? t("common.on") : t("common.off"));
   const enabledModes = useEnabledModes();
   const tornadoAppOn = useTornadoAppOn();
@@ -4414,13 +4458,68 @@ export function SettingsPanel(props: SettingsPanelProps) {
       <G id="water">
         <SettingRow
           label={t("dial.water.color")}
-          value={t(WATER_COLOR_LABEL_KEYS[WATER_COLORS[waterColorIdx].id])}
-          options={WATER_COLORS.map((w) => t(WATER_COLOR_LABEL_KEYS[w.id]))}
-          selectedIndex={waterColorIdx}
+          value={
+            selectedCustomWaterType?.name ??
+            t(WATER_COLOR_LABEL_KEYS[WATER_COLORS[waterColorIdx]?.id ?? WATER_COLORS[0].id])
+          }
+          options={waterColorOptions}
+          selectedIndex={Math.max(0, Math.min(waterColorIdx, waterColorOptions.length - 1))}
           onSelectIndex={setWaterColorIdx}
-          onDec={() => setWaterColorIdx((i) => (i - 1 + WATER_COLORS.length) % WATER_COLORS.length)}
-          onInc={() => setWaterColorIdx((i) => (i + 1) % WATER_COLORS.length)}
+          onDec={() =>
+            setWaterColorIdx((i) => (i - 1 + waterColorOptions.length) % waterColorOptions.length)
+          }
+          onInc={() => setWaterColorIdx((i) => (i + 1) % waterColorOptions.length)}
         />
+        <Findable label={t("dial.water.customTypes")}>
+          <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl border ui-line-1 ui-surface p-2">
+            {selectedCustomWaterType && (
+              <>
+                <label className="flex items-center gap-2">
+                  <span className="text-[9px] font-light tracking-[0.2em] ui-ink-muted">
+                    {t("dial.water.customName")}
+                  </span>
+                  <input
+                    type="text"
+                    maxLength={40}
+                    value={selectedCustomWaterType.name}
+                    onChange={(event) =>
+                      updateSelectedCustomWaterType({ name: event.target.value })
+                    }
+                    className="w-28 rounded-full border ui-line-2 bg-transparent px-2 py-1 text-[10px] ui-ink"
+                  />
+                </label>
+                <label className="flex items-center gap-2">
+                  <span className="text-[9px] font-light tracking-[0.2em] ui-ink-muted">
+                    {t("dial.water.customColor")}
+                  </span>
+                  <input
+                    type="color"
+                    value={selectedCustomWaterType.color}
+                    onChange={(event) =>
+                      updateSelectedCustomWaterType({ color: event.target.value })
+                    }
+                    className="h-7 w-9 cursor-pointer rounded-full border ui-line-2 bg-transparent p-0"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={removeSelectedCustomWaterType}
+                  className="rounded-full border ui-line-1 px-2.5 py-1 text-[9px] tracking-wider ui-ink-muted"
+                >
+                  {t("dial.water.deleteCustomType")}
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={addCustomWaterType}
+              disabled={customWaterTypes.length >= MAX_CUSTOM_WATER_TYPES}
+              className="rounded-full border ui-line-1 px-2.5 py-1 text-[9px] tracking-wider ui-ink-muted disabled:opacity-30"
+            >
+              {t("dial.water.addCustomType")}
+            </button>
+          </div>
+        </Findable>
         <SettingRow
           label={t("dial.water.reflection")}
           value={
@@ -4525,14 +4624,22 @@ export function SettingsPanel(props: SettingsPanelProps) {
         <SettingRow
           label={t("common.opacity")}
           mode="number"
-          value={`${Math.round(waterOpacity * 100)}%`}
-          rawValue={waterOpacity}
-          onSet={setWaterOpacity}
+          value={`${Math.round((selectedCustomWaterType?.opacity ?? waterOpacity) * 100)}%`}
+          rawValue={selectedCustomWaterType?.opacity ?? waterOpacity}
+          onSet={setSelectedWaterOpacity}
           min={0}
           max={1}
           step={0.05}
-          onDec={() => setWaterOpacity((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
-          onInc={() => setWaterOpacity((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
+          onDec={() =>
+            setSelectedWaterOpacity(
+              Math.max(0, +((selectedCustomWaterType?.opacity ?? waterOpacity) - 0.05).toFixed(2)),
+            )
+          }
+          onInc={() =>
+            setSelectedWaterOpacity(
+              Math.min(1, +((selectedCustomWaterType?.opacity ?? waterOpacity) + 0.05).toFixed(2)),
+            )
+          }
         />
         <Findable label={t("dial.water.surfaceTint")}>
           <div className="flex items-center gap-2 rounded-full border ui-line-1 ui-surface py-1 pl-3 pr-1 backdrop-blur-md">

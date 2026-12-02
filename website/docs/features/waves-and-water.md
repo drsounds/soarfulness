@@ -30,7 +30,7 @@ floating camera matches the surface the shader draws.
 
 | Setting | UI | Notes |
 | --- | --- | --- |
-| `waterColorIdx` | VATTEN | `WATER_COLORS` presets (nordic, tropical, caribbean, …) |
+| `waterColorIdx` | VATTEN | `WATER_COLORS` presets (nordic, tropical, caribbean, …) and up to 12 user-defined water types. Custom types save a name, color, and opacity with the rest of the water settings. |
 | `waterHue/Sat/Bright`, `waterColorAlpha` | TON, MÄTTNAD, LJUSSTYRKA, FÄRGSTYRKA | Picker tint and a flat colour overlay |
 | `waveBgCustomColor`, `waveBgOpacity` | VÅGBAKGRUND, BAKGRUNDENS OPACITET | The water body behind the wave texture |
 | `foamAmount/Coverage/Scale/Color` | SKUM… | Foam |

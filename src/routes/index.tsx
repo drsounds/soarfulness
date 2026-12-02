@@ -169,6 +169,7 @@ import {
 import { CameraModeIcon, HudIconButton } from "@/components/HudControls";
 import { FerrisWheel, LifeBuoy, Tornado, Wind } from "lucide-react";
 import { hsvToRgb } from "@/lib/waterTint";
+import { sanitizeCustomWaterTypes } from "@/lib/waterTypes";
 import { lookSpinDeltas } from "@/lib/lookSpin";
 import AmbientAudio, { resolveNativeAudioSource } from "@/lib/ambientAudio";
 import {
@@ -1529,6 +1530,7 @@ const DEFAULTS: Persisted = {
   audioSpatial: false,
   waterSoundIdx: 2,
   waterColorIdx: 4,
+  customWaterTypes: [],
   waterOpacity: 1,
   waterMaterialTintColor: "#2a89b8",
   waterMaterialTintOpacity: 0,
@@ -1781,6 +1783,15 @@ function loadSettings(): Persisted {
           parsed.tornadoDirection = parsed[`${legacySrc}Direction`];
       }
     }
+    parsed.customWaterTypes = sanitizeCustomWaterTypes(parsed.customWaterTypes);
+    const savedWaterColorIdx =
+      typeof parsed.waterColorIdx === "number" && Number.isFinite(parsed.waterColorIdx)
+        ? Math.trunc(parsed.waterColorIdx)
+        : DEFAULTS.waterColorIdx;
+    parsed.waterColorIdx = Math.max(
+      0,
+      Math.min(WATER_COLORS.length + parsed.customWaterTypes.length - 1, savedWaterColorIdx),
+    );
     return { ...DEFAULTS, ...(parsed as Partial<Persisted>) };
   } catch {
     return DEFAULTS;
@@ -2079,6 +2090,7 @@ export function Aquafulness() {
   const [audioSpatial, setAudioSpatial] = useState(initial.audioSpatial);
   const [waterSoundIdx, setWaterSoundIdx] = useState(initial.waterSoundIdx);
   const [waterColorIdx, setWaterColorIdx] = useState(initial.waterColorIdx);
+  const [customWaterTypes, setCustomWaterTypes] = useState(initial.customWaterTypes);
   const [waterOpacity, setWaterOpacity] = useState(initial.waterOpacity);
   const [waterMaterialTintColor, setWaterMaterialTintColor] = useState(
     initial.waterMaterialTintColor,
@@ -3387,6 +3399,7 @@ export function Aquafulness() {
     audioSpatial,
     waterSoundIdx,
     waterColorIdx,
+    customWaterTypes,
     waterOpacity,
     waterMaterialTintColor,
     waterMaterialTintOpacity,
@@ -3794,6 +3807,7 @@ export function Aquafulness() {
     audioSpatial,
     waterSoundIdx,
     waterColorIdx,
+    customWaterTypes,
     waterOpacity,
     waterMaterialTintColor,
     waterMaterialTintOpacity,
@@ -4358,6 +4372,7 @@ export function Aquafulness() {
   const surgePosRef = useRef({ x: 0, z: 0 });
   const surgeVelRef = useRef({ x: 0, z: 0 });
   const waterColorRef = useRef(waterColorIdx);
+  const customWaterTypesRef = useRef(customWaterTypes);
   const waterOpacityRef = useRef(waterOpacity);
   const waterMaterialTintColorRef = useRef(waterMaterialTintColor);
   const waterMaterialTintOpacityRef = useRef(waterMaterialTintOpacity);
@@ -4676,6 +4691,9 @@ export function Aquafulness() {
   useEffect(() => {
     waterColorRef.current = waterColorIdx;
   }, [waterColorIdx]);
+  useEffect(() => {
+    customWaterTypesRef.current = customWaterTypes;
+  }, [customWaterTypes]);
   useEffect(() => {
     waterOpacityRef.current = waterOpacity;
   }, [waterOpacity]);
@@ -5616,6 +5634,7 @@ export function Aquafulness() {
     setAudioSpatial(DEFAULTS.audioSpatial);
     setWaterSoundIdx(DEFAULTS.waterSoundIdx);
     setWaterColorIdx(DEFAULTS.waterColorIdx);
+    setCustomWaterTypes(DEFAULTS.customWaterTypes);
     setWaterOpacity(DEFAULTS.waterOpacity);
     setWaterMaterialTintColor(DEFAULTS.waterMaterialTintColor);
     setWaterMaterialTintOpacity(DEFAULTS.waterMaterialTintOpacity);
@@ -5875,6 +5894,13 @@ export function Aquafulness() {
     if (patch.audioSpatial !== undefined) setAudioSpatial(patch.audioSpatial);
     if (patch.waterSoundIdx !== undefined) setWaterSoundIdx(patch.waterSoundIdx);
     if (patch.waterColorIdx !== undefined) setWaterColorIdx(patch.waterColorIdx);
+    if (patch.customWaterTypes !== undefined) {
+      const nextCustomWaterTypes = sanitizeCustomWaterTypes(patch.customWaterTypes);
+      setCustomWaterTypes(nextCustomWaterTypes);
+      setWaterColorIdx((index) =>
+        Math.max(0, Math.min(WATER_COLORS.length + nextCustomWaterTypes.length - 1, index)),
+      );
+    }
     if (patch.waterOpacity !== undefined) setWaterOpacity(patch.waterOpacity);
     if (patch.waterMaterialTintColor !== undefined)
       setWaterMaterialTintColor(patch.waterMaterialTintColor);
@@ -9908,8 +9934,13 @@ export function Aquafulness() {
       // SettingsPanel.tsx and hsvToRgb in lib/waterTint.ts) — a real, vivid
       // RGB color, independent of the preset — used only by the optional
       // flat overlay below (uWaterColorAlpha / "COLOR STRENGTH").
+      const selectedCustomWaterType =
+        customWaterTypesRef.current[waterColorRef.current - WATER_COLORS.length];
       const waterColor = WATER_COLORS[waterColorRef.current] ?? WATER_COLORS[0];
-      uniforms.uWaterColor.value.set(waterColor.rgb[0], waterColor.rgb[1], waterColor.rgb[2]);
+      const waterColorRgb = selectedCustomWaterType
+        ? hexToRgbNorm(selectedCustomWaterType.color)
+        : waterColor.rgb;
+      uniforms.uWaterColor.value.set(waterColorRgb[0], waterColorRgb[1], waterColorRgb[2]);
       const materialTintRgb = hexToRgbNorm(waterMaterialTintColorRef.current);
       uniforms.uSurfaceTintColor.value.x +=
         (materialTintRgb[0] - uniforms.uSurfaceTintColor.value.x) * Math.min(1, dt * 6);
@@ -9928,7 +9959,8 @@ export function Aquafulness() {
       uniforms.uOverlayColor.value.z +=
         (pickedOverlayColor[2] - uniforms.uOverlayColor.value.z) * Math.min(1, dt * 6);
       uniforms.uOpacity.value +=
-        (waterOpacityRef.current - uniforms.uOpacity.value) * Math.min(1, dt * 6);
+        ((selectedCustomWaterType?.opacity ?? waterOpacityRef.current) - uniforms.uOpacity.value) *
+        Math.min(1, dt * 6);
       uniforms.uWaterColorAlpha.value +=
         (waterColorAlphaRef.current - uniforms.uWaterColorAlpha.value) * Math.min(1, dt * 6);
       // An empty waveBgCustomColor means "natural" (plain water shading).
@@ -13347,6 +13379,8 @@ export function Aquafulness() {
     setWakeLock,
     waterColorIdx,
     setWaterColorIdx,
+    customWaterTypes,
+    setCustomWaterTypes,
     waterMaterialTintColor,
     setWaterMaterialTintColor,
     waterMaterialTintOpacity,
