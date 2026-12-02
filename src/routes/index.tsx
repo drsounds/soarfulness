@@ -12737,6 +12737,8 @@ export function Aquafulness() {
                 `${dir}/${encodeURIComponent(image)}`,
                 (tex) => {
                   tex.mapping = THREE.EquirectangularReflectionMapping;
+                  tex.wrapS = THREE.RepeatWrapping;
+                  tex.wrapT = THREE.ClampToEdgeWrapping;
                   tex.colorSpace = THREE.SRGBColorSpace;
                   tex.userData.envRotY = ((manifest.rotationY ?? 0) * Math.PI) / 180;
                   resolve({ tex, manifest });
