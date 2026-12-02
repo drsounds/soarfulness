@@ -8313,14 +8313,18 @@ export function Aquafulness() {
         // sun and caustic-lit seafloor, on top of the same wave normal.
         // gl_FrontFacing tells the air side (mesh faces up) from below.
         if (uRtMix > 0.001) {
-          vec3 rtScatter = mix(deepT, shalT, 0.35);
+          // A custom water body color replaces the default blue scatter.
+          vec3 rtScatter = mix(mix(deepT, shalT, 0.35),
+                               uWaveBgCustomColor * clamp(uSunDir.y + 0.45, 0.3, 1.0),
+                               clamp(uWaveBgCustom, 0.0, 1.0));
           vec3 rtCol = rtShadeWater(N, vWorldPos, cameraPosition, gl_FrontFacing, rtScatter, vRtAo);
           // A single ray only finds the sun's tiny disc; keep half the
           // Blinn-Phong glitter for the sub-pixel facets it can't resolve.
           rtCol += sun * 0.5;
           col = mix(col, rtCol, uRtMix);
           // Raytraced refraction is a full water body: no see-through fill.
-          fillAlpha = mix(fillAlpha, 1.0, uRtMix);
+          // Unless a custom water body is set, whose opacity still applies.
+          fillAlpha = mix(fillAlpha, mix(1.0, bgOp, clamp(uWaveBgCustom, 0.0, 1.0)), uRtMix);
         }
 
         // Selectable sphere-map ("matcap") material — a distinct, glossier

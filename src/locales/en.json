@@ -565,9 +565,9 @@
       "surfaceTint": "SURFACE MATERIAL TINT",
       "surfaceTintOpacity": "TINT OPACITY",
       "turbidity": "TURBIDITY",
-      "waveBgOpacity": "BACKGROUND OPACITY",
+      "waveBgOpacity": "WATER BODY OPACITY",
       "waveBgNatural": "NATURAL",
-      "waveBgCustomColor": "WAVE BACKGROUND",
+      "waveBgCustomColor": "WATER BODY COLOR",
       "cloudSurface": "CLOUD SURFACE",
       "waveMaterial": "WAVE MATERIAL",
       "waveMaterialValue": {
