@@ -175,18 +175,45 @@ export const RT_WATER_GLSL = /* glsl */ `
   const float RT_IOR_AIR = 1.0;
   const float RT_IOR_WATER = 1.333;
 
+  // Equirect lookup with a seam-free mip level. The azimuth comes from
+  // atan(), so u jumps 0 <-> 1 across the back of the panorama and the
+  // hardware's automatic derivatives there span the whole texture, picking
+  // the blurriest mip and drawing a hairline of garbage. Where the wrapped
+  // u gives the smaller footprint, use its gradients instead (explicit
+  // gradients keep the sample itself on the real uv).
+  vec3 rtEquirect(sampler2D tex, vec2 uv) {
+    vec2 dx = dFdx(uv);
+    vec2 dy = dFdy(uv);
+    vec2 uvw = vec2(fract(uv.x + 0.5) - 0.5, uv.y);
+    vec2 dxw = dFdx(uvw);
+    vec2 dyw = dFdy(uvw);
+    if (dot(dxw, dxw) + dot(dyw, dyw) < dot(dx, dx) + dot(dy, dy)) {
+      dx = dxw;
+      dy = dyw;
+    }
+    // Wave normals make the footprint noisy at grazing angles; cap it so
+    // the reflection never collapses into fractal-looking mip garbage.
+    float m = max(length(dx), length(dy));
+    float cap = 0.02;
+    if (m > cap) {
+      dx *= cap / m;
+      dy *= cap / m;
+    }
+    return textureGrad(tex, uv, dx, dy).rgb;
+  }
+
   vec3 rtEnvironment(vec3 ray) {
     float cr = cos(uEnvRotY);
     float sr = sin(uEnvRotY);
     vec3 d = normalize(vec3(cr * ray.x - sr * ray.z, ray.y, sr * ray.x + cr * ray.z));
     vec2 uv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
-    vec3 col = pow(texture2D(uEnvTex, uv).rgb, vec3(1.0 / 2.2)) * uEnvTint;
+    vec3 col = pow(rtEquirect(uEnvTex, uv), vec3(1.0 / 2.2)) * uEnvTint;
     if (uEnvNightMix > 0.001) {
       float cn = cos(uEnvRotYNight);
       float sn = sin(uEnvRotYNight);
       vec3 n = normalize(vec3(cn * ray.x - sn * ray.z, ray.y, sn * ray.x + cn * ray.z));
       vec2 nuv = vec2(atan(n.z, n.x) * 0.15915494 + 0.5, asin(clamp(n.y, -1.0, 1.0)) * 0.31830989 + 0.5);
-      vec3 night = pow(texture2D(uEnvTexNight, nuv).rgb, vec3(1.0 / 2.2)) * uEnvTintNight;
+      vec3 night = pow(rtEquirect(uEnvTexNight, nuv), vec3(1.0 / 2.2)) * uEnvTintNight;
       col = mix(col, night, uEnvNightMix);
     }
     if (uEnvSunTint > 0.001) {
@@ -221,7 +248,7 @@ export const RT_WATER_GLSL = /* glsl */ `
     vec3 col = mix(uHorizonColor, uSkyColor, pow(up, 0.65));
     if (uReflMix > 0.001) {
       vec2 reflUv = vec2(atan(ray.z, ray.x) * 0.15915494 + 0.5, clamp(1.0 - up, 0.0, 1.0));
-      vec3 photo = texture2D(uReflTex, reflUv).rgb;
+      vec3 photo = rtEquirect(uReflTex, reflUv);
       float daylight = clamp(uSunDir.y + 0.35, 0.12, 1.15);
       col = mix(col, mix(col, photo * daylight, 0.75), uReflMix);
     }
