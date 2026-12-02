@@ -29,6 +29,7 @@ import type { PipSettings } from "@/apps/pip/settings";
 import type { VoiceSettings } from "@/apps/voice/settings";
 import type { WindSettings } from "@/apps/wind/settings";
 import type { DecorationsSettings } from "@/apps/decorations/settings";
+import type { CustomWaterType } from "@/lib/waterTypes";
 import { OPEN_DRIFT_SETTING_KEYS } from "@/apps/open-drift/settings";
 import { ROAMING_PRESET_KEYS } from "@/apps/roaming/settings";
 import { GAMEPAD_SETTING_KEYS } from "@/apps/gamepad/settings";
@@ -373,6 +374,7 @@ export type Persisted = {
   audioSpatial: boolean;
   waterSoundIdx: number;
   waterColorIdx: number;
+  customWaterTypes: CustomWaterType[];
   waterOpacity: number;
   // Color and strength of the tint applied to the shaded water surface.
   waterMaterialTintColor: string;
@@ -818,6 +820,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
   ],
   vatten: [
     "waterColorIdx",
+    "customWaterTypes",
     "surfaceId",
     "reflStrength",
     "sphereMaterial",
