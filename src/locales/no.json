@@ -603,6 +603,8 @@
       "surgeRotationMode": "SVELL ROTASJON",
       "surgeRotationSpeed": "SVELL ROTASJONSHASTIGHET",
       "openDrift": "HAVDRIFT",
+      "collision": "SCENEKOLLISJON",
+      "collisionDebug": "KOLLISJONSVISNING",
       "openDriftCurve": "DRIFTKURVE",
       "openDriftCurveValue": {
         "circle": "SIRKEL",

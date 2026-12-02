@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "collision",
+  "name": "KOLLISION",
+  "title": "Scene collision",
+  "version": "1.0.0",
+  "description": "Optional player collision against visible scene meshes.",
+  "kind": "motion",
+  "archetype": "camera",
+  "settingsGroup": "drift",
+  "defaultEnabled": true,
+  "dependencies": {}
+}
