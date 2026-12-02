@@ -13,7 +13,7 @@ const config: CapacitorConfig = {
   // Play Store listings with their own package identity and signing key
   // (see CAPACITOR_APP.md's "Play Store signing").
   appId: "se.soarfulness.app.gen8",
-  appName: "Aquafulness",
+  appName: "Soarfulness",
   webDir: ".output/public",
   server: {
     // https (not the default `capacitor://`) so relative fetches the web
