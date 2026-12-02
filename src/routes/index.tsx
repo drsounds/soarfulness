@@ -8053,7 +8053,7 @@ export function Aquafulness() {
         float hiSoft = smoothstep(0.55, 0.0, length(muv - vec2(0.32, 0.68)));
         float rim = pow(clamp(1.0 - viewN.z, 0.0, 1.0), 3.0);
         vec3 body = mix(baseCol * 0.32, baseCol * 0.95, hiSoft);
-        return body + vec3(1.0) * hiCore * 0.95 + uSkyColor * rim * 0.6;
+        return body + vec3(1.0) * hiCore * 0.95 + vec3(rim * 0.15);
       }
 
       void main() {
@@ -8190,7 +8190,7 @@ export function Aquafulness() {
         // gradient. Modulated by daylight so it still darkens at night.
         if (uReflMix > 0.001) {
           vec2 reflUv = vec2(atan(R.z, R.x) * 0.15915494 + 0.5, clamp(1.0 - rUp, 0.0, 1.0));
-          vec3 photo = texture2D(uReflTex, reflUv).rgb;
+          vec3 photo = rtEquirect(uReflTex, reflUv);
           float daylight = clamp(uSunDir.y + 0.35, 0.12, 1.15);
           // Keep the gradient's hue as a base (25%) so dawn/dusk still tints
           // the water; the photo supplies the detail (75%).
@@ -8210,14 +8210,14 @@ export function Aquafulness() {
           vec3 Re = vec3(cr * R.x - sr * R.z, max(R.y, 0.0), sr * R.x + cr * R.z);
           Re = normalize(Re);
           vec2 envUv = vec2(atan(Re.z, Re.x) * 0.15915494 + 0.5, asin(Re.y) * 0.31830989 + 0.5);
-          vec3 envCol = pow(texture2D(uEnvTex, envUv).rgb, vec3(1.0 / 2.2)) * uEnvTint;
+          vec3 envCol = pow(rtEquirect(uEnvTex, envUv), vec3(1.0 / 2.2)) * uEnvTint;
           // DYGNSBYTE: cross-fade in the night skybox at dawn/dusk/night.
           if (uEnvNightMix > 0.001) {
             float crN = cos(uEnvRotYNight);
             float srN = sin(uEnvRotYNight);
             vec3 Rn = normalize(vec3(crN * R.x - srN * R.z, max(R.y, 0.0), srN * R.x + crN * R.z));
             vec2 nightUv = vec2(atan(Rn.z, Rn.x) * 0.15915494 + 0.5, asin(Rn.y) * 0.31830989 + 0.5);
-            vec3 nightCol = pow(texture2D(uEnvTexNight, nightUv).rgb, vec3(1.0 / 2.2)) * uEnvTintNight;
+            vec3 nightCol = pow(rtEquirect(uEnvTexNight, nightUv), vec3(1.0 / 2.2)) * uEnvTintNight;
             envCol = mix(envCol, nightCol, uEnvNightMix);
           }
           // SOLTONING: same sunrise/sunset glow as the backdrop dome.
@@ -8313,14 +8313,18 @@ export function Aquafulness() {
         // sun and caustic-lit seafloor, on top of the same wave normal.
         // gl_FrontFacing tells the air side (mesh faces up) from below.
         if (uRtMix > 0.001) {
-          vec3 rtScatter = mix(deepT, shalT, 0.35);
+          // A custom water body color replaces the default blue scatter.
+          vec3 rtScatter = mix(mix(deepT, shalT, 0.35),
+                               uWaveBgCustomColor * clamp(uSunDir.y + 0.45, 0.3, 1.0),
+                               clamp(uWaveBgCustom, 0.0, 1.0));
           vec3 rtCol = rtShadeWater(N, vWorldPos, cameraPosition, gl_FrontFacing, rtScatter, vRtAo);
           // A single ray only finds the sun's tiny disc; keep half the
           // Blinn-Phong glitter for the sub-pixel facets it can't resolve.
           rtCol += sun * 0.5;
           col = mix(col, rtCol, uRtMix);
           // Raytraced refraction is a full water body: no see-through fill.
-          fillAlpha = mix(fillAlpha, 1.0, uRtMix);
+          // Unless a custom water body is set, whose opacity still applies.
+          fillAlpha = mix(fillAlpha, mix(1.0, bgOp, clamp(uWaveBgCustom, 0.0, 1.0)), uRtMix);
         }
 
         // Selectable sphere-map ("matcap") material — a distinct, glossier
