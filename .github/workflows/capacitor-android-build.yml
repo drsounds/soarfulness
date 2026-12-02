@@ -1,10 +1,26 @@
 name: Capacitor Android build
 
 on:
-  # Manual only — no push/pull_request trigger. Keeps this off the same
-  # automatic-CI cost/quota path native-android-build.yml deliberately
-  # avoids (see NATIVE_APP.md). Run this from the Actions tab once a
-  # capacitor.config.ts/android/ change needs verifying.
+  # Build a fresh APK when the web app or Android build inputs change.
+  push:
+    branches: [main]
+    paths:
+      - ".env.production"
+      - ".github/workflows/build-capacitor-web-bundle.yml"
+      - ".github/workflows/capacitor-android-build.yml"
+      - "android/**"
+      - "bun.lock"
+      - "bunfig.toml"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "public/**"
+      - "resources/**"
+      - "scripts/**"
+      - "src/**"
+      - "tsconfig.json"
+      - "vite.config.ts"
+  # Use workflow_dispatch when a signed release AAB or Play Console upload
+  # is needed.
   workflow_dispatch:
     inputs:
       track:
@@ -117,12 +133,10 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug
 
-      # Only exists to prove the project still compiles when there's no
-      # signed release build to look at instead — no reason to also store
-      # it alongside the AAB on signed runs (see NATIVE_APP.md's
-      # Actions-artifact-quota notes).
+      # Push builds always publish a debug APK for verification. Manual
+      # runs with signing configured publish the release AAB instead.
       - name: Upload debug APK
-        if: steps.flags.outputs.has-signing != 'true'
+        if: github.event_name == 'push' || steps.flags.outputs.has-signing != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: soarfulness-capacitor-debug-apk
@@ -132,7 +146,7 @@ jobs:
   release-aab:
     name: Build & publish signed release AAB
     needs: [web-bundle, debug-apk]
-    if: needs.debug-apk.outputs.has-signing == 'true'
+    if: github.event_name == 'workflow_dispatch' && needs.debug-apk.outputs.has-signing == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -223,7 +237,7 @@ jobs:
   play-submit:
     name: Submit to Play Console
     needs: [debug-apk, release-aab]
-    if: needs.debug-apk.outputs.has-play-submit == 'true'
+    if: github.event_name == 'workflow_dispatch' && needs.debug-apk.outputs.has-play-submit == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Download release AAB
