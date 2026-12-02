@@ -603,6 +603,8 @@
       "surgeRotationMode": "MAININGIN PYÖRIMINEN",
       "surgeRotationSpeed": "MAININGIN PYÖRIMISNOPEUS",
       "openDrift": "AVOVESIAJELEHDINTA",
+      "collision": "MAAILMAN TÖRMÄYS",
+      "collisionDebug": "TÖRMÄYSNÄKYMÄ",
       "openDriftCurve": "AJELEHDINNAN REITTI",
       "openDriftCurveValue": {
         "circle": "YMPYRÄ",

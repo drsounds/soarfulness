@@ -603,6 +603,8 @@
       "surgeRotationMode": "SURGE ROTATION",
       "surgeRotationSpeed": "SURGE ROTATION SPEED",
       "openDrift": "OPEN-WATER DRIFT",
+      "collision": "SCENE COLLISION",
+      "collisionDebug": "COLLISION DEBUG",
       "openDriftCurve": "DRIFT PATH",
       "openDriftCurveValue": {
         "circle": "CIRCLE",

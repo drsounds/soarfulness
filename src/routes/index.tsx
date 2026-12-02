@@ -76,6 +76,8 @@ import { RETRO_DEFAULTS } from "@/apps/retro/settings";
 import { DAY_NIGHT_DEFAULTS } from "@/apps/day-night/settings";
 import { UNDERWATER_FOG_DEFAULTS } from "@/apps/underwater-fog/settings";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
+import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
+import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
 import { PIP_DEFAULTS } from "@/apps/pip/settings";
@@ -1633,6 +1635,7 @@ const DEFAULTS: Persisted = {
   surgeRotationSpeed: 2,
   ...WIND_DEFAULTS,
   ...OPEN_DRIFT_DEFAULTS,
+  ...COLLISION_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
   ...VOICE_DEFAULTS,
@@ -2366,6 +2369,10 @@ export function Aquafulness() {
   const [windAltitudeAudioOn, setWindAltitudeAudioOn] = useState(initial.windAltitudeAudioOn);
   const [windPanelOpen, setWindPanelOpen] = useState(false);
   const openDrift = useAppSettings(OPEN_DRIFT_DEFAULTS, initial);
+  const collision = useAppSettings(COLLISION_DEFAULTS, initial);
+  const collisionSettingsRef = useRef(collision.values);
+  collisionSettingsRef.current = collision.values;
+  const collisionRef = useRef<SceneCollision | null>(null);
   const {
     openDriftOn,
     openDriftCurve,
@@ -3544,6 +3551,7 @@ export function Aquafulness() {
     openDriftCycleSpeed,
     openDriftMagnitude,
     openDriftDirection,
+    ...collision.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -3949,6 +3957,7 @@ export function Aquafulness() {
     openDriftCycleSpeed,
     openDriftMagnitude,
     openDriftDirection,
+    collision.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -5704,6 +5713,7 @@ export function Aquafulness() {
     setWindSoundVolume(DEFAULTS.windSoundVolume);
     setWindAltitudeAudioOn(DEFAULTS.windAltitudeAudioOn);
     resetOpendrift();
+    collision.reset();
     roaming.reset();
     gamepad.reset();
     voice.reset();
@@ -5976,6 +5986,7 @@ export function Aquafulness() {
     if (patch.windSoundVolume !== undefined) setWindSoundVolume(patch.windSoundVolume);
     if (patch.windAltitudeAudioOn !== undefined) setWindAltitudeAudioOn(patch.windAltitudeAudioOn);
     patchOpendrift(patch);
+    collision.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
     voice.patch(patch);
@@ -6238,6 +6249,7 @@ export function Aquafulness() {
   });
 
   const applyRuntimeState = (runtime: RuntimeState) => {
+    collisionRef.current?.reset();
     posRef.current.x = runtime.camera.x;
     posRef.current.y = runtime.camera.y;
     posRef.current.z = runtime.camera.z;
@@ -6499,6 +6511,7 @@ export function Aquafulness() {
   const restoreCameraPosition = () => {
     const saved = loadCameraPose();
     if (!saved) return;
+    collisionRef.current?.reset();
     posRef.current.x = saved.x;
     posRef.current.z = saved.z;
     if (typeof saved.y === "number") posRef.current.y = saved.y;
@@ -6659,6 +6672,7 @@ export function Aquafulness() {
   // the new pose immediately (mirrors applyRuntimeState below) so it survives
   // a reload even before the next autosave tick.
   const respawn = () => {
+    collisionRef.current?.reset();
     const loc = curSpawnLocation;
     posRef.current.x = loc.x;
     posRef.current.y = loc.y;
@@ -10836,10 +10850,12 @@ export function Aquafulness() {
         const wrappedX = wrapAxis(posRef.current.x, halfXZ);
         const wrappedZ = wrapAxis(posRef.current.z, halfXZ);
         if (wrappedX !== posRef.current.x) {
+          collisionRef.current?.reset();
           camX += wrappedX - posRef.current.x;
           posRef.current.x = wrappedX;
         }
         if (wrappedZ !== posRef.current.z) {
+          collisionRef.current?.reset();
           camZ += wrappedZ - posRef.current.z;
           posRef.current.z = wrappedZ;
         }
@@ -11461,6 +11477,7 @@ export function Aquafulness() {
         const halfY = Math.max(50, worldBoundaryHeightRef.current);
         const wrappedY = wrapAxis(camYRef.current, halfY);
         if (wrappedY !== camYRef.current) {
+          collisionRef.current?.reset();
           camYRef.current = wrappedY;
           posRef.current.y = wrappedY;
         }
@@ -11685,11 +11702,78 @@ export function Aquafulness() {
         (camYRef.current ?? 0) +
         tornadoLiftOffsetRef.current * tornadoBlendRef.current +
         freakOutLiftRef.current;
+      // Update the model before querying its collision geometry so bobbing and
+      // rendering use the same transform in this frame.
+      const mb = modelBobRef.current;
+      const model = modelRef.current;
+      if (mb && model) {
+        let h: number;
+        if (mb.bob.follow) {
+          const normalS = waveHeight(
+            mb.base.x,
+            mb.base.z,
+            t,
+            ampRef.current,
+            regularRef.current,
+            regularCrossRef.current,
+            regularPeriodRef.current,
+            wavePeakRef.current,
+            dirRad,
+            realisticRef.current,
+            fftWaveComponents,
+            dyingRef.current,
+            dyingWaveComponents,
+            dyingAmpRef.current,
+            dyingWaveT,
+            freqRef.current,
+            heaveSkewRef.current,
+            standingRef.current,
+            sloshRef.current,
+          );
+          const s =
+            vortexBlendRef.current > 0.0008
+              ? normalS +
+                (whirlpoolSurfaceHeight(
+                  mb.base.x - posRef.current.x,
+                  mb.base.z - posRef.current.z,
+                  t,
+                  ampRef.current,
+                  regularPeriodRef.current,
+                  tornadoOpeningRef.current,
+                  freqRef.current,
+                  tornadoDirectionRef.current === "ccw" ? -1 : 1,
+                ) -
+                  normalS) *
+                  vortexBlendRef.current
+              : normalS;
+          h = s * mb.bob.amp;
+        } else {
+          h = Math.sin(t * mb.bob.speed) * mb.bob.amp;
+        }
+        model.position.set(mb.base.x, mb.base.y + h, mb.base.z);
+      }
       camera.position.set(
         camX + camOffXRef.current + swayX + surgeX + _foOffset.x,
         camY + camOffYRef.current + levelY + _foOffset.y,
         camZ + camOffZRef.current + swayZ + surgeZ + _foOffset.z,
       );
+      const collisionOptions = collisionSettingsRef.current;
+      const collisionActive = apps.isOn("collision") && collisionOptions.collisionOn;
+      const collisionDebug = apps.isOn("collision") && collisionOptions.collisionDebug;
+      if (model && (collisionActive || collisionDebug) && !collisionRef.current) {
+        collisionRef.current = new SceneCollision(model, scene);
+      }
+      if (collisionRef.current) {
+        const requested = camera.position.clone();
+        collisionRef.current.move(camera.position, collisionActive, collisionDebug);
+        const correction = camera.position.clone().sub(requested);
+        posRef.current.x += correction.x;
+        posRef.current.z += correction.z;
+        if (camYRef.current !== null) camYRef.current += correction.y;
+        if (camMode === "noclip" || camMode === "watercraft" || camMode === "bodyflight") {
+          posRef.current.y += correction.y;
+        }
+      }
       // SWING CORD: hook → just above the camera (only while swinging
       // from a chosen hook).
       _cordEnd.copy(camera.position);
@@ -11715,8 +11799,8 @@ export function Aquafulness() {
       // keeps SURGE a pure translation: it shifts camera.position and this
       // look target by the exact same amount, so the view direction itself
       // never turns.
-      const normalLookX = camX + camOffXRef.current + swayX + surgeX + _foOffset.x;
-      const normalLookZ = camZ + camOffZRef.current + swayZ + surgeZ + _foOffset.z - 20;
+      const normalLookX = camera.position.x;
+      const normalLookZ = camera.position.z - 20;
       // Aim at the tornado/whirlpool's own center — posRef.current, the same
       // anchor the orbit itself is centered on ("at the same xz spot") —
       // level with the camera so the throat is visible without the horizon
@@ -12240,57 +12324,6 @@ export function Aquafulness() {
           : { ...skyPuffsSettingsRef.current, skyPuffsOn: false },
       );
 
-      // Optional model bobbing — static scenes leave modelBobRef null and the
-      // loaded model keeps its manifest position untouched.
-      const mb = modelBobRef.current;
-      const model = modelRef.current;
-      if (mb && model) {
-        let h: number;
-        if (mb.bob.follow) {
-          const normalS = waveHeight(
-            mb.base.x,
-            mb.base.z,
-            t,
-            ampRef.current,
-            regularRef.current,
-            regularCrossRef.current,
-            regularPeriodRef.current,
-            wavePeakRef.current,
-            dirRad,
-            realisticRef.current,
-            fftWaveComponents,
-            dyingRef.current,
-            dyingWaveComponents,
-            dyingAmpRef.current,
-            dyingWaveT,
-            freqRef.current,
-            heaveSkewRef.current,
-            standingRef.current,
-            sloshRef.current,
-          );
-          const s =
-            vortexBlendRef.current > 0.0008
-              ? normalS +
-                (whirlpoolSurfaceHeight(
-                  mb.base.x - posRef.current.x,
-                  mb.base.z - posRef.current.z,
-                  t,
-                  ampRef.current,
-                  regularPeriodRef.current,
-                  tornadoOpeningRef.current,
-                  freqRef.current,
-                  tornadoDirectionRef.current === "ccw" ? -1 : 1,
-                ) -
-                  normalS) *
-                  vortexBlendRef.current
-              : normalS;
-          h = s * mb.bob.amp;
-        } else {
-          h = Math.sin(t * mb.bob.speed) * mb.bob.amp;
-        }
-        model.position.set(mb.base.x, mb.base.y + h, mb.base.z);
-      }
-
       // The apps (src/apps/*): every runtime's frame(), in manifest order —
       // aurora, neon, string lights, snow, rain, fireworks, confetti, hood,
       // and the underwater fog overlay.
@@ -12422,6 +12455,8 @@ export function Aquafulness() {
       skyGeo.dispose();
       skyMat.dispose();
       if (modelRef.current) {
+        collisionRef.current?.dispose();
+        collisionRef.current = null;
         scene.remove(modelRef.current);
         disposeObject(modelRef.current);
         modelRef.current = null;
@@ -12507,6 +12542,8 @@ export function Aquafulness() {
 
     // Remove any previously loaded model first.
     if (modelRef.current) {
+      collisionRef.current?.dispose();
+      collisionRef.current = null;
       scene.remove(modelRef.current);
       disposeObject(modelRef.current);
       modelRef.current = null;
@@ -12907,6 +12944,7 @@ export function Aquafulness() {
     surgeRotationSpeed,
     setSurgeRotationSpeed,
     openDrift,
+    collision,
     roaming,
     gamepad,
     voice,

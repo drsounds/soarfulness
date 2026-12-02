@@ -49,6 +49,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | --- | --- | --- | --- | --- | --- |
 | `aurora` | NORRSKEN | scene-fx | weather | day-night | `Aurora.ts`, `AuroraRuntime.ts` |
 | `clouds-3d` | 3D-MOLN | scene-fx | clouds | | `clouds3d.ts`, `Clouds3dRuntime.ts` |
+| `collision` | KOLLISION | motion | drift | | `SceneCollision.ts`, `CollisionPanel.tsx` |
 | `confetti` | KONFETTI | scene-fx | events | | `Confetti.ts` |
 | `day-night` | DYGNSBYTE | environment | time | | `dayNightBackdrop.ts`, `daylightTint.ts` |
 | `decorations` | DEKORATIONER | content | place | | `decorations.ts`, `DecorationLayer.ts`, `DecorationPanel.tsx`, `useDecorations.ts` |
@@ -260,7 +261,16 @@ their own methods that the host calls at the right point of the frame
 instead of a single `frame()`.
 
 Still constructed directly in `routes/index.tsx`: `decorations` (a React
-hook, `useDecorations`) and the `retro` post-processing pass.
+hook, `useDecorations`), collision (called after camera motion) and the
+`retro` post-processing pass.
+
+Scene collision is off by default. The current & drift panel can enable it
+and show nearby collision triangles independently. It builds a BVH lazily
+from visible glTF scene meshes after visibility and indoor markers are hidden;
+the debug display is limited to 1,000 nearby triangles. The camera is a
+0.3 m sphere, not a full body collider. Root translation (including scene bob)
+is followed; animated/deforming child geometry is not rebuilt. Very large
+frame movements are capped at 19.2 m, rather than allowed to tunnel.
 
 ## Shared helpers for light effects
 
