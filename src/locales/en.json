@@ -589,6 +589,7 @@
       "currentDirection": "CURRENT DIRECTION",
       "dive": "DIVE",
       "dyingWave": "DYING WAVE",
+      "windChop": "WIND CHOP",
       "dyingWaveHeight": "DYING WAVE HEIGHT",
       "dyingWaveSpeed": "DYING WAVE TEMPO",
       "floatLift": "FLOAT",

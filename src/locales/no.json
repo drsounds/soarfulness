@@ -589,6 +589,7 @@
       "currentDirection": "STRØM RETNING",
       "dive": "DYKK",
       "dyingWave": "DØENDE BØLGE",
+      "windChop": "VINDBØLGER",
       "dyingWaveHeight": "DØENDE BØLGE HØYDE",
       "dyingWaveSpeed": "DØENDE BØLGE TEMPO",
       "floatLift": "FLYT",

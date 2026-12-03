@@ -2590,6 +2590,32 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onInc={() => setWaveFreq((v) => Math.min(WAVE_FREQ_MAX, +(v + 0.05).toFixed(2)))}
         />
         <SettingRow
+          label={t("dial.wave.windChop")}
+          mode="number"
+          value={`${Math.round(detailWaves * 100)}%`}
+          rawValue={detailWaves}
+          onSet={setDetailWaves}
+          min={0}
+          max={1.5}
+          step={0.05}
+          onDec={() => setDetailWaves((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+          onInc={() => setDetailWaves((v) => Math.min(1.5, +(v + 0.05).toFixed(2)))}
+        />
+        {detailWaves > 0 && (
+          <SettingRow
+            label={t("dial.water.detailSize")}
+            mode="number"
+            value={`${detailScale.toFixed(2)}x`}
+            rawValue={detailScale}
+            onSet={setDetailScale}
+            min={0.25}
+            max={4}
+            step={0.05}
+            onDec={() => setDetailScale((v) => Math.max(0.25, +(v - 0.05).toFixed(2)))}
+            onInc={() => setDetailScale((v) => Math.min(4, +(v + 0.05).toFixed(2)))}
+          />
+        )}
+        <SettingRow
           label={t("dial.wave.height")}
           mode="number"
           value={`${heightOffset >= 0 ? "+" : ""}${heightOffset.toFixed(2)}m`}

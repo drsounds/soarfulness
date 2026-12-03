@@ -589,6 +589,7 @@
       "currentDirection": "VIRTAUKSEN SUUNTA",
       "dive": "SUKELLUS",
       "dyingWave": "VAIMENEVA AALTO",
+      "windChop": "TUULIAALLOKKO",
       "dyingWaveHeight": "VAIMENEVAN AALLON KORKEUS",
       "dyingWaveSpeed": "VAIMENEVAN AALLON TEMPO",
       "floatLift": "KELLUNTA",

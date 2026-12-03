@@ -698,6 +698,8 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "dyingWave",
     "dyingWaveAmp",
     "dyingWaveSpeed",
+    "detailWaves",
+    "detailScale",
     "randomizeWaves",
     "regularCross",
     "standingWaves",
