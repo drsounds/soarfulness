@@ -590,6 +590,8 @@
       "dive": "DYK",
       "dyingWave": "DØENDE BØLGE",
       "windChop": "VINDBØLGER",
+      "swellHeight": "DØNNING HØJDE",
+      "swellSpeed": "DØNNING TEMPO",
       "dyingWaveHeight": "DØENDE BØLGE HØJDE",
       "dyingWaveSpeed": "DØENDE BØLGE TEMPO",
       "floatLift": "FLYD",

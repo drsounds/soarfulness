@@ -494,3 +494,17 @@ export function sampleOceanWaveHeight(
   }
   return h;
 }
+
+export function addOceanSwell(
+  baseHeight: number,
+  components: OceanWaveComponent[] | null,
+  x: number,
+  z: number,
+  t: number,
+  freq: number,
+  amplitude: number,
+): number {
+  return amplitude && components
+    ? baseHeight + sampleOceanWaveHeight(components, x, z, t, freq) * amplitude
+    : baseHeight;
+}

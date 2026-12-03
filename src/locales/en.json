@@ -590,6 +590,8 @@
       "dive": "DIVE",
       "dyingWave": "DYING WAVE",
       "windChop": "WIND CHOP",
+      "swellHeight": "SWELL HEIGHT",
+      "swellSpeed": "SWELL SPEED",
       "dyingWaveHeight": "DYING WAVE HEIGHT",
       "dyingWaveSpeed": "DYING WAVE TEMPO",
       "floatLift": "FLOAT",

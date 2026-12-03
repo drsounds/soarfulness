@@ -443,6 +443,8 @@ export type Persisted = {
   dyingWave: boolean;
   dyingWaveAmp: number;
   dyingWaveSpeed: number;
+  swellAmp: number;
+  swellSpeed: number;
   randomizeWaves: boolean;
   wavePreset: WavePresetName;
   regularCross: boolean;
@@ -698,6 +700,8 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "dyingWave",
     "dyingWaveAmp",
     "dyingWaveSpeed",
+    "swellAmp",
+    "swellSpeed",
     "detailWaves",
     "detailScale",
     "randomizeWaves",
