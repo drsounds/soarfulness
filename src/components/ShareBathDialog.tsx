@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { QRCodeSVG } from "qrcode.react";
 import { BATH_TITLE_MAX_LENGTH, BATH_DESCRIPTION_MAX_LENGTH } from "@/lib/shareState";
 import { canShareNatively, shareLink } from "@/lib/appLinks";
 
@@ -105,6 +106,13 @@ export function ShareBathDialog({
         />
         {status === "ready" ? (
           <>
+            {link.length <= 2900 ? (
+              <div className="mb-2 flex justify-center">
+                <QRCodeSVG value={link} size={200} level="L" title={t("presets.scanBathLink")} />
+              </div>
+            ) : (
+              <p className="mb-2 text-[9px] text-red-300/80">{t("presets.bathLinkQrTooLong")}</p>
+            )}
             <input
               readOnly
               value={link}

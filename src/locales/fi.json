@@ -1454,6 +1454,8 @@
     "shareBathDescriptionPlaceholder": "Kuvaus (valinnainen)",
     "shareBathError": "Linkin luominen epäonnistui — yritä uudelleen.",
     "shareBathLink": "JAA KYLPYLINKKI",
+    "scanBathLink": "Skannaa avataksesi jaetun kylvyn",
+    "bathLinkQrTooLong": "Linkki on liian pitkä QR-koodiin. Kopioi linkki sen sijaan.",
     "shareBathTitlePlaceholder": "Otsikko (valinnainen)",
     "shareNative": "JAA…",
     "state": "TILA (kaikki + sijainti, katse, virtaus, heilunta)"

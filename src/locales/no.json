@@ -1454,6 +1454,8 @@
     "shareBathDescriptionPlaceholder": "Beskrivelse (valgfritt)",
     "shareBathError": "Kunne ikke opprette en lenke — prøv igjen.",
     "shareBathLink": "DEL BADELENKE",
+    "scanBathLink": "Skann for å åpne dette delte badet",
+    "bathLinkQrTooLong": "Lenken er for lang for en QR-kode. Kopier lenken i stedet.",
     "shareBathTitlePlaceholder": "Tittel (valgfritt)",
     "shareNative": "DEL…",
     "state": "TILSTAND (alt + posisjon, blikk, strøm, sving)"

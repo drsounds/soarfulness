@@ -1454,6 +1454,8 @@
     "shareBathDescriptionPlaceholder": "Description (optional)",
     "shareBathError": "Could not generate a link — please try again.",
     "shareBathLink": "SHARE BATH LINK",
+    "scanBathLink": "Scan to open this shared bath",
+    "bathLinkQrTooLong": "This link is too long for a QR code. Copy the link instead.",
     "shareBathTitlePlaceholder": "Title (optional)",
     "shareNative": "SHARE…",
     "state": "STATE (everything + position, look, current, sway)"

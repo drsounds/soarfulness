@@ -1454,6 +1454,8 @@
     "shareBathDescriptionPlaceholder": "Beskrivning (valfritt)",
     "shareBathError": "Kunde inte skapa en länk — försök igen.",
     "shareBathLink": "DELA BADLÄNK",
+    "scanBathLink": "Skanna för att öppna det här delade badet",
+    "bathLinkQrTooLong": "Länken är för lång för en QR-kod. Kopiera länken i stället.",
     "shareBathTitlePlaceholder": "Titel (valfritt)",
     "shareNative": "DELA…",
     "state": "TILLSTÅND (allt + position, blick, ström, svaj)"
