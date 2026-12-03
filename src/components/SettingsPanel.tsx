@@ -646,6 +646,10 @@ export type SettingsPanelProps = {
   setDyingWaveAmp: Dispatch<SetStateAction<number>>;
   dyingWaveSpeed: number;
   setDyingWaveSpeed: Dispatch<SetStateAction<number>>;
+  swellAmp: number;
+  setSwellAmp: Dispatch<SetStateAction<number>>;
+  swellSpeed: number;
+  setSwellSpeed: Dispatch<SetStateAction<number>>;
   // SLUMPA VÅGOR: off (default) generates REALISTISKA VÅGOR/DÖENDE VÅG from
   // a fixed seed each load — same wave shape and heave rhythm every time; on
   // draws real randomness for a fresh shape each load. Only read once at
@@ -1782,6 +1786,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setDyingWaveAmp,
     dyingWaveSpeed,
     setDyingWaveSpeed,
+    swellAmp,
+    setSwellAmp,
+    swellSpeed,
+    setSwellSpeed,
     randomizeWaves,
     setRandomizeWaves,
     wavePreset,
@@ -2588,6 +2596,56 @@ export function SettingsPanel(props: SettingsPanelProps) {
           step={0.05}
           onDec={() => setWaveFreq((v) => Math.max(WAVE_FREQ_MIN, +(v - 0.05).toFixed(2)))}
           onInc={() => setWaveFreq((v) => Math.min(WAVE_FREQ_MAX, +(v + 0.05).toFixed(2)))}
+        />
+        <SettingRow
+          label={t("dial.wave.windChop")}
+          mode="number"
+          value={`${Math.round(detailWaves * 100)}%`}
+          rawValue={detailWaves}
+          onSet={setDetailWaves}
+          min={0}
+          max={1.5}
+          step={0.05}
+          onDec={() => setDetailWaves((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+          onInc={() => setDetailWaves((v) => Math.min(1.5, +(v + 0.05).toFixed(2)))}
+        />
+        {detailWaves > 0 && (
+          <SettingRow
+            label={t("dial.water.detailSize")}
+            mode="number"
+            value={`${detailScale.toFixed(2)}x`}
+            rawValue={detailScale}
+            onSet={setDetailScale}
+            min={0.25}
+            max={4}
+            step={0.05}
+            onDec={() => setDetailScale((v) => Math.max(0.25, +(v - 0.05).toFixed(2)))}
+            onInc={() => setDetailScale((v) => Math.min(4, +(v + 0.05).toFixed(2)))}
+          />
+        )}
+        <SettingRow
+          label={t("dial.wave.swellHeight")}
+          mode="number"
+          value={`${swellAmp.toFixed(2)}m`}
+          rawValue={swellAmp}
+          onSet={setSwellAmp}
+          min={0}
+          max={20}
+          step={0.1}
+          onDec={() => setSwellAmp((v) => Math.max(0, +(v - 0.1).toFixed(2)))}
+          onInc={() => setSwellAmp((v) => Math.min(20, +(v + 0.1).toFixed(2)))}
+        />
+        <SettingRow
+          label={t("dial.wave.swellSpeed")}
+          mode="number"
+          value={`${swellSpeed.toFixed(2)}×`}
+          rawValue={swellSpeed}
+          onSet={setSwellSpeed}
+          min={0}
+          max={5}
+          step={0.05}
+          onDec={() => setSwellSpeed((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+          onInc={() => setSwellSpeed((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
         />
         <SettingRow
           label={t("dial.wave.height")}

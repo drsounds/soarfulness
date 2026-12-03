@@ -305,6 +305,7 @@ import {
   generateDyingWaveComponents,
   createSeededRandom,
   packOceanWaveComponents,
+  addOceanSwell,
   sampleOceanWaveHeight,
   K_ALIAS_FADE_GLSL,
   type OceanWaveComponent,
@@ -504,6 +505,8 @@ function waveHeight(
   skew: number = 0,
   standing: boolean = false,
   slosh: boolean = false,
+  swellAmp: number = 0,
+  swellT: number = 0,
 ) {
   // Use compass-bearing convention (matches bearingToWorldXZ / the dial:
   // 0deg = world +z, 90deg = world +x) rather than the math-angle
@@ -517,11 +520,13 @@ function waveHeight(
     s = -Math.cos(dir);
   const xr = c * x + s * z;
   const zr = -s * x + c * z;
+  const withSwell = (height: number) =>
+    addOceanSwell(height, dyingComponents, xr, zr, swellT, freq, swellAmp);
   if (dying && dyingComponents) {
-    return sampleOceanWaveHeight(dyingComponents, xr, zr, dyingT, freq) * dyingAmp;
+    return withSwell(sampleOceanWaveHeight(dyingComponents, xr, zr, dyingT, freq) * dyingAmp);
   }
   if (realistic && realisticComponents) {
-    return sampleOceanWaveHeight(realisticComponents, xr, zr, t, freq) * amp;
+    return withSwell(sampleOceanWaveHeight(realisticComponents, xr, zr, t, freq) * amp);
   }
   if (regular) {
     const kx = (0.12 * freq) / period;
@@ -535,17 +540,17 @@ function waveHeight(
       const sz = cross
         ? shapedWave(zr * kz, peak) * Math.sin(warpPhase(t * 0.9, skew)) * 1.4 * amp
         : 0;
-      return sx + sz;
+      return withSwell(sx + sz);
     }
     if (slosh) {
       const sw = SLOSH_SWING * sloshShift(t, skew);
       const ux = shapedWave(xr * kx + sw, peak) * 2.6 * amp;
       const uz = cross ? shapedWave(zr * kz + 1.1 + sw, peak) * 1.4 * amp : 0;
-      return ux + uz + sloshLevel(t, skew) * SLOSH_LEVEL * amp;
+      return withSwell(ux + uz + sloshLevel(t, skew) * SLOSH_LEVEL * amp);
     }
     const rx = shapedWave(xr * kx + warpPhase(t * 0.9, skew), peak) * 2.6 * amp;
     const rz = cross ? shapedWave(zr * kz + 1.1 + warpPhase(t * 0.9, skew), peak) * 1.4 * amp : 0;
-    return rx + rz;
+    return withSwell(rx + rz);
   }
   const w1 = shapedWave(xr * 0.12 * freq + warpPhase(t * 0.9, skew), peak) * 1.0;
   const w2 = shapedWave(zr * 0.17 * freq + warpPhase(t * 0.7 + 1.3, skew), peak) * 0.75;
@@ -553,7 +558,7 @@ function waveHeight(
     shapedWave((xr * 0.22 + zr * 0.19) * freq + warpPhase(t * 1.4 + 2.1, skew), peak) * 0.5;
   const w4 =
     shapedWave((xr * 0.31 - zr * 0.11) * freq + warpPhase(t * 1.8 + 0.4, skew), peak) * 0.35;
-  return (w1 + w2 + w3 + w4) * amp;
+  return withSwell((w1 + w2 + w3 + w4) * amp);
 }
 
 function smoothstep(edge0: number, edge1: number, x: number) {
@@ -1462,6 +1467,8 @@ const WAVE_PRESETS: Record<
     | "dyingWave"
     | "dyingWaveAmp"
     | "dyingWaveSpeed"
+    | "swellAmp"
+    | "swellSpeed"
     | "regularCross"
     | "standingWaves"
     | "sloshWaves"
@@ -1478,6 +1485,8 @@ const WAVE_PRESETS: Record<
     dyingWave: false,
     dyingWaveAmp: 1.2,
     dyingWaveSpeed: 0.6,
+    swellAmp: 0,
+    swellSpeed: 0.6,
     regularCross: false,
     standingWaves: false,
     sloshWaves: false,
@@ -1493,6 +1502,8 @@ const WAVE_PRESETS: Record<
     dyingWave: false,
     dyingWaveAmp: 1.2,
     dyingWaveSpeed: 0.6,
+    swellAmp: 0,
+    swellSpeed: 0.6,
     regularCross: true,
     standingWaves: false,
     sloshWaves: false,
@@ -2278,6 +2289,8 @@ export function Aquafulness() {
   const [dyingWave, setDyingWave] = useState(initial.dyingWave);
   const [dyingWaveAmp, setDyingWaveAmp] = useState(initial.dyingWaveAmp);
   const [dyingWaveSpeed, setDyingWaveSpeed] = useState(initial.dyingWaveSpeed);
+  const [swellAmp, setSwellAmp] = useState(initial.swellAmp);
+  const [swellSpeed, setSwellSpeed] = useState(initial.swellSpeed);
   const dyingWaveComponents = useRef<OceanWaveComponent[]>(
     generateDyingWaveComponents(
       initial.randomizeWaves ? Math.random : createSeededRandom(DYING_WAVE_SEED),
@@ -3494,6 +3507,8 @@ export function Aquafulness() {
     dyingWave,
     dyingWaveAmp,
     dyingWaveSpeed,
+    swellAmp,
+    swellSpeed,
     randomizeWaves,
     wavePreset,
     regularCross,
@@ -3902,6 +3917,8 @@ export function Aquafulness() {
     dyingWave,
     dyingWaveAmp,
     dyingWaveSpeed,
+    swellAmp,
+    swellSpeed,
     randomizeWaves,
     wavePreset,
     regularCross,
@@ -4399,6 +4416,8 @@ export function Aquafulness() {
   const dyingRef = useRef(dyingWave);
   const dyingAmpRef = useRef(dyingWaveAmp);
   const dyingSpeedRef = useRef(dyingWaveSpeed);
+  const swellAmpRef = useRef(swellAmp);
+  const swellSpeedRef = useRef(swellSpeed);
   const regularCrossRef = useRef(regularCross);
   const standingRef = useRef(standingWaves);
   const sloshRef = useRef(sloshWaves);
@@ -4770,6 +4789,12 @@ export function Aquafulness() {
   useEffect(() => {
     dyingSpeedRef.current = dyingWaveSpeed;
   }, [dyingWaveSpeed]);
+  useEffect(() => {
+    swellAmpRef.current = swellAmp;
+  }, [swellAmp]);
+  useEffect(() => {
+    swellSpeedRef.current = swellSpeed;
+  }, [swellSpeed]);
   useEffect(() => {
     regularCrossRef.current = regularCross;
   }, [regularCross]);
@@ -5670,6 +5695,8 @@ export function Aquafulness() {
     setDyingWave(DEFAULTS.dyingWave);
     setDyingWaveAmp(DEFAULTS.dyingWaveAmp);
     setDyingWaveSpeed(DEFAULTS.dyingWaveSpeed);
+    setSwellAmp(DEFAULTS.swellAmp);
+    setSwellSpeed(DEFAULTS.swellSpeed);
     setRandomizeWaves(DEFAULTS.randomizeWaves);
     setWavePreset(DEFAULTS.wavePreset);
     setRegularCross(DEFAULTS.regularCross);
@@ -5938,6 +5965,8 @@ export function Aquafulness() {
     if (patch.dyingWave !== undefined) setDyingWave(patch.dyingWave);
     if (patch.dyingWaveAmp !== undefined) setDyingWaveAmp(patch.dyingWaveAmp);
     if (patch.dyingWaveSpeed !== undefined) setDyingWaveSpeed(patch.dyingWaveSpeed);
+    if (patch.swellAmp !== undefined) setSwellAmp(patch.swellAmp);
+    if (patch.swellSpeed !== undefined) setSwellSpeed(patch.swellSpeed);
     if (patch.randomizeWaves !== undefined) setRandomizeWaves(patch.randomizeWaves);
     if (patch.wavePreset !== undefined) setWavePreset(patch.wavePreset);
     if (patch.regularCross !== undefined) setRegularCross(patch.regularCross);
@@ -6524,6 +6553,8 @@ export function Aquafulness() {
     setDyingWave(p.dyingWave);
     setDyingWaveAmp(p.dyingWaveAmp);
     setDyingWaveSpeed(p.dyingWaveSpeed);
+    setSwellAmp(p.swellAmp);
+    setSwellSpeed(p.swellSpeed);
     setRegularCross(p.regularCross);
     setStandingWaves(p.standingWaves);
     setSloshWaves(p.sloshWaves);
@@ -7437,6 +7468,8 @@ export function Aquafulness() {
       uDying: { value: 0 },
       uDyingAmp: { value: dyingWaveAmp },
       uDyingTime: { value: 0 },
+      uSwellAmp: { value: 0 },
+      uSwellTime: { value: 0 },
       uDyingWave: { value: dyingWaveData },
       uDyingPhase: { value: dyingPhaseData },
       uSunDir: { value: new THREE.Vector3(0, 1, 0) },
@@ -7602,6 +7635,8 @@ export function Aquafulness() {
       uniform float uDying;
       uniform float uDyingAmp;
       uniform float uDyingTime;
+      uniform float uSwellAmp;
+      uniform float uSwellTime;
       uniform vec4 uDyingWave[${DYING_WAVE_COUNT}];
       uniform float uDyingPhase[${DYING_WAVE_COUNT}];
       // RAYTRACED material blend — gates the extra trough-AO samples below.
@@ -7672,7 +7707,7 @@ export function Aquafulness() {
       }
 
 
-      float wave(vec3 pIn, float t, float amp, float rippleFade, float dyingAmp) {
+      float wave(vec3 pIn, float t, float amp, float rippleFade, float dyingAmp, float swellAmp) {
         // Rotate horizontal coords by uDir so wave crests advance in the
         // chosen direction. Small ripples stay in world space so they still
         // sparkle from every angle. Uses compass-bearing convention (0 =
@@ -7742,6 +7777,9 @@ export function Aquafulness() {
           float dying = dyingHeight(p.xz, uDyingTime) * dyingAmp;
           base = mix(base, dying, uDying);
         }
+        if (swellAmp > 0.001) {
+          base += dyingHeight(p.xz, uSwellTime) * swellAmp;
+        }
         return base;
       }
 
@@ -7769,16 +7807,17 @@ export function Aquafulness() {
         float rippleFade = 1.0 - smoothstep(rippleNear, rippleFar, distXZ);
         float ampF = uAmp * ampFade;
         float dyingAmpF = uDyingAmp * ampFade;
+        float swellAmpF = uSwellAmp * ampFade;
 
-        float h = wave(wpBase.xyz, uTime, ampF, rippleFade, dyingAmpF);
+        float h = wave(wpBase.xyz, uTime, ampF, rippleFade, dyingAmpF, swellAmpF);
         p.y += h;
 
 
         // approximate normal via finite differences — small epsilon so
         // the ripples contribute crisp shading.
         float e = 0.22;
-        float hx = wave(wpBase.xyz + vec3(e, 0.0, 0.0), uTime, ampF, rippleFade, dyingAmpF);
-        float hz = wave(wpBase.xyz + vec3(0.0, 0.0, e), uTime, ampF, rippleFade, dyingAmpF);
+        float hx = wave(wpBase.xyz + vec3(e, 0.0, 0.0), uTime, ampF, rippleFade, dyingAmpF, swellAmpF);
+        float hz = wave(wpBase.xyz + vec3(0.0, 0.0, e), uTime, ampF, rippleFade, dyingAmpF, swellAmpF);
         n = normalize(vec3(h - hx, e, h - hz));
 
         // RAYTRACED analytic AO: wave troughs (positive curvature) see less
@@ -7787,10 +7826,10 @@ export function Aquafulness() {
         lap = 0.0;
         if (uRtMix > 0.001) {
           float E = 1.5;
-          float hpx = wave(wpBase.xyz + vec3(E, 0.0, 0.0), uTime, ampF, rippleFade, dyingAmpF);
-          float hmx = wave(wpBase.xyz - vec3(E, 0.0, 0.0), uTime, ampF, rippleFade, dyingAmpF);
-          float hpz = wave(wpBase.xyz + vec3(0.0, 0.0, E), uTime, ampF, rippleFade, dyingAmpF);
-          float hmz = wave(wpBase.xyz - vec3(0.0, 0.0, E), uTime, ampF, rippleFade, dyingAmpF);
+          float hpx = wave(wpBase.xyz + vec3(E, 0.0, 0.0), uTime, ampF, rippleFade, dyingAmpF, swellAmpF);
+          float hmx = wave(wpBase.xyz - vec3(E, 0.0, 0.0), uTime, ampF, rippleFade, dyingAmpF, swellAmpF);
+          float hpz = wave(wpBase.xyz + vec3(0.0, 0.0, E), uTime, ampF, rippleFade, dyingAmpF, swellAmpF);
+          float hmz = wave(wpBase.xyz - vec3(0.0, 0.0, E), uTime, ampF, rippleFade, dyingAmpF, swellAmpF);
           lap = (hpx + hmx + hpz + hmz - 4.0 * h) / (E * E);
         }
 
@@ -9504,6 +9543,7 @@ export function Aquafulness() {
     // shared waveT above, so it can be a long, slow swell regardless of how
     // the other wave layers' speed is set.
     let dyingWaveT = 0;
+    let swellT = 0;
     const clock = new THREE.Clock();
     const saveCameraPoseNow = () => {
       saveCameraPose({
@@ -9590,10 +9630,13 @@ export function Aquafulness() {
       waveT += physDt * speedRef.current;
       const t = waveT;
       dyingWaveT += physDt * dyingSpeedRef.current;
+      swellT += physDt * swellSpeedRef.current;
       uniforms.uTime.value = t;
       uniforms.uAmp.value = ampRef.current;
       uniforms.uDyingTime.value = dyingWaveT;
       uniforms.uDyingAmp.value = dyingAmpRef.current;
+      uniforms.uSwellTime.value = swellT;
+      uniforms.uSwellAmp.value = swellAmpRef.current;
       uniforms.uQuality.value +=
         ((waveHighQualityRef.current && !lowEnd ? 1 : 0) - uniforms.uQuality.value) *
         Math.min(1, dt * 4);
@@ -10251,6 +10294,8 @@ export function Aquafulness() {
           heaveSkewRef.current,
           standingRef.current,
           sloshRef.current,
+          swellAmpRef.current,
+          swellT,
         );
       // TORNADO manual radial control + optional TORNADO SEQUENCE — shared by
       // all three tornado-applicable branches below, each of which only
@@ -10960,6 +11005,8 @@ export function Aquafulness() {
         heaveSkewRef.current,
         standingRef.current,
         sloshRef.current,
+        swellAmpRef.current,
+        swellT,
       );
       // Blend the whirlpool's own radial surface in on top of the normal
       // wave as vortexBlendRef eases in/out, so the water gradually deepens
@@ -11094,6 +11141,8 @@ export function Aquafulness() {
             heaveSkewRef.current,
             standingRef.current,
             sloshRef.current,
+            swellAmpRef.current,
+            swellT,
           );
           watercraftRig.setBob(
             raftSurfaceY - 0.3,
@@ -11179,7 +11228,8 @@ export function Aquafulness() {
         // the failure mode on the low-end devices this dial should stay safe
         // for.
         if (prevSurfaceRef.current === null) prevSurfaceRef.current = surfaceY;
-        const maxBaseSlope = ampRef.current * 8.0;
+        const effectiveAmp = ampRef.current + swellAmpRef.current;
+        const maxBaseSlope = effectiveAmp * 8.0;
         const surfVel = Math.max(
           -maxBaseSlope,
           Math.min(maxBaseSlope, (surfaceY - prevSurfaceRef.current) / Math.max(dt, 1e-4)),
@@ -11233,6 +11283,9 @@ export function Aquafulness() {
           heaveSkewRef.current,
           standingRef.current,
           sloshRef.current,
+          swellAmpRef.current,
+          swellT +
+            (speedRef.current > 0.001 ? lead / speedRef.current : lead) * swellSpeedRef.current,
         );
         // Mirror surfaceY's own vortexBlendRef blend here too (using the same
         // current-frame blend value, since it eases too slowly over ~1.4s for
@@ -11258,7 +11311,7 @@ export function Aquafulness() {
                 futureNormalSurf) *
                 vortexBlendRef.current
             : futureNormalSurf;
-        const maxSlope = ampRef.current * 6.0;
+        const maxSlope = effectiveAmp * 6.0;
         const rawAnticip = Math.max(
           -maxSlope,
           Math.min(maxSlope, (futureSurf - surfaceY) / Math.max(lead, 1e-4)),
@@ -11278,7 +11331,7 @@ export function Aquafulness() {
         // exact motion too — felt as heave/sway repeatedly slowing down
         // instead of moving at a constant rate. Skip it for the plain
         // analytic modes, where the raw estimate was always exact anyway.
-        const usesFftWaveform = realisticRef.current || dyingRef.current;
+        const usesFftWaveform = realisticRef.current || dyingRef.current || swellAmpRef.current > 0;
         if (usesFftWaveform) {
           const velSmoothing = Math.min(1, dt * 8);
           anticipVelSmoothRef.current += (anticipVel - anticipVelSmoothRef.current) * velSmoothing;
@@ -11287,7 +11340,7 @@ export function Aquafulness() {
         }
         const anticipVelSmoothed = anticipVelSmoothRef.current;
 
-        const amp = ampRef.current;
+        const amp = effectiveAmp;
         const b = buoyRef.current;
         const sub = submergeRef.current;
         const lift = floatLiftRef.current;
@@ -11396,7 +11449,7 @@ export function Aquafulness() {
         // compass-bearing convention as waveHeight(): x=sin, z=cos), riding
         // the same sway spring so it keeps a floating body's inertia.
         if (sloshing) {
-          const drift = SLOSH_DRIFT * amp * sloshShift(t, heaveSkewRef.current);
+          const drift = SLOSH_DRIFT * ampRef.current * sloshShift(t, heaveSkewRef.current);
           swayTargetX += drift * Math.sin(dirRad);
           swayTargetZ += drift * Math.cos(dirRad);
         }
@@ -11464,7 +11517,7 @@ export function Aquafulness() {
         let swayTargetX = 0,
           swayTargetZ = 0;
         if (stillNow && noclipSwayOnRef.current) {
-          const amp = ampRef.current;
+          const amp = ampRef.current + swellAmpRef.current;
           const heaveNorm = swayHeaveNorm(surfaceY, amp);
           const swAmp = swayAmpRef.current;
           if (swAmp > 0.001) {
@@ -11766,6 +11819,8 @@ export function Aquafulness() {
             heaveSkewRef.current,
             standingRef.current,
             sloshRef.current,
+            swellAmpRef.current,
+            swellT,
           );
           const s =
             vortexBlendRef.current > 0.0008
@@ -13006,6 +13061,10 @@ export function Aquafulness() {
     setDyingWaveAmp,
     dyingWaveSpeed,
     setDyingWaveSpeed,
+    swellAmp,
+    setSwellAmp,
+    swellSpeed,
+    setSwellSpeed,
     randomizeWaves,
     setRandomizeWaves,
     wavePreset,

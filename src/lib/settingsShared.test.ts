@@ -1,10 +1,22 @@
 import { describe, expect, test } from "bun:test";
 import {
+  PRESET_TAB_FIELDS,
   bearingToWorldXZ,
   padToWorldXZ,
   worldXZBearing,
   worldXZToPad,
 } from "./settingsShared";
+
+describe("wave presets", () => {
+  test("include wind chop and the independent swell controls", () => {
+    expect(PRESET_TAB_FIELDS.vagor).toEqual(
+      expect.arrayContaining(["detailWaves", "detailScale", "swellAmp", "swellSpeed"]),
+    );
+    expect(PRESET_TAB_FIELDS.vatten).toEqual(
+      expect.arrayContaining(["detailWaves", "detailScale"]),
+    );
+  });
+});
 
 describe("view-relative direction pads", () => {
   test("a 90-degree camera turn displays a fixed world direction at -90 degrees", () => {
