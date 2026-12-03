@@ -129,6 +129,7 @@ import { limitMax, useExtremeLimits, type LimitedControl } from "@/lib/extremeLi
 import { ShareBathDialog } from "@/components/ShareBathDialog";
 import { ScenerySelectorButton } from "@/components/ScenerySelectorDialog";
 import type { AppSceneryPreset, SavedSceneryPreset, SceneryData } from "@/lib/sceneryPresets";
+import { VIEW_ASPECTS, type ViewAspect } from "@/lib/viewAspect";
 
 // The built-in WATER_SOUNDS entries have an i18next label key; per-app audio
 // tracks (routes/index.tsx's allWaterSounds) don't, so they fall back to
@@ -418,6 +419,36 @@ function ThemeSettingsSection() {
   );
 }
 
+function ViewAspectSettingsSection({
+  value,
+  onChange,
+}: {
+  value: ViewAspect;
+  onChange: (aspect: ViewAspect) => void;
+}) {
+  const { t } = useTranslation();
+  const options = VIEW_ASPECTS.map((aspect) =>
+    aspect === "screen" ? t("theme.aspectScreen") : aspect,
+  );
+  const selectedIndex = VIEW_ASPECTS.indexOf(value);
+
+  return (
+    <SettingRow
+      label={t("theme.aspectRatio")}
+      value={options[selectedIndex] ?? options[0]}
+      options={options}
+      selectedIndex={selectedIndex}
+      onSelectIndex={(index) => onChange(VIEW_ASPECTS[index] ?? "screen")}
+      onDec={() =>
+        onChange(
+          VIEW_ASPECTS[(selectedIndex - 1 + VIEW_ASPECTS.length) % VIEW_ASPECTS.length] ?? "screen",
+        )
+      }
+      onInc={() => onChange(VIEW_ASPECTS[(selectedIndex + 1) % VIEW_ASPECTS.length] ?? "screen")}
+    />
+  );
+}
+
 // LIQUID GLASS: every look-defining knob of the "glass" theme. Values live
 // in the same ui-theme store (uiTheme.ts → glass) and are pushed to <html>
 // as --ui-glass-* custom properties, so changes apply live to every panel,
@@ -514,6 +545,8 @@ type EnvOption = NamedOption & { eras: EnvEraOption[] };
 // own local state — this component owns none of it, so both hosts always
 // stay in sync (there is only one wave simulation, one camera, etc).
 export type SettingsPanelProps = {
+  viewAspect: ViewAspect;
+  setViewAspect: (aspect: ViewAspect) => void;
   // DEKORATIONER: the current scene's placed .glb models
   // (apps/decorations/DecorationPanel.tsx).
   decorations: DecorationControls;
@@ -5727,6 +5760,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
       </G>
       <G id="app">
         <ThemeSettingsSection />
+        <ViewAspectSettingsSection value={props.viewAspect} onChange={props.setViewAspect} />
       </G>
     </>
   );

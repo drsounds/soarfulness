@@ -1821,6 +1821,8 @@
     "scifiDescription": "Glødende glass med linjer som lysdioder — velg din egen aksentfarge nedenfor.",
     "spa": "SPA",
     "spaDescription": "Minimalistisk, rene flater i hvitt eller svart — knapper får en myk turkis gradient.",
+    "aspectRatio": "VISNINGSFORMAT",
+    "aspectScreen": "TILPASS SKJERMEN",
     "accentHue": "AKSENTFARGE",
     "colorScheme": "MODUS",
     "light": "LYST",

@@ -1821,6 +1821,8 @@
     "scifiDescription": "Glowing glass with diode-like lines — pick your own accent color below.",
     "spa": "SPA",
     "spaDescription": "Minimalist, flat white or black surfaces — buttons get a soft turquoise gradient.",
+    "aspectRatio": "VIEW ASPECT",
+    "aspectScreen": "FIT SCREEN",
     "accentHue": "ACCENT COLOR",
     "colorScheme": "MODE",
     "light": "LIGHT",

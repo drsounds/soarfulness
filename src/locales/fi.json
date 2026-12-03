@@ -1821,6 +1821,8 @@
     "scifiDescription": "Hehkuva lasi ja diodimaiset viivat — valitse oma korostusvärisi alta.",
     "spa": "SPA",
     "spaDescription": "Minimalistinen, tasainen valkoinen tai musta pinta — painikkeissa pehmeä turkoosi liukuväri.",
+    "aspectRatio": "NÄKYMÄN KUVASUHDE",
+    "aspectScreen": "SOVITA NÄYTTÖÖN",
     "accentHue": "KOROSTUSVÄRI",
     "colorScheme": "TILA",
     "light": "VAALEA",

@@ -1821,6 +1821,8 @@
     "scifiDescription": "Glödande glas med linjer som lysdioder — välj din egen accentfärg nedan.",
     "spa": "SPA",
     "spaDescription": "Minimalistiskt, rena ytor i vitt eller svart — knappar får en mjuk turkos gradient.",
+    "aspectRatio": "VYFORMAT",
+    "aspectScreen": "ANPASSA TILL SKÄRMEN",
     "accentHue": "ACCENTFÄRG",
     "colorScheme": "LÄGE",
     "light": "LJUST",
