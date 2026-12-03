@@ -317,6 +317,7 @@ import {
   RT_SIM_GLSL,
   RT_WATER_GLSL,
 } from "@/lib/raytracedWater/RaytracedWater";
+import { raytracedUnderwaterFogDensity } from "@/lib/raytracedWater/underwaterFog";
 // Bundled into the build (not a /__l5e/ CDN pointer like the other
 // src/assets/*.asset.json files) so the logo also shows inside the offline
 // Capacitor app, where only files shipped in the APK resolve.
@@ -12225,7 +12226,11 @@ export function Aquafulness() {
       // (uUnderwater=0) so distant objects (torus rings, .glb scenery) read
       // their real color/shape instead of washing out to the fog tint.
       const fog = scene.fog as THREE.FogExp2;
-      fog.density = floorUniforms.uTurbidity.value * uniforms.uUnderwater.value * 0.05;
+      fog.density = raytracedUnderwaterFogDensity(
+        floorUniforms.uTurbidity.value,
+        uniforms.uUnderwater.value,
+        uniforms.uRtMix.value,
+      );
       fog.color
         .copy(uniforms.uFogColor.value)
         .lerp(
