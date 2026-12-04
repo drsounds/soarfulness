@@ -1,10 +1,20 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createPortal } from "react-dom";
 import { formatBuildAge } from "@/lib/buildInfo";
 import {
   availableWaterReflection,
   cycleWaterReflection,
   SKYBOX_SURFACE_ID,
 } from "@/lib/waterReflection";
+import {
+  getViewAspectStyle,
+  loadViewAspect,
+  loadViewUiMode,
+  VIEW_ASPECT_STORAGE_KEY,
+  VIEW_UI_MODE_STORAGE_KEY,
+  type ViewAspect,
+  type ViewUiMode,
+} from "@/lib/viewAspect";
 import { Capacitor } from "@capacitor/core";
 import {
   Suspense,
@@ -14,6 +24,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
   type Dispatch,
   type SetStateAction,
 } from "react";
@@ -2056,6 +2067,25 @@ const CHROMATIC_ABERRATION_SHADER = {
 // Exported so routes/bathing.$payload.tsx can render the exact same app
 // after seeding its localStorage-backed settings/camera pose from a decoded
 // shared "bathing" link.
+function ViewUiLayer({ mode, children }: { mode: ViewUiMode; children: ReactNode }) {
+  const [portalReady, setPortalReady] = useState(false);
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
+
+  if (mode === "independent" && portalReady) {
+    return createPortal(
+      <div data-view-ui-root="" className="pointer-events-none fixed inset-0 z-10">
+        {children}
+      </div>,
+      document.body,
+    );
+  }
+
+  return <>{children}</>;
+}
+
 export function Aquafulness() {
   const { t, i18n } = useTranslation();
   const online = useOnlineStatus();
@@ -2076,6 +2106,22 @@ export function Aquafulness() {
       })(),
   ).current;
   const initial = useRef<Persisted>(loadSettings()).current;
+  const [viewAspect, setViewAspect] = useState<ViewAspect>(loadViewAspect);
+  const [viewUiMode, setViewUiMode] = useState<ViewUiMode>(loadViewUiMode);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(VIEW_ASPECT_STORAGE_KEY, viewAspect);
+    } catch {
+      // The preference remains active for this session when storage is unavailable.
+    }
+  }, [viewAspect]);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(VIEW_UI_MODE_STORAGE_KEY, viewUiMode);
+    } catch {
+      // The preference remains active for this session when storage is unavailable.
+    }
+  }, [viewUiMode]);
   // HIMMELSLJUS lives in its own store (lib/skyLook.ts) so its settings UI
   // and the render loop stay self-contained; it is seeded from the saved
   // settings here (bath links and state files land there too) and saved
@@ -9456,6 +9502,8 @@ export function Aquafulness() {
       tvManager.setSize(w, h);
     };
     window.addEventListener("resize", handleResize);
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(mount);
 
     // Palette for time of day (t: 0..1, 0=night, 0.25=sunrise, 0.5=noon, 0.75=sunset, 1=night)
     // HIMMELSLJUS: `twilight` customizes the sunrise/sunset stops. With a
@@ -12545,6 +12593,7 @@ export function Aquafulness() {
     return () => {
       cancelSceneFrame(raf);
       window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
       window.removeEventListener("pagehide", saveCameraPoseNow);
       saveCameraPoseNow();
       renderer.dispose();
@@ -13017,6 +13066,10 @@ export function Aquafulness() {
     getViewBearing: getWindViewBearing,
   };
   const settingsPanelProps: SettingsPanelProps = {
+    viewAspect,
+    setViewAspect,
+    viewUiMode,
+    setViewUiMode,
     wind: windControls,
     restoreCameraPosition,
     resetToDefaults,
@@ -13876,11 +13929,18 @@ export function Aquafulness() {
     setSyncWaveWithSway,
   };
 
+  const viewAspectStyle = getViewAspectStyle(viewAspect);
   return (
     <main
       data-pip-root=""
       data-pip={pipActive ?? undefined}
-      className="relative h-dvh w-screen overflow-hidden bg-black"
+      data-view-aspect={viewAspect}
+      className={`overflow-hidden bg-black ${
+        viewAspect === "screen"
+          ? "relative h-dvh w-screen"
+          : "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+      }`}
+      style={viewAspectStyle}
     >
       {!envId && BACKDROPS[backdropIdx]?.url && (
         <img
@@ -13944,6 +14004,24 @@ export function Aquafulness() {
         />
       )}
 
+      {/* Optional "swimming goggles" effect — water droplets on the lens,
+          plus optional blur (see KAMERA settings tab). Sits directly above
+          the 3D canvas and below every HUD element, so it reads as being on
+          the camera rather than smearing the on-screen controls. */}
+      {gogglesOn && (
+        <GogglesOverlay
+          blur={gogglesBlur}
+          loop={gogglesLoop}
+          intensity={gogglesIntensity}
+          fpsCap={gogglesFpsCap}
+          pitchRef={pitchRef}
+          camFovRef={camFovRef}
+          underwaterRef={waterUniformsRef}
+        />
+      )}
+
+      {/* prettier-ignore */}
+      <ViewUiLayer mode={viewUiMode}>
       {/* GAMEPAD → DEBUG WINDOW: the pads' raw buttons/sticks and what they drive. */}
       {gamepad.values.gamepadDebug && gamepadAppOn && (
         <GamepadDebugWindow
@@ -13963,21 +14041,6 @@ export function Aquafulness() {
           appEnabled={roamingAppOn}
           settings={roaming.values}
           onClose={() => roaming.setters.roamingDebug(false)}
-        />
-      )}
-      {/* Optional "swimming goggles" effect — water droplets on the lens,
-          plus optional blur (see KAMERA settings tab). Sits directly above
-          the 3D canvas and below every HUD element, so it reads as being on
-          the camera rather than smearing the on-screen controls. */}
-      {gogglesOn && (
-        <GogglesOverlay
-          blur={gogglesBlur}
-          loop={gogglesLoop}
-          intensity={gogglesIntensity}
-          fpsCap={gogglesFpsCap}
-          pitchRef={pitchRef}
-          camFovRef={camFovRef}
-          underwaterRef={waterUniformsRef}
         />
       )}
 
@@ -16062,6 +16125,7 @@ export function Aquafulness() {
           setWatercraftConfirm(null);
         }}
       />
+      </ViewUiLayer>
     </main>
   );
 }
