@@ -26,6 +26,13 @@ export type AppSceneEntry = { id: string; name: string; appId: string };
 export type AppEnvironmentEntry = { id: string; name: string; appId: string; eras: AppEnvEra[] };
 export type AppSurfaceEntry = { id: string; name: string; appId: string };
 export type AppAudioEntry = { id: string; name: string; appId: string; url: string };
+export type AppSoundEntry = {
+  type: string;
+  id: string;
+  name: string;
+  appId: string;
+  url: string;
+};
 
 export type AppCatalog = {
   apps: AppEntry[];
@@ -33,6 +40,7 @@ export type AppCatalog = {
   environments: AppEnvironmentEntry[];
   surfaces: AppSurfaceEntry[];
   audio: AppAudioEntry[];
+  sounds: AppSoundEntry[];
 };
 
 type AppContentManifest = {
@@ -40,6 +48,7 @@ type AppContentManifest = {
   environments?: { id: string; name: string; eras?: AppEnvEra[] }[];
   surfaces?: { id: string; name: string }[];
   audio?: { id: string; name: string; url: string }[];
+  sounds?: { type: string; id: string; name: string; fileName: string }[];
 };
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -137,6 +146,27 @@ function parseAppAudio(raw: unknown, appId: string): AppAudioEntry[] {
     .filter((e): e is AppAudioEntry => e !== null);
 }
 
+// Validates a manifest's "sounds" entries: a sound is typed ("wind", ...)
+// and points at a file inside the app's own folder (its manifest uses
+// "./sounds/..."-style relative fileName values, unlike "audio"'s url).
+function parseAppSounds(raw: unknown, appId: string): AppSoundEntry[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((s) => {
+      const e = s as { type?: unknown; id?: unknown; name?: unknown; fileName?: unknown };
+      if (typeof e.id !== "string" || typeof e.type !== "string") return null;
+      if (typeof e.fileName !== "string" || e.fileName === "") return null;
+      const dir = appDir(appId);
+      const file = e.fileName
+        .split("/")
+        .filter((p) => p.length > 0 && p !== ".")
+        .map(encodeURIComponent)
+        .join("/");
+      return { type: e.type, id: e.id, name: str(e.name, e.id), appId, url: `${dir}/${file}` };
+    })
+    .filter((e): e is AppSoundEntry => e !== null);
+}
+
 // Fetches apps.json, then every app's own manifest.json in parallel, and
 // flattens their scenes/environments/surfaces/audio into single catalogs —
 // each entry tagged with the appId it came from.
@@ -146,6 +176,7 @@ export async function fetchAppCatalog(): Promise<AppCatalog> {
   const environments: AppEnvironmentEntry[] = [];
   const surfaces: AppSurfaceEntry[] = [];
   const audio: AppAudioEntry[] = [];
+  const sounds: AppSoundEntry[] = [];
 
   await Promise.all(
     apps.map(async (app) => {
@@ -155,10 +186,11 @@ export async function fetchAppCatalog(): Promise<AppCatalog> {
       environments.push(...parseAppEnvironments(manifest.environments, app.id));
       surfaces.push(...parseIdNameList(manifest.surfaces, app.id));
       audio.push(...parseAppAudio(manifest.audio, app.id));
+      sounds.push(...parseAppSounds(manifest.sounds, app.id));
     }),
   );
 
-  return { apps, scenes, environments, surfaces, audio };
+  return { apps, scenes, environments, surfaces, audio, sounds };
 }
 
 // The subset of the glTF JSON schema this module cares about: the external

@@ -84,7 +84,13 @@ import { PIP_DEFAULTS } from "@/apps/pip/settings";
 import { usePictureInPicture } from "@/apps/pip/usePictureInPicture";
 import { cancelSceneFrame, requestSceneFrame, sceneFpsCap } from "@/apps/pip/pipFrames";
 import { VOICE_DEFAULTS } from "@/apps/voice/settings";
-import { WIND_DEFAULTS, windOff, type WindSettings } from "@/apps/wind/settings";
+import {
+  WIND_DEFAULTS,
+  WIND_SYNTH_SOURCE,
+  windOff,
+  windSoundOptions,
+  type WindSettings,
+} from "@/apps/wind/settings";
 import { DECORATIONS_DEFAULTS } from "@/apps/decorations/settings";
 import { altitudeMix, sanitizeWinds, type WindSource } from "@/apps/wind/wind";
 import windApp from "@/apps/wind/app";
@@ -275,6 +281,7 @@ import {
   type AppSceneEntry,
   type AppSurfaceEntry,
   type AppAudioEntry,
+  type AppSoundEntry,
   fetchAppCatalog,
   sceneDir,
   environmentDir,
@@ -2392,6 +2399,7 @@ export function Aquafulness() {
   const [windCurrentStrength, setWindCurrentStrength] = useState(initial.windCurrentStrength);
   const [windSoundOn, setWindSoundOn] = useState(initial.windSoundOn);
   const [windSoundVolume, setWindSoundVolume] = useState(initial.windSoundVolume);
+  const [windSoundSource, setWindSoundSource] = useState(initial.windSoundSource);
   const [windAltitudeAudioOn, setWindAltitudeAudioOn] = useState(initial.windAltitudeAudioOn);
   const [windPanelOpen, setWindPanelOpen] = useState(false);
   const openDrift = useAppSettings(OPEN_DRIFT_DEFAULTS, initial);
@@ -2506,6 +2514,9 @@ export function Aquafulness() {
   // Per-app audio tracks (public/apps/<appId>/audio/*), appended after the
   // built-in WATER_SOUNDS entries — see allWaterSounds below.
   const [appAudioTracks, setAppAudioTracks] = useState<AppAudioEntry[]>([]);
+  // Per-app "sounds" manifest entries — the recorded wind sounds (type
+  // "wind") the VINDLJUD source picker offers (apps/wind/WindPanel.tsx).
+  const [appSounds, setAppSounds] = useState<AppSoundEntry[]>([]);
   const [reflStrength, setReflStrength] = useState(initial.reflStrength);
   const [bottomColor, setBottomColor] = useState(initial.bottomColor);
   const [sphereMaterial, setSphereMaterial] = useState(initial.sphereMaterial);
@@ -3356,9 +3367,21 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windSoundSource,
   };
   const windSettingsRef = useRef(windSettings);
   windSettingsRef.current = windSettings;
+  // The wind sound the settings pick: "" (synthesized) or the selected
+  // recorded track's url. An id that isn't offered anymore resolves to ""
+  // too — the same "nothing to play but the synth's HÖJDLJUD layers" state
+  // as before any track was ever chosen.
+  const windSoundUrl = useMemo(() => {
+    if (windSoundSource === WIND_SYNTH_SOURCE) return "";
+    const track = windSoundOptions(appSounds).find((s) => s.id === windSoundSource);
+    return track?.url ?? "";
+  }, [appSounds, windSoundSource]);
+  const windSoundUrlRef = useRef(windSoundUrl);
+  windSoundUrlRef.current = windSoundUrl;
   const openDriftSettingsRef = useRef(openDrift.values);
   openDriftSettingsRef.current = openDrift.values;
   const roamingSettingsRef = useRef(roaming.values);
@@ -3574,6 +3597,7 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windSoundSource,
     openDriftOn,
     openDriftCurve,
     openDriftRadius,
@@ -3983,6 +4007,7 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windSoundSource,
     openDriftOn,
     openDriftCurve,
     openDriftRadius,
@@ -5758,6 +5783,7 @@ export function Aquafulness() {
     setWindCurrentStrength(DEFAULTS.windCurrentStrength);
     setWindSoundOn(DEFAULTS.windSoundOn);
     setWindSoundVolume(DEFAULTS.windSoundVolume);
+    setWindSoundSource(DEFAULTS.windSoundSource);
     setWindAltitudeAudioOn(DEFAULTS.windAltitudeAudioOn);
     resetOpendrift();
     collision.reset();
@@ -6040,6 +6066,7 @@ export function Aquafulness() {
     if (patch.windCurrentStrength !== undefined) setWindCurrentStrength(patch.windCurrentStrength);
     if (patch.windSoundOn !== undefined) setWindSoundOn(patch.windSoundOn);
     if (patch.windSoundVolume !== undefined) setWindSoundVolume(patch.windSoundVolume);
+    if (patch.windSoundSource !== undefined) setWindSoundSource(patch.windSoundSource);
     if (patch.windAltitudeAudioOn !== undefined) setWindAltitudeAudioOn(patch.windAltitudeAudioOn);
     patchOpendrift(patch);
     collision.patch(patch);
@@ -7195,6 +7222,7 @@ export function Aquafulness() {
         setSurfaces(catalog.surfaces);
         setSurfaceId((cur) => availableWaterReflection(cur, catalog.surfaces));
         setAppAudioTracks(catalog.audio);
+        setAppSounds(catalog.sounds);
       })
       .catch(() => {
         if (!alive) return;
@@ -7203,6 +7231,7 @@ export function Aquafulness() {
         setEnvironments([]);
         setSurfaces([]);
         setAppAudioTracks([]);
+        setAppSounds([]);
       });
     return () => {
       alive = false;
@@ -12171,13 +12200,16 @@ export function Aquafulness() {
       }
 
       // VIND sound (apps/wind): the air rushing past the ears, plus
-      // HÖJDLJUD's surface noise and altitude breeze.
+      // HÖJDLJUD's surface noise and altitude breeze. windSoundUrl picks the
+      // recorded track the VINDLJUD KÄLLA dial selected ("" = the built-in
+      // synthesized wind).
       wind.sound(
         dt,
         camera,
         depth,
         fireworksAudioOnRef.current && !indoorsNow,
         apps.isOn("wind") ? windSettingsRef.current : windOff(windSettingsRef.current),
+        windSoundUrlRef.current,
       );
 
       // Underwater tone-down factor: fades color/contrast as camera dips below surface.
@@ -12977,6 +13009,9 @@ export function Aquafulness() {
     setWindSoundOn,
     windSoundVolume,
     setWindSoundVolume,
+    windSoundSource,
+    setWindSoundSource,
+    windSounds: appSounds,
     windAltitudeAudioOn,
     setWindAltitudeAudioOn,
     getViewBearing: getWindViewBearing,

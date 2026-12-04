@@ -1,0 +1,16 @@
+{
+  "sounds": [
+      { 
+        "type": "wind",
+        "id": "wind1",
+        "fileName": "./sounds/587807__baltiyar13__plane-in-the-sky.mp3",
+        "name": "Wind" 
+      },
+      {
+        "type": "wind",
+        "id": "wind2",
+        "fileName": "./sounds/796169__olafitiany__the-wind.m4a",
+        "name": "Wind"
+      }
+  ]
+}

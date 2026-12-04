@@ -1,9 +1,19 @@
-// VINDLJUD: WebAudio-synthesized wind, with its own small AudioContext like
-// the fireworks sound (apps/fireworks/Fireworks.ts), separate from the ambient
-// water track's graph. Created lazily the first time it's wanted and
-// suspended again when nothing is audible.
+// VINDLJUD: the wind in the ears, in two flavors picked by the
+// windSoundSource setting (the VINDLJUD picker in the wind panel):
 //
-// Graph: one looping noise buffer feeds
+//   ""  — the built-in WebAudio-synthesized wind (a looping pink-noise
+//         buffer shaped by bandpass filters), which follows the wind's live
+//         speed and direction; kept from the original implementation
+//   id  — a recorded wind track from an installed app's manifest.json
+//         "sounds" list (public/apps/wind ships two), played as an HTMLAudio
+//         element looped into this graph's filters
+//
+// Owns its own small AudioContext like the fireworks sound
+// (apps/fireworks/Fireworks.ts), separate from the ambient water track's
+// graph. Created lazily the first time it's wanted and suspended again when
+// nothing is audible.
+//
+// Synth graph: one looping noise buffer feeds
 //   - a "rush" band (bandpass) whose centre rises with the apparent wind
 //     speed — the main body of the wind,
 //   - a narrow resonant "whistle" an octave or so above it that only comes
@@ -11,6 +21,15 @@
 //   - a broadband "surface" noise (surf and air just above the water) for
 //     HÖJDLJUD's transition out of the water.
 // Wind and whistle share a stereo panner, so a side wind sits on that ear.
+//
+// A recorded track runs through the same panner + lowpass + master (so a
+// side wind sits on the same ear as the synth's, the sound still mutes/
+// dampens under water and it follows the volume dial) but skips the
+// synth-only pieces: its own gain instead follows the wind's strength and
+// facing, and it pauses whenever it is not the chosen source or the sound
+// itself is off. The HÖJDLJUD surface-noise band still comes from the synth's
+// noise buffer in both modes — a recording has no surface-noise layer to
+// fake it from.
 
 import type { WindHearing } from "@/apps/wind/wind";
 
@@ -27,6 +46,8 @@ export type WindSoundFrame = {
   surfaceLevel: number;
   /** 0..1, 1 = fully under water (muffles and mutes). */
   underwater: number;
+  /** Selected source: "" = the synthesized wind, otherwise a track URL. */
+  src: string;
 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -46,6 +67,24 @@ export function windVoice(apparent: number, facing: number) {
   };
 }
 
+/**
+ * Overall level (0..1.25) for a recorded track this frame: the same voice
+ * curve as the synth's rush gain, so a recording also swells with gusts
+ * and falls quiet in a lull just like the synthesized wind does.
+ */
+function trackGain(apparent: number, facing: number) {
+  return windVoice(apparent, facing).gain;
+}
+
+/**
+ * The recorded-track element's playback rate for an apparent wind: nudges
+ * the recording slightly faster as the wind strengthens, in a small range
+ * so the pitch shift stays natural.
+ */
+export function trackRate(apparent: number) {
+return clamp(0.94 + apparent / 400, 0.9, 1.1);
+}
+
 export class WindAudio {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -60,12 +99,19 @@ export class WindAudio {
   private enabled = false;
   private unlockBound = false;
   private lastSet = 0;
+  // Recorded track playback (see the class comment): an <audio> element
+  // looped into this graph's lowpass, and which url it is for ("" = none).
+  private el: HTMLAudioElement | null = null;
+  private elSrc: MediaElementAudioSourceNode | null = null;
+  private elGain: GainNode | null = null;
+  private elUrl = "";
 
   private readonly onGesture = () => {
     if (this.enabled && this.ctx && this.ctx.state !== "running") {
       this.ctx.resume().catch(() => {
         /* noop */
       });
+      this.el?.play().catch(() => undefined);
     }
   };
 
@@ -172,12 +218,68 @@ export class WindAudio {
     return this.ctx;
   }
 
+  /**
+   * Points the recorded-track path at `url`: builds (or swaps) the looped
+   * <audio> element feeding the panner, and pauses the previous one.
+   * Returns true when an element for `url` is connected and ready.
+   */
+  private ensureTrack(url: string): HTMLAudioElement | null {
+    const ready = this.elUrl === url && this.el && this.elGain;
+    if (ready || (url === "" && this.elUrl === "")) return this.el;
+    if (this.el) {
+      try {
+        this.el.pause();
+      } catch {
+        /* noop */
+      }
+      // The element keeps its MediaElementSource for the context's life (a
+      // re-sourced element throws), so the old node is left connected to a
+      // silent gain instead of being torn apart.
+      if (this.elGain) this.elGain.gain.value = 0;
+      try {
+        this.elGain?.disconnect();
+      } catch {
+        /* noop */
+      }
+      try {
+        this.elSrc?.disconnect();
+      } catch {
+        /* noop */
+      }
+      this.el = null;
+      this.elSrc = null;
+      this.elGain = null;
+      this.elUrl = "";
+    }
+    if (!url || !this.ctx || !this.panner) return null;
+    try {
+      const el = new Audio(url);
+      el.loop = true;
+      el.crossOrigin = "anonymous";
+      el.preload = "auto";
+      const src = this.ctx.createMediaElementSource(el);
+      const gain = this.ctx.createGain();
+      gain.gain.value = 0;
+      src.connect(gain).connect(this.panner);
+      this.el = el;
+      this.elSrc = src;
+      this.elGain = gain;
+      this.elUrl = url;
+      return el;
+    } catch {
+      return null;
+    }
+  }
+
   update(f: WindSoundFrame) {
     const uw = clamp(f.underwater, 0, 1);
+    const synth = f.src === "";
     const voice = windVoice(f.hearing.apparent, f.hearing.facing);
-    const windAmt = voice.gain * clamp(f.windLevel, 0, 1);
+    const windAmt = synth ? voice.gain * clamp(f.windLevel, 0, 1) : 0;
+    const trackAmt = !synth ? trackGain(f.hearing.apparent, f.hearing.facing) * clamp(f.windLevel, 0, 1) : 0;
     const surfAmt = clamp(f.surfaceLevel, 0, 1) * 0.55;
-    const audible = f.enabled && f.volume > 0 && (windAmt > 0.002 || surfAmt > 0.002) && uw < 0.98;
+    const audible =
+      f.enabled && f.volume > 0 && (windAmt > 0.002 || trackAmt > 0.002 || surfAmt > 0.002) && uw < 0.98;
     if (audible !== this.enabled) {
       this.enabled = audible;
       if (audible) {
@@ -192,6 +294,22 @@ export class WindAudio {
           if (!this.enabled) ctx.suspend().catch(() => undefined);
         }, 900);
       }
+    }
+    // The recorded path never plays unless a track is the chosen source and
+    // the sound is wanted: point the element at it (first use, a track
+    // switch or a fallback to the synth), then start/stop it to match.
+    const el = this.ensureTrack(f.enabled && !synth ? f.src : "");
+    if (el) {
+      if (audible && el.paused) {
+        el.play().catch(() => {
+          /* waits for a gesture — onGesture retries */
+        });
+      } else if (!audible && !el.paused) {
+        el.pause();
+      }
+      // Gusts breathe a little through the rate too.
+      const rate = trackRate(f.hearing.apparent);
+      if (Math.abs(el.playbackRate - rate) > 0.02) el.playbackRate = rate;
     }
     const ctx = this.ctx;
     if (!ctx || !this.enabled || !this.master) return;
@@ -208,6 +326,7 @@ export class WindAudio {
     this.whistleBp!.frequency.setTargetAtTime(voice.whistleHz, now, tc);
     this.panner!.pan.setTargetAtTime(clamp(f.hearing.pan, -1, 1) * 0.7, now, tc);
     this.surfGain!.gain.setTargetAtTime(surfAmt, now, 0.3);
+    if (this.elGain) this.elGain.gain.setTargetAtTime(trackAmt, now, tc);
   }
 
   dispose() {
@@ -217,6 +336,17 @@ export class WindAudio {
       window.removeEventListener("touchend", this.onGesture, true);
       this.unlockBound = false;
     }
+    if (this.el) {
+      try {
+        this.el.pause();
+      } catch {
+        /* noop */
+      }
+      this.el = null;
+    }
+    this.elSrc = null;
+    this.elGain = null;
+    this.elUrl = "";
     try {
       this.src?.stop();
     } catch {

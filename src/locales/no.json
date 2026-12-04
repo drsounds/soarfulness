@@ -1911,6 +1911,9 @@
     "currentStrength": "STRØMSTYRKE",
     "sound": "VINDLYD",
     "altitudeAudio": "HØYDELYD",
+    "soundSource": "VINDLYDKILDE",
+    "soundSynth": "SYNTETISK",
+    "soundMissing": "(stille nå)",
     "soundVolume": "VINDVOLUM",
     "soundHint": "Vindlyden følger vindens styrke og retning og hvor fort du beveger deg mot den. HØYDELYD: over vannet toner vannlyden ut i støy, som toner ut høyere opp der vinden blåser sterkere. Krever LYD.",
     "compass": {

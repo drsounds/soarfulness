@@ -116,6 +116,8 @@ export async function collectOfflineAssetBuckets(): Promise<OfflineAssetBuckets>
   );
 
   for (const track of catalog.audio) assets.add(track.url);
+  // Per-app "sounds" manifest entries (the wind app's recorded wind sounds).
+  for (const sound of catalog.sounds) assets.add(sound.url);
 
   // Each app's shipped scenery presets (see src/lib/sceneryPresets.ts) — a
   // small JSON file, but still needed offline so the scenery selector
