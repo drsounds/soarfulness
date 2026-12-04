@@ -10,6 +10,8 @@ import {
   windFromBearing,
   type WindSource,
 } from "@/apps/wind/wind";
+import { WIND_SYNTH_SOURCE, windSoundOptions, type WindSettings } from "@/apps/wind/settings";
+import type { AppSoundEntry } from "@/lib/appCatalog";
 
 // VIND settings: the list of winds (each with its own direction, speed and
 // gusts), what the wind affects and its sound. Rendered both in the floating
@@ -36,6 +38,11 @@ export type WindControls = {
   setWindSoundOn: Dispatch<SetStateAction<boolean>>;
   windSoundVolume: number;
   setWindSoundVolume: Dispatch<SetStateAction<number>>;
+  /** Which wind sound plays: "" (synthesized) or a recorded track's id. */
+  windSoundSource: string;
+  setWindSoundSource: Dispatch<SetStateAction<string>>;
+  /** Recorded wind sounds offered by installed apps (catalog "sounds"). */
+  windSounds: AppSoundEntry[];
   windAltitudeAudioOn: boolean;
   setWindAltitudeAudioOn: Dispatch<SetStateAction<boolean>>;
   /** Bearing (deg) the camera currently looks toward, same convention as the winds. */
@@ -74,6 +81,44 @@ function useViewBearing(get: () => number) {
     return () => window.clearInterval(id);
   }, [get]);
   return b;
+}
+
+// VINDLJUD's source picker: "" (the synthesized wind) first, then the
+// recorded wind sounds installed apps offer. A persisted id that isn't
+// offered anymore stays selectable — shown as currently silent — rather
+// than silently jumping to another sound.
+function WindSoundSourceRow({ c }: { c: WindControls }) {
+  const { t } = useTranslation();
+  const opts = windSoundOptions(c.windSounds);
+  const known: { id: string; name: string }[] = [
+    { id: WIND_SYNTH_SOURCE, name: t("wind.soundSynth") },
+    ...opts.map((o) => ({ id: o.id, name: o.name })),
+  ];
+  if (
+    c.windSoundSource !== WIND_SYNTH_SOURCE &&
+    !known.some((k) => k.id === c.windSoundSource)
+  ) {
+    known.push({ id: c.windSoundSource, name: t("wind.soundMissing") });
+  }
+  const idx = Math.max(
+    0,
+    known.findIndex((k) => k.id === c.windSoundSource),
+  );
+  return (
+    <SettingRow
+      label={t("wind.soundSource")}
+      value={known[idx]?.name ?? t("wind.soundSynth")}
+      options={known.map((k) => k.name)}
+      selectedIndex={idx}
+      onSelectIndex={(i) => c.setWindSoundSource(known[i]?.id ?? WIND_SYNTH_SOURCE)}
+      onDec={() =>
+        c.setWindSoundSource(known[(idx - 1 + known.length) % known.length]?.id ?? WIND_SYNTH_SOURCE)
+      }
+      onInc={() =>
+        c.setWindSoundSource(known[(idx + 1) % known.length]?.id ?? WIND_SYNTH_SOURCE)
+      }
+    />
+  );
 }
 
 export function WindSettings({ c }: { c: WindControls }) {
@@ -281,26 +326,29 @@ export function WindSettings({ c }: { c: WindControls }) {
         onDec={() => c.setWindSoundOn(false)}
         onInc={() => c.setWindSoundOn(true)}
       />
+      {(c.windSoundOn || c.windAltitudeAudioOn) && (
+        <>
+          <WindSoundSourceRow c={c} />
+          <SettingRow
+            label={t("wind.soundVolume")}
+            mode="number"
+            value={pct(c.windSoundVolume)}
+            rawValue={c.windSoundVolume}
+            onSet={(v) => c.setWindSoundVolume(v)}
+            min={0}
+            max={1}
+            step={0.05}
+            onDec={() => c.setWindSoundVolume((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+            onInc={() => c.setWindSoundVolume((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
+          />
+        </>
+      )}
       <SettingRow
         label={t("wind.altitudeAudio")}
         value={onOff(c.windAltitudeAudioOn)}
         onDec={() => c.setWindAltitudeAudioOn(false)}
         onInc={() => c.setWindAltitudeAudioOn(true)}
       />
-      {(c.windSoundOn || c.windAltitudeAudioOn) && (
-        <SettingRow
-          label={t("wind.soundVolume")}
-          mode="number"
-          value={pct(c.windSoundVolume)}
-          rawValue={c.windSoundVolume}
-          onSet={(v) => c.setWindSoundVolume(v)}
-          min={0}
-          max={1}
-          step={0.05}
-          onDec={() => c.setWindSoundVolume((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
-          onInc={() => c.setWindSoundVolume((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
-        />
-      )}
       <p className="ui-ink-faint py-2 text-[11px] font-light leading-snug">{t("wind.soundHint")}</p>
     </div>
   );

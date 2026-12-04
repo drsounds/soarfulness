@@ -8,6 +8,7 @@
     { "id": "vanern", "name": "Vänern", "description": "Vänern's skybox and water-surface reflection." },
     { "id": "futuristic", "name": "Futuristisk", "description": "A futuristic skybox." },
     { "id": "sky", "name": "Himmel", "description": "A plain sky skybox." },
-    { "id": "romanium", "name": "Romanium", "description": "The Romanium scene." }
+    { "id": "romanium", "name": "Romanium", "description": "The Romanium scene." },
+    { "id": "wind", "name": "Vind", "description": "Recorded wind sounds for the VIND wind sound." }
   ]
 }

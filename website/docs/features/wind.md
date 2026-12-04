@@ -1,6 +1,6 @@
 ---
 title: Wind (VIND)
-description: Any number of winds that can steer waves, add sway, push a current, and drive a synthesized wind sound; HÖJDLJUD altitude audio.
+description: Any number of winds that can steer waves, add sway, push a current, and drive the wind sound (synthesized, or a recorded wind sounds an app ships); HÖJDLJUD altitude audio.
 ---
 
 # Wind (VIND)
@@ -16,6 +16,7 @@ settings group just before SNÖ.
 | `windSwayOn`, `windSwayStrength` | VIND → SVAJ, SVAJSTYRKA | on, 1 |
 | `windCurrentOn`, `windCurrentStrength` | VIND → STRÖM, STRÖMSTYRKA | on, 1 |
 | `windSoundOn`, `windSoundVolume` | VINDLJUD | on, 0.6 |
+| `windSoundSource: string` | VINDLJUD KÄLLA | `""` (synthesized) |
 | `windAltitudeAudioOn` | HÖJDLJUD | on |
 
 The effects default on, but nothing happens until a wind is added.
@@ -40,6 +41,16 @@ the UI also shows the "from" side and MOT MIG / MED MIG. `speed` is m/s at
 - `WindAudio` has its own `AudioContext` (like fireworks): a band-passed rush
   that rises with apparent wind, a resonant whistle at speed, and a broadband
   surface noise. Created lazily, suspended when silent.
+- **Recorded wind sounds** are an alternative to that synthesized wind: any
+  installed app can ship a package manifest (`public/apps/<id>/manifest.json`)
+  with `"sounds"` entries of `"type": "wind"` (`public/apps/wind` does), which
+  `lib/appCatalog.ts` picks up. The VINDLJUD KÄLLA picker in the wind panel
+  lists the synthesized wind first and then those tracks; the choice is
+  persisted as the track's `id` (a save survives a track leaving) and plays
+  the track looped through the same panner/lowpass/master as the synth —
+  still panned by wind side, still muted/dampened under water, its level
+  following the wind's strength, with the synth's HÖJDLJUD surface noise on
+  top in both modes.
 - HÖJDLJUD multiplies the ambient water track's gain by `altitudeMix(h).water`,
   so above the water it fades out by about 30 m and the breeze takes over.
 

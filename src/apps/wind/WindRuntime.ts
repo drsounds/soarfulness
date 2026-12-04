@@ -72,6 +72,7 @@ export class WindRuntime implements AppRuntime<WindSettings> {
     depth: number,
     audioOn: boolean,
     s: Readonly<WindSettings>,
+    soundUrl = "",
   ) {
     const cp = camera.position;
     if (this.camPrevOk && dt > 0) {
@@ -105,6 +106,7 @@ export class WindRuntime implements AppRuntime<WindSettings> {
       windLevel: (soundOn && w.speed > 0.05) || (altOn && alt.breeze > 0.05) ? 1 : 0,
       surfaceLevel: altOn ? alt.surface : 0,
       underwater: depth > 0 ? Math.min(1, depth / 0.6) : 0,
+      src: soundUrl,
     });
   }
 

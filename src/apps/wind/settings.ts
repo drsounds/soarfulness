@@ -3,6 +3,7 @@
 // slice). The defaults are spread into DEFAULTS in routes/index.tsx.
 
 import type { WindSource } from "./wind";
+import type { AppSoundEntry } from "@/lib/appCatalog";
 
 export type WindSettings = {
   // VIND (apps/wind/wind.ts): any number of winds, each with its own direction,
@@ -21,7 +22,19 @@ export type WindSettings = {
   windSoundOn: boolean;
   windSoundVolume: number;
   windAltitudeAudioOn: boolean;
+  /**
+   * Which sound plays for VINDLJUD: "" is the built-in WebAudio wind that
+   * follows the wind's live speed and direction; any other value is a
+   * recorded track's id from an installed app's manifest.json "sounds" list
+   * (AppSoundEntry). Persisted as a plain string so a save keeps working
+   * when the track comes and goes later — an unknown id then plays nothing
+   * rather than silently falling back to the synthesized wind.
+   */
+  windSoundSource: string;
 };
+
+/** The id of the built-in synthesized wind in the VINDLJUD source picker. */
+export const WIND_SYNTH_SOURCE = "";
 
 export const WIND_DEFAULTS: WindSettings = {
   // VIND (apps/wind/wind.ts): no winds until one is added from the VIND button;
@@ -37,6 +50,8 @@ export const WIND_DEFAULTS: WindSettings = {
   windSoundOn: true,
   windSoundVolume: 0.6,
   windAltitudeAudioOn: true,
+  // Use the first wind sound an installed app ships ("" = synthesized).
+  windSoundSource: "",
 };
 
 /** Every key WindSettings owns, in declaration order (presets, sharing). */
@@ -53,4 +68,9 @@ export function windOff(s: Readonly<WindSettings>): WindSettings {
     windSoundOn: false,
     windAltitudeAudioOn: false,
   };
+}
+
+/** The recorded wind sounds an installed app offers, in manifest order. */
+export function windSoundOptions(sounds: readonly AppSoundEntry[]): AppSoundEntry[] {
+  return sounds.filter((s) => s.type === "wind");
 }

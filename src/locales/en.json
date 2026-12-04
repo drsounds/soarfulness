@@ -1916,6 +1916,9 @@
     "currentStrength": "CURRENT STRENGTH",
     "sound": "WIND SOUND",
     "altitudeAudio": "ALTITUDE SOUND",
+    "soundSource": "WIND SOUND SOURCE",
+    "soundSynth": "SYNTHESIZED",
+    "soundMissing": "(silent now)",
     "soundVolume": "WIND VOLUME",
     "soundHint": "The wind sound follows the wind's speed and direction and how fast you move against it. ALTITUDE SOUND: above the water the water sound fades into noise, which fades out higher up where the wind blows stronger. Needs SOUND.",
     "compass": {

@@ -1911,6 +1911,9 @@
     "currentStrength": "VIRRAN VOIMA",
     "sound": "TUULEN ÄÄNI",
     "altitudeAudio": "KORKEUSÄÄNI",
+    "soundSource": "TUULEN ÄÄNEN LÄHDE",
+    "soundSynth": "SYNTEISOITU",
+    "soundMissing": "(hiljainen nyt)",
     "soundVolume": "TUULEN VOIMAKKUUS",
     "soundHint": "Tuulen ääni riippuu tuulen nopeudesta ja suunnasta sekä siitä, kuinka nopeasti liikut sitä vastaan. KORKEUSÄÄNI: veden yläpuolella veden ääni vaihtuu kohinaksi, joka hiipuu ylempänä, missä tuuli puhaltaa voimakkaammin. Vaatii ÄÄNEN.",
     "compass": {
