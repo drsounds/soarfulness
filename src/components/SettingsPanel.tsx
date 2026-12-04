@@ -129,7 +129,7 @@ import { limitMax, useExtremeLimits, type LimitedControl } from "@/lib/extremeLi
 import { ShareBathDialog } from "@/components/ShareBathDialog";
 import { ScenerySelectorButton } from "@/components/ScenerySelectorDialog";
 import type { AppSceneryPreset, SavedSceneryPreset, SceneryData } from "@/lib/sceneryPresets";
-import { VIEW_ASPECTS, type ViewAspect } from "@/lib/viewAspect";
+import { VIEW_ASPECTS, VIEW_UI_MODES, type ViewAspect, type ViewUiMode } from "@/lib/viewAspect";
 
 // The built-in WATER_SOUNDS entries have an i18next label key; per-app audio
 // tracks (routes/index.tsx's allWaterSounds) don't, so they fall back to
@@ -422,9 +422,13 @@ function ThemeSettingsSection() {
 function ViewAspectSettingsSection({
   value,
   onChange,
+  uiMode,
+  onUiModeChange,
 }: {
   value: ViewAspect;
   onChange: (aspect: ViewAspect) => void;
+  uiMode: ViewUiMode;
+  onUiModeChange: (mode: ViewUiMode) => void;
 }) {
   const { t } = useTranslation();
   const options = VIEW_ASPECTS.map((aspect) =>
@@ -433,19 +437,41 @@ function ViewAspectSettingsSection({
   const selectedIndex = VIEW_ASPECTS.indexOf(value);
 
   return (
-    <SettingRow
-      label={t("theme.aspectRatio")}
-      value={options[selectedIndex] ?? options[0]}
-      options={options}
-      selectedIndex={selectedIndex}
-      onSelectIndex={(index) => onChange(VIEW_ASPECTS[index] ?? "screen")}
-      onDec={() =>
-        onChange(
-          VIEW_ASPECTS[(selectedIndex - 1 + VIEW_ASPECTS.length) % VIEW_ASPECTS.length] ?? "screen",
-        )
-      }
-      onInc={() => onChange(VIEW_ASPECTS[(selectedIndex + 1) % VIEW_ASPECTS.length] ?? "screen")}
-    />
+    <>
+      <SettingRow
+        label={t("theme.aspectRatio")}
+        value={options[selectedIndex] ?? options[0]}
+        options={options}
+        selectedIndex={selectedIndex}
+        onSelectIndex={(index) => onChange(VIEW_ASPECTS[index] ?? "screen")}
+        onDec={() =>
+          onChange(
+            VIEW_ASPECTS[(selectedIndex - 1 + VIEW_ASPECTS.length) % VIEW_ASPECTS.length] ??
+              "screen",
+          )
+        }
+        onInc={() => onChange(VIEW_ASPECTS[(selectedIndex + 1) % VIEW_ASPECTS.length] ?? "screen")}
+      />
+      <SettingRow
+        label={t("theme.overlayLayout")}
+        value={t(`theme.overlayLayout_${uiMode}`)}
+        options={VIEW_UI_MODES.map((mode) => t(`theme.overlayLayout_${mode}`))}
+        selectedIndex={VIEW_UI_MODES.indexOf(uiMode)}
+        onSelectIndex={(index) => onUiModeChange(VIEW_UI_MODES[index] ?? "follow")}
+        onDec={() =>
+          onUiModeChange(
+            VIEW_UI_MODES[
+              (VIEW_UI_MODES.indexOf(uiMode) - 1 + VIEW_UI_MODES.length) % VIEW_UI_MODES.length
+            ] ?? "follow",
+          )
+        }
+        onInc={() =>
+          onUiModeChange(
+            VIEW_UI_MODES[(VIEW_UI_MODES.indexOf(uiMode) + 1) % VIEW_UI_MODES.length] ?? "follow",
+          )
+        }
+      />
+    </>
   );
 }
 
@@ -547,6 +573,8 @@ type EnvOption = NamedOption & { eras: EnvEraOption[] };
 export type SettingsPanelProps = {
   viewAspect: ViewAspect;
   setViewAspect: (aspect: ViewAspect) => void;
+  viewUiMode: ViewUiMode;
+  setViewUiMode: (mode: ViewUiMode) => void;
   // DEKORATIONER: the current scene's placed .glb models
   // (apps/decorations/DecorationPanel.tsx).
   decorations: DecorationControls;
@@ -5760,7 +5788,12 @@ export function SettingsPanel(props: SettingsPanelProps) {
       </G>
       <G id="app">
         <ThemeSettingsSection />
-        <ViewAspectSettingsSection value={props.viewAspect} onChange={props.setViewAspect} />
+        <ViewAspectSettingsSection
+          value={props.viewAspect}
+          onChange={props.setViewAspect}
+          uiMode={props.viewUiMode}
+          onUiModeChange={props.setViewUiMode}
+        />
       </G>
     </>
   );

@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { getViewAspectStyle, parseViewAspect, VIEW_ASPECTS } from "./viewAspect";
+import {
+  getViewAspectStyle,
+  parseViewAspect,
+  parseViewUiMode,
+  VIEW_ASPECTS,
+  VIEW_UI_MODES,
+} from "./viewAspect";
 
 describe("view aspect settings", () => {
   test("includes the screen default and requested ratios", () => {
@@ -18,5 +24,11 @@ describe("view aspect settings", () => {
       aspectRatio: "16 / 9",
       maxHeight: "100dvh",
     });
+  });
+
+  test("defaults overlays to following the view and supports independent full-screen placement", () => {
+    expect(VIEW_UI_MODES).toEqual(["follow", "independent"]);
+    expect(parseViewUiMode("independent")).toBe("independent");
+    expect(parseViewUiMode("invalid")).toBe("follow");
   });
 });
