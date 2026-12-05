@@ -2446,6 +2446,11 @@ export function Aquafulness() {
   const [windSoundVolume, setWindSoundVolume] = useState(initial.windSoundVolume);
   const [windSoundSource, setWindSoundSource] = useState(initial.windSoundSource);
   const [windAltitudeAudioOn, setWindAltitudeAudioOn] = useState(initial.windAltitudeAudioOn);
+  const [windUnderwaterOn, setWindUnderwaterOn] = useState(initial.windUnderwaterOn);
+  const [windUnderwaterLevel, setWindUnderwaterLevel] = useState(initial.windUnderwaterLevel);
+  const [windSoundSpeed, setWindSoundSpeed] = useState(initial.windSoundSpeed);
+  const [windSoundPitch, setWindSoundPitch] = useState(initial.windSoundPitch);
+  const [windKeepWaterSound, setWindKeepWaterSound] = useState(initial.windKeepWaterSound);
   const [windPanelOpen, setWindPanelOpen] = useState(false);
   const openDrift = useAppSettings(OPEN_DRIFT_DEFAULTS, initial);
   const collision = useAppSettings(COLLISION_DEFAULTS, initial);
@@ -3413,6 +3418,11 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windUnderwaterOn,
+    windUnderwaterLevel,
+    windSoundSpeed,
+    windSoundPitch,
+    windKeepWaterSound,
     windSoundSource,
   };
   const windSettingsRef = useRef(windSettings);
@@ -3643,6 +3653,11 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windUnderwaterOn,
+    windUnderwaterLevel,
+    windSoundSpeed,
+    windSoundPitch,
+    windKeepWaterSound,
     windSoundSource,
     openDriftOn,
     openDriftCurve,
@@ -4080,6 +4095,11 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windUnderwaterOn,
+    windUnderwaterLevel,
+    windSoundSpeed,
+    windSoundPitch,
+    windKeepWaterSound,
     windSoundSource,
     openDriftOn,
     openDriftCurve,
@@ -5858,6 +5878,11 @@ export function Aquafulness() {
     setWindSoundVolume(DEFAULTS.windSoundVolume);
     setWindSoundSource(DEFAULTS.windSoundSource);
     setWindAltitudeAudioOn(DEFAULTS.windAltitudeAudioOn);
+    setWindUnderwaterOn(DEFAULTS.windUnderwaterOn);
+    setWindUnderwaterLevel(DEFAULTS.windUnderwaterLevel);
+    setWindSoundSpeed(DEFAULTS.windSoundSpeed);
+    setWindSoundPitch(DEFAULTS.windSoundPitch);
+    setWindKeepWaterSound(DEFAULTS.windKeepWaterSound);
     resetOpendrift();
     collision.reset();
     roaming.reset();
@@ -6141,6 +6166,11 @@ export function Aquafulness() {
     if (patch.windSoundVolume !== undefined) setWindSoundVolume(patch.windSoundVolume);
     if (patch.windSoundSource !== undefined) setWindSoundSource(patch.windSoundSource);
     if (patch.windAltitudeAudioOn !== undefined) setWindAltitudeAudioOn(patch.windAltitudeAudioOn);
+    if (patch.windUnderwaterOn !== undefined) setWindUnderwaterOn(patch.windUnderwaterOn);
+    if (patch.windUnderwaterLevel !== undefined) setWindUnderwaterLevel(patch.windUnderwaterLevel);
+    if (patch.windSoundSpeed !== undefined) setWindSoundSpeed(patch.windSoundSpeed);
+    if (patch.windSoundPitch !== undefined) setWindSoundPitch(patch.windSoundPitch);
+    if (patch.windKeepWaterSound !== undefined) setWindKeepWaterSound(patch.windKeepWaterSound);
     patchOpendrift(patch);
     collision.patch(patch);
     roaming.patch(patch);
@@ -12239,7 +12269,11 @@ export function Aquafulness() {
       // rises (apps/wind/wind.ts altitudeMix), handing over to surface noise and
       // then wind (the VIND block below).
       const windAlt = altitudeMix(-depth);
-      const altWater = windSettingsRef.current.windAltitudeAudioOn ? windAlt.water : 1;
+      // VATTENLJUD ALLTID keeps the water track at full level at any height.
+      const altWater =
+        windSettingsRef.current.windAltitudeAudioOn && !windSettingsRef.current.windKeepWaterSound
+          ? windAlt.water
+          : 1;
       const a = audioRef.current;
       if (a?.kind === "native") {
         if (now - lastNativeDepthSyncMsRef.current >= 100) {
@@ -13089,6 +13123,16 @@ export function Aquafulness() {
     windSounds: appSounds,
     windAltitudeAudioOn,
     setWindAltitudeAudioOn,
+    windUnderwaterOn,
+    setWindUnderwaterOn,
+    windUnderwaterLevel,
+    setWindUnderwaterLevel,
+    windSoundSpeed,
+    setWindSoundSpeed,
+    windSoundPitch,
+    setWindSoundPitch,
+    windKeepWaterSound,
+    setWindKeepWaterSound,
     getViewBearing: getWindViewBearing,
   };
   const settingsPanelProps: SettingsPanelProps = {
