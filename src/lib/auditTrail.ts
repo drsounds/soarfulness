@@ -1,3 +1,11 @@
+// Audit trail ("state history"): full-state snapshots taken automatically
+// every few seconds and on events (session start, resume, share, export),
+// so an earlier state can be restored or exported.
+//
+// This file holds the shared types and pure helpers. The live list, its
+// change detection and its storage are in AuditTrailStore
+// (auditTrailStore.ts); the IndexedDB backend is in auditTrailIdb.ts.
+
 export type AuditReason = "automatic" | "session" | "share" | "export" | "resume";
 
 export type AuditEntry = {
@@ -15,10 +23,12 @@ export type AuditTrailFile = {
   entries: AuditEntry[];
 };
 
-const STORAGE_KEY = "aquafulness:audit-trail:v1";
-const MAX_ENTRIES = 300;
+// The old storage: the whole trail as one JSON array in localStorage. It is
+// only read now, once, to move existing history into IndexedDB.
+export const LEGACY_AUDIT_STORAGE_KEY = "aquafulness:audit-trail:v1";
+export const MAX_AUDIT_ENTRIES = 300;
 
-function isAuditEntry(value: unknown): value is AuditEntry {
+export function isAuditEntry(value: unknown): value is AuditEntry {
   if (!value || typeof value !== "object") return false;
   const entry = value as Record<string, unknown>;
   return (
@@ -32,70 +42,11 @@ function isAuditEntry(value: unknown): value is AuditEntry {
   );
 }
 
-export function loadAuditTrail(): AuditEntry[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const entries: unknown = JSON.parse(raw);
-    return Array.isArray(entries) ? entries.filter(isAuditEntry).slice(-MAX_ENTRIES) : [];
-  } catch {
-    return [];
-  }
-}
-
-function persistAuditTrail(entries: AuditEntry[]): AuditEntry[] {
-  if (typeof window === "undefined") return entries;
-  let retained = entries.slice(-MAX_ENTRIES);
-  while (retained.length > 0) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(retained));
-      return retained;
-    } catch {
-      retained = retained.slice(Math.ceil(retained.length / 2));
-    }
-  }
-  try {
-    window.localStorage.setItem(STORAGE_KEY, "[]");
-  } catch {
-    // Storage can be disabled or full; keep the in-memory history usable.
-  }
-  return [];
-}
-
-export function addAuditSnapshot(
-  entries: AuditEntry[],
-  data: Record<string, unknown>,
-  reason: AuditReason,
-  { force = false, savedAt = new Date().toISOString() }: { force?: boolean; savedAt?: string } = {},
-): AuditEntry[] {
-  if (!force && entries.length > 0) {
-    try {
-      if (JSON.stringify(entries[entries.length - 1].data) === JSON.stringify(data)) return entries;
-    } catch {
-      return entries;
-    }
-  }
-  const next = [
-    ...entries,
-    {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      savedAt,
-      reason,
-      data,
-    },
-  ].slice(-MAX_ENTRIES);
-  return persistAuditTrail(next);
-}
-
-export function nameAuditEntry(entries: AuditEntry[], id: string, name: string): AuditEntry[] {
-  const normalizedName = name.trim();
-  const next = entries.map((entry) =>
-    entry.id === id
-      ? { ...entry, ...(normalizedName ? { name: normalizedName } : { name: undefined }) }
-      : entry,
+// Oldest first. Ids start with Date.now(), so they break savedAt ties.
+export function sortAuditEntries(entries: AuditEntry[]): AuditEntry[] {
+  return [...entries].sort(
+    (a, b) => a.savedAt.localeCompare(b.savedAt) || a.id.localeCompare(b.id),
   );
-  return persistAuditTrail(next);
 }
 
 export function buildAuditTrailFile(entries: AuditEntry[]): AuditTrailFile {

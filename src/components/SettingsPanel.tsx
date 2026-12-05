@@ -1,5 +1,6 @@
 import {
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type Dispatch,
   type MutableRefObject,
@@ -116,7 +117,7 @@ import {
 } from "@/lib/settingsShared";
 import { pickJsonFile, type PresetScope, type SavedPreset, type SavedState } from "@/lib/presets";
 import { changeLanguage, SUPPORTED_LANGUAGES, LANGUAGE_NAMES, type LanguageCode } from "@/lib/i18n";
-import type { AuditEntry } from "@/lib/auditTrail";
+import type { AuditTrailStore } from "@/lib/auditTrailStore";
 import {
   useUiTheme,
   usesColorScheme,
@@ -617,7 +618,9 @@ export type SettingsPanelProps = {
   loadSavedStateById: (id: string) => void;
   deleteSavedState: (id: string) => void;
 
-  auditTrail: AuditEntry[];
+  // A store, not a list: AuditTrailControls subscribes to it itself so the
+  // automatic snapshot only re-renders that one control.
+  auditTrail: AuditTrailStore;
   nameAuditEntry: (id: string, name: string) => void;
   loadAuditEntry: (id: string) => void;
   exportAuditTrail: () => void;
@@ -1595,17 +1598,18 @@ function LibraryControls({
 }
 
 function AuditTrailControls({
-  entries,
+  store,
   nameEntry,
   loadEntry,
   exportTrail,
 }: {
-  entries: AuditEntry[];
+  store: AuditTrailStore;
   nameEntry: (id: string, name: string) => void;
   loadEntry: (id: string) => void;
   exportTrail: () => void;
 }) {
   const { t } = useTranslation();
+  const entries = useSyncExternalStore(store.subscribe, store.getEntries, store.getEntries);
   const [selected, setSelected] = useState("");
   const [confirmLoadOpen, setConfirmLoadOpen] = useState(false);
   const activeId = entries.some((entry) => entry.id === selected) ? selected : "";
@@ -1643,11 +1647,7 @@ function AuditTrailControls({
       >
         {t("presets.nameAuditEntry")}
       </button>
-      <button
-        disabled={!activeId}
-        onClick={() => setConfirmLoadOpen(true)}
-        className={btnClass}
-      >
+      <button disabled={!activeId} onClick={() => setConfirmLoadOpen(true)} className={btnClass}>
         {t("presets.restoreAuditEntry")}
       </button>
       <button disabled={entries.length === 0} onClick={exportTrail} className={btnClass}>
@@ -2460,9 +2460,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   };
   const removeSelectedCustomWaterType = () => {
     if (!selectedCustomWaterType) return;
-    setCustomWaterTypes((types) =>
-      types.filter((_, index) => index !== selectedCustomWaterIndex),
-    );
+    setCustomWaterTypes((types) => types.filter((_, index) => index !== selectedCustomWaterIndex));
     setWaterColorIdx(Math.max(0, waterColorIdx - 1));
   };
   const onOff = (v: boolean) => (v ? t("common.on") : t("common.off"));
@@ -2515,7 +2513,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
             deleteSavedState={deleteSavedState}
           />
           <AuditTrailControls
-            entries={auditTrail}
+            store={auditTrail}
             nameEntry={nameAuditEntry}
             loadEntry={loadAuditEntry}
             exportTrail={exportAuditTrail}
