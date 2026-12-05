@@ -2,6 +2,7 @@ package se.soarfulness.app.gen8;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -23,7 +24,7 @@ import java.util.concurrent.Executors;
  * it has — the APK's own bundle at worst.
  *
  * <p>JS side: src/lib/liveUpdate.ts. {@code notifyReady()} must be called once the web app has
- * booted, or the bundle is rolled back after {@link #READY_TIMEOUT_MS}.
+ * booted, or the bundle is rolled back after {@link #READY_TIMEOUT_MS} of foreground time.
  */
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
@@ -38,22 +39,59 @@ public class LiveUpdatePlugin extends Plugin {
     private String url;
     private boolean autoCheck;
     private long lastCheckAt = 0;
+    /**
+     * Foreground time the served trial bundle still has to call notifyReady(), or -1 when it isn't
+     * on trial (or already confirmed). The clock only runs while the activity is resumed: a bundle
+     * that was still booting when the app was sent to the background (or the screen turned off)
+     * used to be rolled back — reloading the app onto the previous, older web app mid-session —
+     * and then blocked as "failed" for good, even though nothing was wrong with it.
+     */
+    private long readyRemainingMs = -1;
+    private long readyTimerStartedAt = 0;
+    private boolean resumed = false;
 
     @Override
     public void load() {
         url = getConfig().getString("url", null);
         autoCheck = getConfig().getBoolean("autoCheck", true);
         if (LiveUpdateStore.isTrial(getContext())) {
-            mainHandler.postDelayed(readyTimeout, READY_TIMEOUT_MS);
+            readyRemainingMs = READY_TIMEOUT_MS;
+            // load() runs while the activity is being created, i.e. on its way to the foreground.
+            resumed = true;
+            startReadyTimer();
         }
         if (autoCheck) checkInBackground(null);
     }
 
     @Override
     protected void handleOnResume() {
+        resumed = true;
+        startReadyTimer();
         if (autoCheck && System.currentTimeMillis() - lastCheckAt > CHECK_INTERVAL_MS) {
             checkInBackground(null);
         }
+    }
+
+    @Override
+    protected void handleOnPause() {
+        resumed = false;
+        if (readyRemainingMs > 0 && readyTimerStartedAt > 0) {
+            mainHandler.removeCallbacks(readyTimeout);
+            readyRemainingMs = Math.max(1, readyRemainingMs - (SystemClock.uptimeMillis() - readyTimerStartedAt));
+            readyTimerStartedAt = 0;
+        }
+    }
+
+    private void startReadyTimer() {
+        if (!resumed || readyRemainingMs <= 0 || readyTimerStartedAt > 0) return;
+        readyTimerStartedAt = SystemClock.uptimeMillis();
+        mainHandler.postDelayed(readyTimeout, readyRemainingMs);
+    }
+
+    private void stopReadyTimer() {
+        mainHandler.removeCallbacks(readyTimeout);
+        readyRemainingMs = -1;
+        readyTimerStartedAt = 0;
     }
 
     @Override
@@ -65,8 +103,11 @@ public class LiveUpdatePlugin extends Plugin {
     /** Called by the web app once it has booted — confirms a freshly applied bundle works. */
     @PluginMethod
     public void notifyReady(PluginCall call) {
-        mainHandler.removeCallbacks(readyTimeout);
+        // Confirm first: a timeout already queued on the main thread sees the bundle is no longer
+        // on trial and does nothing. Plugin methods run off the main thread; the timer state lives
+        // on it.
         LiveUpdateStore.confirm(getContext());
+        mainHandler.post(this::stopReadyTimer);
         call.resolve();
     }
 
@@ -95,8 +136,11 @@ public class LiveUpdatePlugin extends Plugin {
         result.put("applied", dir != null);
         call.resolve(result);
         if (dir != null) {
-            mainHandler.removeCallbacks(readyTimeout);
-            mainHandler.postDelayed(readyTimeout, READY_TIMEOUT_MS);
+            mainHandler.post(() -> {
+                stopReadyTimer();
+                readyRemainingMs = READY_TIMEOUT_MS;
+                startReadyTimer();
+            });
             getBridge().setServerBasePath(dir.getAbsolutePath());
         }
     }
@@ -104,7 +148,7 @@ public class LiveUpdatePlugin extends Plugin {
     /** Goes back to the web app bundled in the APK (reloading the web view). */
     @PluginMethod
     public void reset(PluginCall call) {
-        mainHandler.removeCallbacks(readyTimeout);
+        mainHandler.post(this::stopReadyTimer);
         LiveUpdateStore.resetToBundled(getContext());
         call.resolve();
         getBridge().setServerAssetPath(LiveUpdateStore.BUNDLED_ASSET_DIR);
@@ -139,6 +183,9 @@ public class LiveUpdatePlugin extends Plugin {
     }
 
     private void onReadyTimeout() {
+        readyRemainingMs = -1;
+        readyTimerStartedAt = 0;
+        if (!LiveUpdateStore.isTrial(getContext())) return;
         Log.w(TAG, "Web bundle " + LiveUpdateStore.current(getContext()) + " never called notifyReady(); rolling back");
         File dir = LiveUpdateStore.rollback(getContext());
         if (dir != null) {

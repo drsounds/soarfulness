@@ -196,14 +196,21 @@ knows what it already has.
    so a session in progress is never reloaded under the user.
 4. The web app calls `LiveUpdate.notifyReady()` once it has booted
    (`src/lib/liveUpdate.ts`, from `__root.tsx`). A bundle that doesn't
-   within 30 seconds, or across two launches, is rolled back to the last
-   good one (ultimately the APK's own) and that version is never tried
-   again.
+   within 30 seconds of foreground time (the clock stops while the app is
+   in the background or the screen is off), or across two launches, is
+   rolled back to the last good one (ultimately the APK's own) and that
+   version is never tried again.
+5. Updates only move forward: a manifest whose `generatedAt` is not newer
+   than the served bundle's is ignored, so an older deploy (or a stale
+   cache in between) can't take the app back to an older web app.
 
 Offline, on a failed or partial download, or if the device is short on
 space, nothing changes: the app keeps serving what it has, which is always
 a complete, verified bundle or the APK's own. Installing a new APK discards
-every downloaded bundle, since the APK ships its own newer copy.
+the downloaded bundles unless one of them was built after the APK's own web
+app (APKs are built far less often than the site is deployed): that one is
+kept, on trial again, so updating the APK never takes the web app back to an
+older version.
 
 Inside the app the service worker is now disabled (`src/lib/register-sw.ts`):
 every file is already on the device, and its precache would otherwise keep
