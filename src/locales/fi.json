@@ -1916,6 +1916,8 @@
     "currentStrength": "VIRRAN VOIMA",
     "sound": "TUULEN ÄÄNI",
     "altitudeAudio": "KORKEUSÄÄNI",
+    "underwater": "TUULI VEDEN ALLA",
+    "underwaterLevel": "TASO VEDEN ALLA",
     "soundSource": "TUULEN ÄÄNEN LÄHDE",
     "soundSynth": "SYNTEISOITU",
     "soundMissing": "(hiljainen nyt)",

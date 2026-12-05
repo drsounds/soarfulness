@@ -1916,6 +1916,8 @@
     "currentStrength": "STRØMSTYRKE",
     "sound": "VINDLYD",
     "altitudeAudio": "HØJDELYD",
+    "underwater": "VIND UNDER VANDET",
+    "underwaterLevel": "NIVEAU UNDER VANDET",
     "soundSource": "VINDLYDKILDE",
     "soundSynth": "SYNTETISK",
     "soundMissing": "(stille nu)",

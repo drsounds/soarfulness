@@ -1921,6 +1921,8 @@
     "currentStrength": "STRÖMSTYRKA",
     "sound": "VINDLJUD",
     "altitudeAudio": "HÖJDLJUD",
+    "underwater": "VIND UNDER YTAN",
+    "underwaterLevel": "NIVÅ UNDER YTAN",
     "soundSource": "VINDLJUD KÄLLA",
     "soundSynth": "SYNTERESERAD",
     "soundMissing": "(tyst nu)",

@@ -106,6 +106,7 @@ export class WindRuntime implements AppRuntime<WindSettings> {
       windLevel: (soundOn && w.speed > 0.05) || (altOn && alt.breeze > 0.05) ? 1 : 0,
       surfaceLevel: altOn ? alt.surface : 0,
       underwater: depth > 0 ? Math.min(1, depth / 0.6) : 0,
+      underwaterLevel: s.windUnderwaterOn ? Math.max(0, Math.min(1, s.windUnderwaterLevel)) : 0,
       src: soundUrl,
     });
   }

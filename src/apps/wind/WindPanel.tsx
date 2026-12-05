@@ -45,6 +45,10 @@ export type WindControls = {
   windSounds: AppSoundEntry[];
   windAltitudeAudioOn: boolean;
   setWindAltitudeAudioOn: Dispatch<SetStateAction<boolean>>;
+  windUnderwaterOn: boolean;
+  setWindUnderwaterOn: Dispatch<SetStateAction<boolean>>;
+  windUnderwaterLevel: number;
+  setWindUnderwaterLevel: Dispatch<SetStateAction<number>>;
   /** Bearing (deg) the camera currently looks toward, same convention as the winds. */
   getViewBearing: () => number;
 };
@@ -94,10 +98,7 @@ function WindSoundSourceRow({ c }: { c: WindControls }) {
     { id: WIND_SYNTH_SOURCE, name: t("wind.soundSynth") },
     ...opts.map((o) => ({ id: o.id, name: o.name })),
   ];
-  if (
-    c.windSoundSource !== WIND_SYNTH_SOURCE &&
-    !known.some((k) => k.id === c.windSoundSource)
-  ) {
+  if (c.windSoundSource !== WIND_SYNTH_SOURCE && !known.some((k) => k.id === c.windSoundSource)) {
     known.push({ id: c.windSoundSource, name: t("wind.soundMissing") });
   }
   const idx = Math.max(
@@ -112,11 +113,11 @@ function WindSoundSourceRow({ c }: { c: WindControls }) {
       selectedIndex={idx}
       onSelectIndex={(i) => c.setWindSoundSource(known[i]?.id ?? WIND_SYNTH_SOURCE)}
       onDec={() =>
-        c.setWindSoundSource(known[(idx - 1 + known.length) % known.length]?.id ?? WIND_SYNTH_SOURCE)
+        c.setWindSoundSource(
+          known[(idx - 1 + known.length) % known.length]?.id ?? WIND_SYNTH_SOURCE,
+        )
       }
-      onInc={() =>
-        c.setWindSoundSource(known[(idx + 1) % known.length]?.id ?? WIND_SYNTH_SOURCE)
-      }
+      onInc={() => c.setWindSoundSource(known[(idx + 1) % known.length]?.id ?? WIND_SYNTH_SOURCE)}
     />
   );
 }
@@ -341,6 +342,26 @@ export function WindSettings({ c }: { c: WindControls }) {
             onDec={() => c.setWindSoundVolume((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
             onInc={() => c.setWindSoundVolume((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
           />
+          <SettingRow
+            label={t("wind.underwater")}
+            value={onOff(c.windUnderwaterOn)}
+            onDec={() => c.setWindUnderwaterOn(false)}
+            onInc={() => c.setWindUnderwaterOn(true)}
+          />
+          {c.windUnderwaterOn && (
+            <SettingRow
+              label={t("wind.underwaterLevel")}
+              mode="number"
+              value={pct(c.windUnderwaterLevel)}
+              rawValue={c.windUnderwaterLevel}
+              onSet={(v) => c.setWindUnderwaterLevel(v)}
+              min={0}
+              max={1}
+              step={0.05}
+              onDec={() => c.setWindUnderwaterLevel((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+              onInc={() => c.setWindUnderwaterLevel((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
+            />
+          )}
         </>
       )}
       <SettingRow

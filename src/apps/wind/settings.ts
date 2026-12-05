@@ -23,6 +23,13 @@ export type WindSettings = {
   windSoundVolume: number;
   windAltitudeAudioOn: boolean;
   /**
+   * VIND UNDER YTAN: keep the wind sound going (muffled) at and under the
+   * water surface instead of fading it out each time a wave washes over the
+   * camera. windUnderwaterLevel (0..1) is how much of it stays fully under.
+   */
+  windUnderwaterOn: boolean;
+  windUnderwaterLevel: number;
+  /**
    * Which sound plays for VINDLJUD: "" is the built-in WebAudio wind that
    * follows the wind's live speed and direction; any other value is a
    * recorded track's id from an installed app's manifest.json "sounds" list
@@ -50,6 +57,10 @@ export const WIND_DEFAULTS: WindSettings = {
   windSoundOn: true,
   windSoundVolume: 0.6,
   windAltitudeAudioOn: true,
+  // On by default: the wind fading in and out with every swell sounded
+  // mechanical.
+  windUnderwaterOn: true,
+  windUnderwaterLevel: 0.4,
   // Use the first wind sound an installed app ships ("" = synthesized).
   windSoundSource: "",
 };

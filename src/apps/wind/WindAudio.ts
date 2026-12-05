@@ -11,7 +11,8 @@
 // Owns its own small AudioContext like the fireworks sound
 // (apps/fireworks/Fireworks.ts), separate from the ambient water track's
 // graph. Created lazily the first time it's wanted and suspended again when
-// nothing is audible.
+// the sound is switched off. A quiet moment (a lull, the camera under a wave)
+// only turns gains down: the context and the recorded track keep running.
 //
 // Synth graph: one looping noise buffer feeds
 //   - a "rush" band (bandpass) whose centre rises with the apparent wind
@@ -44,8 +45,15 @@ export type WindSoundFrame = {
   windLevel: number;
   /** 0..1 level of the surface noise (HÖJDLJUD). */
   surfaceLevel: number;
-  /** 0..1, 1 = fully under water (muffles and mutes). */
+  /** 0..1, 1 = fully under water (muffles, and fades toward underwaterLevel). */
   underwater: number;
+  /**
+   * 0..1: how much of the wind stays audible fully under water (VIND UNDER
+   * YTAN). 0 = the old behaviour, the wind fades out as the camera goes
+   * under. Either way it is only a gain: the sound itself never stops and
+   * restarts with the waves.
+   */
+  underwaterLevel?: number;
   /** Selected source: "" = the synthesized wind, otherwise a track URL. */
   src: string;
 };
@@ -82,7 +90,7 @@ function trackGain(apparent: number, facing: number) {
  * so the pitch shift stays natural.
  */
 export function trackRate(apparent: number) {
-return clamp(0.94 + apparent / 400, 0.9, 1.1);
+  return clamp(0.94 + apparent / 400, 0.9, 1.1);
 }
 
 export class WindAudio {
@@ -96,7 +104,13 @@ export class WindAudio {
   private surfGain: GainNode | null = null;
   private lp: BiquadFilterNode | null = null;
   private src: AudioBufferSourceNode | null = null;
+  /** Sound wanted by the settings (not "momentarily loud enough"). */
   private enabled = false;
+  private suspendTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Smoothed underwater amount, so a wave washing over the face eases the
+   *  muffle in and out instead of snapping with every crest. */
+  private uwSmooth = 0;
+  private uwAt = -1;
   private unlockBound = false;
   private lastSet = 0;
   // Recorded track playback (see the class comment): an <audio> element
@@ -272,17 +286,28 @@ export class WindAudio {
   }
 
   update(f: WindSoundFrame) {
-    const uw = clamp(f.underwater, 0, 1);
     const synth = f.src === "";
     const voice = windVoice(f.hearing.apparent, f.hearing.facing);
     const windAmt = synth ? voice.gain * clamp(f.windLevel, 0, 1) : 0;
-    const trackAmt = !synth ? trackGain(f.hearing.apparent, f.hearing.facing) * clamp(f.windLevel, 0, 1) : 0;
+    const trackAmt = !synth
+      ? trackGain(f.hearing.apparent, f.hearing.facing) * clamp(f.windLevel, 0, 1)
+      : 0;
     const surfAmt = clamp(f.surfaceLevel, 0, 1) * 0.55;
-    const audible =
-      f.enabled && f.volume > 0 && (windAmt > 0.002 || trackAmt > 0.002 || surfAmt > 0.002) && uw < 0.98;
-    if (audible !== this.enabled) {
-      this.enabled = audible;
-      if (audible) {
+    // Only the settings decide whether the graph runs. How loud it is this
+    // moment (a lull, a wave washing over the camera, the surface noise band
+    // between 0.5 and 4 m) is handled by gains alone. Gating on those used
+    // to resume/suspend the AudioContext and play()/pause() the recorded
+    // track twice per swell, so the wind started and stopped with the waves
+    // and the churn of output streams / media sessions made the water track
+    // stutter along with it.
+    const wanted = f.enabled && f.volume > 0;
+    if (wanted !== this.enabled) {
+      this.enabled = wanted;
+      if (this.suspendTimer !== null) {
+        clearTimeout(this.suspendTimer);
+        this.suspendTimer = null;
+      }
+      if (wanted) {
         const ctx = this.ensure();
         ctx?.resume().catch(() => {
           /* waits for a gesture */
@@ -290,7 +315,8 @@ export class WindAudio {
       } else if (this.ctx && this.ctx.state === "running") {
         const ctx = this.ctx;
         this.master?.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
-        window.setTimeout(() => {
+        this.suspendTimer = setTimeout(() => {
+          this.suspendTimer = null;
           if (!this.enabled) ctx.suspend().catch(() => undefined);
         }, 900);
       }
@@ -300,11 +326,11 @@ export class WindAudio {
     // switch or a fallback to the synth), then start/stop it to match.
     const el = this.ensureTrack(f.enabled && !synth ? f.src : "");
     if (el) {
-      if (audible && el.paused) {
+      if (wanted && el.paused) {
         el.play().catch(() => {
           /* waits for a gesture — onGesture retries */
         });
-      } else if (!audible && !el.paused) {
+      } else if (!wanted && !el.paused) {
         el.pause();
       }
       // Gusts breathe a little through the rate too.
@@ -316,10 +342,21 @@ export class WindAudio {
     // Parameter changes ~20×/s are plenty and keep the audio thread quiet.
     const now = ctx.currentTime;
     if (now - this.lastSet < 0.05) return;
+    const step = this.uwAt < 0 ? 1 : now - this.uwAt;
+    this.uwAt = now;
     this.lastSet = now;
+    const uwTarget = clamp(f.underwater, 0, 1);
+    // Ease the muffle over ~0.4 s (faster going under than coming up, like
+    // water closing over the ears and draining off them).
+    const uwTau = uwTarget > this.uwSmooth ? 0.25 : 0.5;
+    this.uwSmooth += (uwTarget - this.uwSmooth) * (1 - Math.exp(-Math.max(0, step) / uwTau));
+    const uw = this.uwSmooth;
+    const keep = clamp(f.underwaterLevel ?? 0, 0, 1);
     const tc = 0.25;
-    this.master.gain.setTargetAtTime(clamp(f.volume, 0, 1) * (1 - uw), now, 0.12);
-    this.lp!.frequency.setTargetAtTime(18000 * Math.pow(0.03, uw), now, 0.1);
+    this.master.gain.setTargetAtTime(clamp(f.volume, 0, 1) * (1 - uw * (1 - keep)), now, 0.12);
+    // Under water the wind still sounds muffled, but less closed down when
+    // it is kept audible (a dull roar through the water, not a hum).
+    this.lp!.frequency.setTargetAtTime(18000 * Math.pow(keep > 0 ? 0.05 : 0.03, uw), now, 0.1);
     this.rushGain!.gain.setTargetAtTime(windAmt * 0.9, now, tc);
     this.rushBp!.frequency.setTargetAtTime(voice.rushHz, now, tc);
     this.whistleGain!.gain.setTargetAtTime(voice.whistleGain * clamp(f.windLevel, 0, 1), now, tc);
@@ -330,6 +367,10 @@ export class WindAudio {
   }
 
   dispose() {
+    if (this.suspendTimer !== null) {
+      clearTimeout(this.suspendTimer);
+      this.suspendTimer = null;
+    }
     if (this.unlockBound && typeof window !== "undefined") {
       window.removeEventListener("pointerdown", this.onGesture, true);
       window.removeEventListener("keydown", this.onGesture, true);

@@ -1921,6 +1921,8 @@
     "currentStrength": "CURRENT STRENGTH",
     "sound": "WIND SOUND",
     "altitudeAudio": "ALTITUDE SOUND",
+    "underwater": "WIND UNDERWATER",
+    "underwaterLevel": "UNDERWATER LEVEL",
     "soundSource": "WIND SOUND SOURCE",
     "soundSynth": "SYNTHESIZED",
     "soundMissing": "(silent now)",

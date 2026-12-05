@@ -2446,6 +2446,8 @@ export function Aquafulness() {
   const [windSoundVolume, setWindSoundVolume] = useState(initial.windSoundVolume);
   const [windSoundSource, setWindSoundSource] = useState(initial.windSoundSource);
   const [windAltitudeAudioOn, setWindAltitudeAudioOn] = useState(initial.windAltitudeAudioOn);
+  const [windUnderwaterOn, setWindUnderwaterOn] = useState(initial.windUnderwaterOn);
+  const [windUnderwaterLevel, setWindUnderwaterLevel] = useState(initial.windUnderwaterLevel);
   const [windPanelOpen, setWindPanelOpen] = useState(false);
   const openDrift = useAppSettings(OPEN_DRIFT_DEFAULTS, initial);
   const collision = useAppSettings(COLLISION_DEFAULTS, initial);
@@ -3413,6 +3415,8 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windUnderwaterOn,
+    windUnderwaterLevel,
     windSoundSource,
   };
   const windSettingsRef = useRef(windSettings);
@@ -3643,6 +3647,8 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windUnderwaterOn,
+    windUnderwaterLevel,
     windSoundSource,
     openDriftOn,
     openDriftCurve,
@@ -4080,6 +4086,8 @@ export function Aquafulness() {
     windSoundOn,
     windSoundVolume,
     windAltitudeAudioOn,
+    windUnderwaterOn,
+    windUnderwaterLevel,
     windSoundSource,
     openDriftOn,
     openDriftCurve,
@@ -5858,6 +5866,8 @@ export function Aquafulness() {
     setWindSoundVolume(DEFAULTS.windSoundVolume);
     setWindSoundSource(DEFAULTS.windSoundSource);
     setWindAltitudeAudioOn(DEFAULTS.windAltitudeAudioOn);
+    setWindUnderwaterOn(DEFAULTS.windUnderwaterOn);
+    setWindUnderwaterLevel(DEFAULTS.windUnderwaterLevel);
     resetOpendrift();
     collision.reset();
     roaming.reset();
@@ -6141,6 +6151,8 @@ export function Aquafulness() {
     if (patch.windSoundVolume !== undefined) setWindSoundVolume(patch.windSoundVolume);
     if (patch.windSoundSource !== undefined) setWindSoundSource(patch.windSoundSource);
     if (patch.windAltitudeAudioOn !== undefined) setWindAltitudeAudioOn(patch.windAltitudeAudioOn);
+    if (patch.windUnderwaterOn !== undefined) setWindUnderwaterOn(patch.windUnderwaterOn);
+    if (patch.windUnderwaterLevel !== undefined) setWindUnderwaterLevel(patch.windUnderwaterLevel);
     patchOpendrift(patch);
     collision.patch(patch);
     roaming.patch(patch);
@@ -13089,6 +13101,10 @@ export function Aquafulness() {
     windSounds: appSounds,
     windAltitudeAudioOn,
     setWindAltitudeAudioOn,
+    windUnderwaterOn,
+    setWindUnderwaterOn,
+    windUnderwaterLevel,
+    setWindUnderwaterLevel,
     getViewBearing: getWindViewBearing,
   };
   const settingsPanelProps: SettingsPanelProps = {
