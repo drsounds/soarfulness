@@ -10,15 +10,51 @@ declare const self: ServiceWorkerGlobalScope;
 self.skipWaiting();
 clientsClaim();
 
-precacheAndRoute(self.__WB_MANIFEST);
+// Kept in a variable: injectManifest replaces exactly one `self.__WB_MANIFEST`.
+const PRECACHE_MANIFEST = self.__WB_MANIFEST;
+precacheAndRoute(PRECACHE_MANIFEST);
 cleanupOutdatedCaches();
+
+const HTML_CACHE = "aquafulness-html";
+
+// The navigation route below falls back to the last HTML cached for that
+// exact URL whenever the network is slow (over 4 s) or offline. That HTML
+// names the hashed /assets/*.js of whatever build was live when it was
+// cached, and the CacheFirst asset route still holds those old files for up
+// to 30 days, so the fallback booted that old build in full: the app
+// "regressed" to an earlier version now and then, typically on a link or
+// query string not opened for a while (each URL has its own cache entry).
+// Once this build's worker takes over, drop every cached page that points at
+// a script this build doesn't have; the next successful load re-caches it.
+const SCRIPT_REF = /["'(]\/(assets\/[^"'()?#\s]+\.js)/g;
+
+async function pruneHtmlFromOtherBuilds() {
+  const current = new Set(
+    PRECACHE_MANIFEST.map((entry) => (typeof entry === "string" ? entry : entry.url)).map(
+      (url) => new URL(url, self.location.href).pathname,
+    ),
+  );
+  // Nothing to compare against (shouldn't happen): leave the cache alone.
+  if (![...current].some((path) => path.startsWith("/assets/"))) return;
+  const cache = await caches.open(HTML_CACHE);
+  for (const request of await cache.keys()) {
+    const response = await cache.match(request);
+    const html = response ? await response.text() : "";
+    const stale = [...html.matchAll(SCRIPT_REF)].some((m) => !current.has(`/${m[1]}`));
+    if (!response || stale) await cache.delete(request);
+  }
+}
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(pruneHtmlFromOtherBuilds().catch(() => {}));
+});
 
 registerRoute(
   ({ request, url }) =>
     request.mode === "navigate" &&
     !/^\/~oauth/.test(url.pathname) &&
     !/^\/api\//.test(url.pathname),
-  new NetworkFirst({ cacheName: "aquafulness-html", networkTimeoutSeconds: 4 }),
+  new NetworkFirst({ cacheName: HTML_CACHE, networkTimeoutSeconds: 4 }),
 );
 
 // "audio" covers the recorded water-sound tracks (played via `new

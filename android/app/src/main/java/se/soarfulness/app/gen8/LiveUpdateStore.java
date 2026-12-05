@@ -5,10 +5,16 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /**
  * Which web bundle the app serves, and the on-disk layout of downloaded ones — see
@@ -118,11 +124,7 @@ final class LiveUpdateStore {
         SharedPreferences p = prefs(context);
         String binary = binaryVersion(context);
         if (!binary.equals(p.getString(KEY_BINARY, null))) {
-            // A new APK ships its own (newer) web bundle — start over from it. Capacitor's
-            // Bridge.isNewBinary() clears serverBasePath for the same reason.
-            p.edit().clear().putString(KEY_BINARY, binary).commit();
-            writeServerBasePath(context, null);
-            deleteRecursively(bundlesDir(context));
+            onNewBinaryLocked(context, binary);
             return;
         }
 
@@ -145,6 +147,42 @@ final class LiveUpdateStore {
             p.edit().putString(KEY_CURRENT, "").putBoolean(KEY_TRIAL, false).commit();
         }
         writeServerBasePath(context, dir);
+        deleteUnusedBundles(context);
+    }
+
+    /**
+     * A new APK was installed. Its bundled web app is usually the newest one, so start over from
+     * it — but not when a downloaded bundle is newer: an APK is built far less often than the site
+     * is deployed (and Play can install it days later), so dropping the downloaded bundle here
+     * used to send the app back to an older web app until the next check caught up again.
+     */
+    private static void onNewBinaryLocked(Context context, String binary) {
+        SharedPreferences p = prefs(context);
+        String keep = "";
+        String keepBuiltAt = bundledGeneratedAt(context);
+        for (String version : new String[] { p.getString(KEY_PENDING, ""), p.getString(KEY_CURRENT, "") }) {
+            if (version.isEmpty() || p.getStringSet(KEY_FAILED, new HashSet<>()).contains(version)) continue;
+            String builtAt = bundleGeneratedAt(context, version);
+            if (!builtAt.isEmpty() && builtAt.compareTo(keepBuiltAt) > 0) {
+                keep = version;
+                keepBuiltAt = builtAt;
+            }
+        }
+        SharedPreferences.Editor edit = p.edit().clear().putString(KEY_BINARY, binary);
+        if (keep.isEmpty()) {
+            edit.commit();
+            writeServerBasePath(context, null);
+            deleteRecursively(bundlesDir(context));
+            return;
+        }
+        // On trial again: it has never run on this APK's native side. If it doesn't confirm, it
+        // rolls back to the APK's own bundle as usual.
+        edit.putString(KEY_CURRENT, keep).putBoolean(KEY_TRIAL, true).putInt(KEY_TRIAL_LAUNCHES, 1).commit();
+        writeServerBasePath(context, bundleDir(context, keep));
+        // Capacitor's Bridge.isNewBinary() would otherwise ignore (and clear) the serverBasePath
+        // just written on this first launch of the new APK. Record this binary as already seen,
+        // exactly as it does itself, so the kept bundle is served right away.
+        markBinarySeenByCapacitor(context);
         deleteUnusedBundles(context);
     }
 
@@ -237,6 +275,60 @@ final class LiveUpdateStore {
             .putBoolean(KEY_TRIAL, false)
             .putInt(KEY_TRIAL_LAUNCHES, 0)
             .commit();
+    }
+
+    /** Build time of a bundle (the manifest's generatedAt, ISO-8601 UTC), or "" if unknown. */
+    static String bundleGeneratedAt(Context context, String version) {
+        if (version == null || version.isEmpty()) return bundledGeneratedAt(context);
+        try (InputStream in = new FileInputStream(new File(bundleDir(context, version), MANIFEST_NAME))) {
+            return generatedAt(in);
+        } catch (IOException e) {
+            return "";
+        }
+    }
+
+    /** Build time of the web bundle inside the APK, or "" if unknown. */
+    static String bundledGeneratedAt(Context context) {
+        try (InputStream in = context.getAssets().open(BUNDLED_ASSET_DIR + "/" + MANIFEST_NAME)) {
+            return generatedAt(in);
+        } catch (IOException e) {
+            return "";
+        }
+    }
+
+    /** The generatedAt field of a manifest, or "" if it has none. */
+    static String generatedAt(InputStream manifest) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[64 * 1024];
+        int n;
+        while ((n = manifest.read(buf)) != -1) out.write(buf, 0, n);
+        return generatedAt(new String(out.toByteArray(), StandardCharsets.UTF_8));
+    }
+
+    static String generatedAt(String manifestJson) {
+        try {
+            return new JSONObject(manifestJson).optString("generatedAt", "");
+        } catch (JSONException e) {
+            return "";
+        }
+    }
+
+    // Mirrors com.getcapacitor.Bridge's private LAST_BINARY_VERSION_CODE/NAME and how
+    // isNewBinary() fills them in.
+    @SuppressWarnings("deprecation")
+    private static void markBinarySeenByCapacitor(Context context) {
+        try {
+            PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+            long code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getLongVersionCode() : info.versionCode;
+            context
+                .getSharedPreferences(CAP_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString("lastBinaryVersionCode", Integer.toString((int) code))
+                .putString("lastBinaryVersionName", info.versionName != null ? info.versionName : "")
+                .commit();
+        } catch (PackageManager.NameNotFoundException e) {
+            // Capacitor then treats it as a new binary and serves the APK's bundle this once.
+        }
     }
 
     private static void writeServerBasePath(Context context, File dir) {

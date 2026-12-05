@@ -137,6 +137,15 @@ final class LiveUpdater {
         if (LiveUpdateStore.isFailed(context, version)) {
             return new Result(STATUS_SKIPPED, version);
         }
+        // Only ever move forward. A manifest built before the bundle being served (an older
+        // deploy still answering for a moment, a stale cache in between, or the site lagging
+        // behind an APK built from newer code) would otherwise be downloaded and switched to as
+        // if it were an update, taking the app back to an older web app.
+        String remoteBuiltAt = LiveUpdateStore.generatedAt(manifestJson);
+        String servedBuiltAt = LiveUpdateStore.bundleGeneratedAt(context, current);
+        if (!remoteBuiltAt.isEmpty() && !servedBuiltAt.isEmpty() && remoteBuiltAt.compareTo(servedBuiltAt) <= 0) {
+            return new Result(STATUS_UP_TO_DATE, servedVersion);
+        }
 
         List<Entry> files = parseEntries(manifest.getJSONArray("files"), true);
         List<Entry> remote = manifest.has("remote") ? parseEntries(manifest.getJSONArray("remote"), false) : new ArrayList<>();
