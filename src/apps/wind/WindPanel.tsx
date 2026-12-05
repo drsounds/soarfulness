@@ -49,6 +49,12 @@ export type WindControls = {
   setWindUnderwaterOn: Dispatch<SetStateAction<boolean>>;
   windUnderwaterLevel: number;
   setWindUnderwaterLevel: Dispatch<SetStateAction<number>>;
+  windSoundSpeed: number;
+  setWindSoundSpeed: Dispatch<SetStateAction<number>>;
+  windSoundPitch: number;
+  setWindSoundPitch: Dispatch<SetStateAction<number>>;
+  windKeepWaterSound: boolean;
+  setWindKeepWaterSound: Dispatch<SetStateAction<boolean>>;
   /** Bearing (deg) the camera currently looks toward, same convention as the winds. */
   getViewBearing: () => number;
 };
@@ -343,6 +349,30 @@ export function WindSettings({ c }: { c: WindControls }) {
             onInc={() => c.setWindSoundVolume((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
           />
           <SettingRow
+            label={t("wind.soundSpeed")}
+            mode="number"
+            value={`${c.windSoundSpeed.toFixed(2)}×`}
+            rawValue={c.windSoundSpeed}
+            onSet={(v) => c.setWindSoundSpeed(Math.max(0.25, Math.min(3, v)))}
+            min={0.25}
+            max={3}
+            step={0.05}
+            onDec={() => c.setWindSoundSpeed((v) => Math.max(0.25, +(v - 0.05).toFixed(2)))}
+            onInc={() => c.setWindSoundSpeed((v) => Math.min(3, +(v + 0.05).toFixed(2)))}
+          />
+          <SettingRow
+            label={t("wind.soundPitch")}
+            mode="number"
+            value={`${c.windSoundPitch.toFixed(2)}×`}
+            rawValue={c.windSoundPitch}
+            onSet={(v) => c.setWindSoundPitch(Math.max(0.5, Math.min(2, v)))}
+            min={0.5}
+            max={2}
+            step={0.05}
+            onDec={() => c.setWindSoundPitch((v) => Math.max(0.5, +(v - 0.05).toFixed(2)))}
+            onInc={() => c.setWindSoundPitch((v) => Math.min(2, +(v + 0.05).toFixed(2)))}
+          />
+          <SettingRow
             label={t("wind.underwater")}
             value={onOff(c.windUnderwaterOn)}
             onDec={() => c.setWindUnderwaterOn(false)}
@@ -370,6 +400,14 @@ export function WindSettings({ c }: { c: WindControls }) {
         onDec={() => c.setWindAltitudeAudioOn(false)}
         onInc={() => c.setWindAltitudeAudioOn(true)}
       />
+      {c.windAltitudeAudioOn && (
+        <SettingRow
+          label={t("wind.keepWaterSound")}
+          value={onOff(c.windKeepWaterSound)}
+          onDec={() => c.setWindKeepWaterSound(false)}
+          onInc={() => c.setWindKeepWaterSound(true)}
+        />
+      )}
       <p className="ui-ink-faint py-2 text-[11px] font-light leading-snug">{t("wind.soundHint")}</p>
     </div>
   );

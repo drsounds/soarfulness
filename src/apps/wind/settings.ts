@@ -29,6 +29,14 @@ export type WindSettings = {
    */
   windUnderwaterOn: boolean;
   windUnderwaterLevel: number;
+  /** VINDLJUD TEMPO (0.25..3) and TONHÖJD (0.5..2), 1 = natural. */
+  windSoundSpeed: number;
+  windSoundPitch: number;
+  /**
+   * VATTENLJUD ALLTID: keep the water sound at full level at any height
+   * instead of HÖJDLJUD fading it out as the camera rises.
+   */
+  windKeepWaterSound: boolean;
   /**
    * Which sound plays for VINDLJUD: "" is the built-in WebAudio wind that
    * follows the wind's live speed and direction; any other value is a
@@ -61,6 +69,9 @@ export const WIND_DEFAULTS: WindSettings = {
   // mechanical.
   windUnderwaterOn: true,
   windUnderwaterLevel: 0.4,
+  windSoundSpeed: 1,
+  windSoundPitch: 1,
+  windKeepWaterSound: false,
   // Use the first wind sound an installed app ships ("" = synthesized).
   windSoundSource: "",
 };

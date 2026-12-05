@@ -16,6 +16,7 @@ const node = () => ({
   frequency: param(),
   Q: param(),
   pan: param(),
+  playbackRate: param(),
 });
 class FakeCtx {
   state = "suspended";
@@ -49,6 +50,7 @@ g.window = { AudioContext: FakeCtx, addEventListener() {}, removeEventListener()
 g.Audio = class {
   paused = true;
   playbackRate = 1;
+  preservesPitch = true;
   play() {
     count("play");
     this.paused = false;
@@ -98,6 +100,24 @@ describe("WindAudio", () => {
     swell(a, "/apps/wind/sounds/wind.mp3");
     expect(calls.play ?? 0).toBe(1);
     expect(calls.pause ?? 0).toBe(0);
+    a.dispose();
+  });
+
+  it("applies VINDLJUD TEMPO and TONHÖJD to a recorded track", () => {
+    const a = new WindAudio();
+    const f = {
+      ...frame(0, 0, "/apps/wind/sounds/wind.mp3"),
+      hearing: { apparent: 0, facing: 0, pan: 0 },
+    };
+    clock += 1;
+    a.update({ ...f, speed: 1.5 });
+    const el = (a as unknown as { el: { playbackRate: number; preservesPitch: boolean } }).el;
+    expect(el.playbackRate).toBeCloseTo(0.94 * 1.5, 3);
+    expect(el.preservesPitch).toBe(true);
+    clock += 1;
+    a.update({ ...f, speed: 1, pitch: 0.8 });
+    expect(el.playbackRate).toBeCloseTo(0.94 * 0.8, 3);
+    expect(el.preservesPitch).toBe(false);
     a.dispose();
   });
 });

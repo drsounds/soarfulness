@@ -54,6 +54,13 @@ export type WindSoundFrame = {
    * restarts with the waves.
    */
   underwaterLevel?: number;
+  /** VINDLJUD TEMPO, 0.25..3 (1 = natural): recorded tracks play faster
+   *  or slower at the same pitch; the synthesized wind's rush flutters and
+   *  follows the gusts faster or slower. */
+  speed?: number;
+  /** VINDLJUD TONHÖJD, 0.5..2 (1 = natural): the synthesized wind's bands
+   *  move up or down; a recorded track is resampled (also changes tempo). */
+  pitch?: number;
   /** Selected source: "" = the synthesized wind, otherwise a track URL. */
   src: string;
 };
@@ -286,6 +293,8 @@ export class WindAudio {
   }
 
   update(f: WindSoundFrame) {
+    const speed = clamp(f.speed ?? 1, 0.25, 3);
+    const pitch = clamp(f.pitch ?? 1, 0.5, 2);
     const synth = f.src === "";
     const voice = windVoice(f.hearing.apparent, f.hearing.facing);
     const windAmt = synth ? voice.gain * clamp(f.windLevel, 0, 1) : 0;
@@ -334,8 +343,13 @@ export class WindAudio {
         el.pause();
       }
       // Gusts breathe a little through the rate too.
-      const rate = trackRate(f.hearing.apparent);
-      if (Math.abs(el.playbackRate - rate) > 0.02) el.playbackRate = rate;
+      // VINDLJUD TEMPO keeps the pitch (time-stretch); TONHÖJD resamples, so
+      // a recording can only shift its pitch together with its tempo.
+      const pitchOn = Math.abs(pitch - 1) > 0.005;
+      if (el.preservesPitch === pitchOn) el.preservesPitch = !pitchOn;
+      const rate = clamp(trackRate(f.hearing.apparent) * speed * pitch, 0.0625, 16);
+      if (Math.abs(el.playbackRate - rate) > 0.02 * Math.min(1, speed * pitch))
+        el.playbackRate = rate;
     }
     const ctx = this.ctx;
     if (!ctx || !this.enabled || !this.master) return;
@@ -352,15 +366,19 @@ export class WindAudio {
     this.uwSmooth += (uwTarget - this.uwSmooth) * (1 - Math.exp(-Math.max(0, step) / uwTau));
     const uw = this.uwSmooth;
     const keep = clamp(f.underwaterLevel ?? 0, 0, 1);
-    const tc = 0.25;
+    // Faster tempo = the voice follows gusts quicker, and the noise itself
+    // flutters faster (the bandpass centres, i.e. the pitch, stay put).
+    const tc = 0.25 / speed;
+    if (this.src && Math.abs(this.src.playbackRate.value - speed) > 0.001)
+      this.src.playbackRate.setTargetAtTime(speed, now, 0.2);
     this.master.gain.setTargetAtTime(clamp(f.volume, 0, 1) * (1 - uw * (1 - keep)), now, 0.12);
     // Under water the wind still sounds muffled, but less closed down when
     // it is kept audible (a dull roar through the water, not a hum).
     this.lp!.frequency.setTargetAtTime(18000 * Math.pow(keep > 0 ? 0.05 : 0.03, uw), now, 0.1);
     this.rushGain!.gain.setTargetAtTime(windAmt * 0.9, now, tc);
-    this.rushBp!.frequency.setTargetAtTime(voice.rushHz, now, tc);
+    this.rushBp!.frequency.setTargetAtTime(clamp(voice.rushHz * pitch, 60, 10000), now, tc);
     this.whistleGain!.gain.setTargetAtTime(voice.whistleGain * clamp(f.windLevel, 0, 1), now, tc);
-    this.whistleBp!.frequency.setTargetAtTime(voice.whistleHz, now, tc);
+    this.whistleBp!.frequency.setTargetAtTime(clamp(voice.whistleHz * pitch, 200, 16000), now, tc);
     this.panner!.pan.setTargetAtTime(clamp(f.hearing.pan, -1, 1) * 0.7, now, tc);
     this.surfGain!.gain.setTargetAtTime(surfAmt, now, 0.3);
     if (this.elGain) this.elGain.gain.setTargetAtTime(trackAmt, now, tc);
