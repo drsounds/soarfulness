@@ -1,66 +1,84 @@
-import { afterEach, describe, expect, test } from "bun:test";
-import {
-  addAuditSnapshot,
-  buildAuditTrailFile,
-  loadAuditTrail,
-  nameAuditEntry,
-  type AuditEntry,
-} from "./auditTrail";
+import { describe, expect, test } from "bun:test";
+import { MAX_AUDIT_ENTRIES, buildAuditTrailFile, type AuditEntry } from "./auditTrail";
+import { createMemoryAuditBackend } from "./auditTrailIdb";
+import { AuditTrailStore } from "./auditTrailStore";
 
-const originalWindow = globalThis.window;
-afterEach(() => {
-  Object.defineProperty(globalThis, "window", {
-    configurable: true,
-    value: originalWindow,
-  });
+const entry = (
+  id: string,
+  savedAt: string,
+  data: Record<string, unknown> = { id },
+): AuditEntry => ({
+  id,
+  savedAt,
+  reason: "automatic",
+  data,
 });
 
 describe("audit trail", () => {
-  test("records changed snapshots and avoids duplicate automatic entries", () => {
-    const first = addAuditSnapshot([], { setting: 1 }, "automatic", {
-      savedAt: "2026-01-01T00:00:00.000Z",
-    });
-
-    expect(addAuditSnapshot(first, { setting: 1 }, "automatic")).toBe(first);
-    expect(addAuditSnapshot(first, { setting: 2 }, "automatic")).toHaveLength(2);
+  test("records changed snapshots and skips unchanged automatic ones", async () => {
+    const store = new AuditTrailStore(createMemoryAuditBackend());
+    await store.ready;
+    expect(store.record({ setting: 1 }, "automatic")).not.toBeNull();
+    const before = store.getEntries();
+    expect(store.record({ setting: 1 }, "automatic")).toBeNull();
+    expect(store.getEntries()).toBe(before);
+    store.record({ setting: 2 }, "automatic");
+    expect(store.getEntries()).toHaveLength(2);
   });
 
-  test("forces event snapshots and supports naming and exporting history", () => {
-    const first = addAuditSnapshot([], { setting: 1 }, "share");
-    const forced = addAuditSnapshot(first, { setting: 1 }, "export", { force: true });
-    const named = nameAuditEntry(forced, forced[0].id, "  Sunset  ");
-    const file = buildAuditTrailFile(named);
+  test("compares against stored history after a reload", async () => {
+    const backend = createMemoryAuditBackend([entry("a", "2026-01-01T00:00:00.000Z", { s: 1 })]);
+    const store = new AuditTrailStore(backend);
+    await store.ready;
+    expect(store.record({ s: 1 }, "automatic")).toBeNull();
+    expect(store.record({ s: 2 }, "automatic")).not.toBeNull();
+  });
 
-    expect(named[0].name).toBe("Sunset");
+  test("forces event snapshots and supports naming and exporting history", async () => {
+    const backend = createMemoryAuditBackend();
+    const store = new AuditTrailStore(backend);
+    await store.ready;
+    const first = store.record({ setting: 1 }, "share")!;
+    store.record({ setting: 1 }, "export", { force: true });
+    store.rename(first.id, "  Sunset  ");
+    const file = buildAuditTrailFile(store.getEntries());
+
+    expect(store.getEntries()).toHaveLength(2);
+    expect(store.getEntries()[0].name).toBe("Sunset");
+    expect(backend.records.get(first.id)?.name).toBe("Sunset");
     expect(file.app).toBe("aquafulness-audit-trail");
-    expect(file.entries).toEqual(named);
+    expect(file.entries).toEqual(store.getEntries());
   });
 
-  test("persists local history and loads only valid entries", () => {
-    const store = new Map<string, string>();
-    Object.defineProperty(globalThis, "window", {
-      configurable: true,
-      value: {
-        localStorage: {
-          getItem: (key: string) => store.get(key) ?? null,
-          setItem: (key: string, value: string) => store.set(key, value),
-        },
-      },
-    });
-    const entry: AuditEntry = {
-      id: "one",
-      savedAt: "2026-01-01T00:00:00.000Z",
-      reason: "session",
-      data: { setting: true },
+  test("writes only the new entry and drops the oldest past the cap", async () => {
+    const backend = createMemoryAuditBackend();
+    const writes: [number, number][] = [];
+    const write = backend.write;
+    backend.write = (put, remove) => {
+      writes.push([put.length, remove.length]);
+      write(put, remove);
     };
+    const store = new AuditTrailStore(backend);
+    await store.ready;
+    writes.length = 0;
+    for (let i = 0; i < MAX_AUDIT_ENTRIES + 5; i++) store.record({ i }, "automatic");
 
-    const saved = addAuditSnapshot([], entry.data, entry.reason, {
-      force: true,
-      savedAt: entry.savedAt,
-    });
-    expect(loadAuditTrail()).toEqual(saved);
-    store.set("aquafulness:audit-trail:v1", JSON.stringify([entry, { invalid: true }]));
+    expect(store.getEntries()).toHaveLength(MAX_AUDIT_ENTRIES);
+    expect(store.getEntries()[0].data).toEqual({ i: 5 });
+    expect(backend.records.size).toBe(MAX_AUDIT_ENTRIES);
+    expect(writes.every(([put]) => put === 1)).toBe(true);
+  });
 
-    expect(loadAuditTrail()).toEqual([entry]);
+  test("merges snapshots taken before stored history finished loading", async () => {
+    const backend = createMemoryAuditBackend([entry("old", "2026-01-01T00:00:00.000Z")]);
+    const store = new AuditTrailStore(backend);
+    const listener = { calls: 0 };
+    store.subscribe(() => listener.calls++);
+    const early = store.record({ session: true }, "session", { force: true })!;
+    await store.ready;
+
+    expect(store.getEntries().map((e) => e.id)).toEqual(["old", early.id]);
+    expect(backend.records.has(early.id)).toBe(true);
+    expect(listener.calls).toBeGreaterThanOrEqual(2);
   });
 });

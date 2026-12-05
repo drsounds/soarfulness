@@ -263,14 +263,9 @@ import {
   replaceSavedPresets,
   replaceSavedStates,
 } from "@/lib/presets";
-import {
-  addAuditSnapshot,
-  buildAuditTrailFile,
-  loadAuditTrail,
-  nameAuditEntry as setAuditEntryName,
-  type AuditEntry,
-  type AuditReason,
-} from "@/lib/auditTrail";
+import { buildAuditTrailFile, type AuditReason } from "@/lib/auditTrail";
+import { createAuditTrailStore } from "@/lib/auditTrailStore";
+import { onIdle } from "@/lib/idle";
 import { pickFileFromDevice, saveFileToDevice } from "@/lib/deviceFiles";
 import {
   USER_SCENE_APP_ID,
@@ -1986,7 +1981,9 @@ function SplashScreen() {
           <button
             type="button"
             title={`Copy build number ${__BUILD_INFO__.buildNumber}`}
-            onClick={() => void navigator.clipboard?.writeText(__BUILD_INFO__.buildNumber).catch(() => {})}
+            onClick={() =>
+              void navigator.clipboard?.writeText(__BUILD_INFO__.buildNumber).catch(() => {})
+            }
             className="cursor-pointer underline decoration-dotted underline-offset-2"
           >
             Build #{__BUILD_INFO__.buildNumber}
@@ -1995,7 +1992,9 @@ function SplashScreen() {
           <button
             type="button"
             title={`Copy commit ${__BUILD_INFO__.commit}`}
-            onClick={() => void navigator.clipboard?.writeText(__BUILD_INFO__.commit).catch(() => {})}
+            onClick={() =>
+              void navigator.clipboard?.writeText(__BUILD_INFO__.commit).catch(() => {})
+            }
             className="cursor-pointer underline decoration-dotted underline-offset-2"
           >
             Commit {__BUILD_INFO__.commit.slice(0, 7)}
@@ -3167,10 +3166,11 @@ export function Aquafulness() {
   // direction) — see buildFullStateSnapshot/applyFullState below and
   // src/lib/presets.ts's separate "state" file kind/localStorage list.
   const [savedStates, setSavedStates] = useState<SavedState[]>(() => loadSavedStates());
-  const [auditTrail, setAuditTrail] = useState<AuditEntry[]>(() => loadAuditTrail());
-  const auditTrailRef = useRef(auditTrail);
-  auditTrailRef.current = auditTrail;
-  const auditRecordRef = useRef<(reason: AuditReason, force?: boolean) => AuditEntry[]>(() => []);
+  // Audit trail ("state history"). A store outside React state, so the
+  // automatic snapshot every 10 s doesn't re-render this route; only the
+  // settings panel's list subscribes to it. See src/lib/auditTrailStore.ts.
+  const [auditTrail] = useState(() => createAuditTrailStore());
+  const auditRecordRef = useRef<(reason: AuditReason, force?: boolean) => void>(() => {});
   // Named "scenery" presets (scene + environment/era/time + surface only) —
   // see src/lib/sceneryPresets.ts and the ScenerySelectorDialog this backs.
   // Separate from savedPresets above (a different, narrower field set than
@@ -3860,14 +3860,41 @@ export function Aquafulness() {
     torusFadeDistance,
   });
 
-  // Persist settings to localStorage whenever they change (SSR-safe, hydration-safe).
+  // Persist settings to localStorage whenever they change (SSR-safe,
+  // hydration-safe). Debounced and run in an idle gap: some settings change
+  // on a timer (TIMEOFDAY follows the clock every second with seasonal
+  // sync, NIVÅ DRIFT every 100 ms with DRIFT SINUS), and a synchronous
+  // stringify + setItem of the whole snapshot on each of those was a
+  // recurring main-thread hitch. Flushed on hide/pagehide/unmount so
+  // nothing is lost.
+  const buildPersistedSnapshotRef = useRef(buildPersistedSnapshot);
+  buildPersistedSnapshotRef.current = buildPersistedSnapshot;
+  const [settingsSaver] = useState(() => onIdle(1000));
+  useEffect(() => {
+    const flush = () => settingsSaver.flush();
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", flush);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, [settingsSaver]);
   useEffect(() => {
     if (typeof window === "undefined") return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPersistedSnapshot()));
-    } catch {
-      /* quota or privacy mode — ignore */
-    }
+    settingsSaver.schedule(() => {
+      try {
+        window.localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(buildPersistedSnapshotRef.current()),
+        );
+      } catch {
+        /* quota or privacy mode — ignore */
+      }
+    }, 300);
   }, [
     roaming.values,
     gamepad.values,
@@ -6433,27 +6460,32 @@ export function Aquafulness() {
     runtime: buildRuntimeSnapshot(),
   });
 
-  const recordAuditSnapshot = (reason: AuditReason, force = false): AuditEntry[] => {
-    const next = addAuditSnapshot(auditTrailRef.current, buildFullStateSnapshot(), reason, {
-      force,
-    });
-    auditTrailRef.current = next;
-    setAuditTrail(next);
-    return next;
+  const recordAuditSnapshot = (reason: AuditReason, force = false) => {
+    auditTrail.record(buildFullStateSnapshot(), reason, { force });
   };
   auditRecordRef.current = recordAuditSnapshot;
 
   useEffect(() => {
     auditRecordRef.current("session", true);
-    const interval = window.setInterval(() => auditRecordRef.current("automatic"), 10_000);
+    // The automatic snapshot waits for an idle moment between frames
+    // (at most 2 s late) instead of landing in the middle of one.
+    const idle = onIdle();
+    const interval = window.setInterval(
+      () => idle.schedule(() => auditRecordRef.current("automatic")),
+      10_000,
+    );
     const onVisibilityChange = () => {
       if (document.visibilityState === "visible") auditRecordRef.current("resume", true);
+      // Hidden: take it now, while IndexedDB still has time to finish the
+      // write (pagehide below may be too late on mobile).
+      else auditRecordRef.current("automatic");
     };
     const onPageHide = () => auditRecordRef.current("automatic", true);
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("pagehide", onPageHide);
     return () => {
       window.clearInterval(interval);
+      idle.cancel();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pagehide", onPageHide);
     };
@@ -6508,22 +6540,16 @@ export function Aquafulness() {
     setSavedStates((list) => removeSavedState(list, id));
   };
 
-  const nameAuditSnapshot = (id: string, name: string) => {
-    const next = setAuditEntryName(auditTrailRef.current, id, name);
-    auditTrailRef.current = next;
-    setAuditTrail(next);
-  };
+  const nameAuditSnapshot = (id: string, name: string) => auditTrail.rename(id, name);
   const loadAuditSnapshot = (id: string) => {
-    const entry = auditTrailRef.current.find((item) => item.id === id);
+    const entry = auditTrail.find(id);
     if (entry) applyFullState(entry.data);
   };
   const exportAuditHistory = () => {
-    const entries = recordAuditSnapshot("export", true);
+    recordAuditSnapshot("export", true);
+    const entries = auditTrail.getEntries();
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    void downloadJsonFile(
-      `aquafulness-audit-trail-${stamp}.json`,
-      buildAuditTrailFile(entries),
-    );
+    void downloadJsonFile(`aquafulness-audit-trail-${stamp}.json`, buildAuditTrailFile(entries));
   };
 
   // EXPORTERA ALLA SPARADE: every named preset, full state and scenery
