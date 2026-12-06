@@ -40,6 +40,7 @@ PR numbers are in `drsounds/soarfulness` (soar) and
 | [Fireworks](../features/fireworks.md) | FYRVERKERI | `fireworks*` | `src/apps/fireworks/Fireworks.ts` | ✅ #28 | 🟡 #237 |
 | [Northern lights](../features/aurora.md) | NORRSKEN | `aurora*` | `src/apps/aurora/Aurora.ts` | ✅ #29, #30 | ✅ #238; 🟡 #239 |
 | [Open-water drift](../features/open-drift.md) | HAVSDRIFT | `openDrift*` | `src/apps/open-drift/OpenDrift.ts` | ✅ #31 | 🟡 #240 |
+| [Streams and whirlpools](../features/streamify.md) | STRÖMMAR | `streamify*` | `src/apps/streamify/StreamField.ts` | ✅ | 🟡 |
 | [Move with your body](../features/roaming.md) | ROAMING | `roaming*` | `src/apps/roaming/RoamingMotion.ts` | ✅ #110 | ✅ #254 |
 | [Gamepad](../features/gamepad.md) | GAMEPAD | `gamepad*` | `src/apps/gamepad/GamepadMapper.ts` | 🟡 | 🟡 |
 | [Voice control](../features/voice.md) | VOICE | `voice*` | `src/apps/voice/commands.ts`, `VoiceCommandRegistry.ts` | 🟡 | — |

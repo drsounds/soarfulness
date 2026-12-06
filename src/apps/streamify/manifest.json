@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "streamify",
+  "name": "STRÖMMAR",
+  "title": "Streams and whirlpools",
+  "version": "1.0.0",
+  "description": "Scenes mark water currents with objects named \"stream\" (flow along the object's local X axis) and whirlpools with objects named \"whirlpool\". Streams carry the bather; whirlpools pull harder the closer you get, switch the whirlpool mode on, and can be left with an exit button.",
+  "kind": "motion",
+  "archetype": "camera",
+  "settingsGroup": "drift",
+  "defaultEnabled": true,
+  "dependencies": {}
+}

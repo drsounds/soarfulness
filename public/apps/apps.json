@@ -9,6 +9,7 @@
     { "id": "futuristic", "name": "Futuristisk", "description": "A futuristic skybox." },
     { "id": "sky", "name": "Himmel", "description": "A plain sky skybox." },
     { "id": "romanium", "name": "Romanium", "description": "The Romanium scene." },
-    { "id": "wind", "name": "Vind", "description": "Recorded wind sounds for the VIND wind sound." }
+    { "id": "wind", "name": "Vind", "description": "Recorded wind sounds for the VIND wind sound." },
+    { "id": "streamify", "name": "Streamify", "description": "A scene with water streams and a whirlpool, for the STRÖMMAR app." }
   ]
 }

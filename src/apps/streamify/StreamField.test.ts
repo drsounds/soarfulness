@@ -1,0 +1,97 @@
+import { describe, expect, test } from "bun:test";
+import { markerKind } from "./SceneFlowMarkers";
+import {
+  nearestWhirlpool,
+  sampleStreams,
+  streamWeight,
+  whirlpoolProximity,
+  whirlpoolVelocity,
+  WHIRLPOOL_PULL_SPEED,
+  type StreamZone,
+  type WhirlpoolZone,
+} from "./StreamField";
+
+const east: StreamZone = { cx: 0, cz: 0, dirX: 1, dirZ: 0, halfLen: 50, halfWid: 20 };
+const wp: WhirlpoolZone = { cx: 100, cz: 0, radius: 20 };
+const params = { pull: 1, reach: 3, spin: 1 };
+
+describe("markerKind", () => {
+  test("matches by name, whirlpool first, case-insensitive", () => {
+    expect(markerKind("stream-2-stream.001")).toBe("stream");
+    expect(markerKind("WhirlPool")).toBe("whirlpool");
+    expect(markerKind("whirlpool-stream")).toBe("whirlpool");
+    expect(markerKind("Plane")).toBeNull();
+  });
+});
+
+describe("streams", () => {
+  test("full strength in the middle, none outside", () => {
+    expect(streamWeight(east, 0, 0)).toBe(1);
+    expect(streamWeight(east, 80, 0)).toBe(0);
+    expect(streamWeight(east, 0, 30)).toBe(0);
+  });
+
+  test("fades out towards the edges", () => {
+    const w = streamWeight(east, 45, 0);
+    expect(w).toBeGreaterThan(0);
+    expect(w).toBeLessThan(1);
+  });
+
+  test("flows along the stream's own direction", () => {
+    const north: StreamZone = { ...east, dirX: 0, dirZ: -1, halfLen: 20, halfWid: 50 };
+    const s = sampleStreams([north], 0, 0);
+    expect(s.dirX).toBeCloseTo(0);
+    expect(s.dirZ).toBeCloseTo(-1);
+  });
+
+  test("overlapping copies are averaged, not added", () => {
+    const s = sampleStreams([east, { ...east }], 0, 0);
+    expect(s.dirX).toBeCloseTo(1);
+    expect(s.weight).toBe(1);
+  });
+
+  test("opposing streams cancel", () => {
+    const s = sampleStreams([east, { ...east, dirX: -1 }], 0, 0);
+    expect(Math.hypot(s.dirX, s.dirZ)).toBeCloseTo(0);
+  });
+
+  test("outside every stream there is no flow", () => {
+    expect(sampleStreams([east], 500, 500)).toEqual({ dirX: 0, dirZ: 0, weight: 0 });
+  });
+});
+
+describe("whirlpools", () => {
+  test("the pull grows as you get closer", () => {
+    const far = whirlpoolVelocity(wp, 100 - 55, 0, params);
+    const near = whirlpoolVelocity(wp, 100 - 15, 0, params);
+    expect(Math.hypot(near.vx, near.vz)).toBeGreaterThan(Math.hypot(far.vx, far.vz));
+    expect(near.proximity).toBeGreaterThan(far.proximity);
+  });
+
+  test("no pull beyond the reach", () => {
+    const v = whirlpoolVelocity(wp, 100 - 61, 0, params);
+    expect(v).toEqual({ vx: 0, vz: 0, proximity: 0 });
+    expect(whirlpoolProximity(wp, 60, params)).toBe(0);
+  });
+
+  test("pulls towards the centre and swirls round it", () => {
+    const v = whirlpoolVelocity(wp, 80, 0, params);
+    expect(v.vx).toBeGreaterThan(0); // inward (+x)
+    expect(v.vz).not.toBe(0); // swirl
+    const ccw = whirlpoolVelocity(wp, 80, 0, { ...params, spin: -1 });
+    expect(Math.sign(ccw.vz)).toBe(-Math.sign(v.vz));
+  });
+
+  test("stays below the peak speed and scales with the pull setting", () => {
+    const one = whirlpoolVelocity(wp, 85, 0, params);
+    const two = whirlpoolVelocity(wp, 85, 0, { ...params, pull: 2 });
+    expect(Math.hypot(one.vx, one.vz)).toBeLessThan(WHIRLPOOL_PULL_SPEED * 1.2);
+    expect(two.vx).toBeCloseTo(one.vx * 2);
+  });
+
+  test("picks the nearest whirlpool", () => {
+    const n = nearestWhirlpool([wp, { cx: 0, cz: 0, radius: 5 }], 10, 0);
+    expect(n?.index).toBe(1);
+    expect(nearestWhirlpool([], 0, 0)).toBeNull();
+  });
+});

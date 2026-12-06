@@ -580,6 +580,13 @@
       "glowStrength": "GLOW STRENGTH",
       "glowEveningOnly": "ONLY IN THE EVENING"
     },
+    "streamify": {
+      "on": "STREAMS & WHIRLPOOLS",
+      "speed": "STREAM SPEED",
+      "whirlpoolPull": "WHIRLPOOL PULL",
+      "whirlpoolReach": "WHIRLPOOL REACH",
+      "showMarkers": "SHOW MARKER OBJECTS"
+    },
     "wave": {
       "amp": "WAVE",
       "anticipation": "ANTICIPATION",
@@ -1293,6 +1300,10 @@
     },
     "totalLabel": " · Total ",
     "driftStop": "STOP DRIFT",
+    "streamify": {
+      "exitWhirlpool": "EXIT WHIRLPOOL",
+      "exitCurrent": "EXIT CURRENT"
+    },
     "levelReset": "RESET LEVEL",
     "drawerTab": {
       "sky": "SKY",

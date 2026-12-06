@@ -87,6 +87,7 @@ import { RETRO_DEFAULTS } from "@/apps/retro/settings";
 import { DAY_NIGHT_DEFAULTS } from "@/apps/day-night/settings";
 import { UNDERWATER_FOG_DEFAULTS } from "@/apps/underwater-fog/settings";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
+import { STREAMIFY_DEFAULTS } from "@/apps/streamify/settings";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS } from "@/apps/roaming/settings";
@@ -108,6 +109,8 @@ import windApp from "@/apps/wind/app";
 import { WindHudPanel, type WindControls } from "@/apps/wind/WindPanel";
 import underwaterFogApp from "@/apps/underwater-fog/app";
 import openDriftApp from "@/apps/open-drift/app";
+import streamifyApp from "@/apps/streamify/app";
+import type { StreamifyRuntime } from "@/apps/streamify/StreamifyRuntime";
 import roamingApp from "@/apps/roaming/app";
 import { RoamingDebugWindow } from "@/apps/roaming/RoamingDebugWindow";
 import type { RoamingPressAction } from "@/apps/roaming/gestures";
@@ -1662,6 +1665,7 @@ const DEFAULTS: Persisted = {
   surgeRotationSpeed: 2,
   ...WIND_DEFAULTS,
   ...OPEN_DRIFT_DEFAULTS,
+  ...STREAMIFY_DEFAULTS,
   ...COLLISION_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
@@ -2474,6 +2478,8 @@ export function Aquafulness() {
     openDriftDirection: setOpenDriftDirection,
   } = openDrift.setters;
   const { reset: resetOpendrift, patch: patchOpendrift } = openDrift;
+  // STRÖMMAR: scene streams and whirlpools (apps/streamify).
+  const streamify = useAppSettings(STREAMIFY_DEFAULTS, initial);
   // ROAMING (apps/roaming): move with the Roaming app's motion broadcasts.
   const roaming = useAppSettings(ROAMING_DEFAULTS, initial);
   // GAMEPAD (apps/gamepad): game controller → HUD sticks + a few buttons.
@@ -3440,6 +3446,13 @@ export function Aquafulness() {
   windSoundUrlRef.current = windSoundUrl;
   const openDriftSettingsRef = useRef(openDrift.values);
   openDriftSettingsRef.current = openDrift.values;
+  const streamifySettingsRef = useRef(streamify.values);
+  streamifySettingsRef.current = streamify.values;
+  // HUD state for the exit buttons: inside a whirlpool's reach / carried by a
+  // stream. The runtime owns the truth; the physics step mirrors changes here.
+  const [streamifyStatus, setStreamifyStatus] = useState({ whirlpool: false, stream: false });
+  const streamifyStatusRef = useRef(streamifyStatus);
+  const streamifyRtRef = useRef<StreamifyRuntime | null>(null);
   const roamingSettingsRef = useRef(roaming.values);
   roamingSettingsRef.current = roaming.values;
   const gamepadSettingsRef = useRef(gamepad.values);
@@ -3665,6 +3678,7 @@ export function Aquafulness() {
     openDriftCycleSpeed,
     openDriftMagnitude,
     openDriftDirection,
+    ...streamify.values,
     ...collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -4107,6 +4121,7 @@ export function Aquafulness() {
     openDriftCycleSpeed,
     openDriftMagnitude,
     openDriftDirection,
+    streamify.values,
     collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -5884,6 +5899,7 @@ export function Aquafulness() {
     setWindSoundPitch(DEFAULTS.windSoundPitch);
     setWindKeepWaterSound(DEFAULTS.windKeepWaterSound);
     resetOpendrift();
+    streamify.reset();
     collision.reset();
     roaming.reset();
     gamepad.reset();
@@ -6172,6 +6188,7 @@ export function Aquafulness() {
     if (patch.windSoundPitch !== undefined) setWindSoundPitch(patch.windSoundPitch);
     if (patch.windKeepWaterSound !== undefined) setWindKeepWaterSound(patch.windKeepWaterSound);
     patchOpendrift(patch);
+    streamify.patch(patch);
     collision.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
@@ -7655,6 +7672,9 @@ export function Aquafulness() {
       // +1 = the whirlpool's water circulates "cw" (same sense as the camera's
       // cw orbit), -1 = "ccw".
       uVortexSpin: { value: 1 },
+      // STRÖMMAR: a scene's own whirlpool, local to its centre: x/y = centre
+      // (x, z), z = throat opening, w = blend (0 = none).
+      uSceneWhirlpool: { value: new THREE.Vector4(0, 0, 14, 0) },
       // Selectable photo reflection: sampled along the reflection vector.
       uReflTex: { value: whiteTex },
       uReflMix: { value: 0 },
@@ -7749,6 +7769,7 @@ export function Aquafulness() {
       uniform float uVortexOpening;
       uniform vec2 uVortexCenter;
       uniform float uVortexSpin;
+      uniform vec4 uSceneWhirlpool;
       // Realistic (JONSWAP/FFT-ocean) waveform, ported from
       // https://github.com/drsounds/OceanDemo (MIT, Popov / evpopov.com) —
       // see src/lib/ocean/fftOceanSpectrum.ts for the full derivation. Each
@@ -8021,6 +8042,37 @@ export function Aquafulness() {
           vec2 grad = rn * slopeR + tn * slopeT;
           vec3 nv = normalize(vec3(-grad.x, 1.0, -grad.y));
           n = normalize(mix(n, nv, uVortex));
+        }
+
+        // STRÖMMAR: a scene whirlpool, drawn in every camera mode. Same funnel
+        // as above, but only near its own centre (the mask fades it out), so
+        // the rest of the sea keeps its normal waves.
+        if (uSceneWhirlpool.w > 0.001) {
+          vec2 rvec = wpBase.xz - uSceneWhirlpool.xy;
+          float r = length(rvec);
+          float op = max(1.0, uSceneWhirlpool.z);
+          float mask = uSceneWhirlpool.w * (1.0 - smoothstep(op * 2.5, op * 5.0, r));
+          if (mask > 0.001) {
+            float g = exp(-(r*r) / (op*op));
+            float pit = -op * 1.6 * g;
+            float kR = 0.12 * uFreq / uPeriod;
+            float arms = max(1.0, floor(kR * op * 0.6 + 0.5));
+            float theta = atan(rvec.y, rvec.x);
+            float phase = r * kR + uTime * 0.9 - uVortexSpin * arms * (theta - uVortexSpin * 0.35 * uTime);
+            float a0 = min(2.6 * ampF, op * 0.35);
+            float A = a0 * (1.0 - g);
+            float pyRad = pit + sin(phase) * A;
+            p.y = mix(p.y, pyRad, mask);
+            float dg = -2.0 * g / (op * op);
+            vec2 rn = r > 0.0001 ? rvec / r : vec2(0.0);
+            vec2 tn = vec2(-rn.y, rn.x);
+            float dA = -a0 * dg * r;
+            float slopeR = (-op * 1.6) * dg * r + dA * sin(phase) + A * cos(phase) * kR;
+            float slopeT = r > 0.0001 ? A * cos(phase) * (-uVortexSpin * arms) / r : 0.0;
+            vec2 grad = rn * slopeR + tn * slopeT;
+            vec3 nv = normalize(vec3(-grad.x, 1.0, -grad.y));
+            n = normalize(mix(n, nv, mask));
+          }
         }
 
         return p;
@@ -9469,6 +9521,31 @@ export function Aquafulness() {
     const aurora = apps.runtime(auroraApp);
     const wind = apps.runtime(windApp);
     const openDrift = apps.runtime(openDriftApp);
+    const streamifyRt = apps.runtime(streamifyApp);
+    streamifyRtRef.current = streamifyRt;
+    // STRÖMMAR: the scene whirlpool the ocean shader draws this frame, and
+    // the same funnel as a height correction for everything that rides the
+    // surface (camera buoyancy, bobbing scenes). Mirrors the shader's local
+    // vortex block, so the camera sits on the water it sees.
+    const sceneWp = { cx: 0, cz: 0, opening: 14, blend: 0 };
+    const sceneWhirlpoolY = (y: number, x: number, z: number, t: number) => {
+      if (sceneWp.blend <= 0.001) return y;
+      const r = Math.hypot(x - sceneWp.cx, z - sceneWp.cz);
+      const op = Math.max(1, sceneWp.opening);
+      const mask = sceneWp.blend * (1 - smoothstep(op * 2.5, op * 5, r));
+      if (mask <= 0.001) return y;
+      const wy = whirlpoolSurfaceHeight(
+        x - sceneWp.cx,
+        z - sceneWp.cz,
+        t,
+        ampRef.current,
+        regularPeriodRef.current,
+        op,
+        freqRef.current,
+        tornadoDirectionRef.current === "ccw" ? -1 : 1,
+      );
+      return y + (wy - y) * mask;
+    };
     const roamingRt = apps.runtime(roamingApp);
     const gamepadRt = apps.runtime(gamepadApp);
     let gamepadWasConnected = false;
@@ -9494,6 +9571,7 @@ export function Aquafulness() {
       confetti: confettiSettingsRef,
       hood: hoodSettingsRef,
       voice: voiceSettingsRef,
+      streamify: streamifySettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -9840,6 +9918,21 @@ export function Aquafulness() {
         (tornadoOpeningRef.current - uniforms.uVortexOpening.value) * Math.min(1, dt * 4);
       uniforms.uVortexCenter.value.set(posRef.current.x, posRef.current.z);
       uniforms.uVortexSpin.value = tornadoDirectionRef.current === "ccw" ? -1 : 1;
+      {
+        // STRÖMMAR: the scene's whirlpool near the player, in every mode.
+        const wp = streamifyRt.visual(
+          posRef.current.x,
+          posRef.current.z,
+          streamifySettingsRef.current,
+        );
+        sceneWp.blend = wp ? wp.blend : 0;
+        if (wp) {
+          sceneWp.cx = wp.cx;
+          sceneWp.cz = wp.cz;
+          sceneWp.opening = wp.opening;
+        }
+        uniforms.uSceneWhirlpool.value.set(sceneWp.cx, sceneWp.cz, sceneWp.opening, sceneWp.blend);
+      }
 
       // HIMMELSLJUS (lib/skyLook.ts): SOLTONING color/strength/timing/
       // spread, skybox rotation, sun disc and scene light levels.
@@ -11013,6 +11106,34 @@ export function Aquafulness() {
         }
       }
 
+      // STRÖMMAR: scene streams carry the player along their local X axis
+      // and scene whirlpools pull harder the closer the player gets
+      // (apps/streamify). Moves posRef and the camera together, like HAVSDRIFT.
+      // Crossing into a whirlpool's throat switches the whirlpool mode on.
+      {
+        const d = streamifyRt.step(
+          physDt,
+          posRef.current.x,
+          posRef.current.z,
+          !(camMode === "swing" && swingCordActiveRef.current),
+          tornadoDirectionRef.current === "ccw" ? -1 : 1,
+          streamifySettingsRef.current,
+        );
+        if (d.dx !== 0 || d.dz !== 0) {
+          posRef.current.x += d.dx;
+          posRef.current.z += d.dz;
+          camX += d.dx;
+          camZ += d.dz;
+        }
+        if (d.enteredWhirlpool) setTornadoOn(true);
+        const prev = streamifyStatusRef.current;
+        if (prev.whirlpool !== d.inWhirlpool || prev.stream !== d.inStream) {
+          const next = { whirlpool: d.inWhirlpool, stream: d.inStream };
+          streamifyStatusRef.current = next;
+          setStreamifyStatus(next);
+        }
+      }
+
       // ROAMING: the Roaming Android app's motion broadcasts (walk, run, lean)
       // push the player camera-relative like the NAV stick, at up to NAV
       // speed × STYRKA, accelerating toward the motion's intensity and
@@ -11146,7 +11267,7 @@ export function Aquafulness() {
       // into (or fills back in from) the vortex instead of the camera's
       // buoyancy/goggles/underwater checks below snapping between the two
       // formulas the instant TORNADO toggles or cameraMode switches.
-      const surfaceY =
+      const surfaceY0 =
         vortexBlendRef.current > 0.0008
           ? normalSurfaceY +
             (whirlpoolSurfaceHeight(
@@ -11162,6 +11283,7 @@ export function Aquafulness() {
               normalSurfaceY) *
               vortexBlendRef.current
           : normalSurfaceY;
+      const surfaceY = sceneWhirlpoolY(surfaceY0, camX, camZ, t);
 
       // BODYFLIGHT updraft particles: fade in with the mode, rise from the
       // ground at each one's share of the updraft (which thins out with
@@ -11428,7 +11550,7 @@ export function Aquafulness() {
         // between the two feeds a large spurious anticipatory velocity into
         // the buoyancy spring below, fighting the vortex and reading as janky
         // heave instead of a smooth ride down into it.
-        const futureSurf =
+        const futureSurf0 =
           vortexBlendRef.current > 0.0008
             ? futureNormalSurf +
               (whirlpoolSurfaceHeight(
@@ -11444,6 +11566,7 @@ export function Aquafulness() {
                 futureNormalSurf) *
                 vortexBlendRef.current
             : futureNormalSurf;
+        const futureSurf = sceneWhirlpoolY(futureSurf0, camX, camZ, t + lead);
         const maxSlope = effectiveAmp * 6.0;
         const rawAnticip = Math.max(
           -maxSlope,
@@ -11955,7 +12078,7 @@ export function Aquafulness() {
             swellAmpRef.current,
             swellT,
           );
-          const s =
+          const s0 =
             vortexBlendRef.current > 0.0008
               ? normalS +
                 (whirlpoolSurfaceHeight(
@@ -11971,6 +12094,7 @@ export function Aquafulness() {
                   normalS) *
                   vortexBlendRef.current
               : normalS;
+          const s = sceneWhirlpoolY(s0, mb.base.x, mb.base.z, t);
           h = s * mb.bob.amp;
         } else {
           h = Math.sin(t * mb.bob.speed) * mb.bob.amp;
@@ -13200,6 +13324,7 @@ export function Aquafulness() {
     surgeRotationSpeed,
     setSurgeRotationSpeed,
     openDrift,
+    streamify,
     collision,
     roaming,
     gamepad,
@@ -14689,6 +14814,39 @@ export function Aquafulness() {
             </button>
           </div>
         </div>
+        {/* STRÖMMAR: leave the whirlpool / current the bather is being pulled
+            into. Bottom centre, under the lever console. */}
+        {(streamifyStatus.whirlpool || streamifyStatus.stream) && (
+          <div className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+0.25rem)] left-1/2 z-20 flex -translate-x-1/2 gap-2 select-none">
+            {streamifyStatus.whirlpool && (
+              <button
+                type="button"
+                onClick={() => {
+                  streamifyRtRef.current?.exitWhirlpool(posRef.current.x, posRef.current.z);
+                  setTornadoOn(false);
+                  streamifyStatusRef.current = { ...streamifyStatusRef.current, whirlpool: false };
+                  setStreamifyStatus(streamifyStatusRef.current);
+                }}
+                className="ui-line-2 ui-surface ui-ink-muted pointer-events-auto rounded-full border px-3 py-1 text-[9px] font-light tracking-[0.2em] backdrop-blur-md transition active:scale-95"
+              >
+                {t("hud.streamify.exitWhirlpool")}
+              </button>
+            )}
+            {streamifyStatus.stream && (
+              <button
+                type="button"
+                onClick={() => {
+                  streamifyRtRef.current?.exitStream();
+                  streamifyStatusRef.current = { ...streamifyStatusRef.current, stream: false };
+                  setStreamifyStatus(streamifyStatusRef.current);
+                }}
+                className="ui-line-2 ui-surface ui-ink-muted pointer-events-auto rounded-full border px-3 py-1 text-[9px] font-light tracking-[0.2em] backdrop-blur-md transition active:scale-95"
+              >
+                {t("hud.streamify.exitCurrent")}
+              </button>
+            )}
+          </div>
+        )}
         {/* TORNADO TO CENTER: carries the bather in toward (up) or out from
             (down) the whirlpool's center. Left of the level regulator. */}
         {tornadoOn && cameraMode !== "watercraft" && (

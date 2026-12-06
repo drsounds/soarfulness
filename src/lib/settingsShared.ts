@@ -21,6 +21,7 @@ import type { RetroSettings } from "@/apps/retro/settings";
 import type { DayNightSettings } from "@/apps/day-night/settings";
 import type { UnderwaterFogSettings } from "@/apps/underwater-fog/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
+import type { StreamifySettings } from "@/apps/streamify/settings";
 import type { CollisionSettings } from "@/apps/collision/settings";
 import { COLLISION_SETTING_KEYS } from "@/apps/collision/settings";
 import type { RoamingSettings } from "@/apps/roaming/settings";
@@ -31,6 +32,7 @@ import type { WindSettings } from "@/apps/wind/settings";
 import type { DecorationsSettings } from "@/apps/decorations/settings";
 import type { CustomWaterType } from "@/lib/waterTypes";
 import { OPEN_DRIFT_SETTING_KEYS } from "@/apps/open-drift/settings";
+import { STREAMIFY_SETTING_KEYS } from "@/apps/streamify/settings";
 import { ROAMING_PRESET_KEYS } from "@/apps/roaming/settings";
 import { GAMEPAD_SETTING_KEYS } from "@/apps/gamepad/settings";
 import { HOOD_SETTING_KEYS } from "@/apps/hood/settings";
@@ -652,6 +654,7 @@ export type Persisted = {
   DayNightSettings &
   UnderwaterFogSettings &
   OpenDriftSettings &
+  StreamifySettings &
   CollisionSettings &
   RoamingSettings &
   GamepadSettings &
@@ -690,6 +693,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "surgeRotationMode",
     "surgeRotationSpeed",
     ...OPEN_DRIFT_SETTING_KEYS,
+    ...STREAMIFY_SETTING_KEYS,
     ...COLLISION_SETTING_KEYS,
     ...ROAMING_PRESET_KEYS,
     "buoyAmp",

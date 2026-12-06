@@ -57,6 +57,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | `hood` | HUVA | bather | bather | | `Hood.ts`, `hoodLayers.ts`, `HoodPanel.tsx` |
 | `neon` | NEON | scene-fx | effects | | `NeonEdges.ts`, `neonAccent.ts` (edge filter: `lib/edgeSelect.ts`) |
 | `open-drift` | HAVSDRIFT | motion | drift | | `OpenDrift.ts` |
+| `streamify` | STRÖMMAR | motion | drift | | `StreamField.ts`, `SceneFlowMarkers.ts`, `StreamifyRuntime.ts`, `StreamifyPanel.tsx` |
 | `roaming` | ROAMING | motion | roaming | | `RoamingMotion.ts`, `roamingBridge.ts`, `RoamingPanel.tsx`, `RoamingDebugWindow.tsx` |
 | `gamepad` | GAMEPAD | feature | gamepad | | `bindings.ts`, `GamepadMapper.ts`, `gamepadInput.ts`, `GamepadPanel.tsx`, `GamepadDebugWindow.tsx` |
 | `voice` | VOICE | feature | voice | | `commands.ts`, `VoiceCommandRegistry.ts`, `settingTargets.ts`, `speechEngines.ts`, `VoiceRuntime.ts`, `VoicePanel.tsx` |
@@ -252,6 +253,7 @@ Runtimes so far:
 | `underwater-fog` | `UnderwaterFogRuntime` | `setElement()` with the overlay DOM element |
 | `wind` | `WindRuntime` | `update()`, `waveDirection()`, `current()`, `sound()`, `swayOffset`, `steersWaves` |
 | `open-drift` | `OpenDriftRuntime` | `step()` in the physics step |
+| `streamify` | `StreamifyRuntime` | `step()` in the physics step after open-drift, `visual()` for the ocean shader, `exitWhirlpool()` / `exitStream()` for the HUD |
 | `roaming` | `RoamingRuntime` | `step()` in the physics step, after open-drift; listens to the native plugin while on |
 | `gamepad` | `GamepadRuntime` | `poll()` at the top of the frame; the host adds its NAV / LOOK / rise to the HUD sticks and runs its button actions |
 
@@ -371,7 +373,7 @@ implements or inherits with `"archetype"` in its manifest:
 | `time` | aspect | day-night |
 | `celebration` | aspect | confetti, fireworks |
 | `water` | aspect | underwater-fog |
-| `camera` | aspect | tornado, open-drift, roaming, gamepad |
+| `camera` | aspect | tornado, open-drift, streamify, roaming, gamepad |
 
 For now these are declarations only: no code reads them except the registry
 test, which checks that every app declares a known archetype and that every

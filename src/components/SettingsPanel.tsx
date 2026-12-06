@@ -29,9 +29,11 @@ import { SnowPanel } from "@/apps/snow/SnowPanel";
 import { RetroPanel } from "@/apps/retro/RetroPanel";
 import type { RetroSettings } from "@/apps/retro/settings";
 import { OpenDriftPanel } from "@/apps/open-drift/OpenDriftPanel";
+import { StreamifyPanel } from "@/apps/streamify/StreamifyPanel";
 import { CollisionPanel } from "@/apps/collision/CollisionPanel";
 import type { CollisionSettings } from "@/apps/collision/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
+import type { StreamifySettings } from "@/apps/streamify/settings";
 import { RoamingPanel } from "@/apps/roaming/RoamingPanel";
 import type { RoamingSettings } from "@/apps/roaming/settings";
 import { GamepadPanel } from "@/apps/gamepad/GamepadPanel";
@@ -584,6 +586,7 @@ export type SettingsPanelProps = {
   snow: AppSettingsHandle<SnowSettings>;
   retro: AppSettingsHandle<RetroSettings>;
   openDrift: AppSettingsHandle<OpenDriftSettings>;
+  streamify: AppSettingsHandle<StreamifySettings>;
   collision: AppSettingsHandle<CollisionSettings>;
   roaming: AppSettingsHandle<RoamingSettings>;
   gamepad: AppSettingsHandle<GamepadSettings>;
@@ -2927,6 +2930,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onInc={() => setSurgeRotationSpeed((v) => Math.min(30, +(v + 0.5).toFixed(2)))}
         />
         <OpenDriftPanel openDrift={props.openDrift} />
+        <StreamifyPanel streamify={props.streamify} />
         <CollisionPanel collision={props.collision} />
       </G>
       <G id="waves">

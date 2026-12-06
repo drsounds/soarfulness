@@ -580,6 +580,13 @@
       "glowStrength": "HEHKUN VOIMAKKUUS",
       "glowEveningOnly": "VAIN ILLALLA"
     },
+    "streamify": {
+      "on": "VIRRAT JA PYÖRTEET",
+      "speed": "VIRRAN NOPEUS",
+      "whirlpoolPull": "PYÖRTEEN VETO",
+      "whirlpoolReach": "PYÖRTEEN ULOTTUVUUS",
+      "showMarkers": "NÄYTÄ MERKKIOBJEKTIT"
+    },
     "wave": {
       "amp": "AALTO",
       "anticipation": "ENNAKOINTI",
@@ -1293,6 +1300,10 @@
     },
     "totalLabel": " · Yhteensä ",
     "driftStop": "PYSÄYTÄ AJAUTUMA",
+    "streamify": {
+      "exitWhirlpool": "POISTU PYÖRTEESTÄ",
+      "exitCurrent": "POISTU VIRRASTA"
+    },
     "levelReset": "NOLLAA TASO",
     "drawerTab": {
       "sky": "TAIVAS",
