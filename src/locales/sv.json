@@ -580,6 +580,13 @@
       "glowStrength": "GLÖDSTYRKA",
       "glowEveningOnly": "BARA PÅ KVÄLLEN"
     },
+    "streamify": {
+      "on": "STRÖMMAR & VIRVLAR",
+      "speed": "STRÖMHASTIGHET",
+      "whirlpoolPull": "VIRVELNS DRAGKRAFT",
+      "whirlpoolReach": "VIRVELNS RÄCKVIDD",
+      "showMarkers": "VISA MARKÖROBJEKT"
+    },
     "wave": {
       "amp": "VÅG",
       "anticipation": "FÖRUTSEENDE",
@@ -1293,6 +1300,10 @@
     },
     "totalLabel": " · Totalt ",
     "driftStop": "STOPPA DRIFT",
+    "streamify": {
+      "exitWhirlpool": "LÄMNA VIRVEL",
+      "exitCurrent": "LÄMNA STRÖM"
+    },
     "levelReset": "NIVÅ RESET",
     "drawerTab": {
       "sky": "HIMMEL",

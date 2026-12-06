@@ -580,6 +580,13 @@
       "glowStrength": "GLØDSTYRKE",
       "glowEveningOnly": "BARE OM KVELDEN"
     },
+    "streamify": {
+      "on": "STRØMMER OG HVIRVLER",
+      "speed": "STRØMHASTIGHET",
+      "whirlpoolPull": "HVIRVELENS TREKK",
+      "whirlpoolReach": "HVIRVELENS REKKEVIDDE",
+      "showMarkers": "VIS MARKØROBJEKTER"
+    },
     "wave": {
       "amp": "BØLGE",
       "anticipation": "FORVENTNING",
@@ -1293,6 +1300,10 @@
     },
     "totalLabel": " · Totalt ",
     "driftStop": "STOPP DRIFT",
+    "streamify": {
+      "exitWhirlpool": "FORLAT HVIRVEL",
+      "exitCurrent": "FORLAT STRØM"
+    },
     "levelReset": "NIVÅ RESET",
     "drawerTab": {
       "sky": "HIMMEL",
