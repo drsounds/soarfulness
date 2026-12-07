@@ -932,6 +932,51 @@
         "video": "This browser can only show the 3D view as a floating video, without the backdrop photo. Use SHOW IN PIP NOW.",
         "none": "This browser can't show the bath in Picture-in-Picture."
       }
+    },
+    "liveUpdate": {
+      "title": "APP UPDATES",
+      "intro": "The app fetches new versions of itself from {{host}}, so most updates arrive without the Play Store.",
+      "running": {
+        "label": "RUNNING VERSION",
+        "installed": "From the app install, built {{built}} ({{version}})",
+        "downloaded": "Downloaded, built {{built}} ({{version}})",
+        "trial": "starting up"
+      },
+      "pending": "A newer version is downloaded (built {{built}}, {{version}}) and waiting to be switched to.",
+      "updateNow": "UPDATE NOW",
+      "switchNow": "SWITCH TO NEW VERSION",
+      "updating": "UPDATING…",
+      "restarting": "RESTARTING…",
+      "progress": {
+        "checking": "Checking for a new version…",
+        "downloadingBytes": "Downloading {{done}} of {{total}}",
+        "downloadingFiles": "Preparing file {{done}} of {{total}}",
+        "finishing": "Finishing…",
+        "automatic": "(automatic check)"
+      },
+      "status": {
+        "applying": "Switching to the new version…",
+        "upToDate": "You have the newest version.",
+        "busy": "Another update check is running. Try again in a moment.",
+        "needsApk": "The newest version needs a newer app from the Play Store.",
+        "failedVersion": "The newest version didn't start on this device, so the app stays on the one that works.",
+        "error": "Couldn't update: {{message}}",
+        "lastOk": "Last checked {{time}}: up to date.",
+        "lastError": "Last check {{time}} failed: {{message}}",
+        "lastSkipped": "Last checked {{time}}: the newest version can't be used by this app install."
+      },
+      "autoCheck": "CHECK AUTOMATICALLY",
+      "autoApply": "SWITCH TO NEW VERSION",
+      "apply": {
+        "launch": "next start",
+        "background": "when returning",
+        "now": "right away",
+        "launchHint": "A downloaded version is used the next time the app starts from scratch.",
+        "backgroundHint": "A downloaded version is used when you come back to the app after a minute away, or right after opening it. Never in the middle of a bath.",
+        "nowHint": "A downloaded version is used as soon as it's ready: the app reloads, even in the middle of a bath."
+      },
+      "oldApk": "This app install updates itself on the next start. Install the latest app from the Play Store for the automatic-update settings.",
+      "reset": "BACK TO THE INSTALLED VERSION"
     }
   },
   "docsPhilosophy": {

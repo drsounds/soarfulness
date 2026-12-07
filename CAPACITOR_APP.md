@@ -179,7 +179,7 @@ knows what it already has.
 **How the app picks it up** (`android/.../LiveUpdatePlugin.java`,
 `LiveUpdater.java`, `LiveUpdateStore.java`):
 
-1. On launch, and on resume at most every 30 minutes, a background thread
+1. On launch, and on resume at most every 15 minutes, a background thread
    fetches the manifest. If its `version` differs from what the app is
    serving, it snapshots `/` from the site as `index.html` (the site
    renders it per request, exactly what `capacitor-snapshot-shell.mjs` does
@@ -191,9 +191,15 @@ knows what it already has.
    Every file is verified against its SHA-256. An interrupted download
    resumes where it stopped on the next attempt.
 3. Once complete, the directory is renamed to `<version>` and marked
-   pending. On the **next launch** `MainActivity` switches Capacitor to it
-   (Capacitor's own `serverBasePath` mechanism) before the WebView starts,
-   so a session in progress is never reloaded under the user.
+   pending. It is switched to (Capacitor's own `serverBasePath` mechanism)
+   at the moment set under Settings › General › APP UPDATES › SWITCH TO NEW
+   VERSION:
+   - **when returning** (default): when the app comes back after at least a
+     minute out of sight, or when the download finishes within 10 seconds of
+     opening the app, and always on the next launch. A bath in progress is
+     never reloaded under the user.
+   - **next start**: only on the next launch, before the WebView starts.
+   - **right away**: as soon as it's downloaded (the app reloads).
 4. The web app calls `LiveUpdate.notifyReady()` once it has booted
    (`src/lib/liveUpdate.ts`, from `__root.tsx`). A bundle that doesn't
    within 30 seconds of foreground time (the clock stops while the app is
@@ -218,11 +224,25 @@ serving the previous version's files after a switch. The native ambient
 audio player reads tracks from the served bundle first, so audio added in an
 update plays too.
 
-The plugin also exposes `check()`, `apply()` (switch right away, reloading
-the app), `reset()` (back to the APK's bundle), `getState()` and an
-`updateReady` event to JS, should the app ever want a "restart to update"
-prompt. `plugins.LiveUpdate.autoCheck: false` turns the background checks
-off.
+**Updating by hand.** Settings › General › APP UPDATES (the `live-update`
+app, `src/apps/live-update/`) shows which bundle is running and when it was
+built, and has **UPDATE NOW**: it checks the site, downloads what changed
+with a progress bar, and switches to it right away (the app reloads). It also
+gives a version that was rolled back once another try. Errors (offline, a
+deploy caught halfway, no space) are shown under the button, and the result
+of the last automatic check is shown there too. **CHECK AUTOMATICALLY**
+turns the background checks off and on, and **BACK TO THE INSTALLED
+VERSION** drops the downloads. These preferences are kept by the native side
+(SharedPreferences), not in the web app's settings, so they apply before any
+web code runs.
+
+The plugin exposes `check({retryFailed})`, `apply()`, `reset()`,
+`getState()`, `setPreferences({autoCheck, autoApply})` and the `state`,
+`progress` and `updateReady` events to JS (`src/lib/liveUpdate.ts`).
+`plugins.LiveUpdate.autoCheck: false` turns the background checks off by
+default (the setting still wins once changed). APKs built before the
+settings page update themselves as before; the page then only shows UPDATE
+NOW.
 
 **Things to know:**
 
