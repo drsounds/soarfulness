@@ -932,6 +932,51 @@
         "video": "Tämä selain voi näyttää vain 3D-näkymän kelluvana videona ilman taustakuvaa. Käytä NÄYTÄ KUVA KUVASSA NYT.",
         "none": "Tämä selain ei voi näyttää kylpyä kuva kuvassa -tilassa."
       }
+    },
+    "liveUpdate": {
+      "title": "SOVELLUSPÄIVITYKSET",
+      "intro": "Sovellus hakee uudet versionsa osoitteesta {{host}}, joten useimmat päivitykset tulevat ilman Play Kauppaa.",
+      "running": {
+        "label": "KÄYTÖSSÄ OLEVA VERSIO",
+        "installed": "Asennuksesta, koottu {{built}} ({{version}})",
+        "downloaded": "Ladattu, koottu {{built}} ({{version}})",
+        "trial": "käynnistyy"
+      },
+      "pending": "Uudempi versio on ladattu (koottu {{built}}, {{version}}) ja odottaa käyttöönottoa.",
+      "updateNow": "PÄIVITÄ NYT",
+      "switchNow": "VAIHDA UUTEEN VERSIOON",
+      "updating": "PÄIVITETÄÄN…",
+      "restarting": "KÄYNNISTETÄÄN UUDELLEEN…",
+      "progress": {
+        "checking": "Etsitään uutta versiota…",
+        "downloadingBytes": "Ladataan {{done}} / {{total}}",
+        "downloadingFiles": "Valmistellaan tiedostoa {{done}} / {{total}}",
+        "finishing": "Viimeistellään…",
+        "automatic": "(automaattinen tarkistus)"
+      },
+      "status": {
+        "applying": "Vaihdetaan uuteen versioon…",
+        "upToDate": "Sinulla on uusin versio.",
+        "busy": "Toinen päivitystarkistus on käynnissä. Yritä hetken päästä uudelleen.",
+        "needsApk": "Uusin versio vaatii uudemman sovelluksen Play Kaupasta.",
+        "failedVersion": "Uusin versio ei käynnistynyt tällä laitteella, joten sovellus pysyy toimivassa versiossa.",
+        "error": "Päivitys epäonnistui: {{message}}",
+        "lastOk": "Tarkistettu {{time}}: uusin versio.",
+        "lastError": "Tarkistus {{time}} epäonnistui: {{message}}",
+        "lastSkipped": "Tarkistettu {{time}}: tämä asennus ei voi käyttää uusinta versiota."
+      },
+      "autoCheck": "TARKISTA AUTOMAATTISESTI",
+      "autoApply": "VAIHDA UUTEEN VERSIOON",
+      "apply": {
+        "launch": "seuraavalla käynnistyksellä",
+        "background": "kun palaat",
+        "now": "heti",
+        "launchHint": "Ladattu versio otetaan käyttöön, kun sovellus seuraavan kerran käynnistyy alusta.",
+        "backgroundHint": "Ladattu versio otetaan käyttöön, kun palaat sovellukseen oltuasi poissa vähintään minuutin, tai heti avaamisen jälkeen. Ei koskaan kesken kylvyn.",
+        "nowHint": "Ladattu versio otetaan käyttöön heti kun se on valmis: sovellus latautuu uudelleen, myös kesken kylvyn."
+      },
+      "oldApk": "Tämä asennus päivittyy seuraavalla käynnistyksellä. Asenna uusin sovellus Play Kaupasta saadaksesi automaattisen päivityksen asetukset.",
+      "reset": "TAKAISIN ASENNETTUUN VERSIOON"
     }
   },
   "docsPhilosophy": {

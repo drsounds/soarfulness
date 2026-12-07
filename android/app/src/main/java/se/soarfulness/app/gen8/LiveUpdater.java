@@ -28,6 +28,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.json.JSONArray;
@@ -100,12 +102,40 @@ final class LiveUpdater {
         }
     }
 
+    /** Reports how far a check has got, for the settings page's progress bar. Called from worker threads. */
+    interface ProgressListener {
+        /**
+         * @param phase "checking" (reading the manifest and "/"), "downloading" or "finishing"
+         * @param doneFiles files of the new bundle in place so far
+         * @param totalFiles files in the new bundle
+         * @param doneBytes bytes downloaded so far (files already on the device don't count)
+         * @param totalBytes bytes that have to be downloaded
+         */
+        void onProgress(String phase, int doneFiles, int totalFiles, long doneBytes, long totalBytes);
+    }
+
     private final Context context;
     private final String baseUrl;
+    private ProgressListener progress = (phase, doneFiles, totalFiles, doneBytes, totalBytes) -> {};
+    private boolean retryFailed = false;
 
     LiveUpdater(Context context, String baseUrl) {
         this.context = context.getApplicationContext();
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+    }
+
+    LiveUpdater onProgress(ProgressListener listener) {
+        if (listener != null) progress = listener;
+        return this;
+    }
+
+    /**
+     * Gives a version that was rolled back once (never called notifyReady()) another chance — only
+     * for a check the user started by hand. It is still on trial and rolled back again if it fails.
+     */
+    LiveUpdater retryFailed(boolean retry) {
+        retryFailed = retry;
+        return this;
     }
 
     Result run() throws IOException, JSONException {
@@ -118,6 +148,7 @@ final class LiveUpdater {
     }
 
     private Result runLocked() throws IOException, JSONException {
+        progress.onProgress("checking", 0, 0, 0, 0);
         String manifestJson = new String(
             fetch(baseUrl + "/" + LiveUpdateStore.MANIFEST_NAME + "?t=" + System.currentTimeMillis()),
             StandardCharsets.UTF_8
@@ -135,7 +166,8 @@ final class LiveUpdater {
             return new Result(STATUS_UP_TO_DATE, version);
         }
         if (LiveUpdateStore.isFailed(context, version)) {
-            return new Result(STATUS_SKIPPED, version);
+            if (!retryFailed) return new Result(STATUS_SKIPPED, version);
+            LiveUpdateStore.clearFailed(context, version);
         }
         // Only ever move forward. A manifest built before the bundle being served (an older
         // deploy still answering for a moment, a stale cache in between, or the site lagging
@@ -186,12 +218,26 @@ final class LiveUpdater {
         }
         if (!staging.isDirectory() && !staging.mkdirs()) throw new IOException("Cannot create " + staging);
 
+        final int totalFiles = files.size();
+        final long totalBytes = needed;
+        final AtomicInteger doneFiles = new AtomicInteger();
+        final AtomicLong doneBytes = new AtomicLong();
+        progress.onProgress("downloading", 0, totalFiles, 0, totalBytes);
         ExecutorService pool = Executors.newFixedThreadPool(PARALLEL_DOWNLOADS);
         try {
             List<Future<?>> tasks = new ArrayList<>();
             for (Entry e : files) {
                 tasks.add(pool.submit(() -> {
-                    ensureFile(staging, e, sources.get(e.sha256));
+                    Source source = sources.get(e.sha256);
+                    ensureFile(staging, e, source);
+                    long bytes = source == null || source.file == null ? Math.max(0, e.size) : 0;
+                    progress.onProgress(
+                        "downloading",
+                        doneFiles.incrementAndGet(),
+                        totalFiles,
+                        doneBytes.addAndGet(bytes),
+                        totalBytes
+                    );
                     return null;
                 }));
             }
@@ -210,6 +256,7 @@ final class LiveUpdater {
             pool.shutdownNow();
         }
 
+        progress.onProgress("finishing", totalFiles, totalFiles, totalBytes, totalBytes);
         // Assets only Lovable's hosting serves (see the manifest plugin) — best-effort, exactly
         // like on the website itself: the app already copes with them missing.
         for (Entry e : remote) {
@@ -230,7 +277,7 @@ final class LiveUpdater {
         LiveUpdateStore.deleteRecursively(target);
         if (!staging.renameTo(target)) throw new IOException("Cannot move " + staging + " to " + target);
         LiveUpdateStore.setPending(context, version);
-        Log.i(TAG, "Web bundle " + version + " downloaded; it will be used from the next launch");
+        Log.i(TAG, "Web bundle " + version + " downloaded and pending");
         return new Result(STATUS_READY, version);
     }
 

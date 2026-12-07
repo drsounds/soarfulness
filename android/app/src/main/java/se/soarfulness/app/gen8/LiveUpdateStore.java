@@ -223,6 +223,13 @@ final class LiveUpdateStore {
         writeServerBasePath(context, null);
     }
 
+    /** Forgets that a version failed to boot, so a check started by hand may try it again. */
+    static synchronized void clearFailed(Context context, String version) {
+        SharedPreferences p = prefs(context);
+        Set<String> failed = new HashSet<>(p.getStringSet(KEY_FAILED, new HashSet<>()));
+        if (failed.remove(version)) p.edit().putStringSet(KEY_FAILED, failed).commit();
+    }
+
     static synchronized void setPending(Context context, String version) {
         prefs(context).edit().putString(KEY_PENDING, version).commit();
     }
