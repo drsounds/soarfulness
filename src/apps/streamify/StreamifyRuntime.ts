@@ -22,7 +22,7 @@ export type StreamifyStep = {
   inWhirlpool: boolean;
   /** Carried by a stream: show EXIT CURRENT. */
   inStream: boolean;
-  /** The current's direction here (length 0..1), for turning the view. */
+  /** The current here (direction x strength, length 0..1), for turning the view. */
   flowX: number;
   flowZ: number;
 };
@@ -117,15 +117,13 @@ export class StreamifyRuntime implements AppRuntime<StreamifySettings> {
     let dz = 0;
 
     // Streams: carry the player along the flow.
-    const flow = sampleStreams(this.streams, x, z, {
-      side: s.streamifySideFade,
-      end: s.streamifyEndFade,
-    });
+    const flow = sampleStreams(this.streams, x, z, s.streamifyReach);
     if (flow.weight < 0.05) this.leftStream = false;
     const inStream = flow.weight >= IN_STREAM_WEIGHT && !this.leftStream;
     if (!this.leftStream && flow.weight > 0) {
-      dx += flow.dirX * s.streamifySpeed * dt;
-      dz += flow.dirZ * s.streamifySpeed * dt;
+      // Strength falls off with distance from the nearest arrow.
+      dx += flow.dirX * flow.weight * s.streamifySpeed * dt;
+      dz += flow.dirZ * flow.weight * s.streamifySpeed * dt;
     }
 
     // Whirlpools: pull harder the closer the player gets.
@@ -165,8 +163,8 @@ export class StreamifyRuntime implements AppRuntime<StreamifySettings> {
       enteredWhirlpool: entered,
       inWhirlpool,
       inStream,
-      flowX: inStream ? flow.dirX : 0,
-      flowZ: inStream ? flow.dirZ : 0,
+      flowX: inStream ? flow.dirX * flow.weight : 0,
+      flowZ: inStream ? flow.dirZ * flow.weight : 0,
     };
   }
 

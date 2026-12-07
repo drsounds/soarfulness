@@ -11,7 +11,7 @@ turns them into currents.
 
 | Object name contains | What it is |
 | --- | --- |
-| `stream` | A current. It flows along the object's **local X axis** and covers the object's own bounds (length along X, width along Z). The edges fade out. |
+| `stream` | A current. It flows along the object's **local X axis** and covers the object's own bounds (length along X, width along Z), and keeps acting, more weakly, out to `streamifyReach` beyond them. |
 | `whirlpool` | A whirlpool, centred on the object. The larger of its width and depth is its radius. A name with both words is a whirlpool. |
 
 Names are matched without regard to case, so `stream-2-stream.001` and
@@ -19,11 +19,15 @@ Names are matched without regard to case, so `stream-2-stream.001` and
 
 ## Streams
 
-Inside a stream the bather is carried along its flow at `streamifySpeed`
-(m/s, at the middle). Pieces that meet or overlap are blended by weight: the direction turns smoothly from one to the next at constant speed (the flow fades out only just beyond a piece's outer edge, further past its ends). Two
-copies of the same stream do not run twice as fast. While carried, an **EXIT
-CURRENT** button appears at the bottom of the screen; it lets go until the
-bather has left that stream.
+The bather is carried along the flow at `streamifySpeed` (m/s, at full strength,
+set in the STRÖMMAR dials). Strength is 1 anywhere inside a stream's bounds and
+falls off with the distance to the nearest one, out to `streamifyReach`.
+Every stream in reach contributes, weighted by closeness, so the direction
+turns smoothly from one arrow to the next: a row of arrows, even with gaps
+between them, forms a path. Two copies of the same stream do not run twice as
+fast, and opposing streams cancel. While carried, an **EXIT CURRENT** button
+appears at the bottom of the screen; it lets go until the bather has left
+the stream's reach.
 
 ## Whirlpools
 
@@ -48,8 +52,7 @@ bather.
 | `streamifySpeed` | STRÖMHASTIGHET (m/s) | 4 |
 | `streamifyWhirlpoolPull` | VIRVELNS DRAGKRAFT | 100 % |
 | `streamifyWhirlpoolReach` | VIRVELNS RÄCKVIDD (× radius) | 3 |
-| `streamifySideFade` | STRÖMMENS KANTTONING (SIDOR): how far past its sides a stream still flows, share of half-width | 15 % |
-| `streamifyEndFade` | STRÖMMENS KANTTONING (ÄNDAR): same past its ends; longer turns gently into the next piece | 40 % |
+| `streamifyReach` | STRÖMMENS RÄCKVIDD: how far (m) beyond its bounds a stream still acts, fading with distance | 40 m |
 | `streamifyFaceFlow` | TITTA MED STRÖMMEN: ease the view round to look along the current while carried | off |
 | `streamifyShowMarkers` | VISA MARKÖROBJEKT (keeps the marker objects visible) | off |
 

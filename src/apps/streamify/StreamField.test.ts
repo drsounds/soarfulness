@@ -27,17 +27,37 @@ describe("markerKind", () => {
 });
 
 describe("streams", () => {
-  test("full strength in the middle, none outside", () => {
+  test("full strength anywhere inside, none beyond the reach", () => {
     expect(streamWeight(east, 0, 0)).toBe(1);
-    expect(streamWeight(east, 80, 0)).toBe(0);
-    expect(streamWeight(east, 0, 30)).toBe(0);
+    expect(streamWeight(east, 49, 19)).toBe(1);
+    expect(streamWeight(east, 500, 0)).toBe(0);
+    expect(streamWeight(east, 0, 20 + 40)).toBe(0);
   });
 
-  test("full strength right up to the edge, fading just outside it", () => {
-    expect(streamWeight(east, 49, 0)).toBe(1);
-    const w = streamWeight(east, 53, 0);
-    expect(w).toBeGreaterThan(0);
-    expect(w).toBeLessThan(1);
+  test("outside the arrow it still acts, weaker the further away", () => {
+    const near = streamWeight(east, 50 + 10, 0, 40);
+    const far = streamWeight(east, 50 + 30, 0, 40);
+    expect(near).toBeGreaterThan(far);
+    expect(far).toBeGreaterThan(0);
+    expect(near).toBeLessThan(1);
+    const s = sampleStreams([east], 0, 20 + 10, 40);
+    expect(s.dirX).toBeCloseTo(1); // still flows along the arrow
+    expect(s.weight).toBeGreaterThan(0);
+  });
+
+  test("a gap between two arrows is bridged by an interpolated path", () => {
+    const a: StreamZone = { ...east, cx: -100, dirX: 1, dirZ: 0, halfLen: 20, halfWid: 10 };
+    const b: StreamZone = { ...east, cx: 100, dirX: 0, dirZ: 1, halfLen: 10, halfWid: 20 };
+    let prev = sampleStreams([a, b], -80, 0, 100);
+    for (let x = -79; x <= 80; x += 2) {
+      const s = sampleStreams([a, b], x, 0, 100);
+      expect(s.weight).toBeGreaterThan(0.02); // never drops out mid-gap
+      expect(Math.hypot(s.dirX - prev.dirX, s.dirZ - prev.dirZ)).toBeLessThan(0.2);
+      prev = s;
+    }
+    const mid = sampleStreams([a, b], 0, 0, 100);
+    expect(mid.dirX).toBeGreaterThan(0.5);
+    expect(mid.dirZ).toBeGreaterThan(0.5);
   });
 
   test("flows along the stream's own direction", () => {
@@ -114,12 +134,11 @@ describe("whirlpools", () => {
   });
 });
 
-describe("fade and facing", () => {
-  test("the fade distances are configurable, 0 is a hard edge", () => {
-    expect(streamWeight(east, 53, 0, { side: 0.15, end: 0.4 })).toBeGreaterThan(0);
-    expect(streamWeight(east, 53, 0, { side: 0.15, end: 0 })).toBe(0);
-    expect(streamWeight(east, 0, 21, { side: 0.5, end: 0.4 })).toBeGreaterThan(0.5);
-    expect(streamWeight(east, 0, 21, { side: 0, end: 0.4 })).toBe(0);
+describe("reach and facing", () => {
+  test("the reach is configurable, 0 is a hard edge", () => {
+    expect(streamWeight(east, 53, 0, 40)).toBeGreaterThan(0);
+    expect(streamWeight(east, 53, 0, 0)).toBe(0);
+    expect(streamWeight(east, 53, 0, 100)).toBeGreaterThan(streamWeight(east, 53, 0, 40));
   });
 
   test("yaw looks along the flow and eases the short way round", () => {
