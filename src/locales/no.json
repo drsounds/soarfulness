@@ -932,6 +932,51 @@
         "video": "Denne nettleseren kan bare vise 3D-visningen som en svevende video, uten bakgrunnsbildet. Bruk VIS I BILDE-I-BILDE NÅ.",
         "none": "Denne nettleseren kan ikke vise badet i bilde-i-bilde."
       }
+    },
+    "liveUpdate": {
+      "title": "APPOPPDATERINGER",
+      "intro": "Appen henter nye versjoner av seg selv fra {{host}}, så de fleste oppdateringer kommer uten Play Butikk.",
+      "running": {
+        "label": "VERSJON SOM KJØRER",
+        "installed": "Fra installasjonen, bygget {{built}} ({{version}})",
+        "downloaded": "Lastet ned, bygget {{built}} ({{version}})",
+        "trial": "starter"
+      },
+      "pending": "En nyere versjon er lastet ned (bygget {{built}}, {{version}}) og venter på å tas i bruk.",
+      "updateNow": "OPPDATER NÅ",
+      "switchNow": "BYTT TIL NY VERSJON",
+      "updating": "OPPDATERER…",
+      "restarting": "STARTER PÅ NYTT…",
+      "progress": {
+        "checking": "Ser etter ny versjon…",
+        "downloadingBytes": "Laster ned {{done}} av {{total}}",
+        "downloadingFiles": "Forbereder fil {{done}} av {{total}}",
+        "finishing": "Gjør ferdig…",
+        "automatic": "(automatisk sjekk)"
+      },
+      "status": {
+        "applying": "Bytter til den nye versjonen…",
+        "upToDate": "Du har den nyeste versjonen.",
+        "busy": "En annen oppdateringssjekk pågår. Prøv igjen om litt.",
+        "needsApk": "Den nyeste versjonen krever en nyere app fra Play Butikk.",
+        "failedVersion": "Den nyeste versjonen startet ikke på denne enheten, så appen blir på den som fungerer.",
+        "error": "Kunne ikke oppdatere: {{message}}",
+        "lastOk": "Sist sjekket {{time}}: nyeste versjon.",
+        "lastError": "Sjekken {{time}} mislyktes: {{message}}",
+        "lastSkipped": "Sist sjekket {{time}}: den nyeste versjonen kan ikke brukes av denne installasjonen."
+      },
+      "autoCheck": "SJEKK AUTOMATISK",
+      "autoApply": "BYTT TIL NY VERSJON",
+      "apply": {
+        "launch": "neste start",
+        "background": "når du kommer tilbake",
+        "now": "med en gang",
+        "launchHint": "En nedlastet versjon brukes neste gang appen starter helt på nytt.",
+        "backgroundHint": "En nedlastet versjon brukes når du kommer tilbake til appen etter minst ett minutt borte, eller rett etter at du åpner den. Aldri midt i et bad.",
+        "nowHint": "En nedlastet versjon brukes så snart den er klar: appen lastes på nytt, også midt i et bad."
+      },
+      "oldApk": "Denne installasjonen oppdaterer seg ved neste start. Installer nyeste app fra Play Butikk for innstillingene for automatisk oppdatering.",
+      "reset": "TILBAKE TIL INSTALLERT VERSJON"
     }
   },
   "docsPhilosophy": {

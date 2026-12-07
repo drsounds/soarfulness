@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "live-update",
+  "name": "UPPDATERING",
+  "title": "App updates",
+  "version": "1.0.0",
+  "description": "Android app only: shows which web bundle the app runs, has an UPDATE NOW button that fetches and switches to the version deployed at soarfulness.app.spacify.se, and sets how the app updates itself (check automatically, and switch on next launch, when coming back to the app, or right away). The downloading itself is native (LiveUpdatePlugin.java) and keeps working with this app switched off. Settings are kept on the device by the native side, not in the persisted settings.",
+  "kind": "feature",
+  "archetype": "aspect",
+  "settingsGroup": "app",
+  "defaultEnabled": true,
+  "dependencies": {}
+}

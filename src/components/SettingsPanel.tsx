@@ -39,6 +39,7 @@ import type { RoamingSettings } from "@/apps/roaming/settings";
 import { GamepadPanel } from "@/apps/gamepad/GamepadPanel";
 import type { GamepadSettings } from "@/apps/gamepad/settings";
 import { PipPanel } from "@/apps/pip/PipPanel";
+import { LiveUpdatePanel } from "@/apps/live-update/LiveUpdatePanel";
 import type { PipSettings } from "@/apps/pip/settings";
 import { VoicePanel } from "@/apps/voice/VoicePanel";
 import type { VoiceSettings } from "@/apps/voice/settings";
@@ -1770,6 +1771,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const roamingAppOn = useAppEnabled(appFlags, "roaming");
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
   const {
     restoreCameraPosition,
@@ -5847,6 +5849,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
         <AppsPanel flags={appFlags} registry={appRegistry} />
       </G>
       <G id="app">
+        {liveUpdateAppOn && <LiveUpdatePanel />}
         <ThemeSettingsSection />
         <ViewAspectSettingsSection
           value={props.viewAspect}
