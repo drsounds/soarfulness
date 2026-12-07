@@ -1,11 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { markerKind } from "./SceneFlowMarkers";
 import {
+  easeYawToward,
   nearestWhirlpool,
   sampleStreams,
   streamWeight,
   whirlpoolProximity,
   whirlpoolVelocity,
+  yawForDirection,
   WHIRLPOOL_PULL_SPEED,
   type StreamZone,
   type WhirlpoolZone,
@@ -31,8 +33,9 @@ describe("streams", () => {
     expect(streamWeight(east, 0, 30)).toBe(0);
   });
 
-  test("fades out towards the edges", () => {
-    const w = streamWeight(east, 45, 0);
+  test("full strength right up to the edge, fading just outside it", () => {
+    expect(streamWeight(east, 49, 0)).toBe(1);
+    const w = streamWeight(east, 53, 0);
     expect(w).toBeGreaterThan(0);
     expect(w).toBeLessThan(1);
   });
@@ -48,6 +51,21 @@ describe("streams", () => {
     const s = sampleStreams([east, { ...east }], 0, 0);
     expect(s.dirX).toBeCloseTo(1);
     expect(s.weight).toBe(1);
+  });
+
+  test("pieces laid end to end blend continuously at the seam", () => {
+    const a: StreamZone = { ...east, cx: -50, dirX: 1, dirZ: 0 };
+    const b: StreamZone = { ...east, cx: 50, dirX: 0, dirZ: 1, halfLen: 20, halfWid: 50 };
+    let prev = sampleStreams([a, b], -30, 0);
+    for (let x = -29; x <= 30; x++) {
+      const s = sampleStreams([a, b], x, 0);
+      expect(s.weight).toBe(1);
+      expect(Math.hypot(s.dirX, s.dirZ)).toBeCloseTo(1); // constant speed
+      expect(Math.hypot(s.dirX - prev.dirX, s.dirZ - prev.dirZ)).toBeLessThan(0.2);
+      prev = s;
+    }
+    expect(sampleStreams([a, b], -30, 0).dirX).toBeGreaterThan(0.99);
+    expect(sampleStreams([a, b], 30, 0).dirZ).toBeGreaterThan(0.99);
   });
 
   test("opposing streams cancel", () => {
@@ -93,5 +111,26 @@ describe("whirlpools", () => {
     const n = nearestWhirlpool([wp, { cx: 0, cz: 0, radius: 5 }], 10, 0);
     expect(n?.index).toBe(1);
     expect(nearestWhirlpool([], 0, 0)).toBeNull();
+  });
+});
+
+describe("fade and facing", () => {
+  test("the fade distances are configurable, 0 is a hard edge", () => {
+    expect(streamWeight(east, 53, 0, { side: 0.15, end: 0.4 })).toBeGreaterThan(0);
+    expect(streamWeight(east, 53, 0, { side: 0.15, end: 0 })).toBe(0);
+    expect(streamWeight(east, 0, 21, { side: 0.5, end: 0.4 })).toBeGreaterThan(0.5);
+    expect(streamWeight(east, 0, 21, { side: 0, end: 0.4 })).toBe(0);
+  });
+
+  test("yaw looks along the flow and eases the short way round", () => {
+    // Forward is (-sin yaw, -cos yaw): yaw 0 faces -z, +x flow needs -90 degrees.
+    expect(yawForDirection(0, -1)).toBeCloseTo(0);
+    expect(yawForDirection(1, 0)).toBeCloseTo(-Math.PI / 2);
+    // Target +pi from -0.9pi: the short way is downwards, through the wrap.
+    expect(easeYawToward(-Math.PI * 0.9, 0, 1, 0.1)).toBeLessThan(-Math.PI * 0.9);
+    let yaw = 0;
+    for (let i = 0; i < 600; i++) yaw = easeYawToward(yaw, 1, 0, 1 / 60);
+    expect(yaw).toBeCloseTo(-Math.PI / 2, 2);
+    expect(easeYawToward(0.3, 0, 0, 1)).toBe(0.3);
   });
 });

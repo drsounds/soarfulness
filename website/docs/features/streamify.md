@@ -20,7 +20,7 @@ Names are matched without regard to case, so `stream-2-stream.001` and
 ## Streams
 
 Inside a stream the bather is carried along its flow at `streamifySpeed`
-(m/s, at the middle). Overlapping streams are averaged, not added, so two
+(m/s, at the middle). Pieces that meet or overlap are blended by weight: the direction turns smoothly from one to the next at constant speed (the flow fades out only just beyond a piece's outer edge, further past its ends). Two
 copies of the same stream do not run twice as fast. While carried, an **EXIT
 CURRENT** button appears at the bottom of the screen; it lets go until the
 bather has left that stream.
@@ -48,6 +48,9 @@ bather.
 | `streamifySpeed` | STRÖMHASTIGHET (m/s) | 4 |
 | `streamifyWhirlpoolPull` | VIRVELNS DRAGKRAFT | 100 % |
 | `streamifyWhirlpoolReach` | VIRVELNS RÄCKVIDD (× radius) | 3 |
+| `streamifySideFade` | STRÖMMENS KANTTONING (SIDOR): how far past its sides a stream still flows, share of half-width | 15 % |
+| `streamifyEndFade` | STRÖMMENS KANTTONING (ÄNDAR): same past its ends; longer turns gently into the next piece | 40 % |
+| `streamifyFaceFlow` | TITTA MED STRÖMMEN: ease the view round to look along the current while carried | off |
 | `streamifyShowMarkers` | VISA MARKÖROBJEKT (keeps the marker objects visible) | off |
 
 **Files:** `src/apps/streamify/StreamField.ts` (pure maths, tested in

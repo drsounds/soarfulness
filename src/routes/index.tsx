@@ -111,6 +111,7 @@ import underwaterFogApp from "@/apps/underwater-fog/app";
 import openDriftApp from "@/apps/open-drift/app";
 import streamifyApp from "@/apps/streamify/app";
 import type { StreamifyRuntime } from "@/apps/streamify/StreamifyRuntime";
+import { easeYawToward } from "@/apps/streamify/StreamField";
 import roamingApp from "@/apps/roaming/app";
 import { RoamingDebugWindow } from "@/apps/roaming/RoamingDebugWindow";
 import type { RoamingPressAction } from "@/apps/roaming/gestures";
@@ -11126,6 +11127,18 @@ export function Aquafulness() {
           camZ += d.dz;
         }
         if (d.enteredWhirlpool) setTornadoOn(true);
+        // STRÖMMAR: ease the view round to look along the current while it
+        // carries the player (streamifyFaceFlow).
+        if (streamifySettingsRef.current.streamifyFaceFlow && d.inStream) {
+          yawRef.current = easeYawToward(
+            yawRef.current,
+            d.flowX,
+            d.flowZ,
+            physDt,
+            0.8,
+            Math.hypot(d.flowX, d.flowZ),
+          );
+        }
         const prev = streamifyStatusRef.current;
         if (prev.whirlpool !== d.inWhirlpool || prev.stream !== d.inStream) {
           const next = { whirlpool: d.inWhirlpool, stream: d.inStream };

@@ -16,6 +16,9 @@ export function StreamifyPanel({ streamify }: { streamify: AppSettingsHandle<Str
     streamifySpeed,
     streamifyWhirlpoolPull,
     streamifyWhirlpoolReach,
+    streamifySideFade,
+    streamifyEndFade,
+    streamifyFaceFlow,
     streamifyShowMarkers,
   } = streamify.values;
   const set = streamify.setters;
@@ -64,6 +67,36 @@ export function StreamifyPanel({ streamify }: { streamify: AppSettingsHandle<Str
             step={0.5}
             onDec={() => set.streamifyWhirlpoolReach((v) => Math.max(1, +(v - 0.5).toFixed(1)))}
             onInc={() => set.streamifyWhirlpoolReach((v) => Math.min(10, +(v + 0.5).toFixed(1)))}
+          />
+          <SettingRow
+            label={t("dial.streamify.sideFade")}
+            mode="number"
+            value={`${Math.round(streamifySideFade * 100)}%`}
+            rawValue={streamifySideFade}
+            onSet={(v) => set.streamifySideFade(v)}
+            min={0}
+            max={1}
+            step={0.05}
+            onDec={() => set.streamifySideFade((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+            onInc={() => set.streamifySideFade((v) => Math.min(1, +(v + 0.05).toFixed(2)))}
+          />
+          <SettingRow
+            label={t("dial.streamify.endFade")}
+            mode="number"
+            value={`${Math.round(streamifyEndFade * 100)}%`}
+            rawValue={streamifyEndFade}
+            onSet={(v) => set.streamifyEndFade(v)}
+            min={0}
+            max={2}
+            step={0.05}
+            onDec={() => set.streamifyEndFade((v) => Math.max(0, +(v - 0.05).toFixed(2)))}
+            onInc={() => set.streamifyEndFade((v) => Math.min(2, +(v + 0.05).toFixed(2)))}
+          />
+          <SettingRow
+            label={t("dial.streamify.faceFlow")}
+            value={onOff(streamifyFaceFlow)}
+            onDec={() => set.streamifyFaceFlow(false)}
+            onInc={() => set.streamifyFaceFlow(true)}
           />
           <SettingRow
             label={t("dial.streamify.showMarkers")}

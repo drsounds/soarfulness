@@ -41,19 +41,39 @@ function smoothstep(e0: number, e1: number, x: number) {
   return t * t * (3 - 2 * t);
 }
 
-/** 1 in the middle of a span, easing to 0 at its edge (u = -1..1). */
-function edge(u: number) {
-  return 1 - smoothstep(0.7, 1, Math.abs(u));
+/** How far past its bounds a stream still flows, as a share of its half size. */
+export type StreamFade = {
+  /** Past the sides (across the flow). */
+  side: number;
+  /** Past the ends (along the flow): longer, so the flow turns gently into the next piece. */
+  end: number;
+};
+
+export const DEFAULT_STREAM_FADE: StreamFade = { side: 0.15, end: 0.4 };
+
+/**
+ * 1 everywhere inside a span (u = -1..1), easing to 0 just outside its edge.
+ * The fade is outside, not inside, so two pieces laid end to end both run at
+ * full strength at their seam and their flows blend there.
+ */
+function edge(u: number, fade: number) {
+  // A fade of 0 is a hard edge.
+  return fade <= 0 ? (Math.abs(u) <= 1 ? 1 : 0) : 1 - smoothstep(1, 1 + fade, Math.abs(u));
 }
 
 /** How much of a stream's flow reaches (x, z): 0 outside, 1 well inside. */
-export function streamWeight(s: StreamZone, x: number, z: number): number {
+export function streamWeight(
+  s: StreamZone,
+  x: number,
+  z: number,
+  fade: StreamFade = DEFAULT_STREAM_FADE,
+): number {
   const rx = x - s.cx;
   const rz = z - s.cz;
   const along = rx * s.dirX + rz * s.dirZ;
   const across = -rx * s.dirZ + rz * s.dirX;
   if (s.halfLen <= 0 || s.halfWid <= 0) return 0;
-  return edge(along / s.halfLen) * edge(across / s.halfWid);
+  return edge(along / s.halfLen, fade.end) * edge(across / s.halfWid, fade.side);
 }
 
 export type StreamSample = {
@@ -65,23 +85,35 @@ export type StreamSample = {
 };
 
 /**
- * The flow at a point. Overlapping streams are averaged (not added), so two
- * copies of the same stream do not run twice as fast.
+ * The flow at a point. Streams that meet or overlap are blended by weight: the
+ * direction turns smoothly from one piece to the next and the speed stays
+ * constant, so a current built from several arrows is continuous along its
+ * whole length. Two copies of the same stream do not run twice as fast, and
+ * opposing streams fade to still water where they cancel.
  */
-export function sampleStreams(streams: readonly StreamZone[], x: number, z: number): StreamSample {
+export function sampleStreams(
+  streams: readonly StreamZone[],
+  x: number,
+  z: number,
+  fade: StreamFade = DEFAULT_STREAM_FADE,
+): StreamSample {
   let sx = 0;
   let sz = 0;
   let sw = 0;
   for (const s of streams) {
-    const w = streamWeight(s, x, z);
+    const w = streamWeight(s, x, z, fade);
     if (w <= 0) continue;
     sx += s.dirX * w;
     sz += s.dirZ * w;
     sw += w;
   }
   if (sw <= 0) return { dirX: 0, dirZ: 0, weight: 0 };
-  const norm = Math.max(1, sw);
-  return { dirX: sx / norm, dirZ: sz / norm, weight: Math.min(1, sw) };
+  const len = Math.hypot(sx, sz);
+  // Keep the blended direction at unit length (no slow-down in a bend) unless
+  // the pieces really oppose each other.
+  const agreement = smoothstep(0, 0.3, len / sw);
+  const k = len > 1e-9 ? agreement / len : 0;
+  return { dirX: sx * k, dirZ: sz * k, weight: Math.min(1, sw) };
 }
 
 /** The whirlpool nearest (x, z) by distance to its centre, or null. */
@@ -146,4 +178,28 @@ export function whirlpoolVelocity(
     vz: inZ * speed + tanZ * speed * WHIRLPOOL_SWIRL_RATIO,
     proximity,
   };
+}
+
+/** The camera yaw that looks along (dirX, dirZ): forward is (-sin yaw, -cos yaw). */
+export function yawForDirection(dirX: number, dirZ: number): number {
+  return Math.atan2(-dirX, -dirZ);
+}
+
+/**
+ * Turns `yaw` towards the flow direction by the shortest way, easing with time
+ * constant `tau` seconds. `strength` (0..1, the flow's length) scales the
+ * turn, so a weak or cancelled current does not drag the view round.
+ */
+export function easeYawToward(
+  yaw: number,
+  dirX: number,
+  dirZ: number,
+  dt: number,
+  tau = 0.8,
+  strength = 1,
+): number {
+  if (dt <= 0 || Math.hypot(dirX, dirZ) < 1e-6) return yaw;
+  let d = yawForDirection(dirX, dirZ) - yaw;
+  d = ((((d + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+  return yaw + d * (1 - Math.exp(-dt / Math.max(0.05, tau))) * Math.max(0, Math.min(1, strength));
 }
