@@ -586,6 +586,7 @@
       "whirlpoolPull": "WHIRLPOOL PULL",
       "whirlpoolReach": "WHIRLPOOL REACH",
       "reach": "CURRENT REACH",
+      "waveFollow": "WAVES FOLLOW THE STREAM",
       "faceFlow": "LOOK ALONG THE CURRENT",
       "showMarkers": "SHOW MARKER OBJECTS"
     },

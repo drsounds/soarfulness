@@ -17,6 +17,7 @@ export function StreamifyPanel({ streamify }: { streamify: AppSettingsHandle<Str
     streamifyWhirlpoolPull,
     streamifyWhirlpoolReach,
     streamifyReach,
+    streamifyWaveFollow,
     streamifyFaceFlow,
     streamifyShowMarkers,
   } = streamify.values;
@@ -78,6 +79,12 @@ export function StreamifyPanel({ streamify }: { streamify: AppSettingsHandle<Str
             step={5}
             onDec={() => set.streamifyReach((v) => Math.max(0, v - 5))}
             onInc={() => set.streamifyReach((v) => Math.min(500, v + 5))}
+          />
+          <SettingRow
+            label={t("dial.streamify.waveFollow")}
+            value={onOff(streamifyWaveFollow)}
+            onDec={() => set.streamifyWaveFollow(false)}
+            onInc={() => set.streamifyWaveFollow(true)}
           />
           <SettingRow
             label={t("dial.streamify.faceFlow")}

@@ -16,6 +16,8 @@ export type StreamifySettings = {
   // How far (m) a stream still acts beyond its own bounds, fading with
   // distance. Streams in reach of each other blend into a path.
   streamifyReach: number;
+  // Turn the waves to run the way the nearby stream flows.
+  streamifyWaveFollow: boolean;
   // Turn the view to look along the current while carried by a stream.
   streamifyFaceFlow: boolean;
   // Keep the marker objects visible (for scene authors); hidden by default.
@@ -28,6 +30,7 @@ export const STREAMIFY_DEFAULTS: StreamifySettings = {
   streamifyWhirlpoolPull: 1,
   streamifyWhirlpoolReach: 3,
   streamifyReach: 40,
+  streamifyWaveFollow: true,
   streamifyFaceFlow: false,
   streamifyShowMarkers: false,
 };

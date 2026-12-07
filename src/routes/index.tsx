@@ -9882,6 +9882,14 @@ export function Aquafulness() {
           : windOff(windSettingsRef.current);
       wind.update(dt, windS);
       uniforms.uDir.value = wind.waveDirection(dt, waveDirRef.current, uniforms.uDir.value, windS);
+      // STRÖMMAR: the waves run the way the nearby stream flows.
+      uniforms.uDir.value = streamifyRt.waveDirection(
+        dt,
+        posRef.current.x,
+        posRef.current.z,
+        uniforms.uDir.value,
+        streamifySettingsRef.current,
+      );
 
       // Graceful TORNADO spin-up/spin-down: two continuous blends (0 = fully
       // out, 1 = fully in), each eased toward whichever state is actually
@@ -10458,7 +10466,10 @@ export function Aquafulness() {
       // CLOUD block further down — which runs before that point in the frame
       // — can also sample the real wave height (see tornadoWaterHeightAt
       // there).
-      const dirRad = wind.steersWaves ? uniforms.uDir.value : (waveDirRef.current * Math.PI) / 180;
+      const dirRad =
+        wind.steersWaves || streamifyRt.steersWaves
+          ? uniforms.uDir.value
+          : (waveDirRef.current * Math.PI) / 180;
       // NAV: m/s at full deflection — 16 with EXTREME, ~25 % (4) without.
       const extremeNow = extremeLimitsRef.current;
       const walkSpeed = limitMax("navSpeed", extremeNow);

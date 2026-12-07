@@ -586,6 +586,7 @@
       "whirlpoolPull": "PYÖRTEEN VETO",
       "whirlpoolReach": "PYÖRTEEN ULOTTUVUUS",
       "reach": "VIRRAN ULOTTUVUUS",
+      "waveFollow": "AALLOT SEURAAVAT VIRTAA",
       "faceFlow": "KATSO VIRRAN SUUNTAAN",
       "showMarkers": "NÄYTÄ MERKKIOBJEKTIT"
     },
