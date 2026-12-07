@@ -585,8 +585,7 @@
       "speed": "VIRRAN NOPEUS",
       "whirlpoolPull": "PYÖRTEEN VETO",
       "whirlpoolReach": "PYÖRTEEN ULOTTUVUUS",
-      "sideFade": "VIRRAN REUNAN HIMMENNYS (SIVUT)",
-      "endFade": "VIRRAN REUNAN HIMMENNYS (PÄÄT)",
+      "reach": "VIRRAN ULOTTUVUUS",
       "faceFlow": "KATSO VIRRAN SUUNTAAN",
       "showMarkers": "NÄYTÄ MERKKIOBJEKTIT"
     },
