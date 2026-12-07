@@ -1,11 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { markerKind } from "./SceneFlowMarkers";
 import {
+  easeYawToward,
   nearestWhirlpool,
   sampleStreams,
   streamWeight,
   whirlpoolProximity,
   whirlpoolVelocity,
+  yawForDirection,
   WHIRLPOOL_PULL_SPEED,
   type StreamZone,
   type WhirlpoolZone,
@@ -109,5 +111,26 @@ describe("whirlpools", () => {
     const n = nearestWhirlpool([wp, { cx: 0, cz: 0, radius: 5 }], 10, 0);
     expect(n?.index).toBe(1);
     expect(nearestWhirlpool([], 0, 0)).toBeNull();
+  });
+});
+
+describe("fade and facing", () => {
+  test("the fade distances are configurable, 0 is a hard edge", () => {
+    expect(streamWeight(east, 53, 0, { side: 0.15, end: 0.4 })).toBeGreaterThan(0);
+    expect(streamWeight(east, 53, 0, { side: 0.15, end: 0 })).toBe(0);
+    expect(streamWeight(east, 0, 21, { side: 0.5, end: 0.4 })).toBeGreaterThan(0.5);
+    expect(streamWeight(east, 0, 21, { side: 0, end: 0.4 })).toBe(0);
+  });
+
+  test("yaw looks along the flow and eases the short way round", () => {
+    // Forward is (-sin yaw, -cos yaw): yaw 0 faces -z, +x flow needs -90 degrees.
+    expect(yawForDirection(0, -1)).toBeCloseTo(0);
+    expect(yawForDirection(1, 0)).toBeCloseTo(-Math.PI / 2);
+    // Target +pi from -0.9pi: the short way is downwards, through the wrap.
+    expect(easeYawToward(-Math.PI * 0.9, 0, 1, 0.1)).toBeLessThan(-Math.PI * 0.9);
+    let yaw = 0;
+    for (let i = 0; i < 600; i++) yaw = easeYawToward(yaw, 1, 0, 1 / 60);
+    expect(yaw).toBeCloseTo(-Math.PI / 2, 2);
+    expect(easeYawToward(0.3, 0, 0, 1)).toBe(0.3);
   });
 });

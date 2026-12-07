@@ -585,6 +585,9 @@
       "speed": "STREAM SPEED",
       "whirlpoolPull": "WHIRLPOOL PULL",
       "whirlpoolReach": "WHIRLPOOL REACH",
+      "sideFade": "FLOW EDGE FADE (SIDES)",
+      "endFade": "FLOW EDGE FADE (ENDS)",
+      "faceFlow": "LOOK ALONG THE CURRENT",
       "showMarkers": "SHOW MARKER OBJECTS"
     },
     "wave": {

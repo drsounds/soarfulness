@@ -585,6 +585,9 @@
       "speed": "STRÖMHASTIGHET",
       "whirlpoolPull": "VIRVELNS DRAGKRAFT",
       "whirlpoolReach": "VIRVELNS RÄCKVIDD",
+      "sideFade": "STRÖMMENS KANTTONING (SIDOR)",
+      "endFade": "STRÖMMENS KANTTONING (ÄNDAR)",
+      "faceFlow": "TITTA MED STRÖMMEN",
       "showMarkers": "VISA MARKÖROBJEKT"
     },
     "wave": {

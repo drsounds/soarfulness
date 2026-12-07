@@ -13,6 +13,13 @@ export type StreamifySettings = {
   streamifyWhirlpoolPull: number;
   // How far out a whirlpool reaches, as a multiple of its own radius.
   streamifyWhirlpoolReach: number;
+  // How far a stream still flows past its bounds, as a share of its half
+  // size: across the flow (side) and along it (end). A longer end fade makes
+  // the flow turn gently from one piece into the next.
+  streamifySideFade: number;
+  streamifyEndFade: number;
+  // Turn the view to look along the current while carried by a stream.
+  streamifyFaceFlow: boolean;
   // Keep the marker objects visible (for scene authors); hidden by default.
   streamifyShowMarkers: boolean;
 };
@@ -22,6 +29,9 @@ export const STREAMIFY_DEFAULTS: StreamifySettings = {
   streamifySpeed: 4,
   streamifyWhirlpoolPull: 1,
   streamifyWhirlpoolReach: 3,
+  streamifySideFade: 0.15,
+  streamifyEndFade: 0.4,
+  streamifyFaceFlow: false,
   streamifyShowMarkers: false,
 };
 

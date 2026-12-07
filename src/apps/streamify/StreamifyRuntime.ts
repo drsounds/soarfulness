@@ -22,6 +22,9 @@ export type StreamifyStep = {
   inWhirlpool: boolean;
   /** Carried by a stream: show EXIT CURRENT. */
   inStream: boolean;
+  /** The current's direction here (length 0..1), for turning the view. */
+  flowX: number;
+  flowZ: number;
 };
 
 /** A whirlpool the water shader should draw, in world space. */
@@ -40,6 +43,8 @@ const NO_STEP: StreamifyStep = {
   enteredWhirlpool: false,
   inWhirlpool: false,
   inStream: false,
+  flowX: 0,
+  flowZ: 0,
 };
 
 /** The funnel's throat as a share of the marker's radius. */
@@ -112,7 +117,10 @@ export class StreamifyRuntime implements AppRuntime<StreamifySettings> {
     let dz = 0;
 
     // Streams: carry the player along the flow.
-    const flow = sampleStreams(this.streams, x, z);
+    const flow = sampleStreams(this.streams, x, z, {
+      side: s.streamifySideFade,
+      end: s.streamifyEndFade,
+    });
     if (flow.weight < 0.05) this.leftStream = false;
     const inStream = flow.weight >= IN_STREAM_WEIGHT && !this.leftStream;
     if (!this.leftStream && flow.weight > 0) {
@@ -151,7 +159,15 @@ export class StreamifyRuntime implements AppRuntime<StreamifySettings> {
     } else {
       this.wasInside = false;
     }
-    return { dx, dz, enteredWhirlpool: entered, inWhirlpool, inStream };
+    return {
+      dx,
+      dz,
+      enteredWhirlpool: entered,
+      inWhirlpool,
+      inStream,
+      flowX: inStream ? flow.dirX : 0,
+      flowZ: inStream ? flow.dirZ : 0,
+    };
   }
 
   /** EXIT WHIRLPOOL: let go of the whirlpool the player is in. */

@@ -585,6 +585,9 @@
       "speed": "STRØMHASTIGHET",
       "whirlpoolPull": "HVIRVELENS TREKK",
       "whirlpoolReach": "HVIRVELENS REKKEVIDDE",
+      "sideFade": "STRØMMENS KANTTONING (SIDER)",
+      "endFade": "STRØMMENS KANTTONING (ENDER)",
+      "faceFlow": "SE MED STRØMMEN",
       "showMarkers": "VIS MARKØROBJEKTER"
     },
     "wave": {

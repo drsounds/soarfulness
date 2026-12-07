@@ -41,10 +41,15 @@ function smoothstep(e0: number, e1: number, x: number) {
   return t * t * (3 - 2 * t);
 }
 
-/** Share of a span's half-width over which the flow fades out beyond its edge. */
-const SIDE_FADE = 0.15;
-/** Same, past the ends: longer, so the flow turns gently into the next piece. */
-const END_FADE = 0.4;
+/** How far past its bounds a stream still flows, as a share of its half size. */
+export type StreamFade = {
+  /** Past the sides (across the flow). */
+  side: number;
+  /** Past the ends (along the flow): longer, so the flow turns gently into the next piece. */
+  end: number;
+};
+
+export const DEFAULT_STREAM_FADE: StreamFade = { side: 0.15, end: 0.4 };
 
 /**
  * 1 everywhere inside a span (u = -1..1), easing to 0 just outside its edge.
@@ -52,17 +57,23 @@ const END_FADE = 0.4;
  * full strength at their seam and their flows blend there.
  */
 function edge(u: number, fade: number) {
-  return 1 - smoothstep(1, 1 + fade, Math.abs(u));
+  // A fade of 0 is a hard edge.
+  return fade <= 0 ? (Math.abs(u) <= 1 ? 1 : 0) : 1 - smoothstep(1, 1 + fade, Math.abs(u));
 }
 
 /** How much of a stream's flow reaches (x, z): 0 outside, 1 well inside. */
-export function streamWeight(s: StreamZone, x: number, z: number): number {
+export function streamWeight(
+  s: StreamZone,
+  x: number,
+  z: number,
+  fade: StreamFade = DEFAULT_STREAM_FADE,
+): number {
   const rx = x - s.cx;
   const rz = z - s.cz;
   const along = rx * s.dirX + rz * s.dirZ;
   const across = -rx * s.dirZ + rz * s.dirX;
   if (s.halfLen <= 0 || s.halfWid <= 0) return 0;
-  return edge(along / s.halfLen, END_FADE) * edge(across / s.halfWid, SIDE_FADE);
+  return edge(along / s.halfLen, fade.end) * edge(across / s.halfWid, fade.side);
 }
 
 export type StreamSample = {
@@ -80,12 +91,17 @@ export type StreamSample = {
  * whole length. Two copies of the same stream do not run twice as fast, and
  * opposing streams fade to still water where they cancel.
  */
-export function sampleStreams(streams: readonly StreamZone[], x: number, z: number): StreamSample {
+export function sampleStreams(
+  streams: readonly StreamZone[],
+  x: number,
+  z: number,
+  fade: StreamFade = DEFAULT_STREAM_FADE,
+): StreamSample {
   let sx = 0;
   let sz = 0;
   let sw = 0;
   for (const s of streams) {
-    const w = streamWeight(s, x, z);
+    const w = streamWeight(s, x, z, fade);
     if (w <= 0) continue;
     sx += s.dirX * w;
     sz += s.dirZ * w;
@@ -162,4 +178,28 @@ export function whirlpoolVelocity(
     vz: inZ * speed + tanZ * speed * WHIRLPOOL_SWIRL_RATIO,
     proximity,
   };
+}
+
+/** The camera yaw that looks along (dirX, dirZ): forward is (-sin yaw, -cos yaw). */
+export function yawForDirection(dirX: number, dirZ: number): number {
+  return Math.atan2(-dirX, -dirZ);
+}
+
+/**
+ * Turns `yaw` towards the flow direction by the shortest way, easing with time
+ * constant `tau` seconds. `strength` (0..1, the flow's length) scales the
+ * turn, so a weak or cancelled current does not drag the view round.
+ */
+export function easeYawToward(
+  yaw: number,
+  dirX: number,
+  dirZ: number,
+  dt: number,
+  tau = 0.8,
+  strength = 1,
+): number {
+  if (dt <= 0 || Math.hypot(dirX, dirZ) < 1e-6) return yaw;
+  let d = yawForDirection(dirX, dirZ) - yaw;
+  d = ((((d + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+  return yaw + d * (1 - Math.exp(-dt / Math.max(0.05, tau))) * Math.max(0, Math.min(1, strength));
 }
