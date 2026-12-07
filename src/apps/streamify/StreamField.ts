@@ -41,9 +41,18 @@ function smoothstep(e0: number, e1: number, x: number) {
   return t * t * (3 - 2 * t);
 }
 
-/** 1 in the middle of a span, easing to 0 at its edge (u = -1..1). */
-function edge(u: number) {
-  return 1 - smoothstep(0.7, 1, Math.abs(u));
+/** Share of a span's half-width over which the flow fades out beyond its edge. */
+const SIDE_FADE = 0.15;
+/** Same, past the ends: longer, so the flow turns gently into the next piece. */
+const END_FADE = 0.4;
+
+/**
+ * 1 everywhere inside a span (u = -1..1), easing to 0 just outside its edge.
+ * The fade is outside, not inside, so two pieces laid end to end both run at
+ * full strength at their seam and their flows blend there.
+ */
+function edge(u: number, fade: number) {
+  return 1 - smoothstep(1, 1 + fade, Math.abs(u));
 }
 
 /** How much of a stream's flow reaches (x, z): 0 outside, 1 well inside. */
@@ -53,7 +62,7 @@ export function streamWeight(s: StreamZone, x: number, z: number): number {
   const along = rx * s.dirX + rz * s.dirZ;
   const across = -rx * s.dirZ + rz * s.dirX;
   if (s.halfLen <= 0 || s.halfWid <= 0) return 0;
-  return edge(along / s.halfLen) * edge(across / s.halfWid);
+  return edge(along / s.halfLen, END_FADE) * edge(across / s.halfWid, SIDE_FADE);
 }
 
 export type StreamSample = {
@@ -65,8 +74,11 @@ export type StreamSample = {
 };
 
 /**
- * The flow at a point. Overlapping streams are averaged (not added), so two
- * copies of the same stream do not run twice as fast.
+ * The flow at a point. Streams that meet or overlap are blended by weight: the
+ * direction turns smoothly from one piece to the next and the speed stays
+ * constant, so a current built from several arrows is continuous along its
+ * whole length. Two copies of the same stream do not run twice as fast, and
+ * opposing streams fade to still water where they cancel.
  */
 export function sampleStreams(streams: readonly StreamZone[], x: number, z: number): StreamSample {
   let sx = 0;
@@ -80,8 +92,12 @@ export function sampleStreams(streams: readonly StreamZone[], x: number, z: numb
     sw += w;
   }
   if (sw <= 0) return { dirX: 0, dirZ: 0, weight: 0 };
-  const norm = Math.max(1, sw);
-  return { dirX: sx / norm, dirZ: sz / norm, weight: Math.min(1, sw) };
+  const len = Math.hypot(sx, sz);
+  // Keep the blended direction at unit length (no slow-down in a bend) unless
+  // the pieces really oppose each other.
+  const agreement = smoothstep(0, 0.3, len / sw);
+  const k = len > 1e-9 ? agreement / len : 0;
+  return { dirX: sx * k, dirZ: sz * k, weight: Math.min(1, sw) };
 }
 
 /** The whirlpool nearest (x, z) by distance to its centre, or null. */

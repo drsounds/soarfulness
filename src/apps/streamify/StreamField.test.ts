@@ -31,8 +31,9 @@ describe("streams", () => {
     expect(streamWeight(east, 0, 30)).toBe(0);
   });
 
-  test("fades out towards the edges", () => {
-    const w = streamWeight(east, 45, 0);
+  test("full strength right up to the edge, fading just outside it", () => {
+    expect(streamWeight(east, 49, 0)).toBe(1);
+    const w = streamWeight(east, 53, 0);
     expect(w).toBeGreaterThan(0);
     expect(w).toBeLessThan(1);
   });
@@ -48,6 +49,21 @@ describe("streams", () => {
     const s = sampleStreams([east, { ...east }], 0, 0);
     expect(s.dirX).toBeCloseTo(1);
     expect(s.weight).toBe(1);
+  });
+
+  test("pieces laid end to end blend continuously at the seam", () => {
+    const a: StreamZone = { ...east, cx: -50, dirX: 1, dirZ: 0 };
+    const b: StreamZone = { ...east, cx: 50, dirX: 0, dirZ: 1, halfLen: 20, halfWid: 50 };
+    let prev = sampleStreams([a, b], -30, 0);
+    for (let x = -29; x <= 30; x++) {
+      const s = sampleStreams([a, b], x, 0);
+      expect(s.weight).toBe(1);
+      expect(Math.hypot(s.dirX, s.dirZ)).toBeCloseTo(1); // constant speed
+      expect(Math.hypot(s.dirX - prev.dirX, s.dirZ - prev.dirZ)).toBeLessThan(0.2);
+      prev = s;
+    }
+    expect(sampleStreams([a, b], -30, 0).dirX).toBeGreaterThan(0.99);
+    expect(sampleStreams([a, b], 30, 0).dirZ).toBeGreaterThan(0.99);
   });
 
   test("opposing streams cancel", () => {

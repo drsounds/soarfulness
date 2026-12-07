@@ -20,7 +20,7 @@ Names are matched without regard to case, so `stream-2-stream.001` and
 ## Streams
 
 Inside a stream the bather is carried along its flow at `streamifySpeed`
-(m/s, at the middle). Overlapping streams are averaged, not added, so two
+(m/s, at the middle). Pieces that meet or overlap are blended by weight: the direction turns smoothly from one to the next at constant speed (the flow fades out only just beyond a piece's outer edge, further past its ends). Two
 copies of the same stream do not run twice as fast. While carried, an **EXIT
 CURRENT** button appears at the bottom of the screen; it lets go until the
 bather has left that stream.
