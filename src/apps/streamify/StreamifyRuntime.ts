@@ -68,6 +68,11 @@ export class StreamifyRuntime implements AppRuntime<StreamifySettings> {
   private whirlpools: WhirlpoolZone[] = [];
   private markersShown: boolean | null = null;
   private enabled = true;
+  // How far the waves are turned to the stream (0..1) and the heading they
+  // are turned to (radians), both eased so entering or leaving a stream
+  // swings the swell round instead of snapping it.
+  private waveBlend = 0;
+  private waveAngle = 0;
 
   // Leaving on purpose: the stream / whirlpool is ignored until the player
   // is clear of it, so the exit button never fights the pull.
@@ -82,6 +87,7 @@ export class StreamifyRuntime implements AppRuntime<StreamifySettings> {
 
   shutdown() {
     this.enabled = false;
+    this.waveBlend = 0;
     this.wasInside = false;
     this.leftWhirlpool = -1;
     this.leftStream = false;
@@ -166,6 +172,47 @@ export class StreamifyRuntime implements AppRuntime<StreamifySettings> {
       flowX: inStream ? flow.dirX * flow.weight : 0,
       flowZ: inStream ? flow.dirZ * flow.weight : 0,
     };
+  }
+
+  /** True while the waves are (still) turned by a stream, so CPU wave sampling
+   *  must follow the shader's direction (like WindRuntime.steersWaves). */
+  get steersWaves() {
+    return this.waveBlend > 0.002;
+  }
+
+  /**
+   * The wave heading (radians) for this frame: `currentRad` (already steered
+   * by the wind) turned towards the way the streams near (x, z) flow, by how
+   * strong they are there. Same convention as the wind: a heading of
+   * atan2(x, z) makes the crests travel along (x, z).
+   */
+  waveDirection(
+    dt: number,
+    x: number,
+    z: number,
+    currentRad: number,
+    s: Readonly<StreamifySettings>,
+  ): number {
+    let target = 0;
+    if (this.enabled && s.streamifyOn && s.streamifyWaveFollow) {
+      const flow = sampleStreams(this.streams, x, z, s.streamifyReach);
+      if (flow.weight > 0.01) {
+        target = flow.weight;
+        const ang = Math.atan2(flow.dirX, flow.dirZ);
+        // Take the shortest way round, starting from the heading we hold.
+        const from = this.waveBlend > 0.002 ? this.waveAngle : currentRad;
+        this.waveAngle = from + Math.atan2(Math.sin(ang - from), Math.cos(ang - from));
+      }
+    }
+    const k = 1 - Math.exp(-dt / 1.5);
+    this.waveBlend += (target - this.waveBlend) * k;
+    if (this.waveBlend < 0.002 && target === 0) this.waveBlend = 0;
+    if (this.waveBlend <= 0) return currentRad;
+    const delta = Math.atan2(
+      Math.sin(this.waveAngle - currentRad),
+      Math.cos(this.waveAngle - currentRad),
+    );
+    return currentRad + delta * this.waveBlend;
   }
 
   /** EXIT WHIRLPOOL: let go of the whirlpool the player is in. */

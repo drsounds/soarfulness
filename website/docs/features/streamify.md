@@ -53,6 +53,7 @@ bather.
 | `streamifyWhirlpoolPull` | VIRVELNS DRAGKRAFT | 100 % |
 | `streamifyWhirlpoolReach` | VIRVELNS RÄCKVIDD (× radius) | 3 |
 | `streamifyReach` | STRÖMMENS RÄCKVIDD: how far (m) beyond its bounds a stream still acts, fading with distance | 40 m |
+| `streamifyWaveFollow` | VÅGOR FÖLJER STRÖMMEN: turn the wave direction to the flow of the nearby stream, by its strength, easing in and out over a couple of seconds | on |
 | `streamifyFaceFlow` | TITTA MED STRÖMMEN: ease the view round to look along the current while carried | off |
 | `streamifyShowMarkers` | VISA MARKÖROBJEKT (keeps the marker objects visible) | off |
 

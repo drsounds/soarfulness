@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { markerKind } from "./SceneFlowMarkers";
+import { STREAMIFY_DEFAULTS } from "./settings";
+import { StreamifyRuntime } from "./StreamifyRuntime";
 import {
   easeYawToward,
   nearestWhirlpool,
@@ -151,5 +153,24 @@ describe("reach and facing", () => {
     for (let i = 0; i < 600; i++) yaw = easeYawToward(yaw, 1, 0, 1 / 60);
     expect(yaw).toBeCloseTo(-Math.PI / 2, 2);
     expect(easeYawToward(0.3, 0, 0, 1)).toBe(0.3);
+  });
+});
+
+describe("wave heading", () => {
+  test("waves swing round to the stream's flow and back when it is left", () => {
+    const rt = new StreamifyRuntime();
+    // A stream flowing towards +x: crests travel along (sin h, cos h) = (1, 0), h = pi/2.
+    (rt as unknown as { streams: StreamZone[] }).streams = [east];
+    const s = { ...STREAMIFY_DEFAULTS };
+    let h = 0;
+    for (let i = 0; i < 600; i++) h = rt.waveDirection(1 / 60, 0, 0, h, s);
+    expect(h).toBeCloseTo(Math.PI / 2, 1);
+    expect(rt.steersWaves).toBe(true);
+    // Far away from every stream the heading is left alone again.
+    for (let i = 0; i < 600; i++) h = rt.waveDirection(1 / 60, 5000, 5000, 0.3, s);
+    expect(h).toBeCloseTo(0.3, 3);
+    expect(rt.steersWaves).toBe(false);
+    // Switched off: untouched.
+    expect(rt.waveDirection(1 / 60, 0, 0, 0.3, { ...s, streamifyWaveFollow: false })).toBe(0.3);
   });
 });
