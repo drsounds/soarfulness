@@ -48,6 +48,7 @@ import torusRingsApp from "@/apps/torus-rings/app";
 import { TORUS_RINGS_DEFAULTS } from "@/apps/torus-rings/settings";
 import type { TorusRingsRuntime } from "@/apps/torus-rings/TorusRingsRuntime";
 import { RETRO_PALETTE_INDEX, RETRO_SHADER } from "@/apps/retro/retroShader";
+import { ANALOG_TV_SHADER, updateAnalogTvUniforms } from "@/apps/analog-tv/analogTvShader";
 import { limitMax, useExtremeLimits, type LimitedControl } from "@/lib/extremeLimits";
 import { swayHeaveNorm } from "@/lib/sway";
 import neonApp from "@/apps/neon/app";
@@ -84,6 +85,7 @@ import { CONFETTI_DEFAULTS } from "@/apps/confetti/settings";
 import { FIREWORKS_DEFAULTS } from "@/apps/fireworks/settings";
 import { NEON_DEFAULTS } from "@/apps/neon/settings";
 import { RETRO_DEFAULTS } from "@/apps/retro/settings";
+import { ANALOG_TV_DEFAULTS } from "@/apps/analog-tv/settings";
 import { DAY_NIGHT_DEFAULTS } from "@/apps/day-night/settings";
 import { UNDERWATER_FOG_DEFAULTS } from "@/apps/underwater-fog/settings";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
@@ -1732,6 +1734,7 @@ const DEFAULTS: Persisted = {
   // shadow.
   shadowsOn: true,
   ...RETRO_DEFAULTS,
+  ...ANALOG_TV_DEFAULTS,
   // VATTENGLÖD: emissive glow from the water body. With
   // waterGlowEveningOnly it fades in as the sun sets and is gone at noon.
   waterGlowOn: false,
@@ -2601,6 +2604,11 @@ export function Aquafulness() {
     retroScanlines: setRetroScanlines,
   } = retro.setters;
   const { reset: resetRetro, patch: patchRetro } = retro;
+  // ANALOG TV (apps/analog-tv): PAL/NTSC broadcast post-process.
+  const analogTv = useAppSettings(ANALOG_TV_DEFAULTS, initial);
+  const { reset: resetAnalogTv, patch: patchAnalogTv } = analogTv;
+  const analogTvSettingsRef = useRef(analogTv.values);
+  analogTvSettingsRef.current = analogTv.values;
   const [waterGlowOn, setWaterGlowOn] = useState(initial.waterGlowOn);
   const [waterGlowColor, setWaterGlowColor] = useState(initial.waterGlowColor);
   const [waterGlowStrength, setWaterGlowStrength] = useState(initial.waterGlowStrength);
@@ -3717,6 +3725,7 @@ export function Aquafulness() {
     retroPixelSize,
     retroDither,
     retroScanlines,
+    ...analogTv.values,
     waterGlowOn,
     waterGlowColor,
     waterGlowStrength,
@@ -3926,6 +3935,7 @@ export function Aquafulness() {
       }
     }, 300);
   }, [
+    analogTv.values,
     roaming.values,
     gamepad.values,
     voice.values,
@@ -5932,6 +5942,7 @@ export function Aquafulness() {
     setLightingReflStrength(DEFAULTS.lightingReflStrength);
     setShadowsOn(DEFAULTS.shadowsOn);
     resetRetro();
+    resetAnalogTv();
     setWaterGlowOn(DEFAULTS.waterGlowOn);
     setWaterGlowColor(DEFAULTS.waterGlowColor);
     setWaterGlowStrength(DEFAULTS.waterGlowStrength);
@@ -6230,6 +6241,7 @@ export function Aquafulness() {
       setLightingReflStrength(patch.lightingReflStrength);
     if (patch.shadowsOn !== undefined) setShadowsOn(patch.shadowsOn);
     patchRetro(patch);
+    patchAnalogTv(patch);
     if (patch.waterGlowOn !== undefined) setWaterGlowOn(patch.waterGlowOn);
     if (patch.waterGlowColor !== undefined) setWaterGlowColor(patch.waterGlowColor);
     if (patch.waterGlowStrength !== undefined) setWaterGlowStrength(patch.waterGlowStrength);
@@ -7528,6 +7540,11 @@ export function Aquafulness() {
     // the last enabled one to the screen.
     const retroPass = new ShaderPass(RETRO_SHADER);
     composer.addPass(retroPass);
+    // ANALOG TV (PAL/NTSC broadcast) last, so RETRO's pixels go "on air" too.
+    const analogTvPass = new ShaderPass(ANALOG_TV_SHADER);
+    composer.addPass(analogTvPass);
+    let analogTvRollPos = 0;
+    let analogTvLastMs = performance.now();
 
     // SKUGGOR: the sun's shadow map. Only the loaded scene's meshes cast/
     // receive it (see the scene-load effect); the ocean/sky/cloud shaders
@@ -12770,9 +12787,29 @@ export function Aquafulness() {
         tvManager.render();
         const chromaticOn = chromaticAberrationOnRef.current && !lowEnd;
         const retroOn = retroOnRef.current && apps.isOn("retro");
-        if (chromaticOn || retroOn) {
+        const analogTvOn = analogTvSettingsRef.current.analogTvOn && apps.isOn("analog-tv");
+        if (chromaticOn || retroOn || analogTvOn) {
           chromaticAberrationPass.enabled = chromaticOn;
           retroPass.enabled = retroOn;
+          analogTvPass.enabled = analogTvOn;
+          if (analogTvOn) {
+            const nowMs = performance.now();
+            const s = analogTvSettingsRef.current;
+            // VERTICAL ROLL 1 = about one picture height every 2 s.
+            analogTvRollPos =
+              (analogTvRollPos +
+                (Math.min(250, nowMs - analogTvLastMs) / 1000) * s.analogTvRoll * 0.5) %
+              1;
+            analogTvLastMs = nowMs;
+            renderer.getDrawingBufferSize(analogTvPass.uniforms.uResolution.value);
+            updateAnalogTvUniforms(
+              analogTvPass.uniforms as typeof ANALOG_TV_SHADER.uniforms,
+              s,
+              (nowMs / 1000) % 3600,
+              renderer.getPixelRatio(),
+              analogTvRollPos,
+            );
+          }
           // 0..1 dial value -> a max red/blue UV offset of 0..~3.5% of the
           // frame at its corners (see CHROMATIC_ABERRATION_SHADER above).
           chromaticAberrationPass.uniforms.uAmount.value =
@@ -12807,6 +12844,7 @@ export function Aquafulness() {
       renderer.dispose();
       chromaticAberrationPass.dispose();
       retroPass.dispose();
+      analogTvPass.dispose();
       composer.dispose();
       apps.dispose();
       scene.environment = null;
@@ -13729,6 +13767,7 @@ export function Aquafulness() {
     shadowsOn,
     setShadowsOn,
     retro,
+    analogTv,
     waterGlowOn,
     setWaterGlowOn,
     waterGlowColor,

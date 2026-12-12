@@ -28,6 +28,8 @@ import { HoodPanel } from "@/apps/hood/HoodPanel";
 import { SnowPanel } from "@/apps/snow/SnowPanel";
 import { RetroPanel } from "@/apps/retro/RetroPanel";
 import type { RetroSettings } from "@/apps/retro/settings";
+import { AnalogTvPanel } from "@/apps/analog-tv/AnalogTvPanel";
+import type { AnalogTvSettings } from "@/apps/analog-tv/settings";
 import { OpenDriftPanel } from "@/apps/open-drift/OpenDriftPanel";
 import { StreamifyPanel } from "@/apps/streamify/StreamifyPanel";
 import { CollisionPanel } from "@/apps/collision/CollisionPanel";
@@ -586,6 +588,7 @@ export type SettingsPanelProps = {
   wind: WindControls;
   snow: AppSettingsHandle<SnowSettings>;
   retro: AppSettingsHandle<RetroSettings>;
+  analogTv: AppSettingsHandle<AnalogTvSettings>;
   openDrift: AppSettingsHandle<OpenDriftSettings>;
   streamify: AppSettingsHandle<StreamifySettings>;
   collision: AppSettingsHandle<CollisionSettings>;
@@ -4564,6 +4567,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
         />
         <SkyLookSettings part="light" />
         <RetroPanel retro={props.retro} />
+        <AnalogTvPanel analogTv={props.analogTv} />
       </G>
       {/* ── vatten ── */}
       <G id="state">

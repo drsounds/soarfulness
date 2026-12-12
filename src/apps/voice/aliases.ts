@@ -39,6 +39,7 @@ export const SETTING_ALIASES: Record<string, string[]> = {
   hoodOn: ["hood", "huva"],
   neonOn: ["neon"],
   retroOn: ["retro", "nineties mode"],
+  analogTvOn: ["analog tv", "pal", "ntsc", "broadcast look", "old tv", "gammal tv"],
   gogglesOn: ["goggles", "swimming goggles", "simglasogon"],
   clockOn: ["clock", "klocka"],
   camFov: ["field of view", "fov", "zoom"],
