@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "analog-tv",
+  "name": "ANALOG TV",
+  "title": "PAL/NTSC broadcast look",
+  "version": "1.0.0",
+  "description": "Full-screen analog TV post-process: PAL or NTSC color encoding, chroma bleed, luma blur, ghosting, tuning noise, jitter, dot crawl, scanlines and vignette.",
+  "kind": "screen-fx",
+  "archetype": "nostalgia",
+  "settingsGroup": "graphics",
+  "defaultEnabled": false,
+  "dependencies": {}
+}

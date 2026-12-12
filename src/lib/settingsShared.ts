@@ -18,6 +18,7 @@ import type { ConfettiSettings } from "@/apps/confetti/settings";
 import type { FireworksSettings } from "@/apps/fireworks/settings";
 import type { NeonSettings } from "@/apps/neon/settings";
 import type { RetroSettings } from "@/apps/retro/settings";
+import type { AnalogTvSettings } from "@/apps/analog-tv/settings";
 import type { DayNightSettings } from "@/apps/day-night/settings";
 import type { UnderwaterFogSettings } from "@/apps/underwater-fog/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
@@ -37,6 +38,7 @@ import { ROAMING_PRESET_KEYS } from "@/apps/roaming/settings";
 import { GAMEPAD_SETTING_KEYS } from "@/apps/gamepad/settings";
 import { HOOD_SETTING_KEYS } from "@/apps/hood/settings";
 import { RETRO_SETTING_KEYS } from "@/apps/retro/settings";
+import { ANALOG_TV_SETTING_KEYS } from "@/apps/analog-tv/settings";
 import { WIND_SETTING_KEYS } from "@/apps/wind/settings";
 import { DAY_NIGHT_SETTING_KEYS } from "@/apps/day-night/settings";
 import { SNOW_SETTING_KEYS } from "@/apps/snow/settings";
@@ -651,6 +653,7 @@ export type Persisted = {
   FireworksSettings &
   NeonSettings &
   RetroSettings &
+  AnalogTvSettings &
   DayNightSettings &
   UnderwaterFogSettings &
   OpenDriftSettings &
@@ -827,6 +830,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "lightingReflStrength",
     "shadowsOn",
     ...RETRO_SETTING_KEYS,
+    ...ANALOG_TV_SETTING_KEYS,
   ],
   vatten: [
     "waterColorIdx",

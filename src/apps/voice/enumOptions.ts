@@ -1,3 +1,4 @@
+import { ANALOG_TV_STANDARDS } from "@/apps/analog-tv/settings";
 import { AURORA_PALETTES } from "@/apps/aurora/settings";
 import { CONFETTI_PALETTES } from "@/apps/confetti/settings";
 import { NEON_MODES } from "@/apps/neon/settings";
@@ -21,6 +22,7 @@ import { VOICE_LANGS } from "./settings";
 // the option's own id ("set neon mode to fade").
 
 export const ENUM_OPTIONS: Record<string, readonly string[]> = {
+  ANALOG_TV_STANDARDS,
   AURORA_PALETTES,
   CONFETTI_PALETTES,
   DEPTH_SINE_WAVEFORMS,
