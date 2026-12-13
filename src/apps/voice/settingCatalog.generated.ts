@@ -330,6 +330,8 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "waveFreq", label: "dial.wave.freq", step: 0.05 },
   { key: "waveHighQuality", label: "dial.wave.quality", bool: true },
   { key: "wavePeak", label: "dial.wave.peak", min: 1, max: 6, step: 0.25 },
+  { key: "waveShapeInterp", label: "dial.wave.waveShapeInterp", options: "WAVE_SHAPE_INTERPS" },
+  { key: "waveShapeOn", label: "dial.wave.waveShape", bool: true },
   { key: "waveSpeed", label: "dial.wave.speed", min: 0, max: 10, step: 0.1 },
   { key: "worldBoundaryHeight", label: "dial.env.worldBoundaryHeight", min: 200, max: 500000, step: 200 },
   { key: "worldBoundaryOn", label: "dial.env.worldBoundary", bool: true },

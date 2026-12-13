@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "wave-shape",
+  "name": "VÅGKURVA",
+  "title": "Wave shape curve",
+  "version": "1.0.0",
+  "description": "A drawable curve, like an LFO or envelope editor in a synth plugin, that replaces the shape of the regular and spread waves; the bather's buoyancy rides the same shape.",
+  "kind": "environment",
+  "archetype": "water",
+  "settingsGroup": "waves",
+  "defaultEnabled": true,
+  "dependencies": {}
+}

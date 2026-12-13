@@ -21,6 +21,7 @@ import type { RetroSettings } from "@/apps/retro/settings";
 import type { AnalogTvSettings } from "@/apps/analog-tv/settings";
 import type { DayNightSettings } from "@/apps/day-night/settings";
 import type { UnderwaterFogSettings } from "@/apps/underwater-fog/settings";
+import type { WaveShapeSettings } from "@/apps/wave-shape/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
 import type { CollisionSettings } from "@/apps/collision/settings";
@@ -52,6 +53,7 @@ import { NEON_SETTING_KEYS } from "@/apps/neon/settings";
 import { AURORA_SETTING_KEYS } from "@/apps/aurora/settings";
 import { DECORATIONS_SETTING_KEYS } from "@/apps/decorations/settings";
 import { UNDERWATER_FOG_SETTING_KEYS } from "@/apps/underwater-fog/settings";
+import { WAVE_SHAPE_SETTING_KEYS } from "@/apps/wave-shape/settings";
 
 // Shared between the main HUD's settings dialog (routes/index.tsx) and its
 // clone rendered as the "Inställningar" app inside the virtual phone's bathOS
@@ -671,6 +673,7 @@ export type Persisted = {
   AnalogTvSettings &
   DayNightSettings &
   UnderwaterFogSettings &
+  WaveShapeSettings &
   OpenDriftSettings &
   StreamifySettings &
   CollisionSettings &
@@ -734,6 +737,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "wavePeak",
     "trochoid",
     "heaveSkew",
+    ...WAVE_SHAPE_SETTING_KEYS,
     "waveHighQuality",
     "waveDir",
   ],

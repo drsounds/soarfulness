@@ -679,7 +679,13 @@
         "standing": "STANDING",
         "slosh": "SURGING"
       },
-      "wavePeriod": "WAVE PERIOD"
+      "wavePeriod": "WAVE PERIOD",
+      "waveShape": "WAVE SHAPE",
+      "waveShapeInterp": "CURVE STYLE",
+      "waveShapeInterpValue": {
+        "smooth": "SMOOTH",
+        "curve": "SEGMENTS"
+      }
     },
     "roaming": {
       "on": "ROAMING (MOVE WITH YOUR BODY)",
@@ -2096,5 +2102,22 @@
   "pip": {
     "placeholder": "SHOWING IN PICTURE-IN-PICTURE",
     "back": "BACK HERE"
+  },
+  "waveShape": {
+    "editorAria": "Wave shape editor: one wave period",
+    "crest": "CREST",
+    "trough": "TROUGH",
+    "onePeriod": "ONE WAVE PERIOD →",
+    "hint": "Drag points · double-tap to add or remove · diamonds bend segments",
+    "hintDraw": "Paint the shape across the period",
+    "draw": "DRAW",
+    "preset": {
+      "sine": "SINE",
+      "swell": "SWELL",
+      "saw": "SAWTOOTH",
+      "triangle": "TRIANGLE",
+      "square": "SQUARE",
+      "double": "DOUBLE CREST"
+    }
   }
 }

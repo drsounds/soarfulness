@@ -6,6 +6,7 @@ import { OPEN_DRIFT_CURVES, OPEN_DRIFT_DIRECTIONS } from "@/apps/open-drift/Open
 import { RAIN_COLORS } from "@/apps/rain/settings";
 import { RETRO_PALETTES } from "@/apps/retro/settings";
 import { UNDERWATER_FOG_BLENDS } from "@/apps/underwater-fog/settings";
+import { WAVE_SHAPE_INTERPS } from "@/apps/wave-shape/settings";
 import {
   DEPTH_SINE_WAVEFORMS,
   FREAK_OUT_AXES,
@@ -40,6 +41,7 @@ export const ENUM_OPTIONS: Record<string, readonly string[]> = {
   TORNADO_DIRECTIONS,
   UNDERWATER_FOG_BLENDS,
   VOICE_LANGS,
+  WAVE_SHAPE_INTERPS,
 };
 
 /** Option lists for settings that have no list row of their own. */

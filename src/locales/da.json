@@ -679,7 +679,13 @@
         "standing": "STÅENDE",
         "slosh": "SKVULPENDE"
       },
-      "wavePeriod": "BØLGEPERIODE"
+      "wavePeriod": "BØLGEPERIODE",
+      "waveShape": "BØLGEKURVE",
+      "waveShapeInterp": "KURVESTIL",
+      "waveShapeInterpValue": {
+        "smooth": "BLØD",
+        "curve": "SEGMENTER"
+      }
     },
     "roaming": {
       "on": "ROAMING (BEVÆG DIG MED KROPPEN)",
@@ -2091,5 +2097,22 @@
   "pip": {
     "placeholder": "VISES I BILLEDE-I-BILLEDE",
     "back": "TILBAGE HERTIL"
+  },
+  "waveShape": {
+    "editorAria": "Bølgekurveeditor: én bølgeperiode",
+    "crest": "BØLGETOP",
+    "trough": "BØLGEDAL",
+    "onePeriod": "ÉN BØLGEPERIODE →",
+    "hint": "Træk punkter · dobbelttryk for at tilføje eller fjerne · ruderne bøjer segmenter",
+    "hintDraw": "Mal formen hen over perioden",
+    "draw": "TEGN",
+    "preset": {
+      "sine": "SINUS",
+      "swell": "DØNNING",
+      "saw": "SAVTAND",
+      "triangle": "TREKANT",
+      "square": "FIRKANT",
+      "double": "DOBBELTOP"
+    }
   }
 }

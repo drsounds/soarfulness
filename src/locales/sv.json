@@ -679,7 +679,13 @@
         "standing": "STÅENDE",
         "slosh": "SKVALPANDE"
       },
-      "wavePeriod": "VÅGPERIOD"
+      "wavePeriod": "VÅGPERIOD",
+      "waveShape": "VÅGKURVA",
+      "waveShapeInterp": "KURVSTIL",
+      "waveShapeInterpValue": {
+        "smooth": "MJUK",
+        "curve": "SEGMENT"
+      }
     },
     "roaming": {
       "on": "ROAMING (RÖR DIG MED KROPPEN)",
@@ -2096,5 +2102,22 @@
   "pip": {
     "placeholder": "VISAS I BILD I BILD",
     "back": "TILLBAKA HIT"
+  },
+  "waveShape": {
+    "editorAria": "Vågkurveditor: en vågperiod",
+    "crest": "VÅGTOPP",
+    "trough": "VÅGDAL",
+    "onePeriod": "EN VÅGPERIOD →",
+    "hint": "Dra punkter · dubbeltryck för att lägga till eller ta bort · ruterna böjer segment",
+    "hintDraw": "Måla formen över perioden",
+    "draw": "RITA",
+    "preset": {
+      "sine": "SINUS",
+      "swell": "DYNING",
+      "saw": "SÅGTAND",
+      "triangle": "TRIANGEL",
+      "square": "FYRKANT",
+      "double": "DUBBELTOPP"
+    }
   }
 }
