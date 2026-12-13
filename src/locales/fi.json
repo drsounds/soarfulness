@@ -679,7 +679,13 @@
         "standing": "SEISOVA",
         "slosh": "LOISKUVA"
       },
-      "wavePeriod": "AALLON JAKSO"
+      "wavePeriod": "AALLON JAKSO",
+      "waveShape": "AALTOKÄYRÄ",
+      "waveShapeInterp": "KÄYRÄN TYYLI",
+      "waveShapeInterpValue": {
+        "smooth": "PEHMEÄ",
+        "curve": "OSAT"
+      }
     },
     "roaming": {
       "on": "ROAMING (LIIKU KEHOLLASI)",
@@ -2091,5 +2097,22 @@
   "pip": {
     "placeholder": "NÄYTETÄÄN KUVA KUVASSA",
     "back": "TAKAISIN TÄNNE"
+  },
+  "waveShape": {
+    "editorAria": "Aaltokäyrän muokkain: yksi aaltojakso",
+    "crest": "HARJA",
+    "trough": "POHJA",
+    "onePeriod": "YKSI AALTOJAKSO →",
+    "hint": "Vedä pisteitä · kaksoisnapautus lisää tai poistaa · vinoneliöt taivuttavat osia",
+    "hintDraw": "Maalaa muoto jakson yli",
+    "draw": "PIIRRÄ",
+    "preset": {
+      "sine": "SINI",
+      "swell": "MAININKI",
+      "saw": "SAHA",
+      "triangle": "KOLMIO",
+      "square": "KANTTI",
+      "double": "KAKSOISHARJA"
+    }
   }
 }

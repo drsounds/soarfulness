@@ -33,6 +33,14 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DecorationHudBar } from "@/apps/decorations/DecorationPanel";
 import { clothingBuoyancyOffset } from "@/apps/hood/buoyancy";
+import {
+  CROSS_CROSS_AMP,
+  CROSS_MAIN_AMP,
+  CROSS_PHASE_OFFSET,
+  CrossSeaHeave,
+  crossPhaseGap,
+  mergeCrossPhasors,
+} from "@/lib/crossSeaHeave";
 import { useDecorations } from "@/apps/decorations/useDecorations";
 import {
   decorationsForLink,
@@ -88,6 +96,8 @@ import { RETRO_DEFAULTS } from "@/apps/retro/settings";
 import { ANALOG_TV_DEFAULTS } from "@/apps/analog-tv/settings";
 import { DAY_NIGHT_DEFAULTS } from "@/apps/day-night/settings";
 import { UNDERWATER_FOG_DEFAULTS } from "@/apps/underwater-fog/settings";
+import { WAVE_SHAPE_DEFAULTS } from "@/apps/wave-shape/settings";
+import { sanitizeWaveShapePoints, WAVE_SHAPE_LUT_SIZE } from "@/apps/wave-shape/waveCurve";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
 import { STREAMIFY_DEFAULTS } from "@/apps/streamify/settings";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
@@ -110,6 +120,7 @@ import { altitudeMix, sanitizeWinds, type WindSource } from "@/apps/wind/wind";
 import windApp from "@/apps/wind/app";
 import { WindHudPanel, type WindControls } from "@/apps/wind/WindPanel";
 import underwaterFogApp from "@/apps/underwater-fog/app";
+import waveShapeApp from "@/apps/wave-shape/app";
 import openDriftApp from "@/apps/open-drift/app";
 import streamifyApp from "@/apps/streamify/app";
 import type { StreamifyRuntime } from "@/apps/streamify/StreamifyRuntime";
@@ -480,6 +491,24 @@ function sloshLevel(t: number, skew: number): number {
   return Math.sin(warpPhase(warpPhase(t * 0.45, skew) + 0.35, SLOSH_RISE_SKEW));
 }
 
+// VÅGKURVA (apps/wave-shape): the drawn wave-shape curve. The render loop
+// copies the app runtime's lookup table and eased mix in here every frame
+// (and into the shader's uShapeLut/uShapeMix), so every waveHeight() call
+// (buoyancy, raft, look-ahead) rides the same surface that is drawn.
+const waveShapeState: { mix: number; sample: ((theta: number) => number) | null } = {
+  mix: 0,
+  sample: null,
+};
+// shapedWave() with VÅGKURVA blended in: the shape of the regular and
+// spread waves. Keep in sync with shp() in the vertex shader.
+function surfaceWave(theta: number, peak: number) {
+  const m = waveShapeState.mix;
+  const curve = waveShapeState.sample;
+  if (m <= 0 || !curve) return shapedWave(theta, peak);
+  if (m >= 1) return curve(theta);
+  return shapedWave(theta, peak) * (1 - m) + curve(theta) * m;
+}
+
 // Gerstner-like sum of sines. Keep in sync with vertex shader.
 // `realistic` swaps in the JONSWAP/FFT-ocean waveform (see
 // src/lib/ocean/fftOceanSpectrum.ts) so the camera floats correctly on it
@@ -558,29 +587,70 @@ function waveHeight(
     // with it on. It used to run at 0.7 vs 0.9, and the two beat against
     // each other into uneven heave: tall swells, then near-flat stretches.
     if (standing) {
-      const sx = shapedWave(xr * kx, peak) * Math.sin(warpPhase(t * 0.9, skew)) * 2.6 * amp;
+      const sx = surfaceWave(xr * kx, peak) * Math.sin(warpPhase(t * 0.9, skew)) * 2.6 * amp;
       const sz = cross
-        ? shapedWave(zr * kz, peak) * Math.sin(warpPhase(t * 0.9, skew)) * 1.4 * amp
+        ? surfaceWave(zr * kz, peak) * Math.sin(warpPhase(t * 0.9, skew)) * 1.4 * amp
         : 0;
       return withSwell(sx + sz);
     }
     if (slosh) {
       const sw = SLOSH_SWING * sloshShift(t, skew);
-      const ux = shapedWave(xr * kx + sw, peak) * 2.6 * amp;
-      const uz = cross ? shapedWave(zr * kz + 1.1 + sw, peak) * 1.4 * amp : 0;
+      const ux = surfaceWave(xr * kx + sw, peak) * 2.6 * amp;
+      const uz = cross ? surfaceWave(zr * kz + 1.1 + sw, peak) * 1.4 * amp : 0;
       return withSwell(ux + uz + sloshLevel(t, skew) * SLOSH_LEVEL * amp);
     }
-    const rx = shapedWave(xr * kx + warpPhase(t * 0.9, skew), peak) * 2.6 * amp;
-    const rz = cross ? shapedWave(zr * kz + 1.1 + warpPhase(t * 0.9, skew), peak) * 1.4 * amp : 0;
+    const rx = surfaceWave(xr * kx + warpPhase(t * 0.9, skew), peak) * 2.6 * amp;
+    const rz = cross ? surfaceWave(zr * kz + 1.1 + warpPhase(t * 0.9, skew), peak) * 1.4 * amp : 0;
     return withSwell(rx + rz);
   }
-  const w1 = shapedWave(xr * 0.12 * freq + warpPhase(t * 0.9, skew), peak) * 1.0;
-  const w2 = shapedWave(zr * 0.17 * freq + warpPhase(t * 0.7 + 1.3, skew), peak) * 0.75;
+  const w1 = surfaceWave(xr * 0.12 * freq + warpPhase(t * 0.9, skew), peak) * 1.0;
+  const w2 = surfaceWave(zr * 0.17 * freq + warpPhase(t * 0.7 + 1.3, skew), peak) * 0.75;
   const w3 =
-    shapedWave((xr * 0.22 + zr * 0.19) * freq + warpPhase(t * 1.4 + 2.1, skew), peak) * 0.5;
+    surfaceWave((xr * 0.22 + zr * 0.19) * freq + warpPhase(t * 1.4 + 2.1, skew), peak) * 0.5;
   const w4 =
-    shapedWave((xr * 0.31 - zr * 0.11) * freq + warpPhase(t * 1.8 + 0.4, skew), peak) * 0.35;
+    surfaceWave((xr * 0.31 - zr * 0.11) * freq + warpPhase(t * 1.8 + 0.4, skew), peak) * 0.35;
   return withSwell((w1 + w2 + w3 + w4) * amp);
+}
+
+// KORSVÅG buoyancy smoothing (see lib/crossSeaHeave.ts): the phase gap
+// between the cross and main regular trains at (x, z), and how far the
+// merged single wave the buoyancy rides sits from the real surface there.
+// Only meaningful for the travelling/sloshing regular sea with KORSVÅG on
+// (REGELBUNDEN, not STÅENDE, no FFT/DÖENDE VÅG); the caller checks that.
+function crossSeaGapAt(x: number, z: number, dir: number, period: number, freq: number) {
+  const c = -Math.sin(dir),
+    s = -Math.cos(dir);
+  const xr = c * x + s * z;
+  const zr = -s * x + c * z;
+  return crossPhaseGap(xr, zr, (0.12 * freq) / period, (0.09 * freq) / period);
+}
+function crossSeaHeaveCorrection(
+  x: number,
+  z: number,
+  t: number,
+  amp: number,
+  period: number,
+  peak: number,
+  dir: number,
+  freq: number,
+  skew: number,
+  slosh: boolean,
+  gapCos: number,
+  gapSin: number,
+) {
+  const c = -Math.sin(dir),
+    s = -Math.cos(dir);
+  const xr = c * x + s * z;
+  const zr = -s * x + c * z;
+  const kx = (0.12 * freq) / period;
+  const kz = (0.09 * freq) / period;
+  const T = slosh ? SLOSH_SWING * sloshShift(t, skew) : warpPhase(t * 0.9, skew);
+  const real =
+    surfaceWave(xr * kx + T, peak) * CROSS_MAIN_AMP * amp +
+    surfaceWave(zr * kz + CROSS_PHASE_OFFSET + T, peak) * CROSS_CROSS_AMP * amp;
+  const m = mergeCrossPhasors(gapCos, gapSin);
+  const merged = surfaceWave(xr * kx + T + m.shift, peak) * m.amp * amp;
+  return merged - real;
 }
 
 function smoothstep(edge0: number, edge1: number, x: number) {
@@ -1767,6 +1837,7 @@ const DEFAULTS: Persisted = {
   ...TORNADO_DEFAULTS,
   ...RIDE_DEFAULTS,
   ...UNDERWATER_FOG_DEFAULTS,
+  ...WAVE_SHAPE_DEFAULTS,
   cameraMode: "float",
   // Interval session off by default; a 30s FRI/GUNGA alternation running
   // forever once turned on, until switched to a fixed number of intervals.
@@ -2777,6 +2848,13 @@ export function Aquafulness() {
   } = aurora.setters;
   const { reset: resetAurora, patch: patchAurora } = aurora;
   const underwaterFog = useAppSettings(UNDERWATER_FOG_DEFAULTS, initial);
+  // VÅGKURVA (apps/wave-shape): the drawn wave-shape curve.
+  const waveShape = useAppSettings(WAVE_SHAPE_DEFAULTS, initial, {
+    waveShapePoints: sanitizeWaveShapePoints,
+    waveShapeInterp: (v) => (v === "curve" ? "curve" : "smooth"),
+  });
+  const waveShapeSettingsRef = useRef(waveShape.values);
+  waveShapeSettingsRef.current = waveShape.values;
   const underwaterFogAppOn = useAppEnabled(appFlags, "underwater-fog");
   const roamingAppOn = useAppEnabled(appFlags, "roaming");
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
@@ -3743,6 +3821,7 @@ export function Aquafulness() {
     retroDither,
     retroScanlines,
     ...analogTv.values,
+    ...waveShape.values,
     waterGlowOn,
     waterGlowColor,
     waterGlowStrength,
@@ -3955,6 +4034,7 @@ export function Aquafulness() {
     }, 300);
   }, [
     analogTv.values,
+    waveShape.values,
     roaming.values,
     gamepad.values,
     voice.values,
@@ -5985,6 +6065,7 @@ export function Aquafulness() {
     setRaytracedStrength(DEFAULTS.raytracedStrength);
     setTrochoid(DEFAULTS.trochoid);
     setHeaveSkew(DEFAULTS.heaveSkew);
+    waveShape.reset();
     setCausticsOn(DEFAULTS.causticsOn);
     setChromaticAberrationOn(DEFAULTS.chromaticAberrationOn);
     setChromaticAberrationAmount(DEFAULTS.chromaticAberrationAmount);
@@ -6283,6 +6364,7 @@ export function Aquafulness() {
     if (patch.raytracedStrength !== undefined) setRaytracedStrength(patch.raytracedStrength);
     if (patch.trochoid !== undefined) setTrochoid(patch.trochoid);
     if (patch.heaveSkew !== undefined) setHeaveSkew(patch.heaveSkew);
+    waveShape.patch(patch);
     if (patch.causticsOn !== undefined) setCausticsOn(patch.causticsOn);
     if (patch.chromaticAberrationOn !== undefined)
       setChromaticAberrationOn(patch.chromaticAberrationOn);
@@ -7737,6 +7819,13 @@ export function Aquafulness() {
       // which this shader is kept in sync with.
       uFreq: { value: waveFreq },
       uPeak: { value: 1 },
+      // VÅGKURVA (apps/wave-shape): the drawn wave shape, 128 samples of
+      // one period packed 4 per vec4, and how much of it replaces SPETS's
+      // shape (eased 0..1). See shp() below and surfaceWave() in the JS.
+      uShapeLut: {
+        value: Array.from({ length: WAVE_SHAPE_LUT_SIZE / 4 }, () => new THREE.Vector4()),
+      },
+      uShapeMix: { value: 0 },
       uQuality: { value: 0 },
       uDir: { value: 0 },
       uVortex: { value: 0 },
@@ -7838,6 +7927,8 @@ export function Aquafulness() {
       uniform float uPeriod;
       uniform float uFreq;
       uniform float uPeak;
+      uniform vec4 uShapeLut[${WAVE_SHAPE_LUT_SIZE / 4}];
+      uniform float uShapeMix;
       uniform float uTrochoid;
       uniform float uSkew;
       uniform float uDir;
@@ -7916,7 +8007,7 @@ export function Aquafulness() {
 
       // Rounded Gaussian crest boost — sharpens the wave top without creating
       // near-vertical phase-bunched faces that alias when viewed from the side.
-      float shp(float theta) {
+      float shpBase(float theta) {
         float k = clamp((uPeak - 1.0) / 5.0, 0.0, 1.0);
         // Gaussian crest-pulse strength cut hard (was 0.28) — see
         // shapedWave() in the JS above for the numeric reasoning, kept in
@@ -7936,6 +8027,30 @@ export function Aquafulness() {
         // the JS above, kept in sync. No kinks, safe at any SPETS value.
         float stokes = -cos(2.0 * theta) * k * 0.01;
         return (base + stokes + amount * (crest - mean) + k * 0.55 * peakBoost) / (1.0 + amount * 0.28 + k * 0.35 + k * 0.01);
+      }
+
+      // VÅGKURVA lookup: sample i of the drawn period (see uShapeLut).
+      float shapeLutAt(int i) {
+        vec4 v = uShapeLut[i / 4];
+        int c = i - (i / 4) * 4;
+        return c == 0 ? v.x : (c == 1 ? v.y : (c == 2 ? v.z : v.w));
+      }
+      // The regular/spread wave shape: SPETS's shaped sine, or the drawn
+      // VÅGKURVA curve blended in by uShapeMix. Linear between samples,
+      // exactly like sampleWaveShapeLut() in apps/wave-shape/waveCurve.ts,
+      // which the JS buoyancy uses, so the camera floats on this surface.
+      float shp(float theta) {
+        float b = shpBase(theta);
+        if (uShapeMix <= 0.0) return b;
+        float n = ${WAVE_SHAPE_LUT_SIZE}.0;
+        float f = theta / 6.28318530718 * n;
+        f -= floor(f / n) * n;
+        float fi = floor(f);
+        int i0 = int(fi);
+        if (i0 >= ${WAVE_SHAPE_LUT_SIZE}) i0 = 0;
+        int i1 = i0 + 1 >= ${WAVE_SHAPE_LUT_SIZE} ? 0 : i0 + 1;
+        float cv = mix(shapeLutAt(i0), shapeLutAt(i1), f - fi);
+        return mix(b, cv, uShapeMix);
       }
 
 
@@ -9608,6 +9723,8 @@ export function Aquafulness() {
     // surface (camera buoyancy, bobbing scenes). Mirrors the shader's local
     // vortex block, so the camera sits on the water it sees.
     const sceneWp = { cx: 0, cz: 0, opening: 14, blend: 0 };
+    // KORSVÅG buoyancy smoothing state (eased phase gap at the bather).
+    const crossSeaHeave = new CrossSeaHeave();
     const sceneWhirlpoolY = (y: number, x: number, z: number, t: number) => {
       if (sceneWp.blend <= 0.001) return y;
       const r = Math.hypot(x - sceneWp.cx, z - sceneWp.cz);
@@ -9631,6 +9748,12 @@ export function Aquafulness() {
     const gamepadRt = apps.runtime(gamepadApp);
     let gamepadWasConnected = false;
     const underwaterFog = apps.runtime(underwaterFogApp);
+    // VÅGKURVA: the runtime keeps the curve's lookup table and eased mix;
+    // waveHeight() reads them through waveShapeState, the shader through
+    // uShapeLut/uShapeMix (uploaded below whenever the table changes).
+    const waveShapeRt = apps.runtime(waveShapeApp);
+    waveShapeState.sample = (theta) => waveShapeRt.sample(theta);
+    let waveShapeUploaded = -1;
     const neon = apps.runtime(neonApp);
     const snow = apps.runtime(snowApp);
     const clouds3dFx = apps.runtime(clouds3dApp);
@@ -9645,6 +9768,7 @@ export function Aquafulness() {
     const appSettingsRefs: Record<string, { current: object }> = {
       aurora: auroraSettingsRef,
       "underwater-fog": underwaterFogSettingsRef,
+      "wave-shape": waveShapeSettingsRef,
       neon: neonSettingsRef,
       snow: snowSettingsRef,
       rain: rainSettingsRef,
@@ -9949,6 +10073,15 @@ export function Aquafulness() {
         (regularPeriodRef.current - uniforms.uPeriod.value) * Math.min(1, dt * 4);
       uniforms.uFreq.value += (freqRef.current - uniforms.uFreq.value) * Math.min(1, dt * 4);
       uniforms.uPeak.value += (wavePeakRef.current - uniforms.uPeak.value) * Math.min(1, dt * 4);
+      waveShapeState.mix = waveShapeRt.mix;
+      uniforms.uShapeMix.value = waveShapeRt.mix;
+      if (waveShapeUploaded !== waveShapeRt.version) {
+        waveShapeUploaded = waveShapeRt.version;
+        const lut = waveShapeRt.lut;
+        uniforms.uShapeLut.value.forEach((v, i) =>
+          v.set(lut[i * 4], lut[i * 4 + 1], lut[i * 4 + 2], lut[i * 4 + 3]),
+        );
+      }
       uniforms.uSkew.value += (heaveSkewRef.current - uniforms.uSkew.value) * Math.min(1, dt * 4);
       // Wave direction stored in degrees; smoothly interpolate the shortest
       // angular path so wrapping around 360° doesn't spin the ocean.
@@ -11594,20 +11727,58 @@ export function Aquafulness() {
       let swayX = 0,
         swayZ = 0;
       if (camMode === "float") {
+        // KORSVÅG: ride one merged, regular wave instead of the two crossing
+        // trains' raw sum, which turned choppy and uneven as soon as the
+        // bather moved (see lib/crossSeaHeave.ts). heaveSurfaceY is what
+        // the buoyancy spring and sway follow below; surfaceY itself (the
+        // underwater/goggles checks) stays the real rendered surface.
+        const crossSmooth =
+          regularRef.current &&
+          regularCrossRef.current &&
+          !standingRef.current &&
+          !realisticRef.current &&
+          !dyingRef.current;
+        const crossWeight = 1 - vortexBlendRef.current;
+        const crossCorrAt = (tt: number) =>
+          crossSmooth && crossWeight > 0.0008
+            ? crossSeaHeaveCorrection(
+                camX,
+                camZ,
+                tt,
+                ampRef.current,
+                regularPeriodRef.current,
+                wavePeakRef.current,
+                dirRad,
+                freqRef.current,
+                heaveSkewRef.current,
+                sloshRef.current,
+                crossSeaHeave.cos,
+                crossSeaHeave.sin,
+              ) * crossWeight
+            : 0;
+        if (crossSmooth) {
+          crossSeaHeave.update(
+            crossSeaGapAt(camX, camZ, dirRad, regularPeriodRef.current, freqRef.current),
+            dt,
+          );
+        } else {
+          crossSeaHeave.reset();
+        }
+        const heaveSurfaceY = surfaceY + crossCorrAt(t);
         // Compute wave vertical velocity first so buoyancy can react to it.
         // Clamp it too, not just the anticipatory peek below: on a dropped
         // frame (large dt) a sharp crest can still alias into a real spike
         // here even without any forward lookahead involved, which is exactly
         // the failure mode on the low-end devices this dial should stay safe
         // for.
-        if (prevSurfaceRef.current === null) prevSurfaceRef.current = surfaceY;
+        if (prevSurfaceRef.current === null) prevSurfaceRef.current = heaveSurfaceY;
         const effectiveAmp = ampRef.current + swellAmpRef.current;
         const maxBaseSlope = effectiveAmp * 8.0;
         const surfVel = Math.max(
           -maxBaseSlope,
-          Math.min(maxBaseSlope, (surfaceY - prevSurfaceRef.current) / Math.max(dt, 1e-4)),
+          Math.min(maxBaseSlope, (heaveSurfaceY - prevSurfaceRef.current) / Math.max(dt, 1e-4)),
         );
-        prevSurfaceRef.current = surfaceY;
+        prevSurfaceRef.current = heaveSurfaceY;
 
         // Anticipatory velocity: peek slightly into the future so buoyancy
         // reacts at the *start* of a wave rise (trough) rather than mid-rise.
@@ -11685,11 +11856,12 @@ export function Aquafulness() {
                 futureNormalSurf) *
                 vortexBlendRef.current
             : futureNormalSurf;
-        const futureSurf = sceneWhirlpoolY(futureSurf0, camX, camZ, t + lead);
+        const futureSurf =
+          sceneWhirlpoolY(futureSurf0, camX, camZ, t + lead) + crossCorrAt(t + lead);
         const maxSlope = effectiveAmp * 6.0;
         const rawAnticip = Math.max(
           -maxSlope,
-          Math.min(maxSlope, (futureSurf - surfaceY) / Math.max(lead, 1e-4)),
+          Math.min(maxSlope, (futureSurf - heaveSurfaceY) / Math.max(lead, 1e-4)),
         );
         const blend = 1 - peakK * 0.85;
         const anticipVel = rawAnticip * blend + surfVel * (1 - blend);
@@ -11740,7 +11912,7 @@ export function Aquafulness() {
         // Scales with the same ANTICIPATION dial as `lead`, clamped below 1
         // so the target never extrapolates past the future sample itself.
         const futureBias = sloshing ? 0 : Math.min(0.95, 0.75 * anticipation);
-        const anticipSurf = surfaceY * (1 - futureBias) + futureSurf * futureBias;
+        const anticipSurf = heaveSurfaceY * (1 - futureBias) + futureSurf * futureBias;
         const cap = amp * 1.4;
         // Smooth ramp instead of Math.max(0, anticipVel): the hard clamp has
         // a slope discontinuity right where anticipVel crosses zero, which
@@ -11798,7 +11970,7 @@ export function Aquafulness() {
         // clamp) keeps the curve continuously rounded through the crest and
         // trough rather than clipping flat, so both the SVAJ dial wander and
         // the SVAJ pad below always peak together with the heave.
-        const heaveNorm = swayHeaveNorm(surfaceY, amp);
+        const heaveNorm = swayHeaveNorm(heaveSurfaceY, amp);
 
         const swAmp = swayAmpRef.current;
         let swayTargetX = 0,
@@ -13851,6 +14023,7 @@ export function Aquafulness() {
     setShadowsOn,
     retro,
     analogTv,
+    waveShape,
     waterGlowOn,
     setWaterGlowOn,
     waterGlowColor,

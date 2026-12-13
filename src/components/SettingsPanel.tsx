@@ -30,6 +30,8 @@ import { RetroPanel } from "@/apps/retro/RetroPanel";
 import type { RetroSettings } from "@/apps/retro/settings";
 import { AnalogTvPanel } from "@/apps/analog-tv/AnalogTvPanel";
 import type { AnalogTvSettings } from "@/apps/analog-tv/settings";
+import { WaveShapePanel } from "@/apps/wave-shape/WaveShapePanel";
+import type { WaveShapeSettings } from "@/apps/wave-shape/settings";
 import { OpenDriftPanel } from "@/apps/open-drift/OpenDriftPanel";
 import { StreamifyPanel } from "@/apps/streamify/StreamifyPanel";
 import { CollisionPanel } from "@/apps/collision/CollisionPanel";
@@ -592,6 +594,8 @@ export type SettingsPanelProps = {
   snow: AppSettingsHandle<SnowSettings>;
   retro: AppSettingsHandle<RetroSettings>;
   analogTv: AppSettingsHandle<AnalogTvSettings>;
+  // VÅGKURVA: the drawn wave-shape curve (apps/wave-shape/WaveShapePanel.tsx).
+  waveShape: AppSettingsHandle<WaveShapeSettings>;
   openDrift: AppSettingsHandle<OpenDriftSettings>;
   streamify: AppSettingsHandle<StreamifySettings>;
   collision: AppSettingsHandle<CollisionSettings>;
@@ -3087,6 +3091,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onDec={() => setWavePeak((v) => Math.max(1, +(v - 0.25).toFixed(2)))}
           onInc={() => setWavePeak((v) => Math.min(6, +(v + 0.25).toFixed(2)))}
         />
+        <WaveShapePanel waveShape={props.waveShape} />
         <SettingRow
           label={t("dial.wave.trochoid")}
           mode="number"
