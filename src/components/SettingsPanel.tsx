@@ -90,6 +90,8 @@ import {
   TORNADO_DIRECTION_LABEL_KEYS,
   TORNADO_SEQUENCE_EXIT_MODES,
   TORNADO_SEQUENCE_EXIT_MODE_LABEL_KEYS,
+  TORNADO_CAMERA_BEHAVIORS,
+  TORNADO_CAMERA_BEHAVIOR_LABEL_KEYS,
   SURGE_ROTATION_MODES,
   SURGE_ROTATION_MODE_LABEL_KEYS,
   SWING_PRESETS,
@@ -110,6 +112,7 @@ import {
   type WavePresetName,
   type TornadoDirection,
   type TornadoSequenceExitMode,
+  type TornadoCameraBehavior,
   type SurgeRotationMode,
   SKY_CLOUDS_ALTITUDE_MIN,
   SKY_CLOUDS_ALTITUDE_MAX,
@@ -908,6 +911,12 @@ export type SettingsPanelProps = {
   // Width of the water whirlpool's throat while swinging.
   tornadoOpening: number;
   setTornadoOpening: Dispatch<SetStateAction<number>>;
+  // Depth (m) of the whirlpool's center; 0 = AUTO (1.6 x the throat).
+  tornadoCenterDepth: number;
+  setTornadoCenterDepth: Dispatch<SetStateAction<number>>;
+  // WHIRLPOOL CAMERA: follow down the center / as usual / lift into GUNGA.
+  tornadoCameraBehavior: TornadoCameraBehavior;
+  setTornadoCameraBehavior: Dispatch<SetStateAction<TornadoCameraBehavior>>;
   // Whether the camera's look direction eases toward facing the tornado/
   // whirlpool's center instead of keeping whatever direction it's facing.
   tornadoFollowCenter: boolean;
@@ -2019,6 +2028,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setTornadoDirection,
     tornadoOpening,
     setTornadoOpening,
+    tornadoCenterDepth,
+    setTornadoCenterDepth,
+    tornadoCameraBehavior,
+    setTornadoCameraBehavior,
     tornadoFollowCenter,
     setTornadoFollowCenter,
     tornadoCloudOn,
@@ -3726,6 +3739,52 @@ export function SettingsPanel(props: SettingsPanelProps) {
               value={onOff(tornadoOn)}
               onDec={() => setTornadoOn(false)}
               onInc={() => setTornadoOn(true)}
+            />
+          )}
+        {/* WHIRLPOOL CAMERA + CENTER DEPTH: shown with TORNADO off too, so
+                    "lift" can be picked before the whirlpool switches on
+                    (and a scene's STRÖMMAR whirlpools use the depth too). */}
+        {tornadoAppOn && cameraMode === "float" && (
+          <SettingRow
+            label={t("dial.camera.tornadoCameraBehavior")}
+            value={t(TORNADO_CAMERA_BEHAVIOR_LABEL_KEYS[tornadoCameraBehavior])}
+            options={TORNADO_CAMERA_BEHAVIORS.map((b) => t(TORNADO_CAMERA_BEHAVIOR_LABEL_KEYS[b]))}
+            selectedIndex={TORNADO_CAMERA_BEHAVIORS.indexOf(tornadoCameraBehavior)}
+            onSelectIndex={(i) => setTornadoCameraBehavior(TORNADO_CAMERA_BEHAVIORS[i])}
+            onDec={() =>
+              setTornadoCameraBehavior(
+                (b) =>
+                  TORNADO_CAMERA_BEHAVIORS[Math.max(0, TORNADO_CAMERA_BEHAVIORS.indexOf(b) - 1)],
+              )
+            }
+            onInc={() =>
+              setTornadoCameraBehavior(
+                (b) =>
+                  TORNADO_CAMERA_BEHAVIORS[
+                    Math.min(
+                      TORNADO_CAMERA_BEHAVIORS.length - 1,
+                      TORNADO_CAMERA_BEHAVIORS.indexOf(b) + 1,
+                    )
+                  ],
+              )
+            }
+          />
+        )}
+        {tornadoAppOn &&
+          (cameraMode === "float" || cameraMode === "swing" || cameraMode === "bodyflight") && (
+            <SettingRow
+              label={t("dial.camera.tornadoCenterDepth")}
+              mode="number"
+              value={
+                tornadoCenterDepth > 0 ? `${tornadoCenterDepth.toFixed(1)}m` : t("common.auto")
+              }
+              rawValue={tornadoCenterDepth}
+              onSet={(v) => setTornadoCenterDepth(v)}
+              min={0}
+              max={100}
+              step={0.5}
+              onDec={() => setTornadoCenterDepth((v) => Math.max(0, +(v - 0.5).toFixed(2)))}
+              onInc={() => setTornadoCenterDepth((v) => Math.min(100, +(v + 0.5).toFixed(2)))}
             />
           )}
         {(cameraMode === "float" ||

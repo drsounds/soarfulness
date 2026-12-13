@@ -2,7 +2,11 @@
 // (lib/settingsShared.ts `Persisted` is the intersection of every app's
 // slice). The defaults are spread into DEFAULTS in routes/index.tsx.
 
-import type { TornadoDirection, TornadoSequenceExitMode } from "@/lib/settingsShared";
+import type {
+  TornadoCameraBehavior,
+  TornadoDirection,
+  TornadoSequenceExitMode,
+} from "@/lib/settingsShared";
 
 export type TornadoSettings = {
   // TORNADO: one unified toggle shared by every applicable camera mode —
@@ -24,6 +28,15 @@ export type TornadoSettings = {
   // Width of the water whirlpool's throat while floating or swinging — has
   // no effect while flying (noclip/watercraft never show the water vortex).
   tornadoOpening: number;
+  // Depth (m) of the water whirlpool's center below the surrounding water,
+  // for TORNADO's whirlpool and a scene's STRÖMMAR whirlpools alike. 0 =
+  // AUTO: 1.6 x the throat width (tornadoOpening), the funnel's old fixed
+  // depth. Typed values may go beyond the slider (see typed override).
+  tornadoCenterDepth: number;
+  // What the camera does at the whirlpool while swimming: follow it down the
+  // center, orbit as usual, or lift up into GUNGA (TornadoCameraBehavior in
+  // lib/settingsShared.ts).
+  tornadoCameraBehavior: TornadoCameraBehavior;
   // Whether the camera's look direction eases toward facing the tornado/
   // whirlpool's center (like looking down into the vortex) instead of
   // keeping whatever forward direction NAV/LOOK already has it facing.
@@ -77,6 +90,8 @@ export const TORNADO_DEFAULTS: TornadoSettings = {
   tornadoSpeed: 13.38,
   tornadoDirection: "ccw",
   tornadoOpening: 16.5,
+  tornadoCenterDepth: 0,
+  tornadoCameraBehavior: "usual",
   // On by default: camera eases toward staring at the tornado/whirlpool
   // center (like the old standalone VIRVEL mode always did) instead of
   // keeping whatever forward direction NAV/LOOK has it facing.

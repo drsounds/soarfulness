@@ -96,6 +96,11 @@
     "tornadoSequenceExitMode": {
       "lift": "LIFT & RETURN",
       "outer": "PULL TO OUTER"
+    },
+    "tornadoCameraBehavior": {
+      "down": "FOLLOW DOWN THE CENTER",
+      "lift": "LIFT UP TO SWING",
+      "usual": "AS USUAL"
     }
   },
   "common": {
@@ -383,7 +388,9 @@
       "analogTvCurvature": "TUBE CURVATURE",
       "analogTvRoll": "VERTICAL ROLL",
       "extremeLimits": "EXTREME",
-      "extremeLimitsHint": "Raises the max of WAVE, SWAY, SURGE, CURRENT, NAV, TORNADO, SWING and RIDE fourfold. Off: values above the normal max are lowered."
+      "extremeLimitsHint": "Raises the max of WAVE, SWAY, SURGE, CURRENT, NAV, TORNADO, SWING and RIDE fourfold. Off: values above the normal max are lowered.",
+      "tornadoCenterDepth": "WHIRLPOOL CENTER DEPTH",
+      "tornadoCameraBehavior": "WHIRLPOOL CAMERA"
     },
     "env": {
       "backdrop": "BACKDROP",
