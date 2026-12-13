@@ -921,6 +921,16 @@ export type SettingsPanelProps = {
   // WHIRLPOOL CAMERA: follow down the center / as usual / lift into GUNGA.
   tornadoCameraBehavior: TornadoCameraBehavior;
   setTornadoCameraBehavior: Dispatch<SetStateAction<TornadoCameraBehavior>>;
+  // WHIRLPOOL CYCLE: lift up and swing in the middle at the center, and an
+  // optional smooth reset of the cycle tornadoAutoResetDelay seconds later.
+  tornadoCenterLift: boolean;
+  setTornadoCenterLift: Dispatch<SetStateAction<boolean>>;
+  tornadoAutoResetOn: boolean;
+  setTornadoAutoResetOn: Dispatch<SetStateAction<boolean>>;
+  tornadoAutoResetDelay: number;
+  setTornadoAutoResetDelay: Dispatch<SetStateAction<number>>;
+  // RESET WHIRLPOOL button: restarts the whirlpool cycle/sequence smoothly.
+  resetWhirlpoolCycle: () => void;
   // Whether the camera's look direction eases toward facing the tornado/
   // whirlpool's center instead of keeping whatever direction it's facing.
   tornadoFollowCenter: boolean;
@@ -2036,6 +2046,13 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setTornadoCenterDepth,
     tornadoCameraBehavior,
     setTornadoCameraBehavior,
+    tornadoCenterLift,
+    setTornadoCenterLift,
+    tornadoAutoResetOn,
+    setTornadoAutoResetOn,
+    tornadoAutoResetDelay,
+    setTornadoAutoResetDelay,
+    resetWhirlpoolCycle,
     tornadoFollowCenter,
     setTornadoFollowCenter,
     tornadoCloudOn,
@@ -3791,6 +3808,46 @@ export function SettingsPanel(props: SettingsPanelProps) {
               onDec={() => setTornadoCenterDepth((v) => Math.max(0, +(v - 0.5).toFixed(2)))}
               onInc={() => setTornadoCenterDepth((v) => Math.min(100, +(v + 0.5).toFixed(2)))}
             />
+          )}
+        {tornadoAppOn && cameraMode === "float" && (
+          <SettingRow
+            label={t("dial.camera.tornadoCenterLift")}
+            value={onOff(tornadoCenterLift)}
+            onDec={() => setTornadoCenterLift(false)}
+            onInc={() => setTornadoCenterLift(true)}
+          />
+        )}
+        {tornadoAppOn &&
+          (cameraMode === "float" || cameraMode === "swing" || cameraMode === "bodyflight") && (
+            <>
+              <SettingRow
+                label={t("dial.camera.tornadoAutoReset")}
+                value={onOff(tornadoAutoResetOn)}
+                onDec={() => setTornadoAutoResetOn(false)}
+                onInc={() => setTornadoAutoResetOn(true)}
+              />
+              {tornadoAutoResetOn && (
+                <SettingRow
+                  label={t("dial.camera.tornadoAutoResetDelay")}
+                  mode="number"
+                  value={`${tornadoAutoResetDelay.toFixed(1)}s`}
+                  rawValue={tornadoAutoResetDelay}
+                  onSet={(v) => setTornadoAutoResetDelay(v)}
+                  min={0}
+                  max={60}
+                  step={0.5}
+                  onDec={() => setTornadoAutoResetDelay((v) => Math.max(0, +(v - 0.5).toFixed(1)))}
+                  onInc={() => setTornadoAutoResetDelay((v) => Math.min(60, +(v + 0.5).toFixed(1)))}
+                />
+              )}
+              <Findable label={t("dial.camera.tornadoReset")}>
+                <div className="mb-2 flex w-full justify-center">
+                  <button type="button" onClick={resetWhirlpoolCycle} className={pillClass}>
+                    {t("dial.camera.tornadoReset")}
+                  </button>
+                </div>
+              </Findable>
+            </>
           )}
         {(cameraMode === "float" ||
           cameraMode === "noclip" ||

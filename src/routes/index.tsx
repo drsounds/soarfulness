@@ -3114,6 +3114,12 @@ export function Aquafulness() {
   const [tornadoCameraBehavior, setTornadoCameraBehavior] = useState<TornadoCameraBehavior>(
     initial.tornadoCameraBehavior,
   );
+  // WHIRLPOOL CYCLE: lift up and swing in the middle once the camera reaches
+  // the whirlpool's center, and an optional smooth reset of the cycle some
+  // seconds after that (whirlpoolCycleRef / resetWhirlpoolCycle below).
+  const [tornadoCenterLift, setTornadoCenterLift] = useState(initial.tornadoCenterLift);
+  const [tornadoAutoResetOn, setTornadoAutoResetOn] = useState(initial.tornadoAutoResetOn);
+  const [tornadoAutoResetDelay, setTornadoAutoResetDelay] = useState(initial.tornadoAutoResetDelay);
   // TORNADO CLOUD: optional visible funnel-shaped cloud wrapping the active
   // tornado orbit — see tornadoCloudMeshRef further down.
   const [tornadoCloudOn, setTornadoCloudOn] = useState(initial.tornadoCloudOn);
@@ -3965,6 +3971,9 @@ export function Aquafulness() {
     tornadoOpening,
     tornadoCenterDepth,
     tornadoCameraBehavior,
+    tornadoCenterLift,
+    tornadoAutoResetOn,
+    tornadoAutoResetDelay,
     tornadoFollowCenter,
     tornadoCloudOn,
     tornadoCloudYOffset,
@@ -4412,6 +4421,9 @@ export function Aquafulness() {
     tornadoOpening,
     tornadoCenterDepth,
     tornadoCameraBehavior,
+    tornadoCenterLift,
+    tornadoAutoResetOn,
+    tornadoAutoResetDelay,
     tornadoFollowCenter,
     tornadoCloudOn,
     tornadoCloudYOffset,
@@ -4747,6 +4759,25 @@ export function Aquafulness() {
   const tornadoFollowCenterRef = useRef(tornadoFollowCenter);
   const tornadoCenterDepthRef = useRef(tornadoCenterDepth);
   const tornadoCameraBehaviorRef = useRef(tornadoCameraBehavior);
+  const tornadoCenterLiftRef = useRef(tornadoCenterLift);
+  const tornadoAutoResetOnRef = useRef(tornadoAutoResetOn);
+  const tornadoAutoResetDelayRef = useRef(tornadoAutoResetDelay);
+  // WHIRLPOOL CYCLE state (runtime only): "run" = the normal orbit (and
+  // FOLLOW DOWN's pull in), "center" = the camera reached the center (or was
+  // lifted into GUNGA) at sinceMs, "resetting" = easing back out to
+  // tornadoRadius at SEQUENCE EXIT SPEED before the cycle starts over.
+  // `lifted` = the whirlpool itself put the camera in GUNGA, so a reset
+  // brings it back to FRI.
+  const whirlpoolCycleRef = useRef<{
+    phase: "run" | "center" | "resetting";
+    sinceMs: number;
+    lifted: boolean;
+  }>({ phase: "run", sinceMs: 0, lifted: false });
+  // Set right before a camera mode switch the whirlpool cycle makes itself,
+  // so the mode effect keeps the live orbit radius (lift up and swing in the
+  // middle, or come back down at the center) instead of snapping it out to
+  // tornadoRadius.
+  const keepTornadoRadiusOnModeSwitchRef = useRef(false);
   const tornadoSequenceOnRef = useRef(tornadoSequenceOn);
   const tornadoSequenceDragSpeedRef = useRef(tornadoSequenceDragSpeed);
   const tornadoSequenceDragDurationRef = useRef(tornadoSequenceDragDuration);
@@ -5158,6 +5189,15 @@ export function Aquafulness() {
   useEffect(() => {
     tornadoCameraBehaviorRef.current = tornadoCameraBehavior;
   }, [tornadoCameraBehavior]);
+  useEffect(() => {
+    tornadoCenterLiftRef.current = tornadoCenterLift;
+  }, [tornadoCenterLift]);
+  useEffect(() => {
+    tornadoAutoResetOnRef.current = tornadoAutoResetOn;
+  }, [tornadoAutoResetOn]);
+  useEffect(() => {
+    tornadoAutoResetDelayRef.current = tornadoAutoResetDelay;
+  }, [tornadoAutoResetDelay]);
   useEffect(() => {
     tornadoSequenceOnRef.current = tornadoSequenceOn;
     // Fresh start every time the sequence is (re)enabled — always begins at
@@ -5727,7 +5767,8 @@ export function Aquafulness() {
     } else if (cameraMode === "swing") {
       swingYawRef.current = yawRef.current;
       seedTornadoFacing();
-      tornadoLiveRadiusRef.current = tornadoRadiusRef.current;
+      if (!keepTornadoRadiusOnModeSwitchRef.current)
+        tornadoLiveRadiusRef.current = tornadoRadiusRef.current;
       tornadoLiftOffsetRef.current = 0;
       tornadoSeqPhaseRef.current = null;
       swingBlendRef.current = {
@@ -5736,7 +5777,8 @@ export function Aquafulness() {
       };
     } else if (cameraMode === "float") {
       seedTornadoFacing();
-      tornadoLiveRadiusRef.current = tornadoRadiusRef.current;
+      if (!keepTornadoRadiusOnModeSwitchRef.current)
+        tornadoLiveRadiusRef.current = tornadoRadiusRef.current;
       tornadoLiftOffsetRef.current = 0;
       tornadoSeqPhaseRef.current = null;
     } else if (cameraMode === "bodyflight") {
@@ -5750,6 +5792,7 @@ export function Aquafulness() {
       tornadoLiftOffsetRef.current = 0;
       tornadoSeqPhaseRef.current = null;
     }
+    keepTornadoRadiusOnModeSwitchRef.current = false;
   }, [cameraMode, seedTornadoFacing]);
 
   // WHIRLPOOL CAMERA "lift": the moment the whirlpool switches on while
@@ -5769,9 +5812,30 @@ export function Aquafulness() {
       cameraModeRef.current === "float" &&
       tornadoCameraBehaviorRef.current === "lift"
     ) {
+      whirlpoolCycleRef.current = { phase: "center", sinceMs: performance.now(), lifted: true };
       setCameraMode("swing");
     }
   }, [tornadoOn, setCameraMode]);
+
+  // RESET WHIRLPOOL (button, and WHIRLPOOL AUTO RESET after its delay):
+  // restart the whirlpool cycle smoothly — the orbit eases back out to
+  // tornadoRadius at SEQUENCE EXIT SPEED (see updateTornadoLiveRadius), the
+  // TORNADO SEQUENCE starts over from its first phase, and if the whirlpool
+  // lifted the swimmer into GUNGA, they come back down to FRI at the center
+  // first. FOLLOW DOWN then pulls them in again, so the cycle repeats.
+  const resetWhirlpoolCycle = useCallback(() => {
+    const cyc = whirlpoolCycleRef.current;
+    tornadoSeqPhaseRef.current = null;
+    if (cyc.lifted && cameraModeRef.current === "swing") {
+      keepTornadoRadiusOnModeSwitchRef.current = true;
+      setCameraMode("float");
+    }
+    whirlpoolCycleRef.current = { phase: "resetting", sinceMs: performance.now(), lifted: false };
+  }, [setCameraMode]);
+  const resetWhirlpoolCycleRef = useRef(resetWhirlpoolCycle);
+  useEffect(() => {
+    resetWhirlpoolCycleRef.current = resetWhirlpoolCycle;
+  }, [resetWhirlpoolCycle]);
 
   // Keep the bottom camera-settings drawer's active tab in sync with whatever
   // mode the camera actually switches to (top toggle, settings dial, or the
@@ -6155,6 +6219,9 @@ export function Aquafulness() {
     setTornadoFollowCenter(DEFAULTS.tornadoFollowCenter);
     setTornadoCenterDepth(DEFAULTS.tornadoCenterDepth);
     setTornadoCameraBehavior(DEFAULTS.tornadoCameraBehavior);
+    setTornadoCenterLift(DEFAULTS.tornadoCenterLift);
+    setTornadoAutoResetOn(DEFAULTS.tornadoAutoResetOn);
+    setTornadoAutoResetDelay(DEFAULTS.tornadoAutoResetDelay);
     setTornadoCloudOn(DEFAULTS.tornadoCloudOn);
     setTornadoCloudYOffset(DEFAULTS.tornadoCloudYOffset);
     setTornadoSequenceOn(DEFAULTS.tornadoSequenceOn);
@@ -6475,6 +6542,10 @@ export function Aquafulness() {
     if (patch.tornadoCenterDepth !== undefined) setTornadoCenterDepth(patch.tornadoCenterDepth);
     if (patch.tornadoCameraBehavior !== undefined)
       setTornadoCameraBehavior(patch.tornadoCameraBehavior);
+    if (patch.tornadoCenterLift !== undefined) setTornadoCenterLift(patch.tornadoCenterLift);
+    if (patch.tornadoAutoResetOn !== undefined) setTornadoAutoResetOn(patch.tornadoAutoResetOn);
+    if (patch.tornadoAutoResetDelay !== undefined)
+      setTornadoAutoResetDelay(patch.tornadoAutoResetDelay);
     if (patch.tornadoCloudOn !== undefined) setTornadoCloudOn(patch.tornadoCloudOn);
     if (patch.tornadoCloudYOffset !== undefined) setTornadoCloudYOffset(patch.tornadoCloudYOffset);
     if (patch.tornadoSequenceOn !== undefined) setTornadoSequenceOn(patch.tornadoSequenceOn);
@@ -10767,7 +10838,44 @@ export function Aquafulness() {
       // orbit angle whenever it's negative, so continuing to push "inward"
       // seamlessly carries the camera through the center and back out the
       // opposite side of the orbit, rather than getting stuck at the middle.
+      // WHIRLPOOL AUTO RESET: some seconds after the camera reached the
+      // center (or was lifted into GUNGA there), reset the cycle smoothly.
+      {
+        const cyc = whirlpoolCycleRef.current;
+        if (
+          cyc.phase === "center" &&
+          tornadoAutoResetOnRef.current &&
+          now - cyc.sinceMs >= Math.max(0, tornadoAutoResetDelayRef.current) * 1000
+        ) {
+          resetWhirlpoolCycleRef.current();
+        }
+      }
       const updateTornadoLiveRadius = (radialVel: number) => {
+        // RESET WHIRLPOOL: ease back out to the outer radius (on whichever
+        // side of the center the camera is), with the sequence held at its
+        // start and its lift eased away, then let the cycle run again.
+        if (whirlpoolCycleRef.current.phase === "resetting") {
+          const exitSpeed = Math.max(0.1, tornadoSequenceExitSpeedRef.current);
+          const outer =
+            tornadoLiveRadiusRef.current < 0 ? -tornadoRadiusRef.current : tornadoRadiusRef.current;
+          tornadoLiveRadiusRef.current = stepToward(
+            tornadoLiveRadiusRef.current,
+            outer,
+            exitSpeed,
+            physDt,
+          );
+          tornadoLiftOffsetRef.current = stepToward(
+            tornadoLiftOffsetRef.current,
+            0,
+            exitSpeed,
+            physDt,
+          );
+          tornadoSeqPhaseRef.current = null;
+          if (tornadoLiveRadiusRef.current === outer && tornadoLiftOffsetRef.current === 0) {
+            whirlpoolCycleRef.current = { phase: "run", sinceMs: now, lifted: false };
+          }
+          return;
+        }
         tornadoLiveRadiusRef.current = Math.max(
           -tornadoRadiusRef.current,
           Math.min(tornadoRadiusRef.current, tornadoLiveRadiusRef.current + radialVel * physDt),
@@ -11293,13 +11401,31 @@ export function Aquafulness() {
             // SEQUENCE DRAG SPEED until the camera reaches the center, and
             // since the camera floats on the funnel (surfaceY below) it rides
             // the whirlpool all the way down to its center depth.
-            if (tornadoCameraBehaviorRef.current === "down") {
+            const cyc = whirlpoolCycleRef.current;
+            if (tornadoCameraBehaviorRef.current === "down" && cyc.phase !== "resetting") {
               tornadoLiveRadiusRef.current = stepToward(
                 tornadoLiveRadiusRef.current,
                 0,
                 Math.max(0.1, tornadoSequenceDragSpeedRef.current),
                 physDt,
               );
+            }
+            // WHIRLPOOL CYCLE: note when the camera reaches the center (the
+            // AUTO RESET delay counts from here) and, with LIFT AT CENTER on,
+            // lift up and swing in the middle: GUNGA with the orbit kept at
+            // the center, the whirlpool still turning beneath.
+            const atCenter =
+              Math.abs(tornadoLiveRadiusRef.current) < 0.5 && tornadoBlendRef.current > 0.9;
+            if (cyc.phase === "run" && atCenter) {
+              const lift = tornadoCenterLiftRef.current;
+              whirlpoolCycleRef.current = { phase: "center", sinceMs: now, lifted: lift };
+              if (lift) {
+                keepTornadoRadiusOnModeSwitchRef.current = true;
+                setCameraMode("swing");
+              }
+            } else if (cyc.phase === "center" && !atCenter && !cyc.lifted) {
+              // Pulled back out by hand (TO CENTER): the cycle runs again.
+              whirlpoolCycleRef.current = { phase: "run", sinceMs: now, lifted: false };
             }
           }
           const tornadoDirSign = tornadoDirectionRef.current === "ccw" ? -1 : 1;
@@ -13825,6 +13951,13 @@ export function Aquafulness() {
     setTornadoCenterDepth,
     tornadoCameraBehavior,
     setTornadoCameraBehavior,
+    tornadoCenterLift,
+    setTornadoCenterLift,
+    tornadoAutoResetOn,
+    setTornadoAutoResetOn,
+    tornadoAutoResetDelay,
+    setTornadoAutoResetDelay,
+    resetWhirlpoolCycle,
     tornadoFollowCenter,
     setTornadoFollowCenter,
     tornadoCloudOn,
@@ -16419,6 +16552,58 @@ export function Aquafulness() {
                           {t("dial.camera.tornadoCameraBehavior")}:{" "}
                           {t(TORNADO_CAMERA_BEHAVIOR_LABEL_KEYS[tornadoCameraBehavior])}
                         </button>
+                      )}
+                      {cameraMode === "float" && (
+                        <button
+                          type="button"
+                          onClick={() => setTornadoCenterLift((v) => !v)}
+                          aria-pressed={tornadoCenterLift}
+                          className={`rounded-full border px-4 py-1.5 text-[10px] font-light tracking-[0.2em] transition active:scale-95 ${
+                            tornadoCenterLift
+                              ? "ui-line-3 ui-tint-2 ui-ink"
+                              : "ui-line-2 ui-surface ui-ink-muted"
+                          }`}
+                        >
+                          {t("dial.camera.tornadoCenterLift")}:{" "}
+                          {t(tornadoCenterLift ? "common.on" : "common.off")}
+                        </button>
+                      )}
+                      {(cameraMode === "float" ||
+                        cameraMode === "swing" ||
+                        cameraMode === "bodyflight") && (
+                        <>
+                        <button
+                          type="button"
+                          onClick={() => setTornadoAutoResetOn((v) => !v)}
+                          aria-pressed={tornadoAutoResetOn}
+                          className={`rounded-full border px-4 py-1.5 text-[10px] font-light tracking-[0.2em] transition active:scale-95 ${
+                            tornadoAutoResetOn
+                              ? "ui-line-3 ui-tint-2 ui-ink"
+                              : "ui-line-2 ui-surface ui-ink-muted"
+                          }`}
+                        >
+                          {t("dial.camera.tornadoAutoReset")}:{" "}
+                          {t(tornadoAutoResetOn ? "common.on" : "common.off")}
+                        </button>
+                          {tornadoAutoResetOn && (
+                            <PadSlider
+                              label={t("dial.camera.tornadoAutoResetDelay")}
+                              value={tornadoAutoResetDelay}
+                              min={0}
+                              max={60}
+                              step={0.5}
+                              format={(v) => `${v.toFixed(1)}s`}
+                              onChange={setTornadoAutoResetDelay}
+                            />
+                          )}
+                          <button
+                            type="button"
+                            onClick={resetWhirlpoolCycle}
+                            className="rounded-full border ui-line-2 ui-surface px-4 py-1.5 text-[10px] font-light tracking-[0.2em] ui-ink-muted transition active:scale-95"
+                          >
+                            {t("dial.camera.tornadoReset")}
+                          </button>
+                        </>
                       )}
                       <button
                         type="button"

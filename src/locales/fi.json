@@ -390,7 +390,11 @@
       "extremeLimits": "ÄÄRIMMÄINEN",
       "extremeLimitsHint": "Nelinkertaistaa AALTO-, HUOJUNTA-, MAININKI-, VIRTA-, NAV-, TORNADO-, KEINU- ja RIDE -säätöjen maksimin. Pois: tavallisen maksimin ylittävät arvot lasketaan.",
       "tornadoCenterDepth": "PYÖRTEEN KESKUSTAN SYVYYS",
-      "tornadoCameraBehavior": "PYÖRREKAMERA"
+      "tornadoCameraBehavior": "PYÖRREKAMERA",
+      "tornadoCenterLift": "NOSTA & KEINU KESKELLÄ",
+      "tornadoAutoReset": "PYÖRTEEN AUTOMAATTINOLLAUS",
+      "tornadoAutoResetDelay": "NOLLAA KUN KULUNUT",
+      "tornadoReset": "NOLLAA PYÖRRE"
     },
     "env": {
       "backdrop": "TAUSTA",

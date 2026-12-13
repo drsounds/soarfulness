@@ -390,7 +390,11 @@
       "extremeLimits": "EKSTREM",
       "extremeLimitsHint": "Hever maks for BØLGE, SVAI, DØNNING, STRØM, NAV, TORNADO, HUSKE og RIDE til det firedobbelte. Av: verdier over vanlig maks senkes.",
       "tornadoCenterDepth": "VIRVELENS DYBDE I SENTRUM",
-      "tornadoCameraBehavior": "VIRVELKAMERA"
+      "tornadoCameraBehavior": "VIRVELKAMERA",
+      "tornadoCenterLift": "LØFT & HUSK I SENTRUM",
+      "tornadoAutoReset": "VIRVEL AUTO-TILBAKESTILL",
+      "tornadoAutoResetDelay": "TILBAKESTILL ETTER",
+      "tornadoReset": "TILBAKESTILL VIRVEL"
     },
     "env": {
       "backdrop": "BAKGRUNN",

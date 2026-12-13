@@ -37,6 +37,16 @@ export type TornadoSettings = {
   // center, orbit as usual, or lift up into GUNGA (TornadoCameraBehavior in
   // lib/settingsShared.ts).
   tornadoCameraBehavior: TornadoCameraBehavior;
+  // WHIRLPOOL CYCLE: lift up and swing in the middle (GUNGA, orbit kept at
+  // the center) once the camera reaches the whirlpool's center while
+  // swimming, e.g. after FOLLOW DOWN pulled it there.
+  tornadoCenterLift: boolean;
+  // Smoothly reset the cycle tornadoAutoResetDelay seconds after the camera
+  // reached the center (or was lifted into GUNGA): ease back out to
+  // tornadoRadius, back to FRI if lifted, and start over. The RESET
+  // WHIRLPOOL button does the same at any time.
+  tornadoAutoResetOn: boolean;
+  tornadoAutoResetDelay: number;
   // Whether the camera's look direction eases toward facing the tornado/
   // whirlpool's center (like looking down into the vortex) instead of
   // keeping whatever forward direction NAV/LOOK already has it facing.
@@ -92,6 +102,9 @@ export const TORNADO_DEFAULTS: TornadoSettings = {
   tornadoOpening: 16.5,
   tornadoCenterDepth: 0,
   tornadoCameraBehavior: "usual",
+  tornadoCenterLift: false,
+  tornadoAutoResetOn: false,
+  tornadoAutoResetDelay: 5,
   // On by default: camera eases toward staring at the tornado/whirlpool
   // center (like the old standalone VIRVEL mode always did) instead of
   // keeping whatever forward direction NAV/LOOK has it facing.

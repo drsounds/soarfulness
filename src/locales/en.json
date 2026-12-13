@@ -390,7 +390,11 @@
       "extremeLimits": "EXTREME",
       "extremeLimitsHint": "Raises the max of WAVE, SWAY, SURGE, CURRENT, NAV, TORNADO, SWING and RIDE fourfold. Off: values above the normal max are lowered.",
       "tornadoCenterDepth": "WHIRLPOOL CENTER DEPTH",
-      "tornadoCameraBehavior": "WHIRLPOOL CAMERA"
+      "tornadoCameraBehavior": "WHIRLPOOL CAMERA",
+      "tornadoCenterLift": "LIFT & SWING AT CENTER",
+      "tornadoAutoReset": "WHIRLPOOL AUTO RESET",
+      "tornadoAutoResetDelay": "AUTO RESET AFTER",
+      "tornadoReset": "RESET WHIRLPOOL"
     },
     "env": {
       "backdrop": "BACKDROP",

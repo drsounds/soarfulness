@@ -390,7 +390,11 @@
       "extremeLimits": "EKSTREM",
       "extremeLimitsHint": "Hæver maks. for BØLGE, SVAJ, DØNNING, STRØM, NAV, TORNADO, GYNGE og RIDE til det firedobbelte. Fra: værdier over normal maks. sænkes.",
       "tornadoCenterDepth": "HVIRVLENS DYBDE I MIDTEN",
-      "tornadoCameraBehavior": "HVIRVELKAMERA"
+      "tornadoCameraBehavior": "HVIRVELKAMERA",
+      "tornadoCenterLift": "LØFT & GYNG I MIDTEN",
+      "tornadoAutoReset": "HVIRVEL AUTO-NULSTIL",
+      "tornadoAutoResetDelay": "NULSTIL EFTER",
+      "tornadoReset": "NULSTIL HVIRVEL"
     },
     "env": {
       "backdrop": "BAGGRUND",
