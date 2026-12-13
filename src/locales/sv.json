@@ -390,7 +390,11 @@
       "extremeLimits": "EXTREME",
       "extremeLimitsHint": "Höjer maxvärdena för VÅG, SVAJ, SVALL, STRÖM, NAV, TORNADO, GUNGA och RIDE till det fyrdubbla. Av: värden över de vanliga maxen sänks.",
       "tornadoCenterDepth": "VIRVELNS DJUP I MITTEN",
-      "tornadoCameraBehavior": "VIRVELKAMERA"
+      "tornadoCameraBehavior": "VIRVELKAMERA",
+      "tornadoCenterLift": "LYFT & GUNGA I MITTEN",
+      "tornadoAutoReset": "VIRVEL AUTOÅTERSTÄLLNING",
+      "tornadoAutoResetDelay": "ÅTERSTÄLL EFTER",
+      "tornadoReset": "ÅTERSTÄLL VIRVEL"
     },
     "env": {
       "backdrop": "BAKGRUND",
