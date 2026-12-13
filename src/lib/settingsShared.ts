@@ -241,6 +241,15 @@ export const TORNADO_DIRECTIONS: TornadoDirection[] = ["cw", "ccw"];
 export type TornadoSequenceExitMode = "outer" | "lift";
 export const TORNADO_SEQUENCE_EXIT_MODES: TornadoSequenceExitMode[] = ["outer", "lift"];
 
+// What the camera does at the water whirlpool while swimming (FRI) with
+// TORNADO/WHIRLPOOL on: "down" pulls the orbit in to the center and rides
+// the funnel down to its bottom (tornadoCenterDepth), "usual" keeps the
+// plain orbit round the center, and "lift" lifts the swimmer up out of the
+// water the moment the whirlpool switches on and goes over to GUNGA (swing),
+// where the whirlpool keeps turning beneath the swing.
+export type TornadoCameraBehavior = "down" | "usual" | "lift";
+export const TORNADO_CAMERA_BEHAVIORS: TornadoCameraBehavior[] = ["down", "usual", "lift"];
+
 // How SURGE's own direction (surgeDirRef in routes/index.tsx) evolves over
 // time: "off" holds a fixed bearing (set via the SURGE DIRECTION dial),
 // "cw"/"ccw" turn it steadily clockwise/counter-clockwise as seen from
@@ -305,6 +314,12 @@ export const TORNADO_DIRECTION_LABEL_KEYS: Record<TornadoDirection, string> = {
 export const TORNADO_SEQUENCE_EXIT_MODE_LABEL_KEYS: Record<TornadoSequenceExitMode, string> = {
   outer: "camera.tornadoSequenceExitMode.outer",
   lift: "camera.tornadoSequenceExitMode.lift",
+};
+
+export const TORNADO_CAMERA_BEHAVIOR_LABEL_KEYS: Record<TornadoCameraBehavior, string> = {
+  down: "camera.tornadoCameraBehavior.down",
+  usual: "camera.tornadoCameraBehavior.usual",
+  lift: "camera.tornadoCameraBehavior.lift",
 };
 
 export const SURGE_ROTATION_MODE_LABEL_KEYS: Record<SurgeRotationMode, string> = {
@@ -789,6 +804,8 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "tornadoSpeed",
     "tornadoDirection",
     "tornadoOpening",
+    "tornadoCenterDepth",
+    "tornadoCameraBehavior",
     "tornadoFollowCenter",
     "tornadoCloudOn",
     "tornadoCloudYOffset",

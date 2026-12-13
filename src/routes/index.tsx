@@ -214,6 +214,8 @@ import {
   TORNADO_DIRECTION_LABEL_KEYS,
   TORNADO_SEQUENCE_EXIT_MODES,
   TORNADO_SEQUENCE_EXIT_MODE_LABEL_KEYS,
+  TORNADO_CAMERA_BEHAVIORS,
+  TORNADO_CAMERA_BEHAVIOR_LABEL_KEYS,
   SWING_PRESETS,
   SWING_Y_WAVEFORMS,
   DEPTH_SINE_WAVEFORMS,
@@ -234,6 +236,7 @@ import {
   type WavePresetName,
   type TornadoDirection,
   type TornadoSequenceExitMode,
+  type TornadoCameraBehavior,
   type SurgeRotationMode,
   type Persisted,
   SKY_CLOUDS_ALTITUDE_MIN,
@@ -585,6 +588,13 @@ function smoothstep(edge0: number, edge1: number, x: number) {
   return v * v * (3 - 2 * v);
 }
 
+// Depth (m) of a whirlpool's center below the water around it: the typed/
+// slid tornadoCenterDepth, or AUTO (0) = 1.6 x the throat width, the
+// funnel's original fixed depth. Same rule as the shader's vortexDepth().
+function whirlpoolCenterDepth(opening: number, centerDepth: number) {
+  return centerDepth > 0 ? centerDepth : Math.max(1, opening) * 1.6;
+}
+
 // Spiral whirlpool surface used for the water whirlpool that opens up while
 // swinging with TORNADO on. Keep in sync with the shader's vortex block so
 // the camera rides the same even wave that is rendered. x/z are relative to
@@ -599,11 +609,12 @@ function whirlpoolSurfaceHeight(
   opening: number,
   freq: number = 1,
   spin: number = 1,
+  centerDepth: number = 0,
 ) {
   const op = Math.max(1, opening);
   const r = Math.hypot(x, z);
   const g = Math.exp(-(r * r) / (op * op));
-  const pit = -op * 1.6 * g;
+  const pit = -whirlpoolCenterDepth(op, centerDepth) * g;
   const stableFade = 1 - smoothstep(220, 520, r);
   const kR = (0.12 * freq) / period;
   const arms = Math.max(1, Math.floor(kR * op * 0.6 + 0.5));
@@ -3019,6 +3030,12 @@ export function Aquafulness() {
   );
   const [tornadoOpening, setTornadoOpening] = useState(initial.tornadoOpening);
   const [tornadoFollowCenter, setTornadoFollowCenter] = useState(initial.tornadoFollowCenter);
+  // Whirlpool center depth (0 = AUTO) and what the camera does at the
+  // whirlpool while swimming — see apps/tornado/settings.ts.
+  const [tornadoCenterDepth, setTornadoCenterDepth] = useState(initial.tornadoCenterDepth);
+  const [tornadoCameraBehavior, setTornadoCameraBehavior] = useState<TornadoCameraBehavior>(
+    initial.tornadoCameraBehavior,
+  );
   // TORNADO CLOUD: optional visible funnel-shaped cloud wrapping the active
   // tornado orbit — see tornadoCloudMeshRef further down.
   const [tornadoCloudOn, setTornadoCloudOn] = useState(initial.tornadoCloudOn);
@@ -3867,6 +3884,8 @@ export function Aquafulness() {
     tornadoSpeed,
     tornadoDirection,
     tornadoOpening,
+    tornadoCenterDepth,
+    tornadoCameraBehavior,
     tornadoFollowCenter,
     tornadoCloudOn,
     tornadoCloudYOffset,
@@ -4311,6 +4330,8 @@ export function Aquafulness() {
     tornadoSpeed,
     tornadoDirection,
     tornadoOpening,
+    tornadoCenterDepth,
+    tornadoCameraBehavior,
     tornadoFollowCenter,
     tornadoCloudOn,
     tornadoCloudYOffset,
@@ -4644,6 +4665,8 @@ export function Aquafulness() {
   const tornadoDirectionRef = useRef(tornadoDirection);
   const tornadoOpeningRef = useRef(tornadoOpening);
   const tornadoFollowCenterRef = useRef(tornadoFollowCenter);
+  const tornadoCenterDepthRef = useRef(tornadoCenterDepth);
+  const tornadoCameraBehaviorRef = useRef(tornadoCameraBehavior);
   const tornadoSequenceOnRef = useRef(tornadoSequenceOn);
   const tornadoSequenceDragSpeedRef = useRef(tornadoSequenceDragSpeed);
   const tornadoSequenceDragDurationRef = useRef(tornadoSequenceDragDuration);
@@ -5049,6 +5072,12 @@ export function Aquafulness() {
   useEffect(() => {
     tornadoFollowCenterRef.current = tornadoFollowCenter;
   }, [tornadoFollowCenter]);
+  useEffect(() => {
+    tornadoCenterDepthRef.current = tornadoCenterDepth;
+  }, [tornadoCenterDepth]);
+  useEffect(() => {
+    tornadoCameraBehaviorRef.current = tornadoCameraBehavior;
+  }, [tornadoCameraBehavior]);
   useEffect(() => {
     tornadoSequenceOnRef.current = tornadoSequenceOn;
     // Fresh start every time the sequence is (re)enabled — always begins at
@@ -5643,6 +5672,27 @@ export function Aquafulness() {
     }
   }, [cameraMode, seedTornadoFacing]);
 
+  // WHIRLPOOL CAMERA "lift": the moment the whirlpool switches on while
+  // swimming (the WHIRLPOOL toggle, or a scene's STRÖMMAR whirlpool pulling
+  // you into its throat), lift the swimmer up out of the water into GUNGA.
+  // Entering swing eases the camera up to GUNGA POSITION Y (swingBlendRef
+  // above) and TORNADO stays on, so the whirlpool keeps turning beneath the
+  // swing. Only on the switch-on edge, so going back to FRI afterwards
+  // stays in FRI.
+  const tornadoWasOnRef = useRef(tornadoOn);
+  useEffect(() => {
+    const was = tornadoWasOnRef.current;
+    tornadoWasOnRef.current = tornadoOn;
+    if (
+      !was &&
+      tornadoOn &&
+      cameraModeRef.current === "float" &&
+      tornadoCameraBehaviorRef.current === "lift"
+    ) {
+      setCameraMode("swing");
+    }
+  }, [tornadoOn, setCameraMode]);
+
   // Keep the bottom camera-settings drawer's active tab in sync with whatever
   // mode the camera actually switches to (top toggle, settings dial, or the
   // interval session driver below) — so it's always showing the dials for
@@ -6022,6 +6072,8 @@ export function Aquafulness() {
     setTornadoDirection(DEFAULTS.tornadoDirection);
     setTornadoOpening(DEFAULTS.tornadoOpening);
     setTornadoFollowCenter(DEFAULTS.tornadoFollowCenter);
+    setTornadoCenterDepth(DEFAULTS.tornadoCenterDepth);
+    setTornadoCameraBehavior(DEFAULTS.tornadoCameraBehavior);
     setTornadoCloudOn(DEFAULTS.tornadoCloudOn);
     setTornadoCloudYOffset(DEFAULTS.tornadoCloudYOffset);
     setTornadoSequenceOn(DEFAULTS.tornadoSequenceOn);
@@ -6338,6 +6390,9 @@ export function Aquafulness() {
     if (patch.tornadoDirection !== undefined) setTornadoDirection(patch.tornadoDirection);
     if (patch.tornadoOpening !== undefined) setTornadoOpening(patch.tornadoOpening);
     if (patch.tornadoFollowCenter !== undefined) setTornadoFollowCenter(patch.tornadoFollowCenter);
+    if (patch.tornadoCenterDepth !== undefined) setTornadoCenterDepth(patch.tornadoCenterDepth);
+    if (patch.tornadoCameraBehavior !== undefined)
+      setTornadoCameraBehavior(patch.tornadoCameraBehavior);
     if (patch.tornadoCloudOn !== undefined) setTornadoCloudOn(patch.tornadoCloudOn);
     if (patch.tornadoCloudYOffset !== undefined) setTornadoCloudYOffset(patch.tornadoCloudYOffset);
     if (patch.tornadoSequenceOn !== undefined) setTornadoSequenceOn(patch.tornadoSequenceOn);
@@ -7690,6 +7745,9 @@ export function Aquafulness() {
       // +1 = the whirlpool's water circulates "cw" (same sense as the camera's
       // cw orbit), -1 = "ccw".
       uVortexSpin: { value: 1 },
+      // Whirlpool center depth (m) for both funnels below; 0 = AUTO (1.6 x
+      // the throat). See whirlpoolCenterDepth() in the JS above.
+      uVortexDepth: { value: 0 },
       // STRÖMMAR: a scene's own whirlpool, local to its centre: x/y = centre
       // (x, z), z = throat opening, w = blend (0 = none).
       uSceneWhirlpool: { value: new THREE.Vector4(0, 0, 14, 0) },
@@ -7787,6 +7845,10 @@ export function Aquafulness() {
       uniform float uVortexOpening;
       uniform vec2 uVortexCenter;
       uniform float uVortexSpin;
+      uniform float uVortexDepth;
+      float vortexDepth(float op) {
+        return uVortexDepth > 0.0 ? uVortexDepth : op * 1.6;
+      }
       uniform vec4 uSceneWhirlpool;
       // Realistic (JONSWAP/FFT-ocean) waveform, ported from
       // https://github.com/drsounds/OceanDemo (MIT, Popov / evpopov.com) —
@@ -8032,7 +8094,7 @@ export function Aquafulness() {
           float r = length(rvec);
           float op = max(1.0, uVortexOpening);
           float g = exp(-(r*r) / (op*op));
-          float pit = -op * 1.6 * g;
+          float pit = -vortexDepth(op) * g;
           float kR = 0.12 * uFreq / uPeriod;
           // Integer arm count keeps the spiral seamless across atan's branch
           // cut; few arms keep the crests nearly tangential (wrapping around
@@ -8055,7 +8117,7 @@ export function Aquafulness() {
           vec2 rn = r > 0.0001 ? rvec / r : vec2(0.0);
           vec2 tn = vec2(-rn.y, rn.x);
           float dA = -a0 * dg * r;
-          float slopeR = (-op * 1.6) * dg * r + dA * sin(phase) + A * cos(phase) * kR;
+          float slopeR = -vortexDepth(op) * dg * r + dA * sin(phase) + A * cos(phase) * kR;
           float slopeT = r > 0.0001 ? A * cos(phase) * (-uVortexSpin * arms) / r : 0.0;
           vec2 grad = rn * slopeR + tn * slopeT;
           vec3 nv = normalize(vec3(-grad.x, 1.0, -grad.y));
@@ -8072,7 +8134,7 @@ export function Aquafulness() {
           float mask = uSceneWhirlpool.w * (1.0 - smoothstep(op * 2.5, op * 5.0, r));
           if (mask > 0.001) {
             float g = exp(-(r*r) / (op*op));
-            float pit = -op * 1.6 * g;
+            float pit = -vortexDepth(op) * g;
             float kR = 0.12 * uFreq / uPeriod;
             float arms = max(1.0, floor(kR * op * 0.6 + 0.5));
             float theta = atan(rvec.y, rvec.x);
@@ -8085,7 +8147,7 @@ export function Aquafulness() {
             vec2 rn = r > 0.0001 ? rvec / r : vec2(0.0);
             vec2 tn = vec2(-rn.y, rn.x);
             float dA = -a0 * dg * r;
-            float slopeR = (-op * 1.6) * dg * r + dA * sin(phase) + A * cos(phase) * kR;
+            float slopeR = -vortexDepth(op) * dg * r + dA * sin(phase) + A * cos(phase) * kR;
             float slopeT = r > 0.0001 ? A * cos(phase) * (-uVortexSpin * arms) / r : 0.0;
             vec2 grad = rn * slopeR + tn * slopeT;
             vec3 nv = normalize(vec3(-grad.x, 1.0, -grad.y));
@@ -9561,6 +9623,7 @@ export function Aquafulness() {
         op,
         freqRef.current,
         tornadoDirectionRef.current === "ccw" ? -1 : 1,
+        tornadoCenterDepthRef.current,
       );
       return y + (wy - y) * mask;
     };
@@ -9944,6 +10007,7 @@ export function Aquafulness() {
         (tornadoOpeningRef.current - uniforms.uVortexOpening.value) * Math.min(1, dt * 4);
       uniforms.uVortexCenter.value.set(posRef.current.x, posRef.current.z);
       uniforms.uVortexSpin.value = tornadoDirectionRef.current === "ccw" ? -1 : 1;
+      uniforms.uVortexDepth.value = Math.max(0, tornadoCenterDepthRef.current);
       {
         // STRÖMMAR: the scene's whirlpool near the player, in every mode.
         const wp = streamifyRt.visual(
@@ -11092,6 +11156,18 @@ export function Aquafulness() {
           // the orbit in/out — see updateTornadoLiveRadius above.
           if (tornadoOnRef.current) {
             updateTornadoLiveRadius(tornadoRadialSpeedRef.current * walkSpeed);
+            // WHIRLPOOL CAMERA "down": the orbit keeps tightening at the
+            // SEQUENCE DRAG SPEED until the camera reaches the center, and
+            // since the camera floats on the funnel (surfaceY below) it rides
+            // the whirlpool all the way down to its center depth.
+            if (tornadoCameraBehaviorRef.current === "down") {
+              tornadoLiveRadiusRef.current = stepToward(
+                tornadoLiveRadiusRef.current,
+                0,
+                Math.max(0.1, tornadoSequenceDragSpeedRef.current),
+                physDt,
+              );
+            }
           }
           const tornadoDirSign = tornadoDirectionRef.current === "ccw" ? -1 : 1;
           const tornadoOmega =
@@ -11320,6 +11396,7 @@ export function Aquafulness() {
               tornadoOpeningRef.current,
               freqRef.current,
               tornadoDirectionRef.current === "ccw" ? -1 : 1,
+              tornadoCenterDepthRef.current,
             ) -
               normalSurfaceY) *
               vortexBlendRef.current
@@ -11603,6 +11680,7 @@ export function Aquafulness() {
                 tornadoOpeningRef.current,
                 freqRef.current,
                 tornadoDirectionRef.current === "ccw" ? -1 : 1,
+                tornadoCenterDepthRef.current,
               ) -
                 futureNormalSurf) *
                 vortexBlendRef.current
@@ -12131,6 +12209,7 @@ export function Aquafulness() {
                   tornadoOpeningRef.current,
                   freqRef.current,
                   tornadoDirectionRef.current === "ccw" ? -1 : 1,
+                  tornadoCenterDepthRef.current,
                 ) -
                   normalS) *
                   vortexBlendRef.current
@@ -13570,6 +13649,10 @@ export function Aquafulness() {
     setTornadoDirection,
     tornadoOpening,
     setTornadoOpening,
+    tornadoCenterDepth,
+    setTornadoCenterDepth,
+    tornadoCameraBehavior,
+    setTornadoCameraBehavior,
     tornadoFollowCenter,
     setTornadoFollowCenter,
     tornadoCloudOn,
@@ -16131,6 +16214,38 @@ export function Aquafulness() {
                           format={(v) => `${v.toFixed(1)}m`}
                           onChange={setTornadoOpening}
                         />
+                      )}
+                      {(cameraMode === "float" ||
+                        cameraMode === "swing" ||
+                        cameraMode === "bodyflight") && (
+                        <PadSlider
+                          label={t("dial.camera.tornadoCenterDepth")}
+                          value={tornadoCenterDepth}
+                          min={0}
+                          max={100}
+                          step={0.5}
+                          curve={2}
+                          format={(v) => (v > 0 ? `${v.toFixed(1)}m` : t("common.auto"))}
+                          onChange={setTornadoCenterDepth}
+                        />
+                      )}
+                      {cameraMode === "float" && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setTornadoCameraBehavior(
+                              (b) =>
+                                TORNADO_CAMERA_BEHAVIORS[
+                                  (TORNADO_CAMERA_BEHAVIORS.indexOf(b) + 1) %
+                                    TORNADO_CAMERA_BEHAVIORS.length
+                                ],
+                            )
+                          }
+                          className="rounded-full border ui-line-2 ui-surface px-4 py-1.5 text-[10px] font-light tracking-[0.2em] ui-ink-muted transition active:scale-95"
+                        >
+                          {t("dial.camera.tornadoCameraBehavior")}:{" "}
+                          {t(TORNADO_CAMERA_BEHAVIOR_LABEL_KEYS[tornadoCameraBehavior])}
+                        </button>
                       )}
                       <button
                         type="button"

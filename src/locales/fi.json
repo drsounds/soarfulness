@@ -96,6 +96,11 @@
     "tornadoSequenceExitMode": {
       "lift": "NOSTO & PALUU",
       "outer": "VETO ULOS"
+    },
+    "tornadoCameraBehavior": {
+      "down": "SEURAA KESKUSTAAN ALAS",
+      "lift": "NOSTA KEINUUN",
+      "usual": "KUTEN TAVALLISESTI"
     }
   },
   "common": {
@@ -383,7 +388,9 @@
       "analogTvCurvature": "KUVAPUTKEN KAAREVUUS",
       "analogTvRoll": "KUVAN VIERINTÄ",
       "extremeLimits": "ÄÄRIMMÄINEN",
-      "extremeLimitsHint": "Nelinkertaistaa AALTO-, HUOJUNTA-, MAININKI-, VIRTA-, NAV-, TORNADO-, KEINU- ja RIDE -säätöjen maksimin. Pois: tavallisen maksimin ylittävät arvot lasketaan."
+      "extremeLimitsHint": "Nelinkertaistaa AALTO-, HUOJUNTA-, MAININKI-, VIRTA-, NAV-, TORNADO-, KEINU- ja RIDE -säätöjen maksimin. Pois: tavallisen maksimin ylittävät arvot lasketaan.",
+      "tornadoCenterDepth": "PYÖRTEEN KESKUSTAN SYVYYS",
+      "tornadoCameraBehavior": "PYÖRREKAMERA"
     },
     "env": {
       "backdrop": "TAUSTA",

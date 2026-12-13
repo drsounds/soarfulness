@@ -96,6 +96,11 @@
     "tornadoSequenceExitMode": {
       "lift": "LØFT & RETURNER",
       "outer": "TREKK TIL YTRE"
+    },
+    "tornadoCameraBehavior": {
+      "down": "FØLG NED I SENTRUM",
+      "lift": "LØFT OPP TIL HUSKE",
+      "usual": "SOM VANLIG"
     }
   },
   "common": {
@@ -383,7 +388,9 @@
       "analogTvCurvature": "BILDERØRSKRUMNING",
       "analogTvRoll": "BILDERULLING",
       "extremeLimits": "EKSTREM",
-      "extremeLimitsHint": "Hever maks for BØLGE, SVAI, DØNNING, STRØM, NAV, TORNADO, HUSKE og RIDE til det firedobbelte. Av: verdier over vanlig maks senkes."
+      "extremeLimitsHint": "Hever maks for BØLGE, SVAI, DØNNING, STRØM, NAV, TORNADO, HUSKE og RIDE til det firedobbelte. Av: verdier over vanlig maks senkes.",
+      "tornadoCenterDepth": "VIRVELENS DYBDE I SENTRUM",
+      "tornadoCameraBehavior": "VIRVELKAMERA"
     },
     "env": {
       "backdrop": "BAKGRUNN",

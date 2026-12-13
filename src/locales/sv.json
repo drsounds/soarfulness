@@ -96,6 +96,11 @@
     "tornadoSequenceExitMode": {
       "lift": "LYFT & ÅTERVÄND",
       "outer": "DRA TILL YTTRE"
+    },
+    "tornadoCameraBehavior": {
+      "down": "FÖLJ NER I MITTEN",
+      "lift": "LYFT UPP TILL GUNGA",
+      "usual": "SOM VANLIGT"
     }
   },
   "common": {
@@ -383,7 +388,9 @@
       "analogTvCurvature": "BILDRÖRSKRÖKNING",
       "analogTvRoll": "BILDRULLNING",
       "extremeLimits": "EXTREME",
-      "extremeLimitsHint": "Höjer maxvärdena för VÅG, SVAJ, SVALL, STRÖM, NAV, TORNADO, GUNGA och RIDE till det fyrdubbla. Av: värden över de vanliga maxen sänks."
+      "extremeLimitsHint": "Höjer maxvärdena för VÅG, SVAJ, SVALL, STRÖM, NAV, TORNADO, GUNGA och RIDE till det fyrdubbla. Av: värden över de vanliga maxen sänks.",
+      "tornadoCenterDepth": "VIRVELNS DJUP I MITTEN",
+      "tornadoCameraBehavior": "VIRVELKAMERA"
     },
     "env": {
       "backdrop": "BAKGRUND",
