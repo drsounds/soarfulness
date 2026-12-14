@@ -291,6 +291,7 @@
       "tornadoCloud": "TORNADON PILVI",
       "tornadoCloudYOffset": "TORNADON PILVI Y-OFFSET",
       "tornadoDirection": "TORNADON SUUNTA",
+      "tornadoDistanceToCenter": "ETÄISYYS KESKUSTASTA",
       "tornadoFollowCenter": "SEURAA KESKUSTAA",
       "tornadoOpening": "TORNADON AUKKO",
       "tornadoRadius": "TORNADON SÄDE",

@@ -291,6 +291,7 @@
       "tornadoCloud": "TORNADO MOLN",
       "tornadoCloudYOffset": "TORNADO MOLN Y-OFFSET",
       "tornadoDirection": "TORNADO RIKTNING",
+      "tornadoDistanceToCenter": "AVSTÅND TILL CENTRUM",
       "tornadoFollowCenter": "FÖLJ CENTRUM",
       "tornadoOpening": "TORNADO ÖPPNING",
       "tornadoRadius": "TORNADO RADIE",
