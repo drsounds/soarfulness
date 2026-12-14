@@ -2125,16 +2125,16 @@
   },
   "shortcuts": {
     "menu": {
-      "add": "Lisää pikakuvake päänäkymään",
-      "remove": "Poista pikakuvake päänäkymästä",
+      "add": "Lisää päänäkymään",
+      "remove": "Poista päänäkymästä",
       "edit": "Muokkaa päänäkymää",
       "hide": "Piilota päänäkymästä",
-      "unavailable": "Tästä säätimestä ei voi tehdä pikakuvaketta"
+      "unavailable": "Tätä säädintä ei voi lisätä päänäkymään"
     },
     "toast": {
-      "added": "Pikakuvake lisätty päänäkymään",
-      "removed": "Pikakuvake poistettu",
-      "hidden": "Painike piilotettu. Kynä tuo sen takaisin.",
+      "added": "Säädin lisätty päänäkymään",
+      "removed": "Säädin poistettu",
+      "hidden": "Piilotettu. Kynä tuo sen takaisin.",
       "exported": "Päänäkymän asettelu viety",
       "imported": "Päänäkymän asettelu tuotu",
       "importFailed": "Tiedosto ei ole päänäkymän asettelu"
@@ -2143,51 +2143,57 @@
     "doneAria": "Päänäkymän muokkaus valmis",
     "on": "PÄÄLLÄ",
     "off": "POIS",
-    "hiddenWhen": "Näkyy kun {{what}} on päällä",
+    "hiddenWhen": "Näkyy, kun {{what}} on päällä",
     "hiddenMode": "Näkyy tilassa {{what}}",
-    "hiddenApp": "Sovellus on pois päältä",
+    "hiddenApp": "Sen sovellus on pois päältä",
+    "hiddenRow": "Asetus ei ole juuri nyt käytettävissä",
     "edit": {
       "title": "MUOKKAA PÄÄNÄKYMÄÄ",
-      "hint": "PIDÄ ASETUSTA PAINETTUNA LISÄTÄKSESI SEN TÄHÄN",
-      "tray": "PIKAKUVAKKEET",
-      "trayTop": "YLÄ",
-      "trayLeft": "VASEN",
-      "trayBottom": "ALA",
-      "buttons": "PAINIKKEET",
-      "sideLeft": "VASEN",
-      "sideRight": "OIKEA",
+      "hint": "PAINA ASETUSTA PITKÄÄN LISÄTÄKSESI SEN TÄNNE",
+      "howTo": "Siirrä mitä tahansa vetämällä. Silmä piilottaa, nuoli palauttaa paikalleen.",
+      "moveBar": "Siirrä palkki toiseen reunaan",
       "add": "LISÄÄ",
       "export": "VIE",
       "reset": "PALAUTA ASETTELU",
-      "resetTitle": "Palauta painikkeet ja pikakuvakerivi paikoilleen (pikakuvakkeet säilyvät)",
+      "resetTitle": "Palauta kaikki paikoilleen ja näytä piilotetut (säätimet säilyvät)",
       "done": "VALMIS",
       "import": "TUO"
     },
     "item": {
-      "moveEarlier": "Siirrä aiemmaksi",
-      "moveLater": "Siirrä myöhemmäksi",
-      "edit": "Muokkaa pikakuvaketta",
-      "remove": "Poista pikakuvake",
-      "hide": "Piilota painike",
-      "show": "Näytä painike"
+      "edit": "Säätimen asetukset",
+      "remove": "Poista säädin",
+      "hide": "Piilota",
+      "show": "Näytä",
+      "drag": "Siirrä vetämällä: {{what}}",
+      "resetPosition": "Takaisin paikalleen",
+      "divider": "Erotin"
+    },
+    "element": {
+      "brand": "Logo",
+      "clock": "Kello",
+      "timeline": "Aikajana",
+      "altitude": "Ylös/alas-painikkeet",
+      "level": "Vedenpinta",
+      "streamify": "Poistu virrasta",
+      "tornadoCenter": "Pyörre sisään/ulos",
+      "levers": "Vipupaneeli",
+      "rideOverlay": "Kyytisäätimet",
+      "cameraDrawer": "Kameralaatikko"
     },
     "sheet": {
-      "title": "Pikakuvake",
+      "title": "Säädin",
       "name": "NIMI",
-      "style": "ULKOASU",
-      "styleChip": "PAINIKE",
-      "styleSlider": "LIUKUSÄÄDIN",
-      "styleList": "LISTA",
       "always": "Näytä aina",
-      "alwaysDesc": "Näytä myös kun tila tai toiminto, johon se kuuluu, on pois päältä.",
+      "alwaysDesc": "Näytä se myös, kun sen tila tai ominaisuus on pois päältä.",
       "remove": "POISTA",
       "done": "VALMIS"
     },
     "panel": {
-      "desc": "Pidä mitä tahansa asetusta painettuna (tai napsauta hiiren oikealla) ja valitse ”Lisää pikakuvake päänäkymään”. Pikakuvake näkyy vain kun sen tila tai toiminto on päällä, esim. sadesäädin vain kun sataa. Yläkulman kynä avaa muokkaustilan, jossa pikakuvakkeita ja painikkeita siirretään, muutetaan ja piilotetaan.",
+      "title": "PÄÄNÄKYMÄ",
+      "desc": "Paina asetusta pitkään (tai napsauta oikealla) ja valitse ”Lisää päänäkymään”. Se näkyy samana liukusäätimenä, kytkimenä tai listana kuin asetuksissa, ja vain kun sen tila tai ominaisuus on päällä. Kulman kynä avaa muokkaustilan, jossa kaikkia päänäkymän osia voi vetää minne tahansa tai piilottaa, ja asettelun voi viedä.",
       "edit": "MUOKKAA PÄÄNÄKYMÄÄ",
-      "empty": "Ei vielä pikakuvakkeita. Pidä asetusta painettuna lisätäksesi sellaisen.",
-      "showAll": "NÄYTÄ {{count}} PIILOTETTUA PAINIKETTA"
+      "empty": "Ei vielä säätimiä. Paina asetusta pitkään lisätäksesi.",
+      "showAll": "NÄYTÄ {{count}} PIILOTETTUA"
     }
   }
 }

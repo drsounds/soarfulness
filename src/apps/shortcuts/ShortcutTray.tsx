@@ -1,23 +1,21 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Pencil, X } from "lucide-react";
-import { moveShortcut, removeShortcut, updateShortcut, type Shortcut } from "./config";
+import { Pencil, X } from "lucide-react";
+import { controlElementId, removeShortcut, updateShortcut, type Shortcut } from "./config";
+import { FrameButton, Movable } from "./Movable";
+import { rowId, useRowRegistry, type RowProps } from "./rows";
 import { shortcutsStore, useShortcutsState } from "./store";
-import {
-  formatShortcutValue,
-  nextOption,
-  numberRange,
-  snapToStep,
-  type ShortcutTarget,
-} from "./targets";
+import { formatShortcutValue, numberRange, snapToStep, type ShortcutTarget } from "./targets";
 import { inactiveReason, type VisibilityContext } from "./visibility";
 
-// GENVÄGAR: the shortcuts on the main view. Each one is a live control for
-// one setting: an on/off chip, a value chip that opens a slider (or a slider
-// shown all the time), or a chip that steps through a list. Outside edit mode
-// only the shortcuts whose mode/feature is on are drawn; in edit mode all of
-// them are, with move / edit / remove buttons.
+// GENVÄGAR: the settings the user put on the main view, as the real
+// controls: a slider with a typed value for numbers, a checkbox for on/off,
+// a dropdown for lists and a − / + dial for everything else. They drive the
+// settings row itself (rows.ts), so they work exactly like the settings
+// dialog. Outside edit mode a control shows only while its mode/feature is
+// on; every control can be dragged anywhere and hidden like any other main
+// view element (Movable).
 
 export type ShortcutTrayProps = {
   values: Readonly<Record<string, unknown>>;
@@ -25,30 +23,103 @@ export type ShortcutTrayProps = {
   visibility: VisibilityContext;
   /** "swing" → "GUNGA". */
   modeLabel: (mode: string) => string;
-  /** Hide the tray (e.g. while the settings panel is open). */
+  /** Hide the controls (e.g. while the settings panel is open). */
   hidden?: boolean;
+  /** Distance of the controls' home row from the screen top, in rem. */
+  topRem?: number;
 };
 
-const POSITION_CLASS = {
-  // Phones: start at the left edge and stay clear of the button column on
-  // the right; wider screens: centered under the top bar.
-  top: "left-[calc(env(safe-area-inset-left,0px)+1rem)] top-[calc(env(safe-area-inset-top,0px)+4.75rem)] max-w-[calc(100%-6.5rem)] flex-row flex-wrap justify-start sm:left-1/2 sm:w-max sm:max-w-[calc(100%-11rem)] sm:-translate-x-1/2 sm:justify-center",
-  left: "left-[calc(env(safe-area-inset-left,0px)+1rem)] top-[calc(env(safe-area-inset-top,0px)+5.5rem)] max-h-[calc(100dvh-24rem)] flex-col flex-wrap items-start",
-  bottom:
-    "bottom-[calc(env(safe-area-inset-bottom,0px)+13.5rem)] left-[calc(env(safe-area-inset-left,0px)+1rem)] max-w-[calc(100%-6.5rem)] flex-row flex-wrap-reverse justify-start sm:left-1/2 sm:w-max sm:max-w-[calc(100%-2rem)] sm:-translate-x-1/2 sm:justify-center",
-} as const;
+/** A control's live state, whichever way it is driven. */
+export type Control =
+  | {
+      kind: "number";
+      value: number;
+      text: string;
+      min: number;
+      max: number;
+      step: number;
+      set: (v: number) => void;
+    }
+  | { kind: "bool"; on: boolean; text: string; set: (on: boolean) => void }
+  | { kind: "list"; index: number; options: string[]; set: (i: number) => void }
+  | { kind: "stepper"; text: string; dec: () => void; inc: () => void };
 
-export function ShortcutTray({ values, apply, visibility, modeLabel, hidden }: ShortcutTrayProps) {
+export function controlFromRow(row: RowProps, onOff: { on: string; off: string }): Control {
+  const { options, selectedIndex, onSelectIndex, rawValue, onSet, min, max } = row;
+  if (options && selectedIndex !== undefined && onSelectIndex)
+    return { kind: "list", index: selectedIndex, options, set: onSelectIndex };
+  if (
+    row.mode === "number" &&
+    rawValue !== undefined &&
+    onSet &&
+    min !== undefined &&
+    max !== undefined
+  ) {
+    const lo = Math.min(min, rawValue);
+    const hi = Math.max(max, rawValue);
+    return {
+      kind: "number",
+      value: rawValue,
+      text: row.value,
+      min: lo,
+      max: hi,
+      step: row.step ?? Math.max((hi - lo) / 100, 0.01),
+      set: onSet,
+    };
+  }
+  if (row.value === onOff.on || row.value === onOff.off) {
+    const on = row.value === onOff.on;
+    return { kind: "bool", on, text: row.value, set: (v) => (v ? row.onInc() : row.onDec()) };
+  }
+  return { kind: "stepper", text: row.value, dec: row.onDec, inc: row.onInc };
+}
+
+export function controlFromTarget(
+  t: ShortcutTarget,
+  value: unknown,
+  set: (v: unknown) => void,
+  onOff: { on: string; off: string },
+): Control {
+  const text = formatShortcutValue(t, value, onOff);
+  if (t.kind === "bool") return { kind: "bool", on: value === true, text, set };
+  if (t.kind === "enum") {
+    const options = [...(t.options ?? [])];
+    return {
+      kind: "list",
+      index: Math.max(0, options.indexOf(String(value))),
+      options: options.map((o) => o.toUpperCase()),
+      set: (i) => set(options[i]),
+    };
+  }
+  const n = typeof value === "number" ? value : Number(value) || 0;
+  const { min, max } = numberRange(t, n);
+  return {
+    kind: "number",
+    value: n,
+    text,
+    min,
+    max,
+    step: t.step > 0 ? t.step : (max - min) / 100,
+    set: (v) => set(snapToStep(t, v)),
+  };
+}
+
+export function ShortcutTray({
+  values,
+  apply,
+  visibility,
+  modeLabel,
+  hidden,
+  topRem = 4.75,
+}: ShortcutTrayProps) {
   const { t } = useTranslation();
   const { config, editing } = useShortcutsState();
   const [sheetId, setSheetId] = useState<string | null>(null);
   const resolver = shortcutsStore.resolver;
+  const registry = useRowRegistry();
   if (hidden && !editing) return null;
+  const onOff = { on: t("common.on"), off: t("common.off") };
 
-  const vertical = config.trayPosition === "left";
-  const rows = config.shortcuts
-    .map((s) => ({ s, target: resolver?.target(s.key) }))
-    .filter((r): r is { s: Shortcut; target: ShortcutTarget } => !!r.target);
   const reasonText = (key: string): string | null => {
     const r = inactiveReason(key, visibility);
     if (!r) return null;
@@ -56,15 +127,34 @@ export function ShortcutTray({ values, apply, visibility, modeLabel, hidden }: S
     if ("app" in r) return t("shortcuts.hiddenApp");
     return t("shortcuts.hiddenWhen", { what: resolver?.target(r.switch)?.label ?? r.switch });
   };
-  const shown = rows.filter(({ s }) => editing || s.always || !reasonText(s.key));
-  const sheet = sheetId ? config.shortcuts.find((s) => s.id === sheetId) : undefined;
+  const items = config.shortcuts.map((s) => {
+    const rowLabel = s.row ? (s.row.labelKey ? t(s.row.labelKey) : s.row.label) : undefined;
+    const live = s.row && rowLabel ? registry.get(rowId(s.row.group, rowLabel)) : undefined;
+    const target = s.key ? resolver?.target(s.key) : undefined;
+    const keyReason = s.key && target ? reasonText(s.key) : null;
+    // A row control needs its row on screen in settings (the settings UI
+    // already hides the dials of features that are off); a key adds the
+    // mode rules on top.
+    const reason = keyReason ?? (s.row && !live ? t("shortcuts.hiddenRow") : null);
+    const control: Control | null = live
+      ? controlFromRow(live, onOff)
+      : target && s.key
+        ? controlFromTarget(target, values[s.key], (v) => apply({ [s.key as string]: v }), onOff)
+        : null;
+    const visible = editing || (!!control && (!reason || !!s.always));
+    const title = s.label ?? live?.label ?? target?.label ?? rowLabel ?? s.key ?? "";
+    return { s, control, reason: s.always && control ? null : reason, visible, title };
+  });
+  const shown = items.filter((it) => it.visible);
+  const sheet = sheetId ? items.find((it) => it.s.id === sheetId) : undefined;
 
   if (!shown.length && !editing) return null;
 
   return (
     <>
       <div
-        className={`pointer-events-none absolute z-20 flex gap-1.5 ${POSITION_CLASS[config.trayPosition]}`}
+        className="pointer-events-none absolute left-[calc(env(safe-area-inset-left,0px)+1rem)] z-20 flex max-w-[calc(100%-6.5rem)] flex-row flex-wrap items-start justify-start gap-2 sm:left-1/2 sm:w-max sm:max-w-[calc(100%-11rem)] sm:-translate-x-1/2 sm:justify-center"
+        style={{ top: `calc(env(safe-area-inset-top, 0px) + ${topRem}rem)` }}
         data-shortcut-tray=""
       >
         {editing && !shown.length && (
@@ -72,217 +162,157 @@ export function ShortcutTray({ values, apply, visibility, modeLabel, hidden }: S
             {t("shortcuts.edit.hint")}
           </div>
         )}
-        {shown.map(({ s, target }, i) => {
-          const reason = s.always ? null : reasonText(s.key);
-          return (
-            <div
-              key={s.id}
-              className={`pointer-events-auto relative flex flex-col items-center gap-1 ${
-                editing ? "ui-line-2 rounded-2xl border border-dashed p-1" : ""
-              } ${editing && reason ? "opacity-60" : ""}`}
-            >
-              <div className={editing ? "pointer-events-none" : undefined}>
-                <ShortcutControl
-                  shortcut={s}
-                  target={target}
-                  value={values[s.key]}
-                  onChange={(v) => apply({ [s.key]: v })}
-                />
-              </div>
-              {editing && (
-                <>
-                  {reason && (
-                    <span className="ui-ink-muted max-w-[10rem] text-center text-[8px] tracking-[0.12em]">
-                      {reason}
-                    </span>
-                  )}
-                  <div className="flex items-center gap-1">
-                    <EditIcon
-                      label={t("shortcuts.item.moveEarlier")}
-                      disabled={i === 0}
-                      onClick={() => shortcutsStore.setConfig((c) => moveShortcut(c, s.id, -1))}
-                    >
-                      {vertical ? <ChevronUp size={14} /> : <ChevronLeft size={14} />}
-                    </EditIcon>
-                    <EditIcon
-                      label={t("shortcuts.item.moveLater")}
-                      disabled={i === shown.length - 1}
-                      onClick={() => shortcutsStore.setConfig((c) => moveShortcut(c, s.id, 1))}
-                    >
-                      {vertical ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                    </EditIcon>
-                    <EditIcon label={t("shortcuts.item.edit")} onClick={() => setSheetId(s.id)}>
-                      <Pencil size={13} />
-                    </EditIcon>
-                    <EditIcon
-                      label={t("shortcuts.item.remove")}
-                      onClick={() => shortcutsStore.setConfig((c) => removeShortcut(c, s.id))}
-                    >
-                      <X size={14} />
-                    </EditIcon>
-                  </div>
-                </>
+        {shown.map(({ s, control, reason, title }) => (
+          <Movable
+            key={s.id}
+            id={controlElementId(s.id)}
+            label={title}
+            className="pointer-events-auto"
+            actions={
+              <>
+                <FrameButton label={t("shortcuts.item.edit")} onClick={() => setSheetId(s.id)}>
+                  <Pencil size={11} />
+                </FrameButton>
+                <FrameButton
+                  label={t("shortcuts.item.remove")}
+                  onClick={() => shortcutsStore.setConfig((c) => removeShortcut(c, s.id))}
+                >
+                  <X size={11} />
+                </FrameButton>
+              </>
+            }
+          >
+            <div className={editing && reason ? "opacity-60" : undefined}>
+              <ControlCard title={title} control={control} />
+              {editing && reason && (
+                <div className="ui-ink-muted mt-1 max-w-[12rem] text-center text-[8px] tracking-[0.12em]">
+                  {reason}
+                </div>
               )}
             </div>
-          );
-        })}
+          </Movable>
+        ))}
       </div>
       {sheet && (
-        <ShortcutSheet
-          shortcut={sheet}
-          target={resolver?.target(sheet.key)}
-          onClose={() => setSheetId(null)}
-        />
+        <ShortcutSheet shortcut={sheet.s} title={sheet.title} onClose={() => setSheetId(null)} />
       )}
     </>
   );
 }
 
-export function EditIcon({
-  label,
-  onClick,
-  disabled,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-  children: ReactNode;
-}) {
+// ------------------------------------------------------------ controls ----
+
+function ControlCard({ title, control }: { title: string; control: Control | null }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      disabled={disabled}
-      onClick={onClick}
-      className="ui-surface-strong ui-line-2 ui-ink ui-press pointer-events-auto flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 disabled:opacity-30"
-    >
-      {children}
-    </button>
+    <div className="ui-surface ui-ink flex min-w-[9rem] flex-col gap-1 rounded-2xl border px-3 py-2 backdrop-blur-md">
+      <span className="ui-ink-muted max-w-[14rem] truncate text-[9px] font-light tracking-[0.22em]">
+        {title}
+      </span>
+      {control ? (
+        <ControlBody control={control} title={title} />
+      ) : (
+        <span className="text-xs">–</span>
+      )}
+    </div>
   );
 }
 
-// ------------------------------------------------------------ control ----
-
-function ShortcutControl({
-  shortcut,
-  target,
-  value,
-  onChange,
-}: {
-  shortcut: Shortcut;
-  target: ShortcutTarget;
-  value: unknown;
-  onChange: (v: unknown) => void;
-}) {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const label = shortcut.label ?? target.label;
-  const readout = formatShortcutValue(target, value, {
-    on: t("shortcuts.on"),
-    off: t("shortcuts.off"),
-  });
-  const chipClass = (lit: boolean) =>
-    `flex h-9 items-center gap-2 rounded-full border px-3 backdrop-blur-md transition active:scale-95 ${
-      lit ? "ui-line-3 ui-tint-2 ui-ink" : "ui-line-2 ui-surface ui-ink ui-press"
-    }`;
-  const caption = (
-    <span className="max-w-[9rem] truncate text-[9px] font-light tracking-[0.22em]">{label}</span>
-  );
-  const valueText = (
-    <span className="text-[10px] font-medium tabular-nums tracking-wider">{readout}</span>
-  );
-
-  if (target.kind === "bool") {
-    return (
-      <button
-        type="button"
-        aria-pressed={value === true}
-        onClick={() => onChange(!value)}
-        className={chipClass(value === true)}
-      >
-        {caption}
-        {valueText}
-      </button>
-    );
-  }
-
-  if (target.kind === "enum") {
-    const options = target.options ?? [];
-    if (shortcut.style === "slider" && options.length) {
+function ControlBody({ control: c, title }: { control: Control; title: string }) {
+  switch (c.kind) {
+    case "bool":
       return (
-        <label className={chipClass(false)}>
-          {caption}
-          <select
-            value={String(value)}
-            onChange={(e) => onChange(e.target.value)}
-            className="ui-ink bg-transparent text-[10px] font-medium tracking-wider outline-none"
-          >
-            {options.map((o) => (
-              <option key={o} value={o} className="text-black">
-                {o.toUpperCase()}
-              </option>
-            ))}
-          </select>
+        <label className="flex cursor-pointer items-center justify-between gap-3">
+          <span className="text-[11px] font-medium tracking-wider">{c.text}</span>
+          <input
+            type="checkbox"
+            checked={c.on}
+            onChange={(e) => c.set(e.target.checked)}
+            aria-label={title}
+            className="h-5 w-5 cursor-pointer accent-[var(--ui-accent)]"
+          />
         </label>
       );
-    }
-    return (
-      <button
-        type="button"
-        onClick={() => {
-          const next = nextOption(target, value);
-          if (next !== undefined) onChange(next);
-        }}
-        className={chipClass(false)}
-      >
-        {caption}
-        {valueText}
-      </button>
-    );
-  }
-
-  const n = typeof value === "number" ? value : Number(value) || 0;
-  const { min, max } = numberRange(target, n);
-  const slider = (
-    <input
-      type="range"
-      min={min}
-      max={max}
-      step={target.step > 0 ? target.step : (max - min) / 100}
-      value={Math.max(min, Math.min(max, n))}
-      onChange={(e) => onChange(snapToStep(target, Number(e.target.value)))}
-      aria-label={label}
-      aria-valuetext={readout}
-      className="h-4 w-24 cursor-pointer accent-[var(--ui-accent)] sm:w-32"
-    />
-  );
-  if (shortcut.style === "slider") {
-    return (
-      <div className="ui-surface ui-ink flex h-9 items-center gap-2 rounded-full border px-3 backdrop-blur-md">
-        {caption}
-        {slider}
-        <span className="w-10 text-right">{valueText}</span>
-      </div>
-    );
-  }
-  return (
-    <div className="relative flex flex-col items-center">
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        className={chipClass(open)}
-      >
-        {caption}
-        {valueText}
-      </button>
-      {open && (
-        <div className="ui-surface-strong ui-ink absolute top-full z-30 mt-1 flex items-center gap-2 rounded-full border px-3 py-1.5 shadow-xl backdrop-blur-xl">
-          {slider}
+    case "list":
+      return (
+        <select
+          value={c.index}
+          onChange={(e) => c.set(Number(e.target.value))}
+          aria-label={title}
+          className="ui-ink ui-line-2 max-w-[14rem] cursor-pointer rounded-lg border bg-transparent px-2 py-1 text-[11px] font-medium tracking-wider outline-none"
+        >
+          {c.options.map((o, i) => (
+            <option key={i} value={i} className="text-black">
+              {o}
+            </option>
+          ))}
+        </select>
+      );
+    case "number":
+      return <NumberControl control={c} title={title} />;
+    case "stepper": {
+      const btn =
+        "ui-line-2 ui-press flex h-7 w-7 items-center justify-center rounded-full border text-sm leading-none transition active:scale-90";
+      return (
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" aria-label={`${title} −`} onClick={c.dec} className={btn}>
+            −
+          </button>
+          <span className="max-w-[8rem] truncate text-center text-[11px] font-medium tabular-nums tracking-wider">
+            {c.text}
+          </span>
+          <button type="button" aria-label={`${title} +`} onClick={c.inc} className={btn}>
+            +
+          </button>
         </div>
-      )}
+      );
+    }
+  }
+}
+
+function NumberControl({
+  control: c,
+  title,
+}: {
+  control: Extract<Control, { kind: "number" }>;
+  title: string;
+}) {
+  // A typed value goes in as-is, past the slider's range too, like the
+  // settings rows (typed values override the slider limits).
+  const [draft, setDraft] = useState<string | null>(null);
+  useEffect(() => setDraft(null), [c.value]);
+  const commit = () => {
+    if (draft === null) return;
+    const v = Number(draft.replace(",", "."));
+    if (draft.trim() && Number.isFinite(v)) c.set(v);
+    setDraft(null);
+  };
+  return (
+    <div className="flex items-center gap-2">
+      <input
+        type="range"
+        min={c.min}
+        max={c.max}
+        step={c.step}
+        value={Math.max(c.min, Math.min(c.max, c.value))}
+        onChange={(e) => c.set(Number(e.target.value))}
+        aria-label={title}
+        aria-valuetext={c.text}
+        className="h-4 w-28 cursor-pointer accent-[var(--ui-accent)] sm:w-36"
+      />
+      <input
+        type="text"
+        inputMode="decimal"
+        value={draft ?? String(+c.value.toFixed(4))}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+          if (e.key === "Escape") setDraft(null);
+        }}
+        aria-label={`${title} (value)`}
+        title={c.text}
+        className="ui-ink ui-line-2 w-14 rounded-md border bg-transparent px-1 py-0.5 text-right text-[11px] tabular-nums outline-none"
+      />
     </div>
   );
 }
@@ -291,20 +321,16 @@ function ShortcutControl({
 
 function ShortcutSheet({
   shortcut,
-  target,
+  title,
   onClose,
 }: {
   shortcut: Shortcut;
-  target: ShortcutTarget | undefined;
+  title: string;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const update = (patch: Partial<Omit<Shortcut, "id" | "key">>) =>
+  const update = (patch: Partial<Omit<Shortcut, "id" | "key" | "row">>) =>
     shortcutsStore.setConfig((c) => updateShortcut(c, shortcut.id, patch));
-  const segment = (on: boolean) =>
-    `flex-1 rounded-full border px-3 py-2 text-xs font-medium tracking-[0.15em] transition ${
-      on ? "ui-line-3 ui-tint-2 ui-ink" : "ui-line-2 ui-ink-muted ui-press"
-    }`;
   if (typeof document === "undefined") return null;
   return createPortal(
     <div
@@ -319,9 +345,7 @@ function ShortcutSheet({
         className="ui-surface-solid flex w-full max-w-sm flex-col gap-4 rounded-t-3xl border p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:pb-5"
       >
         <div className="flex items-center justify-between gap-3">
-          <h2 className="ui-ink text-base font-semibold leading-snug">
-            {target?.label ?? shortcut.key}
-          </h2>
+          <h2 className="ui-ink text-base font-semibold leading-snug">{title}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -338,37 +362,12 @@ function ShortcutSheet({
           <input
             type="text"
             value={shortcut.label ?? ""}
-            placeholder={target?.label ?? shortcut.key}
+            placeholder={title}
             maxLength={40}
             onChange={(e) => update({ label: e.target.value })}
             className="ui-ink ui-line-2 rounded-xl border bg-transparent px-3 py-2 text-sm outline-none"
           />
         </label>
-        {target && target.kind !== "bool" && (
-          <div className="flex flex-col gap-1.5">
-            <span className="ui-ink-muted text-[10px] tracking-[0.25em]">
-              {t("shortcuts.sheet.style")}
-            </span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                className={segment(shortcut.style === "chip")}
-                onClick={() => update({ style: "chip" })}
-              >
-                {t("shortcuts.sheet.styleChip")}
-              </button>
-              <button
-                type="button"
-                className={segment(shortcut.style === "slider")}
-                onClick={() => update({ style: "slider" })}
-              >
-                {target.kind === "enum"
-                  ? t("shortcuts.sheet.styleList")
-                  : t("shortcuts.sheet.styleSlider")}
-              </button>
-            </div>
-          </div>
-        )}
         <label className="flex items-start gap-3">
           <input
             type="checkbox"

@@ -108,6 +108,17 @@ export const shortcutsStore = new ShortcutsStore(
   typeof window === "undefined" ? undefined : window.localStorage,
 );
 
+// The server renders (and the client hydrates) the main view without a saved
+// layout; the stored one is applied right after hydration, so the markup
+// always matches.
+const SERVER_STATE: State = {
+  config: DEFAULT_SHORTCUTS_CONFIG,
+  editing: false,
+  menu: null,
+  toast: null,
+};
+const getServerState = () => SERVER_STATE;
+
 export function useShortcutsState(): State {
-  return useSyncExternalStore(shortcutsStore.subscribe, shortcutsStore.get, shortcutsStore.get);
+  return useSyncExternalStore(shortcutsStore.subscribe, shortcutsStore.get, getServerState);
 }

@@ -22,7 +22,14 @@ import { Link } from "@tanstack/react-router";
 import { SettingRow } from "@/components/SettingRow";
 import { SkyLookSettings } from "@/components/SkyLookSettings";
 import { DecorationSettings, type DecorationControls } from "@/apps/decorations/DecorationPanel";
-import { Findable, G, SETTINGS_GROUPS, SettingsNavigator } from "@/components/settingsNav";
+import {
+  Findable,
+  G,
+  SETTINGS_GROUPS,
+  SettingsHostScopes,
+  SettingsNavigator,
+  type SettingsGroupId,
+} from "@/components/settingsNav";
 import { WindSettings, type WindControls } from "@/apps/wind/WindPanel";
 import { HoodPanel } from "@/apps/hood/HoodPanel";
 import { SnowPanel } from "@/apps/snow/SnowPanel";
@@ -583,6 +590,11 @@ type EnvOption = NamedOption & { eras: EnvEraOption[] };
 // own local state — this component owns none of it, so both hosts always
 // stay in sync (there is only one wave simulation, one camera, etc).
 export type SettingsPanelProps = {
+  /**
+   * GENVÄGAR: render only these groups, off screen, so the settings rows that
+   * main view shortcuts point at hand over their live controls.
+   */
+  shortcutHostGroups?: readonly SettingsGroupId[];
   viewAspect: ViewAspect;
   setViewAspect: (aspect: ViewAspect) => void;
   viewUiMode: ViewUiMode;
@@ -6000,5 +6012,15 @@ export function SettingsPanel(props: SettingsPanelProps) {
       (g.id !== "pip" || pipAppOn) &&
       (g.id !== "shortcuts" || shortcutsAppOn),
   );
+  // GENVÄGAR: rendered off screen so main view shortcuts get their rows.
+  if (props.shortcutHostGroups) {
+    const visible = new Set(groups.map((g) => g.id));
+    return (
+      <SettingsHostScopes
+        groups={props.shortcutHostGroups.filter((g) => visible.has(g))}
+        body={body}
+      />
+    );
+  }
   return <SettingsNavigator groups={groups} body={body} />;
 }

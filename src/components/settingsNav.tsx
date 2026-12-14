@@ -130,8 +130,36 @@ const CATEGORY_ORDER: SettingsCategoryId[] = ["top", "scene", "sea", "bather", "
 
 // ---------------------------------------------------------------- scope ----
 
-type Scope = { group: SettingsGroupId | null; query: string };
+/** host: rendered off screen for main view shortcuts (apps/shortcuts/rows.ts). */
+type Scope = { group: SettingsGroupId | null; query: string; host?: boolean };
 const ScopeCtx = createContext<Scope>({ group: null, query: "" });
+
+/** True while rendering off screen for main view shortcuts: rows register instead of drawing. */
+export function useSettingsHost(): boolean {
+  return !!useContext(ScopeCtx).host;
+}
+
+/**
+ * GENVÄGAR: renders the given groups' dials off screen in host mode, so every
+ * settings row a main view shortcut points at registers its live controls.
+ */
+export function SettingsHostScopes({
+  groups,
+  body,
+}: {
+  groups: readonly SettingsGroupId[];
+  body: ReactNode;
+}) {
+  return (
+    <div hidden aria-hidden="true">
+      {groups.map((g) => (
+        <ScopeCtx.Provider key={g} value={{ group: g, query: "", host: true }}>
+          {body}
+        </ScopeCtx.Provider>
+      ))}
+    </div>
+  );
+}
 
 /** Wraps the dials of one settings group; renders them only in that group's scope. */
 export function G({ id, children }: { id: SettingsGroupId; children: ReactNode }) {
