@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { Check, Download, Pencil, Plus, RotateCcw, Upload } from "lucide-react";
-import { DEFAULT_SHORTCUTS_CONFIG, type HudSide, type TrayPosition } from "./config";
+import { ArrowUpDown, Check, Download, Pencil, Plus, RotateCcw, Upload } from "lucide-react";
 import { exportShortcuts, importShortcuts } from "./io";
 import { shortcutsStore, useShortcutsState } from "./store";
 
@@ -117,32 +116,34 @@ function ShortcutMenu() {
 
 function EditBar({ onAddShortcut }: { onAddShortcut: () => void }) {
   const { t } = useTranslation();
-  const { config } = useShortcutsState();
-  const seg = (on: boolean) =>
-    `rounded-full border px-2.5 py-1 text-[9px] font-medium tracking-[0.18em] transition active:scale-95 ${
-      on ? "ui-line-3 ui-tint-2 ui-ink" : "ui-line-2 ui-ink-muted ui-press"
-    }`;
+  // The bar can sit at the bottom or the top, so it never covers what you
+  // want to move.
+  const [atTop, setAtTop] = useState(false);
   const icon =
     "ui-line-2 ui-ink ui-press flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[9px] font-medium tracking-[0.18em] transition active:scale-95";
-  const positions: [TrayPosition, string][] = [
-    ["top", t("shortcuts.edit.trayTop")],
-    ["left", t("shortcuts.edit.trayLeft")],
-    ["bottom", t("shortcuts.edit.trayBottom")],
-  ];
-  const sides: [HudSide, string][] = [
-    ["left", t("shortcuts.edit.sideLeft")],
-    ["right", t("shortcuts.edit.sideRight")],
-  ];
   return (
     <div
       role="toolbar"
       aria-label={t("shortcuts.edit.title")}
-      className="ui-surface-solid fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] left-1/2 z-[60] flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 flex-col gap-2 rounded-3xl border px-4 py-3 shadow-2xl backdrop-blur-xl"
+      className={`ui-surface-solid fixed ${
+        atTop
+          ? "top-[calc(env(safe-area-inset-top,0px)+4.5rem)]"
+          : "bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)]"
+      } left-1/2 z-[60] flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 flex-col gap-2 select-none rounded-3xl border px-4 py-3 shadow-2xl backdrop-blur-xl`}
     >
       <div className="flex items-center justify-between gap-3">
         <span className="ui-ink text-[10px] font-semibold tracking-[0.28em]">
           {t("shortcuts.edit.title")}
         </span>
+        <button
+          type="button"
+          onClick={() => setAtTop((v) => !v)}
+          aria-label={t("shortcuts.edit.moveBar")}
+          title={t("shortcuts.edit.moveBar")}
+          className="ui-line-2 ui-ink ui-press ml-auto flex h-7 w-7 items-center justify-center rounded-full border transition active:scale-95"
+        >
+          <ArrowUpDown size={12} />
+        </button>
         <button
           type="button"
           onClick={() => shortcutsStore.setEditing(false)}
@@ -151,40 +152,9 @@ function EditBar({ onAddShortcut }: { onAddShortcut: () => void }) {
           <Check size={12} /> {t("shortcuts.edit.done")}
         </button>
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="flex items-center gap-1.5">
-          <span className="ui-ink-muted text-[9px] tracking-[0.2em]">
-            {t("shortcuts.edit.tray")}
-          </span>
-          {positions.map(([p, label]) => (
-            <button
-              key={p}
-              type="button"
-              aria-pressed={config.trayPosition === p}
-              className={seg(config.trayPosition === p)}
-              onClick={() => shortcutsStore.setConfig((c) => ({ ...c, trayPosition: p }))}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="ui-ink-muted text-[9px] tracking-[0.2em]">
-            {t("shortcuts.edit.buttons")}
-          </span>
-          {sides.map(([s, label]) => (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={config.hudSide === s}
-              className={seg(config.hudSide === s)}
-              onClick={() => shortcutsStore.setConfig((c) => ({ ...c, hudSide: s }))}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <p className="ui-ink-muted max-w-[22rem] text-[10px] leading-snug">
+        {t("shortcuts.edit.howTo")}
+      </p>
       <div className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
@@ -218,12 +188,7 @@ function EditBar({ onAddShortcut }: { onAddShortcut: () => void }) {
         <button
           type="button"
           className={icon}
-          onClick={() =>
-            shortcutsStore.setConfig((c) => ({
-              ...DEFAULT_SHORTCUTS_CONFIG,
-              shortcuts: c.shortcuts,
-            }))
-          }
+          onClick={() => shortcutsStore.setConfig((c) => ({ ...c, elements: {} }))}
           title={t("shortcuts.edit.resetTitle")}
         >
           <RotateCcw size={12} /> {t("shortcuts.edit.reset")}

@@ -1,14 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import {
   addShortcut,
+  controlElementId,
   DEFAULT_SHORTCUTS_CONFIG,
   fromShortcutsFile,
-  moveHudItem,
-  moveShortcut,
-  orderHudIds,
-  removeShortcutByKey,
+  findShortcut,
+  placeElement,
+  removeShortcut,
+  resetElementPosition,
   sanitizeShortcutsConfig,
-  setHudHidden,
+  setElementHidden,
   toShortcutsFile,
   updateShortcut,
 } from "./config";
@@ -32,27 +33,51 @@ describe("config", () => {
         { key: 3 },
         "x",
       ],
-      trayPosition: "sideways",
-      hudOrder: ["wind", 4, "wind", "tornado"],
-      hudHidden: "nope",
-      hudSide: "left",
+      elements: {
+        "hud:wind": { x: 0.2, y: -5, hidden: true },
+        "hud:ride": { x: "far" },
+        "topbar:share": "nope",
+      },
     });
     expect(c.shortcuts.map((s) => s.key)).toEqual(["rainAmount", "snowOn"]);
-    expect(c.shortcuts[0]).toMatchObject({ id: "a", style: "slider", label: "Rain" });
+    expect(c.shortcuts[0]).toEqual({ id: "a", key: "rainAmount", label: "Rain" });
     expect(c.shortcuts[1].id).not.toBe("a");
-    expect(c.shortcuts[1].style).toBe("chip");
-    expect(c.trayPosition).toBe("top");
-    expect(c.hudOrder).toEqual(["wind", "tornado"]);
-    expect(c.hudHidden).toEqual([]);
-    expect(c.hudSide).toBe("left");
+    expect(c.elements).toEqual({ "hud:wind": { x: 0.2, y: -1, hidden: true } });
     expect(sanitizeShortcutsConfig(null)).toEqual(DEFAULT_SHORTCUTS_CONFIG);
   });
 
-  test("add is idempotent per key, remove by key", () => {
+  test("version 1 hidden HUD buttons become hidden elements", () => {
+    const c = sanitizeShortcutsConfig({ shortcuts: [], hudHidden: ["wind", 3], hudOrder: ["x"] });
+    expect(c.elements).toEqual({ "hud:wind": { hidden: true } });
+  });
+
+  test("add is idempotent per key and per row, remove by id", () => {
     let c = addShortcut(DEFAULT_SHORTCUTS_CONFIG, "rainOn");
     c = addShortcut(c, "rainOn");
     expect(c.shortcuts.length).toBe(1);
-    expect(removeShortcutByKey(c, "rainOn").shortcuts).toEqual([]);
+    expect(removeShortcut(c, c.shortcuts[0].id).shortcuts).toEqual([]);
+
+    const row = { group: "weather", label: "WIND VOLUME", labelKey: "wind.volume" };
+    c = addShortcut(c, { row });
+    c = addShortcut(c, { row: { ...row, label: "VINDVOLYM" } });
+    expect(c.shortcuts.length).toBe(2);
+    expect(
+      findShortcut(c, { row: { group: "weather", label: "x", labelKey: "wind.volume" } })?.row,
+    ).toEqual(row);
+    expect(findShortcut(c, { row: { group: "sound", label: "WIND VOLUME" } })).toBeUndefined();
+  });
+
+  test("row shortcuts survive sanitizing; shortcuts with neither row nor key are dropped", () => {
+    const c = sanitizeShortcutsConfig({
+      shortcuts: [
+        { id: "r", row: { group: "time", label: "TIME", labelKey: "dial.env.time" } },
+        { id: "n", row: { group: "", label: "X" } },
+        { id: "k", key: "rainOn", row: "bad" },
+      ],
+    });
+    expect(c.shortcuts.map((s) => s.id)).toEqual(["r", "k"]);
+    expect(c.shortcuts[0].row).toEqual({ group: "time", label: "TIME", labelKey: "dial.env.time" });
+    expect(c.shortcuts[1]).toEqual({ id: "k", key: "rainOn" });
   });
 
   test("update clears empty label and false always", () => {
@@ -65,30 +90,27 @@ describe("config", () => {
     expect("always" in c.shortcuts[0]).toBe(false);
   });
 
-  test("move shortcuts and HUD items", () => {
-    let c = ["a", "b", "c"].reduce(addShortcut, DEFAULT_SHORTCUTS_CONFIG);
-    c = moveShortcut(c, c.shortcuts[2].id, -1);
-    expect(c.shortcuts.map((s) => s.key)).toEqual(["a", "c", "b"]);
-    c = moveShortcut(c, c.shortcuts[0].id, -1);
-    expect(c.shortcuts.map((s) => s.key)).toEqual(["a", "c", "b"]);
+  test("place, hide and reset elements", () => {
+    let c = placeElement(DEFAULT_SHORTCUTS_CONFIG, "hud:wind", 0.1, -0.25);
+    expect(c.elements["hud:wind"]).toEqual({ x: 0.1, y: -0.25 });
+    c = setElementHidden(c, "hud:wind", true);
+    expect(c.elements["hud:wind"]).toEqual({ x: 0.1, y: -0.25, hidden: true });
+    c = resetElementPosition(c, "hud:wind");
+    expect(c.elements["hud:wind"]).toEqual({ hidden: true });
+    c = setElementHidden(c, "hud:wind", false);
+    expect(c.elements).toEqual({});
+  });
 
-    const ids = ["mode:float", "mode:swing", "divider", "wind"];
-    expect(orderHudIds(ids, ["wind", "gone"])).toEqual([
-      "wind",
-      "mode:float",
-      "mode:swing",
-      "divider",
-    ]);
-    c = moveHudItem(c, ids, "wind", -2);
-    expect(orderHudIds(ids, c.hudOrder)).toEqual(["mode:float", "wind", "mode:swing", "divider"]);
-    c = setHudHidden(c, "wind", true);
-    c = setHudHidden(c, "wind", true);
-    expect(c.hudHidden).toEqual(["wind"]);
-    expect(setHudHidden(c, "wind", false).hudHidden).toEqual([]);
+  test("removing a control drops its layout", () => {
+    let c = addShortcut(DEFAULT_SHORTCUTS_CONFIG, "rainOn");
+    const id = c.shortcuts[0].id;
+    c = placeElement(c, controlElementId(id), 0.3, 0.3);
+    c = removeShortcut(c, id);
+    expect(c).toEqual(DEFAULT_SHORTCUTS_CONFIG);
   });
 
   test("export file round trip; foreign files rejected", () => {
-    const c = addShortcut({ ...DEFAULT_SHORTCUTS_CONFIG, trayPosition: "left" }, "rainOn");
+    const c = placeElement(addShortcut(DEFAULT_SHORTCUTS_CONFIG, "rainOn"), "clock", 0.5, 0);
     const file = JSON.parse(JSON.stringify(toShortcutsFile(c)));
     expect(fromShortcutsFile(file)).toEqual(c);
     expect(fromShortcutsFile({ app: "aquafulness-preset", config: {} })).toBeNull();

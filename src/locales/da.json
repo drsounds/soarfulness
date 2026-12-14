@@ -2125,69 +2125,75 @@
   },
   "shortcuts": {
     "menu": {
-      "add": "Tilføj genvej til hovedvisningen",
-      "remove": "Fjern genvejen fra hovedvisningen",
+      "add": "Føj til hovedvisningen",
+      "remove": "Fjern fra hovedvisningen",
       "edit": "Rediger hovedvisningen",
-      "hide": "Skjul i hovedvisningen",
-      "unavailable": "Denne kontrol kan ikke blive en genvej"
+      "hide": "Skjul fra hovedvisningen",
+      "unavailable": "Denne kontrol kan ikke komme på hovedvisningen"
     },
     "toast": {
-      "added": "Genvej tilføjet til hovedvisningen",
-      "removed": "Genvej fjernet",
-      "hidden": "Knappen er skjult. Blyanten henter den tilbage.",
+      "added": "Kontrol føjet til hovedvisningen",
+      "removed": "Kontrol fjernet",
+      "hidden": "Skjult. Blyanten henter den tilbage.",
       "exported": "Hovedvisningens layout eksporteret",
       "imported": "Hovedvisningens layout importeret",
-      "importFailed": "Filen er ikke et hovedvisningslayout"
+      "importFailed": "Filen er ikke et layout for hovedvisningen"
     },
     "pencilAria": "Rediger hovedvisningen",
     "doneAria": "Færdig med hovedvisningen",
     "on": "TIL",
     "off": "FRA",
-    "hiddenWhen": "Vises når {{what}} er slået til",
+    "hiddenWhen": "Vises når {{what}} er til",
     "hiddenMode": "Vises i {{what}}",
-    "hiddenApp": "Appen er slået fra",
+    "hiddenApp": "Dens app er slået fra",
+    "hiddenRow": "Indstillingen er ikke tilgængelig lige nu",
     "edit": {
-      "title": "REDIGER HOVEDVISNINGEN",
-      "hint": "HOLD EN INDSTILLING NEDE FOR AT TILFØJE DEN HER",
-      "tray": "GENVEJE",
-      "trayTop": "TOP",
-      "trayLeft": "VENSTRE",
-      "trayBottom": "BUND",
-      "buttons": "KNAPPER",
-      "sideLeft": "VENSTRE",
-      "sideRight": "HØJRE",
+      "title": "REDIGER HOVEDVISNING",
+      "hint": "TRYK LÆNGE PÅ EN INDSTILLING FOR AT TILFØJE DEN HER",
+      "howTo": "Træk hvad som helst for at flytte det. Øjet skjuler, pilen sætter det tilbage.",
+      "moveBar": "Flyt bjælken til den anden kant",
       "add": "TILFØJ",
       "export": "EKSPORTER",
       "reset": "NULSTIL LAYOUT",
-      "resetTitle": "Flyt knapperne og genvejsrækken tilbage (genvejene beholdes)",
+      "resetTitle": "Sæt alt tilbage og vis skjulte elementer (kontrollerne bliver)",
       "done": "FÆRDIG",
       "import": "IMPORTER"
     },
     "item": {
-      "moveEarlier": "Flyt før",
-      "moveLater": "Flyt efter",
-      "edit": "Rediger genvej",
-      "remove": "Fjern genvej",
-      "hide": "Skjul knap",
-      "show": "Vis knap"
+      "edit": "Kontrollens indstillinger",
+      "remove": "Fjern kontrol",
+      "hide": "Skjul",
+      "show": "Vis",
+      "drag": "Træk for at flytte {{what}}",
+      "resetPosition": "Tilbage på sin plads",
+      "divider": "Skillelinje"
+    },
+    "element": {
+      "brand": "Logo",
+      "clock": "Ur",
+      "timeline": "Tidslinje",
+      "altitude": "Op/ned-knapper",
+      "level": "Vandstand",
+      "streamify": "Forlad strømmen",
+      "tornadoCenter": "Hvirvel ind/ud",
+      "levers": "Grebpanel",
+      "rideOverlay": "Turknapper",
+      "cameraDrawer": "Kameraskuffe"
     },
     "sheet": {
-      "title": "Genvej",
+      "title": "Kontrol",
       "name": "NAVN",
-      "style": "UDSEENDE",
-      "styleChip": "KNAP",
-      "styleSlider": "SKYDER",
-      "styleList": "LISTE",
       "always": "Vis altid",
-      "alwaysDesc": "Vis den, selv når tilstanden eller funktionen den hører til er slået fra.",
+      "alwaysDesc": "Vis den også når tilstanden eller funktionen den hører til er slået fra.",
       "remove": "FJERN",
       "done": "FÆRDIG"
     },
     "panel": {
-      "desc": "Hold en indstilling nede (eller højreklik) og vælg “Tilføj genvej til hovedvisningen”. En genvej vises kun, når dens tilstand eller funktion er slået til, fx en regnskyder kun når det regner. Blyanten i det øverste hjørne åbner redigeringstilstand, hvor genveje og knapper flyttes, ændres og skjules.",
-      "edit": "REDIGER HOVEDVISNINGEN",
-      "empty": "Ingen genveje endnu. Hold en indstilling nede for at tilføje en.",
-      "showAll": "VIS {{count}} SKJULTE KNAP(PER)"
+      "title": "HOVEDVISNING",
+      "desc": "Tryk længe (eller højreklik) på en indstilling og vælg ”Føj til hovedvisningen”. Den vises som samme skyder, kontakt eller liste som i indstillingerne, og kun når dens tilstand eller funktion er slået til. Blyanten i hjørnet åbner redigering, hvor alle elementer kan trækkes hvorhen som helst eller skjules, og layoutet eksporteres.",
+      "edit": "REDIGER HOVEDVISNING",
+      "empty": "Ingen kontroller endnu. Tryk længe på en indstilling for at tilføje.",
+      "showAll": "VIS {{count}} SKJULTE ELEMENT(ER)"
     }
   }
 }

@@ -2130,16 +2130,16 @@
   },
   "shortcuts": {
     "menu": {
-      "add": "Add shortcut to main view",
-      "remove": "Remove shortcut from main view",
+      "add": "Add to main view",
+      "remove": "Remove from main view",
       "edit": "Edit main view",
       "hide": "Hide from main view",
-      "unavailable": "This control can't be a shortcut"
+      "unavailable": "This control can't go on the main view"
     },
     "toast": {
-      "added": "Shortcut added to the main view",
-      "removed": "Shortcut removed",
-      "hidden": "Button hidden. The pencil brings it back.",
+      "added": "Control added to the main view",
+      "removed": "Control removed",
+      "hidden": "Hidden. The pencil brings it back.",
       "exported": "Main view layout exported",
       "imported": "Main view layout imported",
       "importFailed": "That file isn't a main view layout"
@@ -2151,48 +2151,54 @@
     "hiddenWhen": "Shows when {{what}} is on",
     "hiddenMode": "Shows in {{what}}",
     "hiddenApp": "Its app is switched off",
+    "hiddenRow": "Its setting isn't available right now",
     "edit": {
       "title": "EDIT MAIN VIEW",
       "hint": "LONG-PRESS ANY SETTING TO ADD IT HERE",
-      "tray": "SHORTCUTS",
-      "trayTop": "TOP",
-      "trayLeft": "LEFT",
-      "trayBottom": "BOTTOM",
-      "buttons": "BUTTONS",
-      "sideLeft": "LEFT",
-      "sideRight": "RIGHT",
+      "howTo": "Drag anything to move it. The eye hides it, the arrow puts it back where it was.",
+      "moveBar": "Move this bar to the other edge",
       "add": "ADD",
       "export": "EXPORT",
       "reset": "RESET LAYOUT",
-      "resetTitle": "Put the buttons and tray back where they were (keeps your shortcuts)",
+      "resetTitle": "Put every element back and show hidden ones (keeps your controls)",
       "done": "DONE",
       "import": "IMPORT"
     },
     "item": {
-      "moveEarlier": "Move earlier",
-      "moveLater": "Move later",
-      "edit": "Edit shortcut",
-      "remove": "Remove shortcut",
-      "hide": "Hide button",
-      "show": "Show button"
+      "edit": "Control settings",
+      "remove": "Remove control",
+      "hide": "Hide",
+      "show": "Show",
+      "drag": "Drag to move {{what}}",
+      "resetPosition": "Back to its place",
+      "divider": "Divider"
+    },
+    "element": {
+      "brand": "Logo",
+      "clock": "Clock",
+      "timeline": "Time line",
+      "altitude": "Up / down buttons",
+      "level": "Water level",
+      "streamify": "Leave the current",
+      "tornadoCenter": "Whirlpool in / out",
+      "levers": "Lever console",
+      "rideOverlay": "Ride dials",
+      "cameraDrawer": "Camera drawer"
     },
     "sheet": {
-      "title": "Shortcut",
+      "title": "Control",
       "name": "NAME",
-      "style": "LOOK",
-      "styleChip": "BUTTON",
-      "styleSlider": "SLIDER",
-      "styleList": "LIST",
       "always": "Always show",
       "alwaysDesc": "Show it even when the mode or feature it belongs to is off.",
       "remove": "REMOVE",
       "done": "DONE"
     },
     "panel": {
-      "desc": "Long-press (or right-click) any setting and pick “Add shortcut to main view”. A shortcut shows only while its mode or feature is on, e.g. a rain dial only while it rains. The pencil in the top corner opens edit mode, where shortcuts and buttons are moved, restyled and hidden.",
+      "title": "MAIN VIEW",
+      "desc": "Long-press (or right-click) any setting and pick “Add to main view”. It shows up as the same slider, switch or list as in settings, and only while its mode or feature is on. The pencil in the top corner opens edit mode, where every element of the main view can be dragged anywhere or hidden, and the layout exported.",
       "edit": "EDIT MAIN VIEW",
-      "empty": "No shortcuts yet. Long-press a setting to add one.",
-      "showAll": "SHOW {{count}} HIDDEN BUTTON(S)"
+      "empty": "No controls yet. Long-press a setting to add one.",
+      "showAll": "SHOW {{count}} HIDDEN ELEMENT(S)"
     }
   }
 }

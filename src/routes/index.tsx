@@ -137,12 +137,13 @@ import { SettingResolver, createVoiceRegistry, type VoiceContext } from "@/apps/
 import { LlmInterpreter } from "@/apps/voice/llm/LlmInterpreter";
 import { onDeviceLlm } from "@/apps/voice/llm/onDeviceLlm";
 import { SETTING_CATALOG } from "@/apps/voice/settingCatalog.generated";
-import { HudItems } from "@/apps/shortcuts/HudItems";
+import { Movable } from "@/apps/shortcuts/Movable";
 import { createShortcutResolver } from "@/apps/shortcuts/resolver";
 import { ShortcutTray } from "@/apps/shortcuts/ShortcutTray";
 import { ShortcutsHost, ShortcutsPencilButton } from "@/apps/shortcuts/ShortcutsHost";
 import { shortcutsStore, useShortcutsState } from "@/apps/shortcuts/store";
 import type { VisibilityContext } from "@/apps/shortcuts/visibility";
+import type { SettingsGroupId } from "@/components/settingsNav";
 import { buildSettingTargets } from "@/apps/voice/settingTargets";
 import { voiceBus } from "@/apps/voice/voiceBus";
 import type { VoiceAction } from "@/apps/voice/voiceActions";
@@ -200,7 +201,6 @@ import {
 } from "@/lib/timeTravel";
 import { PadSlider } from "@/components/PadDial";
 import {
-  Joystick,
   JoystickPad,
   VerticalDial,
   VerticalModeSlider,
@@ -14471,6 +14471,9 @@ export function Aquafulness() {
   useEffect(() => {
     if (!shortcutsAppOn) shortcutsStore.setEditing(false);
   }, [shortcutsAppOn]);
+  const shortcutRowGroups = [
+    ...new Set(shortcutsState.config.shortcuts.flatMap((sc) => (sc.row ? [sc.row.group] : []))),
+  ] as SettingsGroupId[];
   const shortcutVisibility: VisibilityContext | null =
     shortcutsAppOn && (shortcutsState.config.shortcuts.length || shortcutsState.editing)
       ? {
@@ -14760,10 +14763,9 @@ export function Aquafulness() {
           a notch/status bar or a browser's fullscreen exit-hint bar never
           eats into it. Also kept clear of by the top button row below (see
           its pr-*) instead of the two fighting over the same corner. */}
-      <img
-        src={appIconUrl}
-        alt="Aquafulness"
-        aria-hidden="true"
+      <Movable
+        id="brand"
+        label={t("shortcuts.element.brand")}
         className="pointer-events-none absolute z-30"
         style={{
           top: isFullscreen
@@ -14772,10 +14774,16 @@ export function Aquafulness() {
           right: "calc(env(safe-area-inset-right, 0px) + 12pt)",
           width: "24pt",
           height: "24pt",
-          filter: "invert(1)",
-          opacity: 0.5,
         }}
-      />
+      >
+        <img
+          src={appIconUrl}
+          alt="Aquafulness"
+          aria-hidden="true"
+          className="h-full w-full"
+          style={{ filter: "invert(1)", opacity: 0.5 }}
+        />
+      </Movable>
 
       {/* Simulated clock — plain text (no button chrome), directly below the
           brand mark above, always up regardless of HUD fade. Tap to open the
@@ -14785,34 +14793,46 @@ export function Aquafulness() {
           top/right offsets (plus the extra fullscreen bump) so the two move
           together. */}
       {!CLOCK_DISABLED_FOR_PERF_TEST && clockOn && simNowLabel && (
-        <button
-          onClick={() => setTimeTravelOpen(true)}
-          className="absolute z-30 text-right text-[10px] font-light tabular-nums ui-ink-faint transition ui-press-ink"
+        <Movable
+          id="clock"
+          label={t("shortcuts.element.clock")}
+          className="absolute z-30"
           style={{
             top: isFullscreen
               ? "calc(env(safe-area-inset-top, 0px) + 56pt)"
               : "calc(env(safe-area-inset-top, 0px) + 40pt)",
             right: "calc(env(safe-area-inset-right, 0px) + 12pt)",
           }}
-          aria-label={t("hud.timeTravelOpenAria")}
-          title={t("hud.timeTravelOpenAria")}
         >
-          {simNowLabel}
-        </button>
+          <button
+            onClick={() => setTimeTravelOpen(true)}
+            className="text-right text-[10px] font-light tabular-nums ui-ink-faint transition ui-press-ink"
+            aria-label={t("hud.timeTravelOpenAria")}
+            title={t("hud.timeTravelOpenAria")}
+          >
+            {simNowLabel}
+          </button>
+        </Movable>
       )}
 
       {!CLOCK_DISABLED_FOR_PERF_TEST && clockOn && uiVisible && simNow && (
-        <TimeTimeline
-          date={simNow}
-          liveColor={dayNightLiveColor}
-          recordedColor={dayNightTimelineColor}
-          onOpen={() => setTimeTravelOpen(true)}
-          onSeek={(minute) => {
-            const date = simulatedDate(timeTravelBaseMs, timeTravelSetAtMs, dayNightClockSpeed);
-            setTimeTravelBaseMs(seekLocalMinute(date, minute).getTime());
-            setTimeTravelSetAtMs(Date.now());
-          }}
-        />
+        <Movable
+          id="clock:timeline"
+          label={t("shortcuts.element.timeline")}
+          className="absolute bottom-0 left-0 right-0 z-30 max-w-full"
+        >
+          <TimeTimeline
+            date={simNow}
+            liveColor={dayNightLiveColor}
+            recordedColor={dayNightTimelineColor}
+            onOpen={() => setTimeTravelOpen(true)}
+            onSeek={(minute) => {
+              const date = simulatedDate(timeTravelBaseMs, timeTravelSetAtMs, dayNightClockSpeed);
+              setTimeTravelBaseMs(seekLocalMinute(date, minute).getTime());
+              setTimeTravelSetAtMs(Date.now());
+            }}
+          />
+        </Movable>
       )}
 
       {/* Only mounted while open, so its hooks don't run on every one of
@@ -14897,6 +14917,7 @@ export function Aquafulness() {
               : "pt-[calc(env(safe-area-inset-top,0px)+1.5rem)]"
           }`}
         >
+          <Movable id="topbar:audio" label={t("hud.audioOnTitle")}>
           <button
             onClick={() => setAudioOn((v) => !v)}
             className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border ui-line-2 ui-surface ui-ink backdrop-blur-md transition active:scale-95 ui-press"
@@ -14937,7 +14958,9 @@ export function Aquafulness() {
               </svg>
             )}
           </button>
+          </Movable>
 
+          <Movable id="topbar:settings" label={t("hud.settingsOpenAria")}>
           <button
             onClick={() => {
               setWindPanelOpen(false);
@@ -14965,8 +14988,10 @@ export function Aquafulness() {
               <path d="M19.4 13a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V19a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H4a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H10a1.65 1.65 0 001-1.51V4a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V10a1.65 1.65 0 001.51 1H20a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" />
             </svg>
           </button>
+          </Movable>
 
           <div className="flex gap-2">
+            <Movable id="topbar:respawn" label={t("hud.respawnAria")}>
             <button
               onClick={respawn}
               className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border ui-line-2 ui-surface ui-ink backdrop-blur-md transition active:scale-95 ui-press"
@@ -14988,7 +15013,9 @@ export function Aquafulness() {
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
             </button>
+            </Movable>
 
+            <Movable id="topbar:phone" label={t("hud.phoneOpenAria")}>
             <button
               onClick={() => setPhoneOpen((v) => !v)}
               className={`pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 ${
@@ -15013,7 +15040,9 @@ export function Aquafulness() {
                 <path d="M11 18h2" />
               </svg>
             </button>
+            </Movable>
 
+            <Movable id="topbar:fullscreen" label={t("hud.fullscreenEnterAria")}>
             <button
               onClick={toggleFullscreen}
               className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border ui-line-2 ui-surface ui-ink backdrop-blur-md transition active:scale-95 ui-press"
@@ -15051,7 +15080,9 @@ export function Aquafulness() {
                 </svg>
               )}
             </button>
+            </Movable>
 
+            <Movable id="topbar:share" label={t("hud.shareBathAria")}>
             <button
               onClick={() => setShareBathOpen(true)}
               className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border ui-line-2 ui-surface ui-ink backdrop-blur-md transition active:scale-95 ui-press"
@@ -15075,6 +15106,7 @@ export function Aquafulness() {
                 <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
               </svg>
             </button>
+            </Movable>
             {/* GENVÄGAR: the pencil toggles main view edit mode. */}
             {shortcutsAppOn && <ShortcutsPencilButton />}
           </div>
@@ -15091,122 +15123,98 @@ export function Aquafulness() {
             other way (FARKOST via the app catalog) gets a button of its own
             while it's active, so the column never hides the current mode. */}
         <div
-          className={`pointer-events-none absolute z-20 flex max-h-[calc(100dvh-26rem)] md:max-h-[calc(100dvh-21rem)] flex-col items-center gap-x-0 gap-y-1 ${
-            shortcutsAppOn && shortcutsState.config.hudSide === "left"
-              ? "left-[calc(env(safe-area-inset-left,0px)+1rem)] flex-wrap"
-              : "right-[calc(env(safe-area-inset-right,0px)+1rem)] flex-wrap-reverse"
-          } ${
+          className={`pointer-events-none absolute z-20 flex max-h-[calc(100dvh-26rem)] md:max-h-[calc(100dvh-21rem)] flex-col items-center gap-x-0 gap-y-1 right-[calc(env(safe-area-inset-right,0px)+1rem)] flex-wrap-reverse ${
             isFullscreen
               ? "top-[calc(env(safe-area-inset-top,0px)+5.5rem)]"
               : "top-[calc(env(safe-area-inset-top,0px)+4.5rem)]"
           }`}
         >
-          {/* GENVÄGAR: every button has an id in the main view layout, so
-              edit mode can reorder and hide them (apps/shortcuts/HudItems). */}
-          <HudItems
-            items={[
-              ...(CAMERA_MODE_TAB_ORDER.includes(cameraMode)
-                ? CAMERA_MODE_TAB_ORDER
-                : [...CAMERA_MODE_TAB_ORDER, cameraMode]
-              )
-                .filter((m) => enabledCameraModes.includes(m))
-                .map((m) => ({
-                  id: `mode:${m}`,
-                  node: (
-                    <HudIconButton
-                      hudId={`mode:${m}`}
-                      label={
-                        intervalSessionOn && m === cameraMode
-                          ? `${t(CAMERA_MODE_LABEL_KEYS[m])} ${t("camera.mode.autoSuffix")}`
-                          : t(CAMERA_MODE_LABEL_KEYS[m])
-                      }
-                      active={cameraMode === m}
-                      disabled={intervalSessionOn}
-                      onClick={() => setCameraMode(m)}
-                    >
-                      <CameraModeIcon mode={m} />
-                    </HudIconButton>
-                  ),
-                })),
-              {
-                id: "divider",
-                node: <div className="ui-line-2 my-0.5 h-px w-6 border-t" aria-hidden="true" />,
-              },
-              ...(!intervalSessionOn && tornadoAppOn
-                ? [
-                    {
-                      id: "tornado",
-                      node: (
-                        <HudIconButton
-                          hudId="tornado"
-                          label={t(
-                            cameraMode === "float" || cameraMode === "bodyflight"
-                              ? "hud.tornadoToggle.whirlpool"
-                              : "hud.tornadoToggle.tornado",
-                          )}
-                          active={tornadoOn}
-                          onClick={() => setTornadoOn((v) => !v)}
-                        >
-                          <Tornado className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-                        </HudIconButton>
-                      ),
-                    },
-                  ]
-                : []),
-              ...(!intervalSessionOn && rideAppOn
-                ? [
-                    {
-                      id: "ride",
-                      node: (
-                        <HudIconButton
-                          hudId="ride"
-                          label={t("dial.camera.freakOut")}
-                          active={freakOutOn}
-                          onClick={() => setFreakOutOn((v) => !v)}
-                        >
-                          <FerrisWheel className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-                        </HudIconButton>
-                      ),
-                    },
-                  ]
-                : []),
-              // BADRINGAR: not hidden during interval sessions (unlike the
-              // tornado toggle), since the rings don't move the camera.
-              {
-                id: "torus-rings",
-                node: (
-                  <HudIconButton
-                    hudId="torus-rings"
-                    label={t("dial.env.torusRings")}
-                    ariaLabel={t("hud.torusToggleAria")}
-                    active={torusRingsOn}
-                    onClick={() => setTorusRingsOn((v) => !v)}
-                  >
-                    <LifeBuoy className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-                  </HudIconButton>
-                ),
-              },
-              // VIND: opens the wind panel, where winds are added, aimed and
-              // tuned (apps/wind/WindPanel.tsx). Lit while any wind blows.
-              {
-                id: "wind",
-                node: (
-                  <HudIconButton
-                    hudId="wind"
-                    label={t("wind.title")}
-                    ariaLabel={t("wind.openAria")}
-                    active={windPanelOpen || winds.some((w) => w.on && w.speed > 0)}
-                    onClick={() => {
-                      setSettingsOpen(false);
-                      setWindPanelOpen((v) => !v);
-                    }}
-                  >
-                    <Wind className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-                  </HudIconButton>
-                ),
-              },
-            ]}
-          />
+          {/* GENVÄGAR: every button is a movable, hideable element of the
+              main view (apps/shortcuts/Movable). */}
+          {(CAMERA_MODE_TAB_ORDER.includes(cameraMode)
+            ? CAMERA_MODE_TAB_ORDER
+            : [...CAMERA_MODE_TAB_ORDER, cameraMode]
+          )
+            .filter((m) => enabledCameraModes.includes(m))
+            .map((m) => (
+              <Movable key={m} id={`hud:mode:${m}`} label={t(CAMERA_MODE_LABEL_KEYS[m])}>
+                <HudIconButton
+                  label={
+                    intervalSessionOn && m === cameraMode
+                      ? `${t(CAMERA_MODE_LABEL_KEYS[m])} ${t("camera.mode.autoSuffix")}`
+                      : t(CAMERA_MODE_LABEL_KEYS[m])
+                  }
+                  active={cameraMode === m}
+                  disabled={intervalSessionOn}
+                  onClick={() => setCameraMode(m)}
+                >
+                  <CameraModeIcon mode={m} />
+                </HudIconButton>
+              </Movable>
+            ))}
+          <Movable id="hud:divider" label={t("shortcuts.item.divider")}>
+            <div className="ui-line-2 my-0.5 h-px w-6 border-t" aria-hidden="true" />
+          </Movable>
+          {!intervalSessionOn && tornadoAppOn && (
+            <Movable
+              id="hud:tornado"
+              label={t(
+                cameraMode === "float" || cameraMode === "bodyflight"
+                  ? "hud.tornadoToggle.whirlpool"
+                  : "hud.tornadoToggle.tornado",
+              )}
+            >
+              <HudIconButton
+                label={t(
+                  cameraMode === "float" || cameraMode === "bodyflight"
+                    ? "hud.tornadoToggle.whirlpool"
+                    : "hud.tornadoToggle.tornado",
+                )}
+                active={tornadoOn}
+                onClick={() => setTornadoOn((v) => !v)}
+              >
+                <Tornado className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+              </HudIconButton>
+            </Movable>
+          )}
+          {!intervalSessionOn && rideAppOn && (
+            <Movable id="hud:ride" label={t("dial.camera.freakOut")}>
+              <HudIconButton
+                label={t("dial.camera.freakOut")}
+                active={freakOutOn}
+                onClick={() => setFreakOutOn((v) => !v)}
+              >
+                <FerrisWheel className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+              </HudIconButton>
+            </Movable>
+          )}
+          {/* BADRINGAR: not hidden during interval sessions (unlike the
+              tornado toggle), since the rings don't move the camera. */}
+          <Movable id="hud:torus-rings" label={t("dial.env.torusRings")}>
+            <HudIconButton
+              label={t("dial.env.torusRings")}
+              ariaLabel={t("hud.torusToggleAria")}
+              active={torusRingsOn}
+              onClick={() => setTorusRingsOn((v) => !v)}
+            >
+              <LifeBuoy className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+            </HudIconButton>
+          </Movable>
+          {/* VIND: opens the wind panel, where winds are added, aimed and
+              tuned (apps/wind/WindPanel.tsx). Lit while any wind blows. */}
+          <Movable id="hud:wind" label={t("wind.title")}>
+            <HudIconButton
+              label={t("wind.title")}
+              ariaLabel={t("wind.openAria")}
+              active={windPanelOpen || winds.some((w) => w.on && w.speed > 0)}
+              onClick={() => {
+                setSettingsOpen(false);
+                setWindPanelOpen((v) => !v);
+              }}
+            >
+              <Wind className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+            </HudIconButton>
+          </Movable>
         </div>
         {shortcutsAppOn && shortcutVisibility && (
           <ShortcutTray
@@ -15218,6 +15226,13 @@ export function Aquafulness() {
             }
             hidden={settingsOpen}
           />
+        )}
+        {/* GENVÄGAR: the settings groups that shortcuts point at, rendered off
+            screen so their rows hand the shortcuts live controls. */}
+        {shortcutsAppOn && shortcutRowGroups.length > 0 && (
+          <Suspense fallback={null}>
+            <SettingsPanel {...settingsPanelProps} shortcutHostGroups={shortcutRowGroups} />
+          </Suspense>
         )}
         {shortcutsAppOn && (
           <ShortcutsHost
@@ -15289,16 +15304,21 @@ export function Aquafulness() {
             GUNGA, NAV/STRÖM move the swing's anchor — except with TORNADO on,
             where NAV's y axis instead steers in toward/out from the vortex
             (see updateTornadoLiveRadius). */}
-        <Joystick
-          onChange={setStick}
-          value={stick}
+        <Movable
+          id="hud:nav"
           label={t("hud.joystick.nav")}
-          size="lg"
-          variant="wheel"
-          positionClass="bottom-[calc(env(safe-area-inset-bottom,0px)+2rem)] left-[calc(env(safe-area-inset-left,0px)+1.5rem)]"
-        />
+          className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+2rem)] left-[calc(env(safe-area-inset-left,0px)+1.5rem)] z-10 select-none"
+        >
+          <JoystickPad
+            onChange={setStick}
+            value={stick}
+            label={t("hud.joystick.nav")}
+            size="lg"
+            variant="wheel"
+          />
+        </Movable>
         {(cameraMode === "noclip" || cameraMode === "watercraft") && (
-          <div className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+11rem)] left-[calc(env(safe-area-inset-left,0px)+1.5rem)] z-10 select-none">
+          <Movable id="hud:noclip" label={t("shortcuts.element.altitude")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+11rem)] left-[calc(env(safe-area-inset-left,0px)+1.5rem)] z-10 select-none">
             <div className="flex flex-col items-start gap-1">
               <button
                 type="button"
@@ -15369,14 +15389,14 @@ export function Aquafulness() {
                 {t("hud.joystick.sway")}
               </button>
             </div>
-          </div>
+          </Movable>
         )}
         {/* NIVÅ: the water level's raise/lower regulator, bottom right. Not
             gated behind a cameraMode check — the water level drifts the same
             way however the camera is moving. Extra bottom clearance keeps it
             clear of the "Edit with Lovable" badge Lovable's published
             preview pins to the bottom-right corner. */}
-        <div className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+2rem)] right-[calc(env(safe-area-inset-right,0px)+1.75rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] z-10 select-none">
+        <Movable id="hud:level" label={t("shortcuts.element.level")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+2rem)] right-[calc(env(safe-area-inset-right,0px)+1.75rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] z-10 select-none">
           <div className="flex flex-col items-center gap-1">
             <VerticalDial
               value={depthDriftSpeed}
@@ -15394,11 +15414,11 @@ export function Aquafulness() {
               {t("hud.levelReset")}
             </button>
           </div>
-        </div>
+        </Movable>
         {/* STRÖMMAR: leave the whirlpool / current the bather is being pulled
             into. Bottom centre, under the lever console. */}
         {(streamifyStatus.whirlpool || streamifyStatus.stream) && (
-          <div className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+0.25rem)] left-1/2 z-20 flex -translate-x-1/2 gap-2 select-none">
+          <Movable id="hud:streamify" label={t("shortcuts.element.streamify")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+0.25rem)] left-1/2 z-20 flex -translate-x-1/2 gap-2 select-none">
             {streamifyStatus.whirlpool && (
               <button
                 type="button"
@@ -15426,12 +15446,12 @@ export function Aquafulness() {
                 {t("hud.streamify.exitCurrent")}
               </button>
             )}
-          </div>
+          </Movable>
         )}
         {/* TORNADO TO CENTER: carries the bather in toward (up) or out from
             (down) the whirlpool's center. Left of the level regulator. */}
         {tornadoOn && cameraMode !== "watercraft" && (
-          <div className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+3.5rem)] right-[calc(env(safe-area-inset-right,0px)+6rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+6rem)] z-10 select-none">
+          <Movable id="hud:tornado-center" label={t("shortcuts.element.tornadoCenter")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+3.5rem)] right-[calc(env(safe-area-inset-right,0px)+6rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+6rem)] z-10 select-none">
             <VerticalDial
               value={tornadoRadialSpeed}
               onChange={setTornadoRadialSpeed}
@@ -15439,13 +15459,13 @@ export function Aquafulness() {
               min={-1}
               max={1}
             />
-          </div>
+          </Movable>
         )}
         {/* The lever console: the controller's bottom-center row of
             sticks/levers, just under the camera drawer. Below md it rises
             above the NAV wheel and the level regulator, since the three
             don't fit side by side on a portrait phone. */}
-        <div className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+14rem)] left-1/2 z-10 flex -translate-x-1/2 md:bottom-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] max-w-[calc(100vw-2rem)] items-end justify-center gap-2.5 select-none">
+        <Movable id="hud:levers" label={t("shortcuts.element.levers")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+14rem)] left-1/2 z-10 flex -translate-x-1/2 md:bottom-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] max-w-[calc(100vw-2rem)] items-end justify-center gap-2.5 select-none">
           {(cameraMode === "float" || cameraMode === "swing" || cameraMode === "bodyflight") && (
             <JoystickPad
               onChange={remoteControllerProps.onDriftChange}
@@ -15549,7 +15569,7 @@ export function Aquafulness() {
             size="sm"
             sticky
           />
-        </div>
+        </Movable>
 
         {/* RIDE OVERLAY: while the ride is on, its most-used dials sit on
             screen down the left edge (between the top bar and the left
@@ -15560,7 +15580,7 @@ export function Aquafulness() {
           freakOutOverlayOn &&
           !settingsOpen &&
           !(cameraDrawerOpen && cameraDrawerTab === "freakout") && (
-            <div className="pointer-events-auto absolute left-[calc(env(safe-area-inset-left,0px)+1rem)] top-[calc(env(safe-area-inset-top,0px)+5.5rem)] z-20 flex max-h-[calc(100%-22rem)] max-w-[calc(100%-2rem)] flex-col items-start gap-1.5 overflow-y-auto">
+            <Movable id="hud:ride-overlay" label={t("shortcuts.element.rideOverlay")} className="pointer-events-auto absolute left-[calc(env(safe-area-inset-left,0px)+1rem)] top-[calc(env(safe-area-inset-top,0px)+5.5rem)] z-20 flex max-h-[calc(100%-22rem)] max-w-[calc(100%-2rem)] flex-col items-start gap-1.5 overflow-y-auto">
               <PadSlider
                 label={t("dial.camera.freakOutOverlaySwingSpeed")}
                 value={freakOutSwingSpeed}
@@ -15656,7 +15676,7 @@ export function Aquafulness() {
                   onChange={setFreakOutRotationKick}
                 />
               )}
-            </div>
+            </Movable>
           )}
 
         {/* Quick per-camera-mode settings — tucked behind their own bottom
@@ -15678,7 +15698,7 @@ export function Aquafulness() {
             and it would otherwise collide with WatercraftHud occupying the
             same bottom-center spot. */}
         {cameraMode !== "watercraft" && (
-          <div className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom,0px)+22rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+9.5rem)] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2">
+          <Movable id="hud:camera-drawer" label={t("shortcuts.element.cameraDrawer")} className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom,0px)+22rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+9.5rem)] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2">
             {cameraDrawerOpen && (
               <div className="flex flex-col items-center gap-2 rounded-3xl border ui-line-1 ui-surface-strong p-4 shadow-2xl backdrop-blur-xl">
                 {/* One row that swipes sideways when the tabs don't fit,
@@ -16884,7 +16904,7 @@ export function Aquafulness() {
                       ? t(DRAWER_EXTRA_TAB_LABEL_KEYS[cameraDrawerTab])
                       : t(CAMERA_MODE_LABEL_KEYS[cameraDrawerTab])}
             </button>
-          </div>
+          </Movable>
         )}
       </div>
 

@@ -10,6 +10,7 @@ export function ShortcutsPanel() {
   const { t } = useTranslation();
   const { config } = useShortcutsState();
   const resolver = shortcutsStore.resolver;
+  const hiddenCount = Object.values(config.elements).filter((e) => e.hidden).length;
   const btn =
     "ui-line-2 ui-ink ui-press flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-xs font-medium tracking-[0.15em] transition active:scale-[0.99]";
   return (
@@ -30,7 +31,10 @@ export function ShortcutsPanel() {
               className="ui-line-1 flex items-center justify-between gap-3 border-b px-1 py-2.5"
             >
               <span className="ui-ink text-sm">
-                {s.label ?? resolver?.target(s.key)?.label ?? s.key}
+                {s.label ??
+                  (s.row ? (s.row.labelKey ? t(s.row.labelKey) : s.row.label) : undefined) ??
+                  (s.key ? resolver?.target(s.key)?.label : undefined) ??
+                  s.key}
               </span>
               <button
                 type="button"
@@ -45,13 +49,20 @@ export function ShortcutsPanel() {
           ))}
         </ul>
       )}
-      {config.hudHidden.length > 0 && (
+      {hiddenCount > 0 && (
         <button
           type="button"
           className={btn}
-          onClick={() => shortcutsStore.setConfig((c) => ({ ...c, hudHidden: [] }))}
+          onClick={() =>
+            shortcutsStore.setConfig((c) => ({
+              ...c,
+              elements: Object.fromEntries(
+                Object.entries(c.elements).map(([id, e]) => [id, { ...e, hidden: undefined }]),
+              ),
+            }))
+          }
         >
-          {t("shortcuts.panel.showAll", { count: config.hudHidden.length })}
+          {t("shortcuts.panel.showAll", { count: hiddenCount })}
         </button>
       )}
       <div className="grid grid-cols-2 gap-2">

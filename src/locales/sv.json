@@ -2130,19 +2130,19 @@
   },
   "shortcuts": {
     "menu": {
-      "add": "Lägg till genväg i huvudvyn",
-      "remove": "Ta bort genvägen från huvudvyn",
+      "add": "Lägg till i huvudvyn",
+      "remove": "Ta bort från huvudvyn",
       "edit": "Redigera huvudvyn",
-      "hide": "Dölj i huvudvyn",
-      "unavailable": "Den här kontrollen kan inte bli en genväg"
+      "hide": "Dölj från huvudvyn",
+      "unavailable": "Den här kontrollen kan inte läggas i huvudvyn"
     },
     "toast": {
-      "added": "Genväg tillagd i huvudvyn",
-      "removed": "Genväg borttagen",
-      "hidden": "Knappen dold. Pennan tar tillbaka den.",
+      "added": "Kontroll tillagd i huvudvyn",
+      "removed": "Kontroll borttagen",
+      "hidden": "Dold. Pennan tar tillbaka den.",
       "exported": "Huvudvyns layout exporterad",
       "imported": "Huvudvyns layout importerad",
-      "importFailed": "Filen är ingen huvudvyslayout"
+      "importFailed": "Filen är ingen layout för huvudvyn"
     },
     "pencilAria": "Redigera huvudvyn",
     "doneAria": "Klar med huvudvyn",
@@ -2150,49 +2150,55 @@
     "off": "AV",
     "hiddenWhen": "Visas när {{what}} är på",
     "hiddenMode": "Visas i {{what}}",
-    "hiddenApp": "Appen är avstängd",
+    "hiddenApp": "Dess app är avstängd",
+    "hiddenRow": "Inställningen är inte tillgänglig just nu",
     "edit": {
       "title": "REDIGERA HUVUDVYN",
-      "hint": "HÅLL INNE EN INSTÄLLNING FÖR ATT LÄGGA DEN HÄR",
-      "tray": "GENVÄGAR",
-      "trayTop": "UPPE",
-      "trayLeft": "VÄNSTER",
-      "trayBottom": "NERE",
-      "buttons": "KNAPPAR",
-      "sideLeft": "VÄNSTER",
-      "sideRight": "HÖGER",
+      "hint": "LÅNGTRYCK PÅ EN INSTÄLLNING FÖR ATT LÄGGA TILL DEN HÄR",
+      "howTo": "Dra vad som helst för att flytta det. Ögat döljer, pilen flyttar tillbaka.",
+      "moveBar": "Flytta raden till andra kanten",
       "add": "LÄGG TILL",
       "export": "EXPORTERA",
       "reset": "ÅTERSTÄLL LAYOUT",
-      "resetTitle": "Flytta tillbaka knapparna och genvägsraden (genvägarna behålls)",
+      "resetTitle": "Lägg tillbaka allt och visa dolda element (kontrollerna blir kvar)",
       "done": "KLAR",
       "import": "IMPORTERA"
     },
     "item": {
-      "moveEarlier": "Flytta före",
-      "moveLater": "Flytta efter",
-      "edit": "Redigera genväg",
-      "remove": "Ta bort genväg",
-      "hide": "Dölj knapp",
-      "show": "Visa knapp"
+      "edit": "Kontrollens inställningar",
+      "remove": "Ta bort kontroll",
+      "hide": "Dölj",
+      "show": "Visa",
+      "drag": "Dra för att flytta {{what}}",
+      "resetPosition": "Tillbaka till sin plats",
+      "divider": "Avdelare"
+    },
+    "element": {
+      "brand": "Logga",
+      "clock": "Klocka",
+      "timeline": "Tidslinje",
+      "altitude": "Upp/ned-knappar",
+      "level": "Vattennivå",
+      "streamify": "Lämna strömmen",
+      "tornadoCenter": "Virvel in/ut",
+      "levers": "Spakpanel",
+      "rideOverlay": "Åkreglage",
+      "cameraDrawer": "Kameralåda"
     },
     "sheet": {
-      "title": "Genväg",
+      "title": "Kontroll",
       "name": "NAMN",
-      "style": "UTSEENDE",
-      "styleChip": "KNAPP",
-      "styleSlider": "REGLAGE",
-      "styleList": "LISTA",
       "always": "Visa alltid",
       "alwaysDesc": "Visa den även när läget eller funktionen den hör till är av.",
       "remove": "TA BORT",
       "done": "KLAR"
     },
     "panel": {
-      "desc": "Håll inne (eller högerklicka) en inställning och välj ”Lägg till genväg i huvudvyn”. En genväg visas bara när dess läge eller funktion är på, t.ex. ett regnreglage bara när det regnar. Pennan i övre hörnet öppnar redigeringsläget, där genvägar och knappar flyttas, ändras och döljs.",
+      "title": "HUVUDVY",
+      "desc": "Långtryck (eller högerklicka) på en inställning och välj ”Lägg till i huvudvyn”. Den visas som samma reglage, brytare eller lista som i inställningarna, och bara när dess läge eller funktion är på. Pennan i hörnet öppnar redigeringsläget, där alla element i huvudvyn kan dras vart som helst eller döljas och layouten exporteras.",
       "edit": "REDIGERA HUVUDVYN",
-      "empty": "Inga genvägar än. Håll inne en inställning för att lägga till en.",
-      "showAll": "VISA {{count}} DOLDA KNAPP(AR)"
+      "empty": "Inga kontroller än. Långtryck på en inställning för att lägga till.",
+      "showAll": "VISA {{count}} DOLDA ELEMENT"
     }
   }
 }

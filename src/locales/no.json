@@ -2125,19 +2125,19 @@
   },
   "shortcuts": {
     "menu": {
-      "add": "Legg til snarvei i hovedvisningen",
-      "remove": "Fjern snarveien fra hovedvisningen",
+      "add": "Legg til i hovedvisningen",
+      "remove": "Fjern fra hovedvisningen",
       "edit": "Rediger hovedvisningen",
-      "hide": "Skjul i hovedvisningen",
-      "unavailable": "Denne kontrollen kan ikke bli en snarvei"
+      "hide": "Skjul fra hovedvisningen",
+      "unavailable": "Denne kontrollen kan ikke legges i hovedvisningen"
     },
     "toast": {
-      "added": "Snarvei lagt til i hovedvisningen",
-      "removed": "Snarvei fjernet",
-      "hidden": "Knappen er skjult. Blyanten henter den tilbake.",
+      "added": "Kontroll lagt til i hovedvisningen",
+      "removed": "Kontroll fjernet",
+      "hidden": "Skjult. Blyanten henter den tilbake.",
       "exported": "Hovedvisningens oppsett eksportert",
       "imported": "Hovedvisningens oppsett importert",
-      "importFailed": "Filen er ikke et hovedvisningsoppsett"
+      "importFailed": "Filen er ikke et oppsett for hovedvisningen"
     },
     "pencilAria": "Rediger hovedvisningen",
     "doneAria": "Ferdig med hovedvisningen",
@@ -2146,48 +2146,54 @@
     "hiddenWhen": "Vises når {{what}} er på",
     "hiddenMode": "Vises i {{what}}",
     "hiddenApp": "Appen er slått av",
+    "hiddenRow": "Innstillingen er ikke tilgjengelig akkurat nå",
     "edit": {
-      "title": "REDIGER HOVEDVISNINGEN",
-      "hint": "HOLD INNE EN INNSTILLING FOR Å LEGGE DEN HER",
-      "tray": "SNARVEIER",
-      "trayTop": "OPPE",
-      "trayLeft": "VENSTRE",
-      "trayBottom": "NEDE",
-      "buttons": "KNAPPER",
-      "sideLeft": "VENSTRE",
-      "sideRight": "HØYRE",
+      "title": "REDIGER HOVEDVISNING",
+      "hint": "TRYKK LENGE PÅ EN INNSTILLING FOR Å LEGGE DEN TIL HER",
+      "howTo": "Dra hva som helst for å flytte det. Øyet skjuler, pilen setter det tilbake.",
+      "moveBar": "Flytt linjen til den andre kanten",
       "add": "LEGG TIL",
       "export": "EKSPORTER",
       "reset": "TILBAKESTILL OPPSETT",
-      "resetTitle": "Flytt knappene og snarveiraden tilbake (snarveiene beholdes)",
+      "resetTitle": "Sett alt tilbake og vis skjulte elementer (kontrollene blir værende)",
       "done": "FERDIG",
       "import": "IMPORTER"
     },
     "item": {
-      "moveEarlier": "Flytt før",
-      "moveLater": "Flytt etter",
-      "edit": "Rediger snarvei",
-      "remove": "Fjern snarvei",
-      "hide": "Skjul knapp",
-      "show": "Vis knapp"
+      "edit": "Kontrollens innstillinger",
+      "remove": "Fjern kontroll",
+      "hide": "Skjul",
+      "show": "Vis",
+      "drag": "Dra for å flytte {{what}}",
+      "resetPosition": "Tilbake på plass",
+      "divider": "Skillelinje"
+    },
+    "element": {
+      "brand": "Logo",
+      "clock": "Klokke",
+      "timeline": "Tidslinje",
+      "altitude": "Opp/ned-knapper",
+      "level": "Vannstand",
+      "streamify": "Forlat strømmen",
+      "tornadoCenter": "Virvel inn/ut",
+      "levers": "Spakpanel",
+      "rideOverlay": "Turknapper",
+      "cameraDrawer": "Kameraskuff"
     },
     "sheet": {
-      "title": "Snarvei",
+      "title": "Kontroll",
       "name": "NAVN",
-      "style": "UTSEENDE",
-      "styleChip": "KNAPP",
-      "styleSlider": "GLIDEBRYTER",
-      "styleList": "LISTE",
       "always": "Vis alltid",
       "alwaysDesc": "Vis den også når modusen eller funksjonen den hører til er av.",
       "remove": "FJERN",
       "done": "FERDIG"
     },
     "panel": {
-      "desc": "Hold inne (eller høyreklikk) en innstilling og velg «Legg til snarvei i hovedvisningen». En snarvei vises bare når modusen eller funksjonen er på, f.eks. en regnbryter bare når det regner. Blyanten i øvre hjørne åpner redigeringsmodus, der snarveier og knapper flyttes, endres og skjules.",
-      "edit": "REDIGER HOVEDVISNINGEN",
-      "empty": "Ingen snarveier ennå. Hold inne en innstilling for å legge til en.",
-      "showAll": "VIS {{count}} SKJULTE KNAPP(ER)"
+      "title": "HOVEDVISNING",
+      "desc": "Trykk lenge (eller høyreklikk) på en innstilling og velg «Legg til i hovedvisningen». Den vises som samme glidebryter, bryter eller liste som i innstillingene, og bare når modusen eller funksjonen er på. Blyanten i hjørnet åpner redigering, der alle elementer kan dras hvor som helst eller skjules, og oppsettet eksporteres.",
+      "edit": "REDIGER HOVEDVISNING",
+      "empty": "Ingen kontroller ennå. Trykk lenge på en innstilling for å legge til.",
+      "showAll": "VIS {{count}} SKJULTE ELEMENT(ER)"
     }
   }
 }

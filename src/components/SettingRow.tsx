@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { matchesQuery, useSettingsGroup, useSettingsQuery } from "@/components/settingsNav";
+import {
+  matchesQuery,
+  useSettingsGroup,
+  useSettingsHost,
+  useSettingsQuery,
+} from "@/components/settingsNav";
 import { useSettingRowShortcut } from "@/apps/shortcuts/press";
+import { useRegisterRow } from "@/apps/shortcuts/rows";
 
 // Android-Settings-style replacement for the old compact PadDial pill
 // (src/components/PadDial.tsx): each setting renders as a full-width list
@@ -83,7 +89,34 @@ export function SettingRow({
   const query = useSettingsQuery();
   // GENVÄGAR (apps/shortcuts): long-press / right-click → "add shortcut to
   // main view".
-  const shortcutPress = useSettingRowShortcut(label, useSettingsGroup());
+  const group = useSettingsGroup();
+  const shortcutPress = useSettingRowShortcut(label, group);
+  // Rendered off screen for a main view shortcut: hand the shortcut this
+  // row's live controls instead of drawing it (apps/shortcuts/rows.ts).
+  const host = useSettingsHost();
+  const [rowOwner] = useState(() => Symbol("row"));
+  useRegisterRow(
+    host ? group : null,
+    rowOwner,
+    host
+      ? {
+          label,
+          value,
+          rawValue,
+          onDec,
+          onInc,
+          onSet,
+          mode,
+          min,
+          max,
+          step,
+          options,
+          selectedIndex,
+          onSelectIndex,
+        }
+      : null,
+  );
+  if (host) return null;
   if (query && !matchesQuery(label, query)) return null;
 
   return (
