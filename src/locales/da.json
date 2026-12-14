@@ -1718,6 +1718,10 @@
       "pip": {
         "label": "Billede-i-billede",
         "desc": "Lad badet svæve i et lille vindue, når du forlader appen"
+      },
+      "shortcuts": {
+        "label": "Hovedvisning",
+        "desc": "Genveje, knaplayout, eksport og import"
       }
     },
     "languageTitle": "Sprog",
@@ -2117,6 +2121,73 @@
       "triangle": "TREKANT",
       "square": "FIRKANT",
       "double": "DOBBELTOP"
+    }
+  },
+  "shortcuts": {
+    "menu": {
+      "add": "Tilføj genvej til hovedvisningen",
+      "remove": "Fjern genvejen fra hovedvisningen",
+      "edit": "Rediger hovedvisningen",
+      "hide": "Skjul i hovedvisningen",
+      "unavailable": "Denne kontrol kan ikke blive en genvej"
+    },
+    "toast": {
+      "added": "Genvej tilføjet til hovedvisningen",
+      "removed": "Genvej fjernet",
+      "hidden": "Knappen er skjult. Blyanten henter den tilbage.",
+      "exported": "Hovedvisningens layout eksporteret",
+      "imported": "Hovedvisningens layout importeret",
+      "importFailed": "Filen er ikke et hovedvisningslayout"
+    },
+    "pencilAria": "Rediger hovedvisningen",
+    "doneAria": "Færdig med hovedvisningen",
+    "on": "TIL",
+    "off": "FRA",
+    "hiddenWhen": "Vises når {{what}} er slået til",
+    "hiddenMode": "Vises i {{what}}",
+    "hiddenApp": "Appen er slået fra",
+    "edit": {
+      "title": "REDIGER HOVEDVISNINGEN",
+      "hint": "HOLD EN INDSTILLING NEDE FOR AT TILFØJE DEN HER",
+      "tray": "GENVEJE",
+      "trayTop": "TOP",
+      "trayLeft": "VENSTRE",
+      "trayBottom": "BUND",
+      "buttons": "KNAPPER",
+      "sideLeft": "VENSTRE",
+      "sideRight": "HØJRE",
+      "add": "TILFØJ",
+      "export": "EKSPORTER",
+      "reset": "NULSTIL LAYOUT",
+      "resetTitle": "Flyt knapperne og genvejsrækken tilbage (genvejene beholdes)",
+      "done": "FÆRDIG",
+      "import": "IMPORTER"
+    },
+    "item": {
+      "moveEarlier": "Flyt før",
+      "moveLater": "Flyt efter",
+      "edit": "Rediger genvej",
+      "remove": "Fjern genvej",
+      "hide": "Skjul knap",
+      "show": "Vis knap"
+    },
+    "sheet": {
+      "title": "Genvej",
+      "name": "NAVN",
+      "style": "UDSEENDE",
+      "styleChip": "KNAP",
+      "styleSlider": "SKYDER",
+      "styleList": "LISTE",
+      "always": "Vis altid",
+      "alwaysDesc": "Vis den, selv når tilstanden eller funktionen den hører til er slået fra.",
+      "remove": "FJERN",
+      "done": "FÆRDIG"
+    },
+    "panel": {
+      "desc": "Hold en indstilling nede (eller højreklik) og vælg “Tilføj genvej til hovedvisningen”. En genvej vises kun, når dens tilstand eller funktion er slået til, fx en regnskyder kun når det regner. Blyanten i det øverste hjørne åbner redigeringstilstand, hvor genveje og knapper flyttes, ændres og skjules.",
+      "edit": "REDIGER HOVEDVISNINGEN",
+      "empty": "Ingen genveje endnu. Hold en indstilling nede for at tilføje en.",
+      "showAll": "VIS {{count}} SKJULTE KNAP(PER)"
     }
   }
 }

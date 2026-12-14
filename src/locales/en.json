@@ -1718,6 +1718,10 @@
       "pip": {
         "label": "Picture-in-Picture",
         "desc": "Keep the bath floating in a small window when you leave the app"
+      },
+      "shortcuts": {
+        "label": "Main view",
+        "desc": "Shortcuts, button layout, export and import"
       }
     },
     "languageTitle": "Language",
@@ -2122,6 +2126,73 @@
       "triangle": "TRIANGLE",
       "square": "SQUARE",
       "double": "DOUBLE CREST"
+    }
+  },
+  "shortcuts": {
+    "menu": {
+      "add": "Add shortcut to main view",
+      "remove": "Remove shortcut from main view",
+      "edit": "Edit main view",
+      "hide": "Hide from main view",
+      "unavailable": "This control can't be a shortcut"
+    },
+    "toast": {
+      "added": "Shortcut added to the main view",
+      "removed": "Shortcut removed",
+      "hidden": "Button hidden. The pencil brings it back.",
+      "exported": "Main view layout exported",
+      "imported": "Main view layout imported",
+      "importFailed": "That file isn't a main view layout"
+    },
+    "pencilAria": "Edit main view",
+    "doneAria": "Done editing main view",
+    "on": "ON",
+    "off": "OFF",
+    "hiddenWhen": "Shows when {{what}} is on",
+    "hiddenMode": "Shows in {{what}}",
+    "hiddenApp": "Its app is switched off",
+    "edit": {
+      "title": "EDIT MAIN VIEW",
+      "hint": "LONG-PRESS ANY SETTING TO ADD IT HERE",
+      "tray": "SHORTCUTS",
+      "trayTop": "TOP",
+      "trayLeft": "LEFT",
+      "trayBottom": "BOTTOM",
+      "buttons": "BUTTONS",
+      "sideLeft": "LEFT",
+      "sideRight": "RIGHT",
+      "add": "ADD",
+      "export": "EXPORT",
+      "reset": "RESET LAYOUT",
+      "resetTitle": "Put the buttons and tray back where they were (keeps your shortcuts)",
+      "done": "DONE",
+      "import": "IMPORT"
+    },
+    "item": {
+      "moveEarlier": "Move earlier",
+      "moveLater": "Move later",
+      "edit": "Edit shortcut",
+      "remove": "Remove shortcut",
+      "hide": "Hide button",
+      "show": "Show button"
+    },
+    "sheet": {
+      "title": "Shortcut",
+      "name": "NAME",
+      "style": "LOOK",
+      "styleChip": "BUTTON",
+      "styleSlider": "SLIDER",
+      "styleList": "LIST",
+      "always": "Always show",
+      "alwaysDesc": "Show it even when the mode or feature it belongs to is off.",
+      "remove": "REMOVE",
+      "done": "DONE"
+    },
+    "panel": {
+      "desc": "Long-press (or right-click) any setting and pick “Add shortcut to main view”. A shortcut shows only while its mode or feature is on, e.g. a rain dial only while it rains. The pencil in the top corner opens edit mode, where shortcuts and buttons are moved, restyled and hidden.",
+      "edit": "EDIT MAIN VIEW",
+      "empty": "No shortcuts yet. Long-press a setting to add one.",
+      "showAll": "SHOW {{count}} HIDDEN BUTTON(S)"
     }
   }
 }

@@ -125,6 +125,7 @@ import {
   BODYFLIGHT_HOVER_MIN,
   BODYFLIGHT_HOVER_MAX,
 } from "@/lib/settingsShared";
+import { ShortcutsPanel } from "@/apps/shortcuts/ShortcutsPanel";
 import { pickJsonFile, type PresetScope, type SavedPreset, type SavedState } from "@/lib/presets";
 import { changeLanguage, SUPPORTED_LANGUAGES, LANGUAGE_NAMES, type LanguageCode } from "@/lib/i18n";
 import type { AuditTrailStore } from "@/lib/auditTrailStore";
@@ -1797,6 +1798,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const roamingAppOn = useAppEnabled(appFlags, "roaming");
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
   const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
   const {
@@ -5970,6 +5972,9 @@ export function SettingsPanel(props: SettingsPanelProps) {
       <G id="pip">
         <PipPanel pip={props.pip} />
       </G>
+      <G id="shortcuts">
+        <ShortcutsPanel />
+      </G>
       <G id="apps">
         <AppsPanel flags={appFlags} registry={appRegistry} />
       </G>
@@ -5992,7 +5997,8 @@ export function SettingsPanel(props: SettingsPanelProps) {
       (g.id !== "roaming" || roamingAppOn) &&
       (g.id !== "gamepad" || gamepadAppOn) &&
       (g.id !== "voice" || voiceAppOn) &&
-      (g.id !== "pip" || pipAppOn),
+      (g.id !== "pip" || pipAppOn) &&
+      (g.id !== "shortcuts" || shortcutsAppOn),
   );
   return <SettingsNavigator groups={groups} body={body} />;
 }

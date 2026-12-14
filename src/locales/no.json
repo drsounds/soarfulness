@@ -1718,6 +1718,10 @@
       "pip": {
         "label": "Bilde-i-bilde",
         "desc": "La badet sveve i et lite vindu når du forlater appen"
+      },
+      "shortcuts": {
+        "label": "Hovedvisning",
+        "desc": "Snarveier, knappeoppsett, eksport og import"
       }
     },
     "languageTitle": "Språk",
@@ -2117,6 +2121,73 @@
       "triangle": "TREKANT",
       "square": "FIRKANT",
       "double": "DOBBELTOPP"
+    }
+  },
+  "shortcuts": {
+    "menu": {
+      "add": "Legg til snarvei i hovedvisningen",
+      "remove": "Fjern snarveien fra hovedvisningen",
+      "edit": "Rediger hovedvisningen",
+      "hide": "Skjul i hovedvisningen",
+      "unavailable": "Denne kontrollen kan ikke bli en snarvei"
+    },
+    "toast": {
+      "added": "Snarvei lagt til i hovedvisningen",
+      "removed": "Snarvei fjernet",
+      "hidden": "Knappen er skjult. Blyanten henter den tilbake.",
+      "exported": "Hovedvisningens oppsett eksportert",
+      "imported": "Hovedvisningens oppsett importert",
+      "importFailed": "Filen er ikke et hovedvisningsoppsett"
+    },
+    "pencilAria": "Rediger hovedvisningen",
+    "doneAria": "Ferdig med hovedvisningen",
+    "on": "PÅ",
+    "off": "AV",
+    "hiddenWhen": "Vises når {{what}} er på",
+    "hiddenMode": "Vises i {{what}}",
+    "hiddenApp": "Appen er slått av",
+    "edit": {
+      "title": "REDIGER HOVEDVISNINGEN",
+      "hint": "HOLD INNE EN INNSTILLING FOR Å LEGGE DEN HER",
+      "tray": "SNARVEIER",
+      "trayTop": "OPPE",
+      "trayLeft": "VENSTRE",
+      "trayBottom": "NEDE",
+      "buttons": "KNAPPER",
+      "sideLeft": "VENSTRE",
+      "sideRight": "HØYRE",
+      "add": "LEGG TIL",
+      "export": "EKSPORTER",
+      "reset": "TILBAKESTILL OPPSETT",
+      "resetTitle": "Flytt knappene og snarveiraden tilbake (snarveiene beholdes)",
+      "done": "FERDIG",
+      "import": "IMPORTER"
+    },
+    "item": {
+      "moveEarlier": "Flytt før",
+      "moveLater": "Flytt etter",
+      "edit": "Rediger snarvei",
+      "remove": "Fjern snarvei",
+      "hide": "Skjul knapp",
+      "show": "Vis knapp"
+    },
+    "sheet": {
+      "title": "Snarvei",
+      "name": "NAVN",
+      "style": "UTSEENDE",
+      "styleChip": "KNAPP",
+      "styleSlider": "GLIDEBRYTER",
+      "styleList": "LISTE",
+      "always": "Vis alltid",
+      "alwaysDesc": "Vis den også når modusen eller funksjonen den hører til er av.",
+      "remove": "FJERN",
+      "done": "FERDIG"
+    },
+    "panel": {
+      "desc": "Hold inne (eller høyreklikk) en innstilling og velg «Legg til snarvei i hovedvisningen». En snarvei vises bare når modusen eller funksjonen er på, f.eks. en regnbryter bare når det regner. Blyanten i øvre hjørne åpner redigeringsmodus, der snarveier og knapper flyttes, endres og skjules.",
+      "edit": "REDIGER HOVEDVISNINGEN",
+      "empty": "Ingen snarveier ennå. Hold inne en innstilling for å legge til en.",
+      "showAll": "VIS {{count}} SKJULTE KNAPP(ER)"
     }
   }
 }

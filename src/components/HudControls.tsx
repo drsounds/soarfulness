@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Bird, Sailboat, Waves, Wind } from "lucide-react";
 import type { CameraMode } from "@/lib/settingsShared";
+import { useHudItemShortcut } from "@/apps/shortcuts/press";
 
 // Round icon button for the controller-style HUD's right-hand column (the
 // camera modes and quick toggles), with a tiny caption underneath so the
@@ -8,6 +9,7 @@ import type { CameraMode } from "@/lib/settingsShared";
 export function HudIconButton({
   label,
   ariaLabel,
+  hudId,
   active = false,
   disabled = false,
   onClick,
@@ -15,21 +17,26 @@ export function HudIconButton({
 }: {
   label: string;
   ariaLabel?: string;
+  /** GENVÄGAR: the button's id in the main view layout; long-press offers hiding it. */
+  hudId?: string;
   active?: boolean;
   disabled?: boolean;
   onClick: () => void;
   children: ReactNode;
 }) {
+  const press = useHudItemShortcut(hudId, label);
   return (
     <div className="pointer-events-none flex w-16 flex-col items-center gap-0.5 select-none">
       <button
         type="button"
+        {...press}
         onClick={onClick}
         disabled={disabled}
         aria-pressed={active}
         aria-label={ariaLabel ?? label}
         title={label}
-        className={`pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 disabled:active:scale-100 ${
+        style={{ WebkitTouchCallout: "none" }}
+        className={`pointer-events-auto flex h-10 w-10 select-none items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 disabled:active:scale-100 ${
           active ? "ui-line-3 ui-tint-2 ui-ink" : "ui-line-2 ui-surface ui-ink-muted ui-press"
         } ${disabled && !active ? "opacity-50" : ""}`}
       >

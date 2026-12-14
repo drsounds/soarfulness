@@ -22,6 +22,7 @@ import {
   Footprints,
   Gamepad2,
   PictureInPicture2,
+  LayoutGrid,
   Mic,
   GalleryHorizontal,
   Glasses,
@@ -84,6 +85,7 @@ export type SettingsGroupId =
   | "graphics"
   | "sound"
   | "pip"
+  | "shortcuts"
   | "apps"
   | "app";
 
@@ -119,6 +121,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   { id: "graphics", category: "system", icon: Monitor },
   { id: "sound", category: "system", icon: Volume2 },
   { id: "pip", category: "system", icon: PictureInPicture2 },
+  { id: "shortcuts", category: "system", icon: LayoutGrid },
   { id: "apps", category: "system", icon: Blocks },
   { id: "app", category: "system", icon: Settings2 },
 ];
@@ -134,6 +137,11 @@ const ScopeCtx = createContext<Scope>({ group: null, query: "" });
 export function G({ id, children }: { id: SettingsGroupId; children: ReactNode }) {
   const scope = useContext(ScopeCtx);
   return scope.group === id ? <>{children}</> : null;
+}
+
+/** The settings group whose dials are being rendered (null outside the navigator). */
+export function useSettingsGroup(): SettingsGroupId | null {
+  return useContext(ScopeCtx).group;
 }
 
 /** The active search text ("" when not searching, or the group's own name matched). */
