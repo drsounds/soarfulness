@@ -15488,14 +15488,14 @@ export function Aquafulness() {
                 <VerticalDial
                   value={tornadoLiveDistance}
                   onChange={(distance) => {
-                    const boundedDistance = Math.max(0, Math.min(tornadoRadius, distance));
+                    const boundedDistance = Math.max(0, Math.min(tornadoRadius + 228, distance));
                     const side = tornadoLiveRadiusRef.current < 0 ? -1 : 1;
                     tornadoLiveRadiusRef.current = side * boundedDistance;
                     setTornadoLiveDistance(boundedDistance);
                   }}
                   label={t("dial.camera.tornadoDistanceToCenter")}
                   min={0}
-                  max={Math.max(1, tornadoRadius + 28)}
+                  max={Math.max(1, tornadoRadius + 228)}
                 />
                 <span className="ui-ink text-[10px] font-medium tabular-nums">
                   {tornadoLiveDistance.toFixed(1)}m
