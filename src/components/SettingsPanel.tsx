@@ -3863,6 +3863,27 @@ export function SettingsPanel(props: SettingsPanelProps) {
               </Findable>
             </>
           )}
+        {tornadoAppOn &&
+          (cameraMode === "float" ||
+            cameraMode === "noclip" ||
+            cameraMode === "watercraft" ||
+            cameraMode === "swing" ||
+            cameraMode === "bodyflight") && (
+            <SettingRow
+              label={t("dial.camera.tornadoRadius")}
+              mode="number"
+              value={`${tornadoRadius.toFixed(0)}m`}
+              rawValue={tornadoRadius}
+              onSet={(v) => setTornadoRadius(v)}
+              min={0}
+              max={mx("tornadoRadius")}
+              step={5}
+              onDec={() => setTornadoRadius((v) => Math.max(0, +(v - 5).toFixed(0)))}
+              onInc={() =>
+                setTornadoRadius((v) => Math.min(mx("tornadoRadius"), +(v + 5).toFixed(0)))
+              }
+            />
+          )}
         {(cameraMode === "float" ||
           cameraMode === "noclip" ||
           cameraMode === "watercraft" ||
@@ -3870,20 +3891,6 @@ export function SettingsPanel(props: SettingsPanelProps) {
           cameraMode === "bodyflight") &&
           tornadoOn && (
             <>
-              <SettingRow
-                label={t("dial.camera.tornadoRadius")}
-                mode="number"
-                value={`${tornadoRadius.toFixed(0)}m`}
-                rawValue={tornadoRadius}
-                onSet={(v) => setTornadoRadius(v)}
-                min={0}
-                max={mx("tornadoRadius")}
-                step={5}
-                onDec={() => setTornadoRadius((v) => Math.max(0, +(v - 5).toFixed(0)))}
-                onInc={() =>
-                  setTornadoRadius((v) => Math.min(mx("tornadoRadius"), +(v + 5).toFixed(0)))
-                }
-              />
               <SettingRow
                 label={t("dial.camera.tornadoSpeed")}
                 mode="number"
@@ -3955,24 +3962,25 @@ export function SettingsPanel(props: SettingsPanelProps) {
                 onDec={() => setTornadoSequenceOn(false)}
                 onInc={() => setTornadoSequenceOn(true)}
               />
+              {(tornadoSequenceOn ||
+                (cameraMode === "float" && tornadoCameraBehavior === "down")) && (
+                <SettingRow
+                  label={t("dial.camera.tornadoSequenceDragSpeed")}
+                  mode="number"
+                  value={`${tornadoSequenceDragSpeed.toFixed(1)}m/s`}
+                  rawValue={tornadoSequenceDragSpeed}
+                  onSet={(v) => setTornadoSequenceDragSpeed(v)}
+                  min={1}
+                  max={100}
+                  step={1}
+                  onDec={() => setTornadoSequenceDragSpeed((v) => Math.max(1, +(v - 1).toFixed(1)))}
+                  onInc={() =>
+                    setTornadoSequenceDragSpeed((v) => Math.min(100, +(v + 1).toFixed(1)))
+                  }
+                />
+              )}
               {tornadoSequenceOn && (
                 <>
-                  <SettingRow
-                    label={t("dial.camera.tornadoSequenceDragSpeed")}
-                    mode="number"
-                    value={`${tornadoSequenceDragSpeed.toFixed(0)}m/s`}
-                    rawValue={tornadoSequenceDragSpeed}
-                    onSet={(v) => setTornadoSequenceDragSpeed(v)}
-                    min={1}
-                    max={100}
-                    step={1}
-                    onDec={() =>
-                      setTornadoSequenceDragSpeed((v) => Math.max(1, +(v - 1).toFixed(0)))
-                    }
-                    onInc={() =>
-                      setTornadoSequenceDragSpeed((v) => Math.min(100, +(v + 1).toFixed(0)))
-                    }
-                  />
                   <SettingRow
                     label={t("dial.camera.tornadoSequenceDragDuration")}
                     mode="number"

@@ -70,6 +70,11 @@ import { BODYFLIGHT_DEFAULTS } from "@/apps/bodyflight/settings";
 import { SWING_DEFAULTS } from "@/apps/swing/settings";
 import { swingPendulumAngles } from "@/apps/swing/pendulum";
 import { TORNADO_DEFAULTS } from "@/apps/tornado/settings";
+import {
+  dragFinished,
+  dragTowardCenter,
+  radiusAfterSettingChange,
+} from "@/apps/tornado/TornadoMotion";
 import { RIDE_DEFAULTS } from "@/apps/ride/settings";
 import { rideSwingAngles } from "@/apps/ride/swing";
 import { onAppLifecycle } from "@/core/apps/lifecycle";
@@ -5164,6 +5169,16 @@ export function Aquafulness() {
     if (!tornadoOn) setTornadoRadialSpeed(0);
   }, [tornadoOn]);
   useEffect(() => {
+    if (tornadoOn && !tornadoSequenceOn) {
+      tornadoLiveRadiusRef.current = radiusAfterSettingChange(
+        tornadoLiveRadiusRef.current,
+        tornadoRadiusRef.current,
+        tornadoRadius,
+      );
+    }
+    tornadoRadiusRef.current = tornadoRadius;
+  }, [tornadoRadius, tornadoOn, tornadoSequenceOn]);
+  useEffect(() => {
     tornadoOnRef.current = tornadoOn;
     if (tornadoOn) seedTornadoFacing();
     // Fresh start every time TORNADO itself is (re)activated — same reset as
@@ -5174,9 +5189,6 @@ export function Aquafulness() {
     tornadoLiftOffsetRef.current = 0;
     tornadoSeqPhaseRef.current = null;
   }, [tornadoOn, seedTornadoFacing]);
-  useEffect(() => {
-    tornadoRadiusRef.current = tornadoRadius;
-  }, [tornadoRadius]);
   useEffect(() => {
     tornadoSpeedRef.current = tornadoSpeed;
   }, [tornadoSpeed]);
@@ -5205,6 +5217,9 @@ export function Aquafulness() {
     tornadoAutoResetDelayRef.current = tornadoAutoResetDelay;
   }, [tornadoAutoResetDelay]);
   useEffect(() => {
+    if (tornadoSequenceOn && !tornadoSequenceOnRef.current && tornadoOnRef.current) {
+      whirlpoolCycleRef.current = { phase: "resetting", sinceMs: performance.now(), lifted: false };
+    }
     tornadoSequenceOnRef.current = tornadoSequenceOn;
     // Fresh start every time the sequence is (re)enabled — always begins at
     // "drag" rather than resuming whatever phase a previous activation left
@@ -10906,19 +10921,17 @@ export function Aquafulness() {
         const exitSpeed = Math.max(0.1, tornadoSequenceExitSpeedRef.current);
         switch (seq.phase) {
           case "drag": {
-            tornadoLiveRadiusRef.current = stepToward(
+            tornadoLiveRadiusRef.current = dragTowardCenter(
               tornadoLiveRadiusRef.current,
-              0,
               dragSpeed,
               physDt,
             );
-            // stepToward snaps exactly to 0 once within one step of it, from
-            // either side — so this checks for having actually arrived, not
-            // just "at or past zero" (which a signed value already may have
-            // been the instant this phase started, without moving at all).
             if (
-              tornadoLiveRadiusRef.current === 0 ||
-              elapsedS >= tornadoSequenceDragDurationRef.current
+              dragFinished(
+                tornadoLiveRadiusRef.current,
+                elapsedS,
+                tornadoSequenceDragDurationRef.current,
+              )
             ) {
               tornadoLiveRadiusRef.current = 0;
               seq.phase = "stay";
@@ -11408,7 +11421,11 @@ export function Aquafulness() {
             // since the camera floats on the funnel (surfaceY below) it rides
             // the whirlpool all the way down to its center depth.
             const cyc = whirlpoolCycleRef.current;
-            if (tornadoCameraBehaviorRef.current === "down" && cyc.phase !== "resetting") {
+            if (
+              tornadoCameraBehaviorRef.current === "down" &&
+              !tornadoSequenceOnRef.current &&
+              cyc.phase !== "resetting"
+            ) {
               tornadoLiveRadiusRef.current = stepToward(
                 tornadoLiveRadiusRef.current,
                 0,
@@ -16804,18 +16821,21 @@ export function Aquafulness() {
                         {t("dial.camera.tornadoSequence")}:{" "}
                         {t(tornadoSequenceOn ? "common.on" : "common.off")}
                       </button>
+                      {(tornadoSequenceOn ||
+                        (cameraMode === "float" && tornadoCameraBehavior === "down")) && (
+                        <PadSlider
+                          label={t("dial.camera.tornadoSequenceDragSpeed")}
+                          value={tornadoSequenceDragSpeed}
+                          min={1}
+                          max={100}
+                          step={1}
+                          curve={2}
+                          format={(v) => `${v.toFixed(1)}m/s`}
+                          onChange={setTornadoSequenceDragSpeed}
+                        />
+                      )}
                       {tornadoSequenceOn && (
                         <>
-                          <PadSlider
-                            label={t("dial.camera.tornadoSequenceDragSpeed")}
-                            value={tornadoSequenceDragSpeed}
-                            min={1}
-                            max={100}
-                            step={1}
-                            curve={2}
-                            format={(v) => `${v.toFixed(0)}m/s`}
-                            onChange={setTornadoSequenceDragSpeed}
-                          />
                           <PadSlider
                             label={t("dial.camera.tornadoSequenceDragDuration")}
                             value={tornadoSequenceDragDuration}

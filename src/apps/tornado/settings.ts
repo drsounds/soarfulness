@@ -72,8 +72,9 @@ export type TornadoSettings = {
   // only the toggle/tuning for the automatic sequence below lives here.
   //
   // TORNADO SEQUENCE: an optional automatic cycle layered on top of that same
-  // live radius — drags the camera in to the center over
-  // tornadoSequenceDragDuration (at tornadoSequenceDragSpeed), holds it there
+  // live radius — drags the camera in to the center at
+  // tornadoSequenceDragSpeed, taking at least tornadoSequenceDragDuration,
+  // holds it there
   // for tornadoSequenceStayDuration (default 5s), then either pulls it back
   // out to tornadoRadius ("outer") or lifts it straight up by
   // tornadoSequenceLiftHeight, pauses for tornadoSequencePauseDuration, and
