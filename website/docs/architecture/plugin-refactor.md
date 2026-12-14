@@ -61,6 +61,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | `roaming` | ROAMING | motion | roaming | | `RoamingMotion.ts`, `roamingBridge.ts`, `RoamingPanel.tsx`, `RoamingDebugWindow.tsx` |
 | `live-update` | UPPDATERING | feature | app | | `LiveUpdatePanel.tsx`, `useLiveUpdate.ts`, `liveUpdateStatus.ts` (native: `LiveUpdatePlugin.java`) |
 | `gamepad` | GAMEPAD | feature | gamepad | | `bindings.ts`, `GamepadMapper.ts`, `gamepadInput.ts`, `GamepadPanel.tsx`, `GamepadDebugWindow.tsx` |
+| `shortcuts` | GENVÄGAR | feature | shortcuts | | `config.ts`, `store.ts`, `visibility.ts`, `ShortcutTray.tsx`, `HudItems.tsx`, `ShortcutsHost.tsx`, `ShortcutsPanel.tsx` |
 | `voice` | VOICE | feature | voice | | `commands.ts`, `VoiceCommandRegistry.ts`, `settingTargets.ts`, `speechEngines.ts`, `VoiceRuntime.ts`, `VoicePanel.tsx` |
 | `retro` | RETRO | screen-fx | graphics | | `retroShader.ts` |
 | `rain` | REGN | scene-fx | weather | day-night, wind | `Rainfall.ts`, `RainAudio.ts` |
@@ -374,7 +375,7 @@ implements or inherits with `"archetype"` in its manifest:
 | `time` | aspect | day-night |
 | `celebration` | aspect | confetti, fireworks |
 | `water` | aspect | underwater-fog |
-| `camera` | aspect | tornado, open-drift, streamify, roaming, gamepad |
+| `camera` | aspect | tornado, open-drift, streamify, roaming, gamepad, shortcuts |
 
 For now these are declarations only: no code reads them except the registry
 test, which checks that every app declares a known archetype and that every

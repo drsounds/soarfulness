@@ -32,7 +32,7 @@ Since soarfulness #46 (aqua-wave-dream #245, open) the panel is split into
 | scene | `time`, `place`, `weather`, `clouds`, `events`, `effects` |
 | sea | `waves`, `drift`, `water`, `bottom` |
 | bather | `mode`, `camera`, `bather`, `interval`, `roaming`, `gamepad`, `voice` (each only while its app is on) |
-| system | `graphics`, `sound`, `app` |
+| system | `graphics`, `sound`, `pip`, `shortcuts` (Main view), `apps`, `app` |
 
 The English and Swedish names and one-line descriptions are in the locales
 under `settings.groups.<id>.label` / `.desc`.

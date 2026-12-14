@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { matchesQuery, useSettingsQuery } from "@/components/settingsNav";
+import { matchesQuery, useSettingsGroup, useSettingsQuery } from "@/components/settingsNav";
+import { useSettingRowShortcut } from "@/apps/shortcuts/press";
 
 // Android-Settings-style replacement for the old compact PadDial pill
 // (src/components/PadDial.tsx): each setting renders as a full-width list
@@ -80,6 +81,9 @@ export function SettingRow({
   // rows whose label doesn't match drop out; data-srow marks the ones left so
   // empty groups and stray non-row controls can be hidden by CSS.
   const query = useSettingsQuery();
+  // GENVÄGAR (apps/shortcuts): long-press / right-click → "add shortcut to
+  // main view".
+  const shortcutPress = useSettingRowShortcut(label, useSettingsGroup());
   if (query && !matchesQuery(label, query)) return null;
 
   return (
@@ -87,10 +91,11 @@ export function SettingRow({
       <button
         type="button"
         data-srow=""
+        {...shortcutPress}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="ui-focus-line ui-focus-surface flex w-full items-center justify-between gap-3 border-b px-1 py-3.5 text-left outline-none transition active:opacity-70"
-        style={{ borderColor: "var(--ui-line-1)" }}
+        className="ui-focus-line ui-focus-surface flex w-full select-none items-center justify-between gap-3 border-b px-1 py-3.5 text-left outline-none transition active:opacity-70"
+        style={{ borderColor: "var(--ui-line-1)", WebkitTouchCallout: "none" }}
       >
         <span className="ui-ink text-sm font-medium leading-snug">{label}</span>
         <span className="flex shrink-0 items-center gap-1.5">

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "shortcuts",
+  "name": "GENVÄGAR",
+  "title": "Main view shortcuts",
+  "version": "1.0.0",
+  "description": "Adaptive main view: long-press (or right-click) any setting to put a shortcut to it on the main view. A shortcut shows only while the mode or feature it belongs to is on. The pencil in the top corner opens edit mode, where shortcuts and the HUD buttons are reordered, restyled, hidden or moved. The layout is saved on the device and can be exported and imported as a JSON file.",
+  "kind": "feature",
+  "archetype": "camera",
+  "settingsGroup": "shortcuts",
+  "defaultEnabled": true,
+  "dependencies": {}
+}

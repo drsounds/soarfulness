@@ -137,6 +137,12 @@ import { SettingResolver, createVoiceRegistry, type VoiceContext } from "@/apps/
 import { LlmInterpreter } from "@/apps/voice/llm/LlmInterpreter";
 import { onDeviceLlm } from "@/apps/voice/llm/onDeviceLlm";
 import { SETTING_CATALOG } from "@/apps/voice/settingCatalog.generated";
+import { HudItems } from "@/apps/shortcuts/HudItems";
+import { createShortcutResolver } from "@/apps/shortcuts/resolver";
+import { ShortcutTray } from "@/apps/shortcuts/ShortcutTray";
+import { ShortcutsHost, ShortcutsPencilButton } from "@/apps/shortcuts/ShortcutsHost";
+import { shortcutsStore, useShortcutsState } from "@/apps/shortcuts/store";
+import type { VisibilityContext } from "@/apps/shortcuts/visibility";
 import { buildSettingTargets } from "@/apps/voice/settingTargets";
 import { voiceBus } from "@/apps/voice/voiceBus";
 import type { VoiceAction } from "@/apps/voice/voiceActions";
@@ -14426,6 +14432,64 @@ export function Aquafulness() {
       }),
     );
   }, [t, i18n, extremeLimits]);
+  // GENVÄGAR (apps/shortcuts): main view shortcuts to any setting. The same
+  // targets as voice (every persisted setting with its label, range and
+  // options) plus the settings rows by label, so a long-pressed row finds
+  // its key. The tray reads the live settings and writes through
+  // applySettingsPatch, like voice does.
+  const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
+  const shortcutsState = useShortcutsState();
+  shortcutsStore.resolver = useMemo(
+    () =>
+      createShortcutResolver({
+        targets: voiceSettingsResolver.targets.map((tg) => ({
+          key: tg.key,
+          kind: tg.kind,
+          label: tg.label,
+          min: tg.min,
+          max: tg.max,
+          hardMax: tg.hardMax,
+          step: tg.step,
+          int: tg.int,
+          options: tg.options?.map((o) => o.value),
+        })),
+        rows: SETTING_CATALOG,
+        translate: (k) => t(k),
+        groupOf: (key) => {
+          const owner = appRegistry.ownerOfSetting(key);
+          return owner ? appRegistry.get(owner)?.manifest.settingsGroup : undefined;
+        },
+      }),
+    [voiceSettingsResolver, t],
+  );
+  useEffect(() => {
+    shortcutsStore.onEnterEdit = () => {
+      setSettingsOpen(false);
+      setWindPanelOpen(false);
+    };
+  });
+  useEffect(() => {
+    if (!shortcutsAppOn) shortcutsStore.setEditing(false);
+  }, [shortcutsAppOn]);
+  const shortcutVisibility: VisibilityContext | null =
+    shortcutsAppOn && (shortcutsState.config.shortcuts.length || shortcutsState.editing)
+      ? {
+          values: buildPersistedSnapshot() as unknown as Record<string, unknown>,
+          cameraMode,
+          modeOfKey: (key) => {
+            const owner = appRegistry.ownerOfSetting(key);
+            if (!owner || appRegistry.get(owner)?.manifest.kind !== "camera-mode") return undefined;
+            return (Object.entries(MODE_APP_ID) as [CameraMode, string][]).find(
+              ([, id]) => id === owner,
+            )?.[0];
+          },
+          appOnForKey: (key) => {
+            const owner = appRegistry.ownerOfSetting(key);
+            return !owner || appFlags.isEnabled(owner);
+          },
+        }
+      : null;
+
   useEffect(() => {
     voiceBus.setVocabulary({
       commands: voiceRegistry.commands.map((c) => ({ id: c.id, phrases: c.phrases })),
@@ -15011,6 +15075,8 @@ export function Aquafulness() {
                 <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
               </svg>
             </button>
+            {/* GENVÄGAR: the pencil toggles main view edit mode. */}
+            {shortcutsAppOn && <ShortcutsPencilButton />}
           </div>
         </div>
 
@@ -15025,79 +15091,142 @@ export function Aquafulness() {
             other way (FARKOST via the app catalog) gets a button of its own
             while it's active, so the column never hides the current mode. */}
         <div
-          className={`pointer-events-none absolute right-[calc(env(safe-area-inset-right,0px)+1rem)] z-20 flex max-h-[calc(100dvh-26rem)] md:max-h-[calc(100dvh-21rem)] flex-col flex-wrap-reverse items-center gap-x-0 gap-y-1 ${
+          className={`pointer-events-none absolute z-20 flex max-h-[calc(100dvh-26rem)] md:max-h-[calc(100dvh-21rem)] flex-col items-center gap-x-0 gap-y-1 ${
+            shortcutsAppOn && shortcutsState.config.hudSide === "left"
+              ? "left-[calc(env(safe-area-inset-left,0px)+1rem)] flex-wrap"
+              : "right-[calc(env(safe-area-inset-right,0px)+1rem)] flex-wrap-reverse"
+          } ${
             isFullscreen
               ? "top-[calc(env(safe-area-inset-top,0px)+5.5rem)]"
               : "top-[calc(env(safe-area-inset-top,0px)+4.5rem)]"
           }`}
         >
-          {(CAMERA_MODE_TAB_ORDER.includes(cameraMode)
-            ? CAMERA_MODE_TAB_ORDER
-            : [...CAMERA_MODE_TAB_ORDER, cameraMode]
-          )
-            .filter((m) => enabledCameraModes.includes(m))
-            .map((m) => (
-              <HudIconButton
-                key={m}
-                label={
-                  intervalSessionOn && m === cameraMode
-                    ? `${t(CAMERA_MODE_LABEL_KEYS[m])} ${t("camera.mode.autoSuffix")}`
-                    : t(CAMERA_MODE_LABEL_KEYS[m])
-                }
-                active={cameraMode === m}
-                disabled={intervalSessionOn}
-                onClick={() => setCameraMode(m)}
-              >
-                <CameraModeIcon mode={m} />
-              </HudIconButton>
-            ))}
-          <div className="ui-line-2 my-0.5 h-px w-6 border-t" aria-hidden="true" />
-          {!intervalSessionOn && tornadoAppOn && (
-            <HudIconButton
-              label={t(
-                cameraMode === "float" || cameraMode === "bodyflight"
-                  ? "hud.tornadoToggle.whirlpool"
-                  : "hud.tornadoToggle.tornado",
-              )}
-              active={tornadoOn}
-              onClick={() => setTornadoOn((v) => !v)}
-            >
-              <Tornado className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-            </HudIconButton>
-          )}
-          {!intervalSessionOn && rideAppOn && (
-            <HudIconButton
-              label={t("dial.camera.freakOut")}
-              active={freakOutOn}
-              onClick={() => setFreakOutOn((v) => !v)}
-            >
-              <FerrisWheel className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-            </HudIconButton>
-          )}
-          {/* BADRINGAR: not hidden during interval sessions (unlike the
-              tornado toggle), since the rings don't move the camera. */}
-          <HudIconButton
-            label={t("dial.env.torusRings")}
-            ariaLabel={t("hud.torusToggleAria")}
-            active={torusRingsOn}
-            onClick={() => setTorusRingsOn((v) => !v)}
-          >
-            <LifeBuoy className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-          </HudIconButton>
-          {/* VIND: opens the wind panel, where winds are added, aimed and
-              tuned (apps/wind/WindPanel.tsx). Lit while any wind blows. */}
-          <HudIconButton
-            label={t("wind.title")}
-            ariaLabel={t("wind.openAria")}
-            active={windPanelOpen || winds.some((w) => w.on && w.speed > 0)}
-            onClick={() => {
-              setSettingsOpen(false);
-              setWindPanelOpen((v) => !v);
-            }}
-          >
-            <Wind className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-          </HudIconButton>
+          {/* GENVÄGAR: every button has an id in the main view layout, so
+              edit mode can reorder and hide them (apps/shortcuts/HudItems). */}
+          <HudItems
+            items={[
+              ...(CAMERA_MODE_TAB_ORDER.includes(cameraMode)
+                ? CAMERA_MODE_TAB_ORDER
+                : [...CAMERA_MODE_TAB_ORDER, cameraMode]
+              )
+                .filter((m) => enabledCameraModes.includes(m))
+                .map((m) => ({
+                  id: `mode:${m}`,
+                  node: (
+                    <HudIconButton
+                      hudId={`mode:${m}`}
+                      label={
+                        intervalSessionOn && m === cameraMode
+                          ? `${t(CAMERA_MODE_LABEL_KEYS[m])} ${t("camera.mode.autoSuffix")}`
+                          : t(CAMERA_MODE_LABEL_KEYS[m])
+                      }
+                      active={cameraMode === m}
+                      disabled={intervalSessionOn}
+                      onClick={() => setCameraMode(m)}
+                    >
+                      <CameraModeIcon mode={m} />
+                    </HudIconButton>
+                  ),
+                })),
+              {
+                id: "divider",
+                node: <div className="ui-line-2 my-0.5 h-px w-6 border-t" aria-hidden="true" />,
+              },
+              ...(!intervalSessionOn && tornadoAppOn
+                ? [
+                    {
+                      id: "tornado",
+                      node: (
+                        <HudIconButton
+                          hudId="tornado"
+                          label={t(
+                            cameraMode === "float" || cameraMode === "bodyflight"
+                              ? "hud.tornadoToggle.whirlpool"
+                              : "hud.tornadoToggle.tornado",
+                          )}
+                          active={tornadoOn}
+                          onClick={() => setTornadoOn((v) => !v)}
+                        >
+                          <Tornado className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                        </HudIconButton>
+                      ),
+                    },
+                  ]
+                : []),
+              ...(!intervalSessionOn && rideAppOn
+                ? [
+                    {
+                      id: "ride",
+                      node: (
+                        <HudIconButton
+                          hudId="ride"
+                          label={t("dial.camera.freakOut")}
+                          active={freakOutOn}
+                          onClick={() => setFreakOutOn((v) => !v)}
+                        >
+                          <FerrisWheel className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                        </HudIconButton>
+                      ),
+                    },
+                  ]
+                : []),
+              // BADRINGAR: not hidden during interval sessions (unlike the
+              // tornado toggle), since the rings don't move the camera.
+              {
+                id: "torus-rings",
+                node: (
+                  <HudIconButton
+                    hudId="torus-rings"
+                    label={t("dial.env.torusRings")}
+                    ariaLabel={t("hud.torusToggleAria")}
+                    active={torusRingsOn}
+                    onClick={() => setTorusRingsOn((v) => !v)}
+                  >
+                    <LifeBuoy className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                  </HudIconButton>
+                ),
+              },
+              // VIND: opens the wind panel, where winds are added, aimed and
+              // tuned (apps/wind/WindPanel.tsx). Lit while any wind blows.
+              {
+                id: "wind",
+                node: (
+                  <HudIconButton
+                    hudId="wind"
+                    label={t("wind.title")}
+                    ariaLabel={t("wind.openAria")}
+                    active={windPanelOpen || winds.some((w) => w.on && w.speed > 0)}
+                    onClick={() => {
+                      setSettingsOpen(false);
+                      setWindPanelOpen((v) => !v);
+                    }}
+                  >
+                    <Wind className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                  </HudIconButton>
+                ),
+              },
+            ]}
+          />
         </div>
+        {shortcutsAppOn && shortcutVisibility && (
+          <ShortcutTray
+            values={shortcutVisibility.values}
+            apply={(patch) => applySettingsPatch(patch as Partial<Persisted>)}
+            visibility={shortcutVisibility}
+            modeLabel={(m) =>
+              m in CAMERA_MODE_LABEL_KEYS ? t(CAMERA_MODE_LABEL_KEYS[m as CameraMode]) : m
+            }
+            hidden={settingsOpen}
+          />
+        )}
+        {shortcutsAppOn && (
+          <ShortcutsHost
+            onAddShortcut={() => {
+              setWindPanelOpen(false);
+              setSettingsOpen(true);
+            }}
+          />
+        )}
         {windPanelOpen && <WindHudPanel c={windControls} onClose={() => setWindPanelOpen(false)} />}
         <ShareBathDialog
           open={shareBathOpen}

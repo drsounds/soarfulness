@@ -1718,6 +1718,10 @@
       "pip": {
         "label": "Kuva kuvassa",
         "desc": "Pidä kylpy kelluvassa pikkuikkunassa, kun poistut sovelluksesta"
+      },
+      "shortcuts": {
+        "label": "Päänäkymä",
+        "desc": "Pikakuvakkeet, painikkeiden asettelu, vienti ja tuonti"
       }
     },
     "languageTitle": "Kieli",
@@ -2117,6 +2121,73 @@
       "triangle": "KOLMIO",
       "square": "KANTTI",
       "double": "KAKSOISHARJA"
+    }
+  },
+  "shortcuts": {
+    "menu": {
+      "add": "Lisää pikakuvake päänäkymään",
+      "remove": "Poista pikakuvake päänäkymästä",
+      "edit": "Muokkaa päänäkymää",
+      "hide": "Piilota päänäkymästä",
+      "unavailable": "Tästä säätimestä ei voi tehdä pikakuvaketta"
+    },
+    "toast": {
+      "added": "Pikakuvake lisätty päänäkymään",
+      "removed": "Pikakuvake poistettu",
+      "hidden": "Painike piilotettu. Kynä tuo sen takaisin.",
+      "exported": "Päänäkymän asettelu viety",
+      "imported": "Päänäkymän asettelu tuotu",
+      "importFailed": "Tiedosto ei ole päänäkymän asettelu"
+    },
+    "pencilAria": "Muokkaa päänäkymää",
+    "doneAria": "Päänäkymän muokkaus valmis",
+    "on": "PÄÄLLÄ",
+    "off": "POIS",
+    "hiddenWhen": "Näkyy kun {{what}} on päällä",
+    "hiddenMode": "Näkyy tilassa {{what}}",
+    "hiddenApp": "Sovellus on pois päältä",
+    "edit": {
+      "title": "MUOKKAA PÄÄNÄKYMÄÄ",
+      "hint": "PIDÄ ASETUSTA PAINETTUNA LISÄTÄKSESI SEN TÄHÄN",
+      "tray": "PIKAKUVAKKEET",
+      "trayTop": "YLÄ",
+      "trayLeft": "VASEN",
+      "trayBottom": "ALA",
+      "buttons": "PAINIKKEET",
+      "sideLeft": "VASEN",
+      "sideRight": "OIKEA",
+      "add": "LISÄÄ",
+      "export": "VIE",
+      "reset": "PALAUTA ASETTELU",
+      "resetTitle": "Palauta painikkeet ja pikakuvakerivi paikoilleen (pikakuvakkeet säilyvät)",
+      "done": "VALMIS",
+      "import": "TUO"
+    },
+    "item": {
+      "moveEarlier": "Siirrä aiemmaksi",
+      "moveLater": "Siirrä myöhemmäksi",
+      "edit": "Muokkaa pikakuvaketta",
+      "remove": "Poista pikakuvake",
+      "hide": "Piilota painike",
+      "show": "Näytä painike"
+    },
+    "sheet": {
+      "title": "Pikakuvake",
+      "name": "NIMI",
+      "style": "ULKOASU",
+      "styleChip": "PAINIKE",
+      "styleSlider": "LIUKUSÄÄDIN",
+      "styleList": "LISTA",
+      "always": "Näytä aina",
+      "alwaysDesc": "Näytä myös kun tila tai toiminto, johon se kuuluu, on pois päältä.",
+      "remove": "POISTA",
+      "done": "VALMIS"
+    },
+    "panel": {
+      "desc": "Pidä mitä tahansa asetusta painettuna (tai napsauta hiiren oikealla) ja valitse ”Lisää pikakuvake päänäkymään”. Pikakuvake näkyy vain kun sen tila tai toiminto on päällä, esim. sadesäädin vain kun sataa. Yläkulman kynä avaa muokkaustilan, jossa pikakuvakkeita ja painikkeita siirretään, muutetaan ja piilotetaan.",
+      "edit": "MUOKKAA PÄÄNÄKYMÄÄ",
+      "empty": "Ei vielä pikakuvakkeita. Pidä asetusta painettuna lisätäksesi sellaisen.",
+      "showAll": "NÄYTÄ {{count}} PIILOTETTUA PAINIKETTA"
     }
   }
 }
