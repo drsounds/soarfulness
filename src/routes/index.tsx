@@ -15495,7 +15495,7 @@ export function Aquafulness() {
                   }}
                   label={t("dial.camera.tornadoDistanceToCenter")}
                   min={0}
-                  max={Math.max(1, tornadoRadius * 28)}
+                  max={Math.max(1, tornadoRadius + 28)}
                 />
                 <span className="ui-ink text-[10px] font-medium tabular-nums">
                   {tornadoLiveDistance.toFixed(1)}m
