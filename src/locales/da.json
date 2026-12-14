@@ -291,6 +291,7 @@
       "tornadoCloud": "TORNADO SKY",
       "tornadoCloudYOffset": "TORNADO SKY Y-OFFSET",
       "tornadoDirection": "TORNADO RETNING",
+      "tornadoDistanceToCenter": "AFSTAND TIL CENTRUM",
       "tornadoFollowCenter": "FØLG CENTRUM",
       "tornadoOpening": "TORNADO ÅBNING",
       "tornadoRadius": "TORNADO RADIUS",

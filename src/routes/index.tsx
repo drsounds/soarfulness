@@ -2482,6 +2482,7 @@ export function Aquafulness() {
   // is on, as a fraction of NAV's full speed. NAV and STRÖM move the whole
   // whirlpool instead. A live control like the sticks, so not persisted.
   const [tornadoRadialSpeed, setTornadoRadialSpeed] = useState(0);
+  const [tornadoLiveDistance, setTornadoLiveDistance] = useState(initial.tornadoRadius);
   const [depthDriftSineOn, setDepthDriftSineOn] = useState(initial.depthDriftSineOn);
   const [depthDriftSineAmp, setDepthDriftSineAmp] = useState(initial.depthDriftSineAmp);
   const [depthDriftSineSpeed, setDepthDriftSineSpeed] = useState(initial.depthDriftSineSpeed);
@@ -5186,9 +5187,22 @@ export function Aquafulness() {
     // radial control nor the sequence carries over a stale live
     // radius/lift/phase from a previous activation.
     tornadoLiveRadiusRef.current = tornadoRadiusRef.current;
+    setTornadoLiveDistance(Math.abs(tornadoLiveRadiusRef.current));
     tornadoLiftOffsetRef.current = 0;
     tornadoSeqPhaseRef.current = null;
   }, [tornadoOn, seedTornadoFacing]);
+  useEffect(() => {
+    if (!tornadoOn) return;
+    const syncDistance = () => {
+      const distance = Math.abs(tornadoLiveRadiusRef.current);
+      setTornadoLiveDistance((current) =>
+        Math.abs(current - distance) >= 0.05 ? distance : current,
+      );
+    };
+    syncDistance();
+    const intervalId = window.setInterval(syncDistance, 50);
+    return () => window.clearInterval(intervalId);
+  }, [tornadoOn]);
   useEffect(() => {
     tornadoSpeedRef.current = tornadoSpeed;
   }, [tornadoSpeed]);
@@ -15465,17 +15479,38 @@ export function Aquafulness() {
             )}
           </Movable>
         )}
-        {/* TORNADO TO CENTER: carries the bather in toward (up) or out from
-            (down) the whirlpool's center. Left of the level regulator. */}
-        {tornadoOn && cameraMode !== "watercraft" && (
-          <Movable id="hud:tornado-center" label={t("shortcuts.element.tornadoCenter")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+3.5rem)] right-[calc(env(safe-area-inset-right,0px)+6rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+6rem)] z-10 select-none">
-            <VerticalDial
-              value={tornadoRadialSpeed}
-              onChange={setTornadoRadialSpeed}
-              label={t("hud.joystick.tornadoCenter")}
-              min={-1}
-              max={1}
-            />
+        {/* TORNADO DISTANCE and TO CENTER speed: live orbit distance plus the
+            pull-rate fader, left of the level regulator. */}
+        {tornadoOn && (
+          <Movable id="hud:tornado-center" label={t("dial.camera.tornadoDistanceToCenter")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+3.5rem)] right-[calc(env(safe-area-inset-right,0px)+6rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+6rem)] z-10 select-none">
+            <div className="flex items-end gap-2">
+              <div className="flex flex-col items-center gap-1">
+                <VerticalDial
+                  value={tornadoLiveDistance}
+                  onChange={(distance) => {
+                    const boundedDistance = Math.max(0, Math.min(tornadoRadius, distance));
+                    const side = tornadoLiveRadiusRef.current < 0 ? -1 : 1;
+                    tornadoLiveRadiusRef.current = side * boundedDistance;
+                    setTornadoLiveDistance(boundedDistance);
+                  }}
+                  label={t("dial.camera.tornadoDistanceToCenter")}
+                  min={0}
+                  max={Math.max(1, tornadoRadius)}
+                />
+                <span className="ui-ink text-[10px] font-medium tabular-nums">
+                  {tornadoLiveDistance.toFixed(1)}m
+                </span>
+              </div>
+              {cameraMode !== "watercraft" && (
+                <VerticalDial
+                  value={tornadoRadialSpeed}
+                  onChange={setTornadoRadialSpeed}
+                  label={t("hud.joystick.tornadoCenter")}
+                  min={-1}
+                  max={1}
+                />
+              )}
+            </div>
           </Movable>
         )}
         {/* The lever console: the controller's bottom-center row of

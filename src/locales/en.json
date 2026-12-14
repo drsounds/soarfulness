@@ -291,6 +291,7 @@
       "tornadoCloud": "TORNADO CLOUD",
       "tornadoCloudYOffset": "TORNADO CLOUD Y OFFSET",
       "tornadoDirection": "TORNADO DIRECTION",
+      "tornadoDistanceToCenter": "DISTANCE TO CENTER",
       "tornadoFollowCenter": "FOLLOW CENTER",
       "tornadoOpening": "TORNADO OPENING",
       "tornadoRadius": "TORNADO RADIUS",
