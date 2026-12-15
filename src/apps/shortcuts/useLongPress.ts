@@ -19,6 +19,15 @@ export type LongPressHandlers = {
   onClickCapture: (e: MouseEvent) => void;
 };
 
+// Nested long-press targets (one dial inside the movable lever console): the
+// innermost one claims the press, so the outer one doesn't open its menu too.
+const claimed = new WeakSet<Event>();
+const claim = (e: { nativeEvent: Event }) => {
+  if (claimed.has(e.nativeEvent)) return false;
+  claimed.add(e.nativeEvent);
+  return true;
+};
+
 export function useLongPress(
   onLongPress: ((p: LongPressPoint) => void) | null,
 ): LongPressHandlers | Record<string, never> {
@@ -51,7 +60,7 @@ export function useLongPress(
   return {
     onPointerDown: (e) => {
       fired.current = false;
-      if (e.button !== 0) return;
+      if (e.button !== 0 || !claim(e)) return;
       clear();
       const p = { x: e.clientX, y: e.clientY };
       start.current = p;
@@ -68,7 +77,7 @@ export function useLongPress(
     // the browser menu is replaced by ours (once per press).
     onContextMenu: (e) => {
       e.preventDefault();
-      if (fired.current) return;
+      if (fired.current || !claim(e)) return;
       const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
       const keyboard = e.clientX === 0 && e.clientY === 0;
       fire(keyboard ? { x: r.left + r.width / 2, y: r.bottom } : { x: e.clientX, y: e.clientY });

@@ -1,5 +1,12 @@
 import { describe, expect, test } from "bun:test";
-import { dragFinished, dragTowardCenter, radiusAfterSettingChange } from "./TornadoMotion";
+import {
+  clampLiveRadius,
+  dragFinished,
+  dragTowardCenter,
+  radiusAfterSettingChange,
+  TORNADO_DISTANCE_BEYOND_RADIUS,
+  tornadoMaxDistance,
+} from "./TornadoMotion";
 
 describe("whirlpool radius", () => {
   test("radius changes move the active orbit on either side of the center", () => {
@@ -7,6 +14,15 @@ describe("whirlpool radius", () => {
     expect(radiusAfterSettingChange(-30, 50, 100)).toBe(-80);
     expect(radiusAfterSettingChange(30, 50, 20)).toBe(0);
     expect(radiusAfterSettingChange(50, 50, 0)).toBe(0);
+  });
+
+  test("a distance set past the radius on the TO CENTER dial is kept", () => {
+    const beyond = TORNADO_DISTANCE_BEYOND_RADIUS;
+    expect(tornadoMaxDistance(50)).toBe(50 + beyond);
+    expect(clampLiveRadius(200, 50)).toBe(200);
+    expect(clampLiveRadius(-200, 50)).toBe(-200);
+    expect(clampLiveRadius(10_000, 50)).toBe(50 + beyond);
+    expect(radiusAfterSettingChange(200, 50, 60)).toBe(210);
   });
 });
 
