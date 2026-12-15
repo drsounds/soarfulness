@@ -19,6 +19,14 @@ export type MovableOptions = {
   hideable?: boolean;
   /** More edit buttons (e.g. a control's settings and remove). */
   actions?: ReactNode;
+  /**
+   * Inside another Movable (one dial of the lever console): its frame sits
+   * above the outer one's, so the dial drags on its own while the gaps
+   * between dials still drag the whole block.
+   */
+  nested?: boolean;
+  /** Holds nested Movables: its own buttons go above the frame, clear of theirs. */
+  group?: boolean;
 };
 
 type Drag = { id: number; sx: number; sy: number; ox: number; oy: number; dx: number; dy: number };
@@ -65,13 +73,18 @@ export function useMovable(id: string, opts: MovableOptions = {}) {
 
   const style: CSSProperties = {};
   if (x || y) style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-  if (hidden && !editing) style.display = "none";
+  // A hidden dial in the lever console keeps its slot, so hiding one doesn't
+  // shift the others away from where they were placed.
+  if (hidden && !editing) {
+    if (opts.nested) style.visibility = "hidden";
+    else style.display = "none";
+  }
   if (drag) style.zIndex = 70;
 
   const overlay = editing ? (
     <div
       data-movable-frame=""
-      className={`pointer-events-auto absolute -inset-1 z-[25] cursor-move touch-none rounded-xl border border-dashed ${
+      className={`pointer-events-auto absolute -inset-1 ${opts.nested ? "z-[30]" : "z-[25]"} cursor-move touch-none rounded-xl border border-dashed ${
         drag ? "border-[var(--ui-accent)] bg-white/10" : "ui-line-3 bg-black/10"
       }`}
       role="button"
@@ -132,7 +145,7 @@ export function useMovable(id: string, opts: MovableOptions = {}) {
       }}
     >
       <div
-        className="absolute -top-3 right-0 flex gap-0.5"
+        className={`absolute right-0 flex gap-0.5 ${opts.group ? "-top-8" : "-top-3"}`}
         onPointerDown={(e) => e.stopPropagation()}
       >
         {opts.actions}
@@ -210,6 +223,8 @@ export function Movable({
   label,
   hideable,
   actions,
+  nested,
+  group,
   className = "",
   style,
   children,
@@ -219,7 +234,7 @@ export function Movable({
   style?: CSSProperties;
   children: ReactNode;
 }) {
-  const m = useMovable(id, { label, hideable, actions });
+  const m = useMovable(id, { label, hideable, actions, nested, group });
   const positioned = /(^|\s)(absolute|fixed)(\s|$)/.test(className);
   return (
     <div

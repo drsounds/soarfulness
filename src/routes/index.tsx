@@ -74,6 +74,8 @@ import {
   dragFinished,
   dragTowardCenter,
   radiusAfterSettingChange,
+  clampLiveRadius,
+  tornadoMaxDistance,
 } from "@/apps/tornado/TornadoMotion";
 import { RIDE_DEFAULTS } from "@/apps/ride/settings";
 import { rideSwingAngles } from "@/apps/ride/swing";
@@ -10911,9 +10913,12 @@ export function Aquafulness() {
           }
           return;
         }
-        tornadoLiveRadiusRef.current = Math.max(
-          -tornadoRadiusRef.current,
-          Math.min(tornadoRadiusRef.current, tornadoLiveRadiusRef.current + radialVel * physDt),
+        // Out to TORNADO RADIUS + TORNADO_DISTANCE_BEYOND_RADIUS, the same
+        // limit as the TO CENTER dial, so a distance set past the radius
+        // there isn't snapped back to it on the next frame.
+        tornadoLiveRadiusRef.current = clampLiveRadius(
+          tornadoLiveRadiusRef.current + radialVel * physDt,
+          tornadoRadiusRef.current,
         );
         if (!tornadoSequenceOnRef.current) {
           tornadoSeqPhaseRef.current = null;
@@ -15482,33 +15487,47 @@ export function Aquafulness() {
         {/* TORNADO DISTANCE and TO CENTER speed: live orbit distance plus the
             pull-rate fader, left of the level regulator. */}
         {tornadoOn && (
-          <Movable id="hud:tornado-center" label={t("dial.camera.tornadoDistanceToCenter")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+3.5rem)] right-[calc(env(safe-area-inset-right,0px)+6rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+6rem)] z-10 select-none">
+          <Movable group id="hud:tornado-center" label={t("dial.camera.tornadoDistanceToCenter")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+3.5rem)] right-[calc(env(safe-area-inset-right,0px)+6rem)] md:bottom-[calc(env(safe-area-inset-bottom,0px)+6rem)] z-10 select-none">
             <div className="flex items-end gap-2">
-              <div className="flex flex-col items-center gap-1">
+              <Movable
+                nested
+                id="hud:tornado-center:distance"
+                label={t("dial.camera.tornadoDistanceToCenter")}
+                className="flex flex-col items-center gap-1"
+              >
                 <VerticalDial
                   value={tornadoLiveDistance}
                   onChange={(distance) => {
-                    const boundedDistance = Math.max(0, Math.min(tornadoRadius + 228, distance));
+                    const boundedDistance = Math.max(
+                      0,
+                      Math.min(tornadoMaxDistance(tornadoRadius), distance),
+                    );
                     const side = tornadoLiveRadiusRef.current < 0 ? -1 : 1;
                     tornadoLiveRadiusRef.current = side * boundedDistance;
                     setTornadoLiveDistance(boundedDistance);
                   }}
                   label={t("dial.camera.tornadoDistanceToCenter")}
                   min={0}
-                  max={Math.max(1, tornadoRadius + 228)}
+                  max={tornadoMaxDistance(tornadoRadius)}
                 />
                 <span className="ui-ink text-[10px] font-medium tabular-nums">
                   {tornadoLiveDistance.toFixed(1)}m
                 </span>
-              </div>
+              </Movable>
               {cameraMode !== "watercraft" && (
-                <VerticalDial
-                  value={tornadoRadialSpeed}
-                  onChange={setTornadoRadialSpeed}
+                <Movable
+                  nested
+                  id="hud:tornado-center:pull"
                   label={t("hud.joystick.tornadoCenter")}
-                  min={-1}
-                  max={1}
-                />
+                >
+                  <VerticalDial
+                    value={tornadoRadialSpeed}
+                    onChange={setTornadoRadialSpeed}
+                    label={t("hud.joystick.tornadoCenter")}
+                    min={-1}
+                    max={1}
+                  />
+                </Movable>
               )}
             </div>
           </Movable>
@@ -15517,110 +15536,132 @@ export function Aquafulness() {
             sticks/levers, just under the camera drawer. Below md it rises
             above the NAV wheel and the level regulator, since the three
             don't fit side by side on a portrait phone. */}
-        <Movable id="hud:levers" label={t("shortcuts.element.levers")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+14rem)] left-1/2 z-10 flex -translate-x-1/2 md:bottom-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] max-w-[calc(100vw-2rem)] items-end justify-center gap-2.5 select-none">
+        <Movable group id="hud:levers" label={t("shortcuts.element.levers")} className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+14rem)] left-1/2 z-10 flex -translate-x-1/2 md:bottom-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] max-w-[calc(100vw-2rem)] items-end justify-center gap-2.5 select-none">
           {(cameraMode === "float" || cameraMode === "swing" || cameraMode === "bodyflight") && (
-            <JoystickPad
-              onChange={remoteControllerProps.onDriftChange}
-              value={remoteControllerProps.driftStick}
-              label={t("hud.joystick.current")}
-              size="sm"
-              sticky
-            />
+            <Movable nested id="hud:lever:current" label={t("hud.joystick.current")}>
+              <JoystickPad
+                onChange={remoteControllerProps.onDriftChange}
+                value={remoteControllerProps.driftStick}
+                label={t("hud.joystick.current")}
+                size="sm"
+                sticky
+              />
+            </Movable>
           )}
           {cameraMode === "swing" && (
-            <JoystickPad
-              onChange={setSwingPad}
-              value={swingPad}
-              label={t("hud.joystick.swingXZ")}
-              size="sm"
-              sticky
-            />
+            <Movable nested id="hud:lever:swing" label={t("hud.joystick.swingXZ")}>
+              <JoystickPad
+                onChange={setSwingPad}
+                value={swingPad}
+                label={t("hud.joystick.swingXZ")}
+                size="sm"
+                sticky
+              />
+            </Movable>
           )}
           {cameraMode === "float" && (
-            <JoystickPad
-              onChange={remoteControllerProps.onSwayChange}
-              value={remoteControllerProps.swayStick}
-              label={t("hud.joystick.sway")}
-              size="sm"
-              sticky
-            />
+            <Movable nested id="hud:lever:sway" label={t("hud.joystick.sway")}>
+              <JoystickPad
+                onChange={remoteControllerProps.onSwayChange}
+                value={remoteControllerProps.swayStick}
+                label={t("hud.joystick.sway")}
+                size="sm"
+                sticky
+              />
+            </Movable>
           )}
           {cameraMode === "float" && (
-            <JoystickPad
-              onChange={remoteControllerProps.onWaveDirChange}
-              value={remoteControllerProps.waveDirStick}
-              label={t("hud.joystick.waveDirection")}
-              size="sm"
-              sticky
-            />
+            <Movable nested id="hud:lever:wave-direction" label={t("hud.joystick.waveDirection")}>
+              <JoystickPad
+                onChange={remoteControllerProps.onWaveDirChange}
+                value={remoteControllerProps.waveDirStick}
+                label={t("hud.joystick.waveDirection")}
+                size="sm"
+                sticky
+              />
+            </Movable>
           )}
           {/* NOCLIP/FARKOST: DRIVA XZ and DRIVA Y (HÖJD/vertStick, sticky
               here) in STRÖM/SVAJ's places, then HOPP — the tri-state
               RISE/STILL/FALL lever driving the same state as the FRITT
               FALL/OMVÄND STIGNING pills by the wheel. */}
           {(cameraMode === "noclip" || cameraMode === "watercraft") && (
-            <JoystickPad
-              onChange={remoteControllerProps.onNoclipDriftChange}
-              value={remoteControllerProps.noclipDriftStick}
-              label={t("hud.joystick.noclipDriftXZ")}
-              size="sm"
-              sticky
-            />
+            <Movable nested id="hud:lever:drift-xz" label={t("hud.joystick.noclipDriftXZ")}>
+              <JoystickPad
+                onChange={remoteControllerProps.onNoclipDriftChange}
+                value={remoteControllerProps.noclipDriftStick}
+                label={t("hud.joystick.noclipDriftXZ")}
+                size="sm"
+                sticky
+              />
+            </Movable>
           )}
           {(cameraMode === "noclip" || cameraMode === "watercraft") && (
-            <JoystickPad
-              label={t("hud.joystick.noclipDriftY")}
-              value={vertStick}
-              onChange={setVertStick}
-              size="sm"
-              sticky
-            />
+            <Movable nested id="hud:lever:drift-y" label={t("hud.joystick.noclipDriftY")}>
+              <JoystickPad
+                label={t("hud.joystick.noclipDriftY")}
+                value={vertStick}
+                onChange={setVertStick}
+                size="sm"
+                sticky
+              />
+            </Movable>
           )}
           {(cameraMode === "noclip" || cameraMode === "watercraft") && (
-            <VerticalModeSlider
-              value={noclipVerticalMode}
-              onChange={setNoclipVerticalMode}
-              label={t("hud.joystick.jump")}
-              height={80}
-            />
+            <Movable nested id="hud:lever:jump" label={t("hud.joystick.jump")}>
+              <VerticalModeSlider
+                value={noclipVerticalMode}
+                onChange={setNoclipVerticalMode}
+                label={t("hud.joystick.jump")}
+                height={80}
+              />
+            </Movable>
           )}
           {/* BODYFLIGHT: LUFTSTRÖM (the updraft's strength) as a lever
               in SVAJ's place, and KROPP (posture: up/down stands the body
               head or feet first and it falls faster, centered lies flat
               and floats, sideways banks) in VÅGRIKT's. */}
           {cameraMode === "bodyflight" && (
-            <VerticalDial
-              value={bodyflightAirflow}
-              onChange={(v) => setBodyflightAirflow(Math.round(v))}
-              onReset={() => setBodyflightAirflow(DEFAULTS.bodyflightAirflow)}
-              label={t("hud.joystick.airflow")}
-              min={0}
-              max={BODYFLIGHT_AIRFLOW_MAX}
-              height={72}
-            />
+            <Movable nested id="hud:lever:airflow" label={t("hud.joystick.airflow")}>
+              <VerticalDial
+                value={bodyflightAirflow}
+                onChange={(v) => setBodyflightAirflow(Math.round(v))}
+                onReset={() => setBodyflightAirflow(DEFAULTS.bodyflightAirflow)}
+                label={t("hud.joystick.airflow")}
+                min={0}
+                max={BODYFLIGHT_AIRFLOW_MAX}
+                height={72}
+              />
+            </Movable>
           )}
           {cameraMode === "bodyflight" && (
+            <Movable nested id="hud:lever:body" label={t("hud.joystick.body")}>
+              <JoystickPad
+                onChange={setBodyStick}
+                value={bodyStick}
+                label={t("hud.joystick.body")}
+                size="sm"
+                sticky
+              />
+            </Movable>
+          )}
+          <Movable nested id="hud:lever:look" label={t("hud.joystick.look")}>
             <JoystickPad
-              onChange={setBodyStick}
-              value={bodyStick}
-              label={t("hud.joystick.body")}
+              onChange={setRotStick}
+              value={rotStick}
+              label={t("hud.joystick.look")}
+              size="sm"
+            />
+          </Movable>
+          <Movable nested id="hud:lever:look-spin" label={t("hud.joystick.lookSpin")}>
+            <JoystickPad
+              onChange={setLookSpinStick}
+              value={lookSpinStick}
+              label={t("hud.joystick.lookSpin")}
               size="sm"
               sticky
             />
-          )}
-          <JoystickPad
-            onChange={setRotStick}
-            value={rotStick}
-            label={t("hud.joystick.look")}
-            size="sm"
-          />
-          <JoystickPad
-            onChange={setLookSpinStick}
-            value={lookSpinStick}
-            label={t("hud.joystick.lookSpin")}
-            size="sm"
-            sticky
-          />
+          </Movable>
         </Movable>
 
         {/* RIDE OVERLAY: while the ride is on, its most-used dials sit on
