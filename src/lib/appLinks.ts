@@ -1,12 +1,17 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from "@capacitor/core";
+import { currentEditionInfo, editionFromHost } from "@/core/apps/edition";
 
 // This app's public identity: the deployed site every shared link points at,
 // and the Play Store listing of its Capacitor app (capacitor.config.ts's
 // appId). Inside the app window.location.origin is the WebView's own
 // https://localhost, so anything handed to other people (DELA BADLÄNK, the
 // bathing page's share icon) must be built from PUBLIC_APP_URL instead.
-export const PUBLIC_APP_URL = "https://soarfulness.app.spacify.se";
-export const ANDROID_APP_ID = "se.soarfulness.app.gen8";
+// Both follow the edition (core/apps/edition.ts): Soarfulness links go to
+// soarfulness.app.spacify.se, Aquafulness links to aquafulness.app.spacify.se.
+// Read once at load, in the browser; the server render gets Soarfulness.
+const EDITION = currentEditionInfo();
+export const PUBLIC_APP_URL = EDITION.publicUrl;
+export const ANDROID_APP_ID = EDITION.androidAppId;
 export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_APP_ID}`;
 
 // JS side of the native AppLinksPlugin (android/.../AppLinksPlugin.java):
@@ -37,12 +42,13 @@ export function toPublicUrl(pathAndQuery: string): string {
   return `${PUBLIC_APP_URL}${pathAndQuery.startsWith("/") ? "" : "/"}${pathAndQuery}`;
 }
 
-// The in-app path (with query and hash) for a link to PUBLIC_APP_URL, or
-// null for anything else.
+// The in-app path (with query and hash) for a link to either edition's site
+// (an Aquafulness link opened in Soarfulness still opens the bath), or null
+// for anything else.
 export function toInAppPath(url: string): string | null {
   try {
     const parsed = new URL(url);
-    if (parsed.host !== new URL(PUBLIC_APP_URL).host) return null;
+    if (parsed.host !== new URL(PUBLIC_APP_URL).host && !editionFromHost(parsed.host)) return null;
     return `${parsed.pathname}${parsed.search}${parsed.hash}`;
   } catch {
     return null;

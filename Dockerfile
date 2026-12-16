@@ -14,6 +14,14 @@
 #     right content types and cache headers, falls back to the SSR handler,
 #     and adds the robots / AI-bot blocking the live site has.
 #
+# Editions: build one image per Android flavor with --build-arg APP_EDITION:
+#   soarfulness (default)  every app, serves soarfulness.app.spacify.se
+#   aquafulness            swimming only, serves aquafulness.app.spacify.se
+# The edition is baked into the build (VITE_APP_EDITION / VITE_APP_SKU, see
+# src/core/apps/edition.ts), so the image shows its own set of apps and
+# share links on any domain, and each flavor's live updates come from its
+# own image.
+#
 # Targets:
 #   runtime (default)  production image, `docker compose up app`
 #   dev                Vite dev server with hot reload, `docker compose up dev`
@@ -53,12 +61,21 @@ COPY . .
 ARG VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY=""
 ENV VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY=${VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY}
 
+# Which edition this image serves (see the header). Unknown values fail the
+# build instead of silently shipping Soarfulness.
+ARG APP_EDITION=soarfulness
+RUN case "$APP_EDITION" in soarfulness|aquafulness) ;; *) echo "Unknown APP_EDITION '$APP_EDITION'" >&2; exit 1 ;; esac
+ENV VITE_APP_EDITION=${APP_EDITION}
+
 RUN bun run build:prod
 
 # ---- runtime -------------------------------------------------------------
 FROM oven/bun:${BUN_VERSION}-slim AS runtime
+ARG APP_EDITION=soarfulness
+LABEL se.spacify.app.edition=${APP_EDITION}
 WORKDIR /app
 ENV NODE_ENV=production
+ENV APP_EDITION=${APP_EDITION}
 ENV PORT=3000
 ENV HOST=0.0.0.0
 

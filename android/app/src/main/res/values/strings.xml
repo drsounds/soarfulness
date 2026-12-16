@@ -4,6 +4,9 @@
          (EditionConfig.java, src/core/apps/edition.ts). Each flavor overrides it, with its name,
          under android/app/src/<flavor>/res/values/strings.xml. -->
     <string name="app_edition" translatable="false">soarfulness</string>
+    <!-- The flavor's own site: live updates come from here (EditionConfig.java sets
+         plugins.LiveUpdate.url). Keep it equal to the edition's publicUrl in src/core/apps/edition.ts. -->
+    <string name="live_update_url" translatable="false">https://soarfulness.app.spacify.se</string>
     <string name="app_name">Soarfulness</string>
     <string name="title_activity_main">Soarfulness</string>
     <string name="package_name">se.soarfulness.app.gen8</string>

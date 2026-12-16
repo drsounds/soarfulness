@@ -1,8 +1,14 @@
 name: Docker image
 
-# Builds the production container image (see Dockerfile), smoke-tests it,
-# and publishes it to GitHub Container Registry (ghcr.io) with an SBOM and
-# build provenance attached to the image as attestations.
+# Builds the production container images (see Dockerfile), smoke-tests
+# them, and publishes them to GitHub Container Registry (ghcr.io) with an
+# SBOM and build provenance attached to each image as attestations.
+#
+# One image per edition, like the Android flavors (Dockerfile ARG
+# APP_EDITION):
+#   soarfulness  ghcr.io/<owner>/soarfulness   (every app)
+#   aquafulness  ghcr.io/<owner>/aquafulness   (swimming only)
+# Each is deployed to its own Coolify application (see the deploy job).
 #
 # Runs on pushes to main, on v* tags, and manually via workflow_dispatch.
 #
@@ -37,20 +43,24 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
-  TEST_IMAGE: soarfulness-ci:test
   DOCKER_BUILD_RECORD_UPLOAD: false
 
 jobs:
+  # No job outputs: a matrix job only keeps one leg's outputs, so the publish
+  # job finds each edition's image by its run-specific tag instead.
   build:
-    name: Build
+    name: Build ${{ matrix.edition }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    outputs:
-      digest: ${{ steps.build.outputs.digest }}
-      tags: ${{ steps.meta.outputs.tags }}
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [soarfulness, aquafulness]
+    env:
+      IMAGE_NAME: ${{ github.repository_owner }}/${{ matrix.edition }}
+      TEST_IMAGE: ${{ matrix.edition }}-ci:test
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -70,13 +80,14 @@ jobs:
           platforms: linux/amd64
           load: true
           tags: ${{ env.TEST_IMAGE }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          build-args: APP_EDITION=${{ matrix.edition }}
+          cache-from: type=gha,scope=${{ matrix.edition }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.edition }}
 
       - name: Smoke test container
         run: |
           set -eu
-          docker run -d --name soarfulness -p 3000:3000 "$TEST_IMAGE"
+          docker run -d --name app -p 3000:3000 "$TEST_IMAGE"
           ok=""
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3000/ -o /dev/null; then
@@ -85,9 +96,60 @@ jobs:
             fi
             sleep 1
           done
-          docker logs soarfulness
+          docker logs app
           [ -n "$ok" ] || { echo "Server did not respond in time" >&2; exit 1; }
           echo "Server responded OK"
+          docker inspect --format '{{ index .Config.Labels "se.spacify.app.edition" }}' "$TEST_IMAGE" | grep -qx "${{ matrix.edition }}"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+
+      # Store the built image under a run-specific tag so the publish job can
+      # promote this exact digest on retry without rebuilding or using artifacts.
+      - name: Build multi-arch image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          sbom: true
+          provenance: mode=max
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:build-${{ github.run_id }}-${{ github.run_attempt }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          build-args: APP_EDITION=${{ matrix.edition }}
+          cache-from: type=gha,scope=${{ matrix.edition }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.edition }}
+
+  publish:
+    name: Push ${{ matrix.edition }} to ghcr.io
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [soarfulness, aquafulness]
+    env:
+      IMAGE_NAME: ${{ github.repository_owner }}/${{ matrix.edition }}
+    steps:
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
@@ -108,47 +170,20 @@ jobs:
             type=sha,format=long
             type=raw,value=latest,enable={{is_default_branch}}
 
-      # Store the built image under a run-specific tag so the publish job can
-      # promote this exact digest on retry without rebuilding or using artifacts.
-      - name: Build multi-arch image
-        id: build
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          sbom: true
-          provenance: mode=max
-          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:build-${{ github.run_id }}-${{ github.run_attempt }}
-          labels: ${{ steps.meta.outputs.labels }}
-          annotations: ${{ steps.meta.outputs.annotations }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-  publish:
-    name: Push to ghcr.io
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-      attestations: write
-      id-token: write
-    steps:
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      # The build job pushed this run's image under a run-specific tag.
+      - name: Resolve built image digest
+        id: digest
+        env:
+          BUILT: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:build-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -eu
+          digest=$(docker buildx imagetools inspect "$BUILT" --format '{{json .Manifest}}' | jq -r .digest)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
 
       - name: Push image tags
         env:
-          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ needs.build.outputs.digest }}
-          TAGS: ${{ needs.build.outputs.tags }}
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.digest.outputs.digest }}
+          TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           set -eu
           while IFS= read -r tag; do
@@ -162,16 +197,16 @@ jobs:
         uses: actions/attest-build-provenance@v2
         with:
           subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          subject-digest: ${{ needs.build.outputs.digest }}
+          subject-digest: ${{ steps.digest.outputs.digest }}
           push-to-registry: true
 
       - name: Image summary
         env:
-          TAGS: ${{ needs.build.outputs.tags }}
-          DIGEST: ${{ needs.build.outputs.digest }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
         run: |
           {
-            echo "### Docker image published"
+            echo "### Docker image published (${{ matrix.edition }})"
             echo ""
             echo "\`${REGISTRY}/${IMAGE_NAME}@${DIGEST}\`"
             echo ""
@@ -179,37 +214,40 @@ jobs:
             printf '%s\n' "$TAGS" | sed 's/^/- /'
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # Each edition has its own Coolify application, pulling its own image:
+  #   soarfulness  vars.COOLIFY_APP_UUID              (soarfulness.app.spacify.se)
+  #   aquafulness  vars.COOLIFY_AQUAFULNESS_APP_UUID  (aquafulness.app.spacify.se)
+  # An edition whose variable is unset is skipped, so this stays green until
+  # the Aquafulness application exists in Coolify.
   deploy:
-    name: Deploy to Coolify
+    name: Deploy ${{ matrix.edition }} to Coolify
     needs: publish
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: soarfulness
+            app_uuid_var: COOLIFY_APP_UUID
+          - edition: aquafulness
+            app_uuid_var: COOLIFY_AQUAFULNESS_APP_UUID
     steps:
-      - name: Update image tag
+      - name: Update image tag and deploy
         env:
           COOLIFY_BASE_URL: ${{ vars.COOLIFY_BASE_URL }}
-          COOLIFY_APP_UUID: ${{ vars.COOLIFY_APP_UUID }}
+          COOLIFY_APP_UUID: ${{ vars[matrix.app_uuid_var] }}
           COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
           IMAGE_TAG: ${{ github.ref_name }}
-          COOLIFY_PATCH_URL: ${{ vars.COOLIFY_BASE_URL }}/api/v1/applications/${{ vars.COOLIFY_APP_UUID }}
-          COOLIFY_PUSH_URL: ${{ vars.COOLIFY_BASE_URL }}/api/v1/deploy?uuid=${{ vars.COOLIFY_APP_UUID }}&force=false
         run: |
           set -eu
-          curl -fsS -X PATCH "${COOLIFY_PATCH_URL}" \
+          if [ -z "$COOLIFY_APP_UUID" ]; then
+            echo "::notice::No Coolify application configured for ${{ matrix.edition }} (vars.${{ matrix.app_uuid_var }}); skipping deploy."
+            exit 0
+          fi
+          curl -fsS -X PATCH "${COOLIFY_BASE_URL}/api/v1/applications/${COOLIFY_APP_UUID}" \
             -H "Authorization: Bearer ${COOLIFY_API_TOKEN}" \
             -H "Content-Type: application/json" \
             -d "{\"docker_registry_image_tag\": \"${IMAGE_TAG}\"}"
-      - name: Trigger deploy
-        env:
-          COOLIFY_BASE_URL: ${{ vars.COOLIFY_BASE_URL }}
-          COOLIFY_APP_UUID: ${{ vars.COOLIFY_APP_UUID }}
-          COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
-          IMAGE_TAG: ${{ github.ref_name }}
-          COOLIFY_PATCH_URL: ${{ vars.COOLIFY_BASE_URL }}/api/v1/applications/${{ vars.COOLIFY_APP_UUID }}
-          COOLIFY_PUSH_URL: ${{ vars.COOLIFY_BASE_URL }}/api/v1/deploy?uuid=${{ vars.COOLIFY_APP_UUID }}&force=false
-        run: |
-          set -eu
-          curl -fsS -X PATCH "${COOLIFY_PATCH_URL}" \
-            -H "Authorization: Bearer ${COOLIFY_API_TOKEN}" \
-            -H "Content-Type: application/json" \
-            -d "{\"docker_registry_image_tag\": \"${IMAGE_TAG}\"}"
+          curl -fsS "${COOLIFY_BASE_URL}/api/v1/deploy?uuid=${COOLIFY_APP_UUID}&force=false" \
+            -H "Authorization: Bearer ${COOLIFY_API_TOKEN}"

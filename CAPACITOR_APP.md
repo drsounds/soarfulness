@@ -328,6 +328,16 @@ PiP. See `website/docs/features/picture-in-picture.md`.
   (`android/app/src/aquafulness/res/values/strings.xml`), swimming only: no
   other camera modes, no whirlpool, no hood.
 
+Each flavor has its own site, and pulls its live updates from it:
+Soarfulness from `https://soarfulness.app.spacify.se`, Aquafulness from
+`https://aquafulness.app.spacify.se` (app.aquafulness.se serves the same
+image and opens in the app too) (`R.string.live_update_url`, which
+`EditionConfig.java` writes over `plugins.LiveUpdate.url`). Each site runs
+its own Docker image (README's "Running in a container"), so a deploy of one
+only updates that flavor. App Links follow the flavor too: the
+`appLinkHost` manifest placeholders in `build.gradle`, and both packages are
+listed in `public/.well-known/assetlinks.json`.
+
 Both share the code and the web bundle. Which apps the web app offers comes
 from the `AppEdition/<flavor>` tag MainActivity adds to the WebView's user
 agent (see `EditionConfig.java` and the editions section of
@@ -342,9 +352,8 @@ every run; a manual run's `flavor` input (soarfulness, aquafulness or both)
 picks which release AABs are built and submitted. Before the first
 Aquafulness submit, create the app `se.aquafulness.app.gen09` in Play Console
 and upload one AAB by hand (the Play API can't create an app). Both flavors
-are signed with the same upload key. App Links in the manifest still name the
-Soarfulness hosts; Aquafulness opens them only after the user picks it,
-since `assetlinks.json` lists only the Soarfulness package.
+are signed with the same upload key. Put the Aquafulness Play App Signing
+SHA-256 in `assetlinks.json` once Play Console shows it.
 
 ## Fullscreen
 

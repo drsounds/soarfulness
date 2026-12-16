@@ -1,4 +1,5 @@
 # Production:  docker compose up --build            -> http://localhost:3000
+# Aquafulness: docker compose up --build aquafulness -> http://localhost:3001
 # Dev server:  docker compose up --build dev        -> http://localhost:8080
 services:
   app:
@@ -8,6 +9,22 @@ services:
     image: soarfulness:local
     ports:
       - "${PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+    restart: unless-stopped
+
+  # The Aquafulness edition (swimming only), as its own image.
+  aquafulness:
+    profiles: ["aquafulness"]
+    build:
+      context: .
+      target: runtime
+      args:
+        APP_EDITION: aquafulness
+    image: aquafulness:local
+    ports:
+      - "${AQUAFULNESS_PORT:-3001}:3000"
     environment:
       PORT: "3000"
       HOST: "0.0.0.0"

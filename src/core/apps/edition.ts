@@ -1,11 +1,56 @@
-// Which product edition (SKU, see skus.ts) the Android app was built as.
+// Which product edition this page runs as: Soarfulness (every app) or
+// Aquafulness (swimming only, see skus.ts).
 //
-// Every Android product flavor (android/app/build.gradle `productFlavors`)
-// loads the same web bundle, so the flavor can't be baked in at build time.
-// MainActivity appends `AppEdition/<flavor>` to the WebView's user agent
-// before the page loads instead, and this reads it back synchronously, in
-// time for the app flags in catalog.ts. Browsers and the PWA have no such
-// tag and fall back to VITE_APP_SKU.
+// Each edition has its own Android product flavor (android/app/build.gradle
+// `productFlavors`) and its own site, which is also where that flavor pulls
+// its live updates from. Both run this same web code, so the edition is
+// read at runtime, synchronously, in time for the app flags in catalog.ts:
+//
+// 1. In the Android app, MainActivity appends `AppEdition/<flavor>` to the
+//    WebView's user agent before the page loads (EditionConfig.java).
+// 2. In a browser, the site's host name picks it (aquafulness.app.spacify.se
+//    and app.aquafulness.se are Aquafulness).
+// 3. Otherwise the build's VITE_APP_EDITION, which each Docker image sets
+//    (Dockerfile ARG APP_EDITION), so an image serves its edition on any
+//    domain, also the server render.
+// 4. Anywhere else (localhost, previews) there is no edition and the build's
+//    VITE_APP_SKU applies.
+
+export type Edition = {
+  id: string;
+  /** Display name, as on the Android launcher. */
+  name: string;
+  /** The SKU (skus.ts) with this edition's apps. */
+  sku: string;
+  /** The site: shared links point here and the Android flavor updates from it. */
+  publicUrl: string;
+  /** The Android flavor's applicationId (its Play Store listing). */
+  androidAppId: string;
+  /** Other hosts that also serve this edition (aliases, older domains). */
+  otherHosts?: readonly string[];
+};
+
+export const EDITIONS: Readonly<Record<string, Edition>> = {
+  soarfulness: {
+    id: "soarfulness",
+    name: "Soarfulness",
+    sku: "full",
+    publicUrl: "https://soarfulness.app.spacify.se",
+    androidAppId: "se.soarfulness.app.gen8",
+    otherHosts: ["soarfulness.lovable.app"],
+  },
+  aquafulness: {
+    id: "aquafulness",
+    name: "Aquafulness",
+    sku: "aquafulness",
+    publicUrl: "https://aquafulness.app.spacify.se",
+    androidAppId: "se.aquafulness.app.gen09",
+    otherHosts: ["app.aquafulness.se"],
+  },
+};
+
+/** The edition used when nothing names one (shared links, Play listing). */
+export const DEFAULT_EDITION = "soarfulness";
 
 const EDITION_RE = /(?:^|\s)AppEdition\/([a-z0-9-]+)/i;
 
@@ -15,7 +60,40 @@ export function editionFromUserAgent(userAgent: string | undefined): string | un
   return m ? m[1].toLowerCase() : undefined;
 }
 
-/** The edition this page runs as, from the WebView's user agent. */
+/** The edition whose site is `host` (e.g. "aquafulness.app.spacify.se"), or undefined. */
+export function editionFromHost(host: string | undefined): string | undefined {
+  if (!host) return undefined;
+  const h = host.toLowerCase().replace(/:\d+$/, "");
+  return Object.values(EDITIONS).find(
+    (e) => new URL(e.publicUrl).hostname === h || e.otherHosts?.includes(h),
+  )?.id;
+}
+
+/** The edition the build was made for (VITE_APP_EDITION), if it names a known one. */
+export function buildEdition(): string | undefined {
+  const id = (import.meta.env?.VITE_APP_EDITION as string | undefined)?.trim().toLowerCase();
+  return id && EDITIONS[id] ? id : undefined;
+}
+
+/**
+ * The edition this page runs as: the WebView's user agent tag, else the
+ * site's host, else the build's VITE_APP_EDITION.
+ */
 export function currentEdition(): string | undefined {
-  return typeof navigator === "undefined" ? undefined : editionFromUserAgent(navigator.userAgent);
+  const fromBrowser =
+    typeof navigator === "undefined"
+      ? undefined
+      : (editionFromUserAgent(navigator.userAgent) ??
+        (typeof location === "undefined" ? undefined : editionFromHost(location.host)));
+  return fromBrowser ?? buildEdition();
+}
+
+/** The SKU for an edition id: its own SKU, or undefined for unknown ids. */
+export function editionSku(edition: string | undefined): string | undefined {
+  return edition ? EDITIONS[edition]?.sku : undefined;
+}
+
+/** The edition record for this page, falling back to Soarfulness. */
+export function currentEditionInfo(): Edition {
+  return EDITIONS[currentEdition() ?? ""] ?? EDITIONS[DEFAULT_EDITION];
 }

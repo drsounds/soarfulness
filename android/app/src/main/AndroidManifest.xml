@@ -24,16 +24,17 @@
                  of the browser (AppLinksPlugin routes them to the same page).
                  autoVerify checks <host>/.well-known/assetlinks.json (public/
                  in the web app) for this app's signing certificate.
-                 soarfulness.app.spacify.se is the self-hosted site; the old
-                 soarfulness.lovable.app host stays so links shared before the
-                 move still open the app. -->
+                 The hosts come from the flavor (build.gradle manifestPlaceholders):
+                 Soarfulness opens soarfulness.app.spacify.se and the old
+                 soarfulness.lovable.app (links shared before the move);
+                 Aquafulness opens aquafulness.app.spacify.se and app.aquafulness.se. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
-                <data android:host="soarfulness.app.spacify.se" />
-                <data android:host="soarfulness.lovable.app" />
+                <data android:host="${appLinkHost}" />
+                <data android:host="${appLinkOtherHost}" />
             </intent-filter>
         </activity>
 

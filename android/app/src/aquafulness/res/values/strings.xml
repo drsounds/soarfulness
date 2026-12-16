@@ -4,6 +4,7 @@
      (src/core/apps/skus.ts): swimming only, no whirlpool, no hood. -->
 <resources>
     <string name="app_edition" translatable="false">aquafulness</string>
+    <string name="live_update_url" translatable="false">https://aquafulness.app.spacify.se</string>
     <string name="app_name">Aquafulness</string>
     <string name="title_activity_main">Aquafulness</string>
     <string name="package_name">se.aquafulness.app.gen09</string>
