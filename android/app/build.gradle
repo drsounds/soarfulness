@@ -37,7 +37,7 @@ android {
         // Swimming only: no other camera modes, no whirlpool, no hood (the "aquafulness" SKU).
         aquafulness {
             dimension "edition"
-            applicationId "se.aquafulness.app.gen9"
+            applicationId "se.aquafulness.app.gen09"
         }
     }
     signingConfigs {
