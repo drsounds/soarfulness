@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aquafulness: notification accent (setColor, ic_stat_notification tint) in the icon's blue. -->
+<resources>
+    <color name="ic_launcher_foreground_tint">#2B8FD6</color>
+</resources>

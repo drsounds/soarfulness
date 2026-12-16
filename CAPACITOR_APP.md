@@ -324,7 +324,10 @@ PiP. See `website/docs/features/picture-in-picture.md`.
 
 - `soarfulness`: `se.soarfulness.app.gen8`, every app. Same package id as
   before, so installed apps update in place.
-- `aquafulness`: `se.aquafulness.app.gen09`, named Aquafulness
+- `aquafulness`: `se.aquafulness.app.gen09`, named Aquafulness, with its own launcher icon
+  (`android/app/src/aquafulness/res/mipmap-*`, from `resources/aquafulness/icon_fg.png`
+  and `icon_bg.png`: adaptive layers, a monochrome layer, legacy and round PNGs, and the
+  notification glyph in the icon's blue)
   (`android/app/src/aquafulness/res/values/strings.xml`), swimming only: no
   other camera modes, no whirlpool, no hood.
 
