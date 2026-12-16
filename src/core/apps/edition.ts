@@ -22,8 +22,10 @@ export type Edition = {
   name: string;
   /** The SKU (skus.ts) with this edition's apps. */
   sku: string;
-  /** The site: shared links point here and the Android flavor updates from it. */
+  /** The site shared links point at (PUBLIC_APP_URL) and App Links open. */
   publicUrl: string;
+  /** Where the Android flavor pulls live updates from (R.string.live_update_url). */
+  updateUrl: string;
   /** The Android flavor's applicationId (its Play Store listing). */
   androidAppId: string;
   /** Other hosts that also serve this edition (aliases, older domains). */
@@ -36,6 +38,7 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     name: "Soarfulness",
     sku: "full",
     publicUrl: "https://soarfulness.app.spacify.se",
+    updateUrl: "https://soarfulness.app.spacify.se",
     androidAppId: "se.soarfulness.app.gen8",
     otherHosts: ["soarfulness.lovable.app"],
   },
@@ -43,9 +46,10 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     id: "aquafulness",
     name: "Aquafulness",
     sku: "aquafulness",
-    publicUrl: "https://aquafulness.app.spacify.se",
+    publicUrl: "https://app.aquafulness.se",
+    updateUrl: "https://app.aquafulness.se",
     androidAppId: "se.aquafulness.app.gen09",
-    otherHosts: ["app.aquafulness.se"],
+    otherHosts: ["aquafulness.app.spacify.se"],
   },
 };
 
