@@ -47,7 +47,7 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     name: "Aquafulness",
     sku: "aquafulness",
     publicUrl: "https://app.aquafulness.se",
-    updateUrl: "https://aquafulness.app.spacify.se",
+    updateUrl: "https://app.aquafulness.se",
     androidAppId: "se.aquafulness.app.gen09",
     otherHosts: ["aquafulness.app.spacify.se"],
   },

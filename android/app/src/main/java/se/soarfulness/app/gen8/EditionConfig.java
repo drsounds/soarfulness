@@ -28,7 +28,7 @@ import org.json.JSONObject;
  *
  * <p>It also sets {@code plugins.LiveUpdate.url} to R.string.live_update_url, so each flavor pulls
  * new web bundles from its own site (Soarfulness: soarfulness.app.spacify.se, Aquafulness:
- * aquafulness.app.spacify.se) and a deploy to one site only updates that flavor.
+ * app.aquafulness.se) and a deploy to one site only updates that flavor.
  */
 final class EditionConfig {
 
