@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<!-- Aquafulness flavor (applicationId se.aquafulness.app.gen09): overrides the Soarfulness names in
+<!-- Aquafulness flavor (applicationId se.aquafulness.app.gen9): overrides the Soarfulness names in
      src/main/res/values/strings.xml. app_edition picks the "aquafulness" set of apps in the web app
      (src/core/apps/skus.ts): swimming only, no whirlpool, no hood. -->
 <resources>
     <string name="app_edition" translatable="false">aquafulness</string>
     <string name="app_name">Aquafulness</string>
     <string name="title_activity_main">Aquafulness</string>
-    <string name="package_name">se.aquafulness.app.gen09</string>
-    <string name="custom_url_scheme">se.aquafulness.app.gen09</string>
+    <string name="package_name">se.aquafulness.app.gen9</string>
+    <string name="custom_url_scheme">se.aquafulness.app.gen9</string>
 </resources>

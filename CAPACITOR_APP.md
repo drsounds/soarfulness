@@ -324,7 +324,7 @@ PiP. See `website/docs/features/picture-in-picture.md`.
 
 - `soarfulness`: `se.soarfulness.app.gen8`, every app. Same package id as
   before, so installed apps update in place.
-- `aquafulness`: `se.aquafulness.app.gen09`, named Aquafulness
+- `aquafulness`: `se.aquafulness.app.gen9`, named Aquafulness
   (`android/app/src/aquafulness/res/values/strings.xml`), swimming only: no
   other camera modes, no whirlpool, no hood.
 
@@ -340,7 +340,7 @@ pick the flavor under Build Variants.
 The **Capacitor Android build** workflow builds debug APKs of both flavors on
 every run; a manual run's `flavor` input (soarfulness, aquafulness or both)
 picks which release AABs are built and submitted. Before the first
-Aquafulness submit, create the app `se.aquafulness.app.gen09` in Play Console
+Aquafulness submit, create the app `se.aquafulness.app.gen9` in Play Console
 and upload one AAB by hand (the Play API can't create an app). Both flavors
 are signed with the same upload key. App Links in the manifest still name the
 Soarfulness hosts; Aquafulness opens them only after the user picks it,

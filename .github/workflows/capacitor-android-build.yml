@@ -34,7 +34,7 @@ on:
           - beta
           - production
       flavor:
-        description: "Which app (product flavor) to build a release of and submit: soarfulness (se.soarfulness.app.gen8), aquafulness (se.aquafulness.app.gen09) or both"
+        description: "Which app (product flavor) to build a release of and submit: soarfulness (se.soarfulness.app.gen8), aquafulness (se.aquafulness.app.gen9) or both"
         required: false
         default: soarfulness
         type: choice
@@ -88,7 +88,7 @@ jobs:
           # The release/submit jobs' matrix: each entry is a product flavor
           # (android/app/build.gradle) with its Gradle task name and package id.
           soar='{"flavor":"soarfulness","task":"Soarfulness","package":"se.soarfulness.app.gen8"}'
-          aqua='{"flavor":"aquafulness","task":"Aquafulness","package":"se.aquafulness.app.gen09"}'
+          aqua='{"flavor":"aquafulness","task":"Aquafulness","package":"se.aquafulness.app.gen9"}'
           case "$FLAVOR_INPUT" in
             aquafulness) list="[$aqua]" ;;
             both) list="[$soar,$aqua]" ;;
@@ -273,7 +273,7 @@ jobs:
     needs: [debug-apk, release-aab]
     if: github.event_name == 'workflow_dispatch' && needs.debug-apk.outputs.has-play-submit == 'true'
     runs-on: ubuntu-latest
-    # Aquafulness (se.aquafulness.app.gen09) needs its Play Console app created
+    # Aquafulness (se.aquafulness.app.gen9) needs its Play Console app created
     # and a first AAB uploaded by hand before this can submit to it: the Play
     # API can't create an app. See CAPACITOR_APP.md's "Product flavors".
     strategy:
