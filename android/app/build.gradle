@@ -34,14 +34,14 @@ android {
             dimension "edition"
             applicationId "se.soarfulness.app.gen8"
             // App Links hosts (AndroidManifest.xml); live updates: R.string.live_update_url.
-            manifestPlaceholders = [appLinkHost: "soarfulness.app.spacify.se", appLinkLegacyHost: "soarfulness.lovable.app"]
+            manifestPlaceholders = [appLinkHost: "soarfulness.app.spacify.se", appLinkOtherHost: "soarfulness.lovable.app"]
         }
         // Swimming only: no other camera modes, no whirlpool, no hood (the "aquafulness" SKU).
         aquafulness {
             dimension "edition"
             applicationId "se.aquafulness.app.gen09"
             // Its own site, for App Links and (src/aquafulness/res/values/strings.xml) live updates.
-            manifestPlaceholders = [appLinkHost: "aquafulness.app.spacify.se", appLinkLegacyHost: "aquafulness.app.spacify.se"]
+            manifestPlaceholders = [appLinkHost: "aquafulness.app.spacify.se", appLinkOtherHost: "app.aquafulness.se"]
         }
     }
     signingConfigs {

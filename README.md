@@ -100,7 +100,7 @@ CI publishes `ghcr.io/drsounds/soarfulness` and `ghcr.io/drsounds/aquafulness`
 (`.github/workflows/docker-image.yml`). Each one is deployed to its own
 Coolify application: `vars.COOLIFY_APP_UUID` serves
 soarfulness.app.spacify.se, and `vars.COOLIFY_AQUAFULNESS_APP_UUID` serves
-aquafulness.app.spacify.se. The deploy is skipped while that variable is
+aquafulness.app.spacify.se and app.aquafulness.se. The deploy is skipped while that variable is
 unset. An image shows its edition's apps and share links on any domain.
 
 ```sh

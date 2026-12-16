@@ -9,7 +9,7 @@
 // 1. In the Android app, MainActivity appends `AppEdition/<flavor>` to the
 //    WebView's user agent before the page loads (EditionConfig.java).
 // 2. In a browser, the site's host name picks it (aquafulness.app.spacify.se
-//    is Aquafulness).
+//    and app.aquafulness.se are Aquafulness).
 // 3. Otherwise the build's VITE_APP_EDITION, which each Docker image sets
 //    (Dockerfile ARG APP_EDITION), so an image serves its edition on any
 //    domain, also the server render.
@@ -26,8 +26,8 @@ export type Edition = {
   publicUrl: string;
   /** The Android flavor's applicationId (its Play Store listing). */
   androidAppId: string;
-  /** Older hosts that still count as this edition's site. */
-  legacyHosts?: readonly string[];
+  /** Other hosts that also serve this edition (aliases, older domains). */
+  otherHosts?: readonly string[];
 };
 
 export const EDITIONS: Readonly<Record<string, Edition>> = {
@@ -37,7 +37,7 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     sku: "full",
     publicUrl: "https://soarfulness.app.spacify.se",
     androidAppId: "se.soarfulness.app.gen8",
-    legacyHosts: ["soarfulness.lovable.app"],
+    otherHosts: ["soarfulness.lovable.app"],
   },
   aquafulness: {
     id: "aquafulness",
@@ -45,6 +45,7 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     sku: "aquafulness",
     publicUrl: "https://aquafulness.app.spacify.se",
     androidAppId: "se.aquafulness.app.gen09",
+    otherHosts: ["app.aquafulness.se"],
   },
 };
 
@@ -64,7 +65,7 @@ export function editionFromHost(host: string | undefined): string | undefined {
   if (!host) return undefined;
   const h = host.toLowerCase().replace(/:\d+$/, "");
   return Object.values(EDITIONS).find(
-    (e) => new URL(e.publicUrl).hostname === h || e.legacyHosts?.includes(h),
+    (e) => new URL(e.publicUrl).hostname === h || e.otherHosts?.includes(h),
   )?.id;
 }
 

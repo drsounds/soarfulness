@@ -39,6 +39,7 @@ describe("edition (Android flavor)", () => {
     expect(editionFromHost("aquafulness.app.spacify.se")).toBe("aquafulness");
     expect(editionFromHost("Soarfulness.app.spacify.se:443")).toBe("soarfulness");
     expect(editionFromHost("soarfulness.lovable.app")).toBe("soarfulness");
+    expect(editionFromHost("app.aquafulness.se")).toBe("aquafulness");
     expect(editionFromHost("localhost:8080")).toBeUndefined();
     expect(editionFromHost(undefined)).toBeUndefined();
   });
