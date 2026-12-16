@@ -66,7 +66,6 @@ jobs:
     outputs:
       has-signing: ${{ steps.flags.outputs.has-signing }}
       has-play-submit: ${{ steps.flags.outputs.has-play-submit }}
-      release-flavors: ${{ steps.flags.outputs.release-flavors }}
     # Unlike native/'s react-native-webgpu port, this is a WebView shell
     # around the already-built web app — no NDK/CMake compile, no per-ABI
     # native binaries. Much lighter than native-android-build.yml, so (per
@@ -81,20 +80,9 @@ jobs:
         env:
           HAS_ANDROID_SIGNING: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 != '' }}
           HAS_PLAY_SUBMIT: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 != '' && secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON != '' }}
-          FLAVOR_INPUT: ${{ github.event.inputs.flavor || 'soarfulness' }}
         run: |
           echo "has-signing=$HAS_ANDROID_SIGNING" >> "$GITHUB_OUTPUT"
           echo "has-play-submit=$HAS_PLAY_SUBMIT" >> "$GITHUB_OUTPUT"
-          # The release/submit jobs' matrix: each entry is a product flavor
-          # (android/app/build.gradle) with its Gradle task name and package id.
-          soar='{"flavor":"soarfulness","task":"Soarfulness","package":"se.soarfulness.app.gen8"}'
-          aqua='{"flavor":"aquafulness","task":"Aquafulness","package":"se.aquafulness.app.gen09"}'
-          case "$FLAVOR_INPUT" in
-            aquafulness) list="[$aqua]" ;;
-            both) list="[$soar,$aqua]" ;;
-            *) list="[$soar]" ;;
-          esac
-          echo "release-flavors=$list" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
         uses: actions/checkout@v4
@@ -182,8 +170,13 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
+      # Built straight from the `flavor` input, not from a job output: GitHub
+      # drops any job output that contains a secret's value ("Skip output
+      # ... since it may contain secret"), and a flavor name such as
+      # "soarfulness" can equal one (e.g. the key alias). An empty output
+      # then made fromJSON fail before the job even started.
       matrix:
-        include: ${{ fromJSON(needs.debug-apk.outputs.release-flavors) }}
+        flavor: ${{ fromJSON(github.event.inputs.flavor == 'both' && '["soarfulness","aquafulness"]' || github.event.inputs.flavor == 'aquafulness' && '["aquafulness"]' || '["soarfulness"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -251,7 +244,7 @@ jobs:
           ANDROID_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
-        run: ./gradlew bundle${{ matrix.task }}Release
+        run: ./gradlew bundle${{ matrix.flavor == 'aquafulness' && 'Aquafulness' || 'Soarfulness' }}Release
 
       - name: Upload release AAB
         uses: actions/upload-artifact@v4
@@ -278,8 +271,13 @@ jobs:
     # API can't create an app. See CAPACITOR_APP.md's "Product flavors".
     strategy:
       fail-fast: false
+      # Built straight from the `flavor` input, not from a job output: GitHub
+      # drops any job output that contains a secret's value ("Skip output
+      # ... since it may contain secret"), and a flavor name such as
+      # "soarfulness" can equal one (e.g. the key alias). An empty output
+      # then made fromJSON fail before the job even started.
       matrix:
-        include: ${{ fromJSON(needs.debug-apk.outputs.release-flavors) }}
+        flavor: ${{ fromJSON(github.event.inputs.flavor == 'both' && '["soarfulness","aquafulness"]' || github.event.inputs.flavor == 'aquafulness' && '["aquafulness"]' || '["soarfulness"]') }}
     steps:
       - name: Download release AAB
         uses: actions/download-artifact@v4
@@ -298,7 +296,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: ${{ matrix.package }}
+          packageName: ${{ matrix.flavor == 'aquafulness' && 'se.aquafulness.app.gen09' || 'se.soarfulness.app.gen8' }}
           releaseFiles: android/app/build/outputs/bundle/release/app-${{ matrix.flavor }}-release.aab
           track: ${{ github.event.inputs.track || 'internal' }}
 
@@ -311,6 +309,6 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: ${{ matrix.package }}
+          packageName: ${{ matrix.flavor == 'aquafulness' && 'se.aquafulness.app.gen09' || 'se.soarfulness.app.gen8' }}
           releaseFiles: android/app/build/outputs/bundle/release/app-${{ matrix.flavor }}-release.aab
           track: ${{ github.event.inputs.track || 'internal' }}
