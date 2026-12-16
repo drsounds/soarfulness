@@ -88,7 +88,7 @@ jobs:
           # The release/submit jobs' matrix: each entry is a product flavor
           # (android/app/build.gradle) with its Gradle task name and package id.
           soar='{"flavor":"soarfulness","task":"Soarfulness","package":"se.soarfulness.app.gen8"}'
-          aqua='{"flavor":"aquafulness","task":"Aquafulness","package":"se.aquafulness.app.gen9"}'
+          aqua='{"flavor":"aquafulness","task":"Aquafulness","package":"se.aquafulness.app.gen09"}'
           case "$FLAVOR_INPUT" in
             aquafulness) list="[$aqua]" ;;
             both) list="[$soar,$aqua]" ;;
