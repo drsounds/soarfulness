@@ -6639,6 +6639,10 @@ export function Aquafulness() {
     return patch as Partial<Persisted>;
   };
 
+  // Shown when an export couldn't be written (cancelling the picker isn't
+  // a failure and shows nothing).
+  const alertExportFailed = () => window.alert(t("presets.exportFailed"));
+
   // EXPORTERA: downloads the current settings (all tabs, or just one) as a
   // JSON file via the File API.
   const exportSettingsFile = (scope: PresetScope) => {
@@ -6647,7 +6651,7 @@ export function Aquafulness() {
     const data = pickFields(snapshot, fieldsForScope(scope));
     const payload = buildPresetFilePayload(scope, data);
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    downloadJsonFile(`aquafulness-${scope}-preset-${stamp}.json`, payload);
+    void downloadJsonFile(`aquafulness-${scope}-preset-${stamp}.json`, payload, alertExportFailed);
   };
 
   // IMPORTERA: reads a JSON file (dropped via the File API's file picker)
@@ -6819,9 +6823,10 @@ export function Aquafulness() {
   const exportStateFile = () => {
     recordAuditSnapshot("export", true);
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    downloadJsonFile(
+    void downloadJsonFile(
       `aquafulness-state-${stamp}.json`,
       buildStateFilePayload(buildFullStateSnapshot()),
+      alertExportFailed,
     );
   };
 
@@ -6864,7 +6869,11 @@ export function Aquafulness() {
     recordAuditSnapshot("export", true);
     const entries = auditTrail.getEntries();
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    void downloadJsonFile(`aquafulness-audit-trail-${stamp}.json`, buildAuditTrailFile(entries));
+    void downloadJsonFile(
+      `aquafulness-audit-trail-${stamp}.json`,
+      buildAuditTrailFile(entries),
+      alertExportFailed,
+    );
   };
 
   // EXPORTERA ALLA SPARADE: every named preset, full state and scenery
@@ -6880,6 +6889,7 @@ export function Aquafulness() {
         states: savedStates,
         scenery: savedSceneryPresets,
       }),
+      alertExportFailed,
     );
   };
 

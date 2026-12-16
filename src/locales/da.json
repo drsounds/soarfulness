@@ -1532,6 +1532,7 @@
     "invalidLibraryFile": "Kunne ikke læse filen — kontrollér at det er en gyldig Aquafulness-eksportfil.",
     "invalidPresetFile": "Kunne ikke læse presetfilen — kontrollér at den er en gyldig JSON-fil.",
     "invalidStateFile": "Kunne ikke læse tilstandsfilen — kontrollér at den er en gyldig JSON-fil.",
+    "exportFailed": "Kunne ikke gemme filen. Intet blev eksporteret.",
     "library": "ALT GEMT",
     "libraryImported": "{{count}} gemte tilstande blev indlæst.",
     "load": "INDLÆS",

@@ -1532,6 +1532,7 @@
     "invalidLibraryFile": "Couldn't read the file — check that it's a valid Aquafulness export file.",
     "invalidPresetFile": "Could not read the preset file — make sure it's a valid JSON file.",
     "invalidStateFile": "Could not read the state file — make sure it's a valid JSON file.",
+    "exportFailed": "Couldn't save the file. Nothing was exported.",
     "library": "EVERYTHING SAVED",
     "libraryImported": "Imported {{count}} saved modes.",
     "load": "LOAD",

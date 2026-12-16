@@ -1532,6 +1532,7 @@
     "invalidLibraryFile": "Kunde inte läsa filen — kontrollera att den är en giltig Aquafulness-exportfil.",
     "invalidPresetFile": "Kunde inte läsa presetfilen — kontrollera att den är en giltig JSON-fil.",
     "invalidStateFile": "Kunde inte läsa tillståndsfilen — kontrollera att den är en giltig JSON-fil.",
+    "exportFailed": "Kunde inte spara filen. Inget exporterades.",
     "library": "ALLA SPARADE",
     "libraryImported": "{{count}} sparade lägen lästes in.",
     "load": "LÄS IN",

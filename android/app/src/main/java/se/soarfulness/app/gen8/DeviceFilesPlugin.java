@@ -2,6 +2,7 @@ package se.soarfulness.app.gen8;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.os.Bundle;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.OpenableColumns;
@@ -15,9 +16,16 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.regex.Pattern;
 import org.json.JSONException;
 
 /**
@@ -26,9 +34,42 @@ import org.json.JSONException;
  * itself: it has no download handler for the web app's blob downloads, and its file chooser
  * filters on MIME types that .json files usually aren't labelled with. JS side:
  * src/lib/deviceFiles.ts.
+ *
+ * Big saves (EXPORTERA ALLA SPARADE can be many MB) go through a temp file: the web code streams
+ * the bytes into it in small chunks (appendToTempFile), then saveTempFile opens the picker with
+ * only the temp file's id and copies it to the picked document natively. The picker call must
+ * stay small, because Capacitor writes a pending activity call's options into the activity's
+ * saved instance state when the picker covers it, and a Bundle over ~1 MB crashes the app with
+ * TransactionTooLargeException (see saveInstanceState below).
  */
 @CapacitorPlugin(name = "DeviceFiles")
 public class DeviceFilesPlugin extends Plugin {
+
+    private static final String TEMP_DIR = "device-files-export";
+    private static final Pattern TEMP_ID = Pattern.compile("^[0-9a-f-]{36}$");
+    /** Temp files older than this are left over from a killed process or an abandoned export. */
+    private static final long STALE_TEMP_MS = 24L * 60 * 60 * 1000;
+
+    /** One thread, so chunks of a temp file are always written in the order they were sent. */
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+
+    @Override
+    public void load() {
+        io.execute(this::deleteStaleTempFiles);
+    }
+
+    /**
+     * Never persist a pending call's options. Capacitor's Bridge.saveInstanceState puts them
+     * (twice: once from here, once itself, but only when this returns non-null) into the
+     * activity's saved state when the save/open picker covers the app. saveFile's options hold
+     * the whole file, and a Bundle over ~1 MB makes Android throw TransactionTooLargeException
+     * in onStop, which crashed the app when exporting all saved states. This plugin can't resume
+     * a call after process death anyway (the JS promise is gone with the WebView).
+     */
+    @Override
+    protected Bundle saveInstanceState() {
+        return null;
+    }
 
     /** { filename, mimeType, data, encoding: "utf8" | "base64" } → { saved } */
     @PluginMethod
@@ -68,10 +109,128 @@ public class DeviceFilesPlugin extends Plugin {
                 JSObject r = new JSObject();
                 r.put("saved", true);
                 call.resolve(r);
+            } catch (OutOfMemoryError e) {
+                call.reject("File is too large", "TOO_LARGE");
             } catch (Exception e) {
                 call.reject("Couldn't write the file", e);
             }
         }).start();
+    }
+
+    /**
+     * { id?, data (base64), } → { id }. Appends a chunk to a temp file in the app's cache, creating
+     * it (and a new id) when no id is given. Chunks are base64 so a chunk boundary can fall
+     * anywhere in the file's bytes, even inside a multi-byte UTF-8 character.
+     */
+    @PluginMethod
+    public void appendToTempFile(PluginCall call) {
+        String data = call.getString("data");
+        if (data == null) {
+            call.reject("data is required");
+            return;
+        }
+        String given = call.getString("id");
+        if (given != null && !TEMP_ID.matcher(given).matches()) {
+            call.reject("Unknown temp file", "NOT_FOUND");
+            return;
+        }
+        String id = given != null ? given : UUID.randomUUID().toString();
+        io.execute(() -> {
+            try {
+                File file = tempFile(id);
+                if (given != null && !file.isFile()) {
+                    call.reject("Unknown temp file", "NOT_FOUND");
+                    return;
+                }
+                File dir = file.getParentFile();
+                if (dir != null && !dir.isDirectory() && !dir.mkdirs()) {
+                    throw new IllegalStateException("Couldn't create " + dir);
+                }
+                byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+                try (OutputStream out = new FileOutputStream(file, given != null)) {
+                    out.write(bytes);
+                }
+                JSObject r = new JSObject();
+                r.put("id", id);
+                call.resolve(r);
+            } catch (OutOfMemoryError e) {
+                tempFile(id).delete();
+                call.reject("File is too large", "TOO_LARGE");
+            } catch (Exception e) {
+                tempFile(id).delete();
+                call.reject("Couldn't write the file", e);
+            }
+        });
+    }
+
+    /**
+     * { id, filename, mimeType } → { saved }. Opens the "save as" picker and copies the temp file
+     * written by appendToTempFile to the picked document. The temp file is deleted either way.
+     */
+    @PluginMethod
+    public void saveTempFile(PluginCall call) {
+        String id = call.getString("id");
+        if (id == null || !TEMP_ID.matcher(id).matches() || !tempFile(id).isFile()) {
+            call.reject("Unknown temp file", "NOT_FOUND");
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType(call.getString("mimeType", "application/octet-stream"));
+        intent.putExtra(Intent.EXTRA_TITLE, call.getString("filename", "aquafulness"));
+        startActivityForResult(call, intent, "saveTempFileResult");
+    }
+
+    @ActivityCallback
+    private void saveTempFileResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        File file = tempFile(call.getString("id", ""));
+        Uri uri = pickedUri(result);
+        if (uri == null) {
+            io.execute(file::delete);
+            JSObject r = new JSObject();
+            r.put("saved", false);
+            call.resolve(r);
+            return;
+        }
+        io.execute(() -> {
+            try (
+                InputStream in = new FileInputStream(file);
+                // "wt": truncate, in case the user picked an existing, longer file to overwrite.
+                OutputStream out = getContext().getContentResolver().openOutputStream(uri, "wt")
+            ) {
+                if (out == null) throw new IllegalStateException("No output stream for " + uri);
+                byte[] chunk = new byte[64 * 1024];
+                int n;
+                while ((n = in.read(chunk)) != -1) out.write(chunk, 0, n);
+                JSObject r = new JSObject();
+                r.put("saved", true);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("Couldn't write the file", e);
+            } finally {
+                file.delete();
+            }
+        });
+    }
+
+    /** { id } → {}. Deletes a temp file the web code gave up on. */
+    @PluginMethod
+    public void discardTempFile(PluginCall call) {
+        String id = call.getString("id");
+        if (id != null && TEMP_ID.matcher(id).matches()) io.execute(() -> tempFile(id).delete());
+        call.resolve();
+    }
+
+    private File tempFile(String id) {
+        return new File(new File(getContext().getCacheDir(), TEMP_DIR), id);
+    }
+
+    private void deleteStaleTempFiles() {
+        File[] files = new File(getContext().getCacheDir(), TEMP_DIR).listFiles();
+        if (files == null) return;
+        long cutoff = System.currentTimeMillis() - STALE_TEMP_MS;
+        for (File f : files) if (f.lastModified() < cutoff) f.delete();
     }
 
     /**
