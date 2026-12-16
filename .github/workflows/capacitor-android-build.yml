@@ -83,7 +83,6 @@ jobs:
         run: |
           echo "has-signing=$HAS_ANDROID_SIGNING" >> "$GITHUB_OUTPUT"
           echo "has-play-submit=$HAS_PLAY_SUBMIT" >> "$GITHUB_OUTPUT"
-<<<<<<< HEAD
           # The release/submit jobs' matrix: each entry is a product flavor
           # (android/app/build.gradle) with its Gradle task name and package id.
           soar='{"flavor":"soarfulness","task":"Soarfulness","package":"se.soarfulness.app.gen8"}'
@@ -94,8 +93,6 @@ jobs:
             *) list="[$soar]" ;;
           esac
           echo "release-flavors=$list" >> "$GITHUB_OUTPUT"
-=======
->>>>>>> b6c002303f6953414ef0a9ff7a05449a1271776e
 
       - name: Checkout
         uses: actions/checkout@v4
