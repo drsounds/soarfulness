@@ -327,7 +327,7 @@ PiP. See `website/docs/features/picture-in-picture.md`.
 - `aquafulness`: `se.aquafulness.app.gen09`, named Aquafulness, with its own launcher icon
   (`android/app/src/aquafulness/res/mipmap-*`, from `resources/aquafulness/icon_fg.png`
   and `icon_bg.png`: adaptive layers, a monochrome layer, legacy and round PNGs, and the
-  notification glyph in the icon's blue)
+  notification glyph in the icon's pink)
   (`android/app/src/aquafulness/res/values/strings.xml`), swimming only: no
   other camera modes, no whirlpool, no hood.
 
@@ -416,8 +416,9 @@ for the full service-account setup steps; they're identical here.
 flavor has its own adaptive layers. Soarfulness (`src/main/res`) uses
 `resources/soarfulness/icon_fg.svg` (green swing) and `icon_bg.svg` (sky with
 clouds), rendered to the PNGs next to them. Aquafulness (`src/aquafulness/res`)
-uses `resources/aquafulness/icon_fg.png` (blue mark) and `icon_bg.png` (a
-blue-green gradient). Each flavor also has a monochrome layer, legacy
+uses `resources/aquafulness/icon_fg.png` (pink swimmer with wave bands) and
+`icon_bg.png` (blue-green waves); its monochrome layer and notification glyph
+are only the swimmer, cut out of the foreground. Each flavor also has a monochrome layer, legacy
 square and round PNGs, and its notification glyph and accent colour
 (`ic_launcher_foreground_tint`). Don't re-run the icon part of the command
 below, because it would overwrite them.

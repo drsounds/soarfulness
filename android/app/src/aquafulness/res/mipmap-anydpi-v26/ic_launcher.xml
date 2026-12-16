@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Aquafulness launcher icon: full 108dp layers (blue-green gradient background, blue V/wave
-     foreground), so no insets. Monochrome = white silhouette of the foreground, for themed icons.
+<!-- Aquafulness launcher icon: full 108dp layers (blue-green wave background; foreground is the
+     pink swimmer with wave bands over the bottom), so no insets. Monochrome = white silhouette of
+     the swimmer mark only, for themed icons.
      Sources: resources/aquafulness/icon_fg.png and icon_bg.png. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background" />
