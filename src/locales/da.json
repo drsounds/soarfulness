@@ -1938,6 +1938,8 @@
     "dark": "MØRKT",
     "blur": "GLASEFFEKT (BLUR)",
     "blurHint": "Sløringseffekten bag paneler. Slået fra som standard for bedre ydeevne.",
+    "logo": "LOGO ØVERST TIL HØJRE",
+    "logoHint": "Logoet i hovedvisningens øverste højre hjørne. Skjul det for en ren visning.",
     "glass": "LIQUID GLASS",
     "glassDescription": "Flydende, lysbrydende glas med lyse kanter — justér sløring, brydning, tonefarve, opacitet og hjørner nedenfor. Bruger mere GPU end de andre temaer.",
     "glass_tintHue": "TONEFARVE",

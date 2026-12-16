@@ -434,6 +434,16 @@ function ThemeSettingsSection() {
           </p>
         </>
       )}
+
+      <SettingRow
+        label={t("theme.logo")}
+        value={ui.logoHidden ? t("common.off") : t("common.on")}
+        onDec={() => setUi({ logoHidden: true })}
+        onInc={() => setUi({ logoHidden: false })}
+      />
+      <p className="ui-ink-faint max-w-xs text-center text-[9px] leading-relaxed">
+        {t("theme.logoHint")}
+      </p>
     </div>
   );
 }

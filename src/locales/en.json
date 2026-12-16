@@ -1938,6 +1938,8 @@
     "dark": "DARK",
     "blur": "GLASS BLUR",
     "blurHint": "The blur effect behind panels. Off by default for better performance.",
+    "logo": "LOGO TOP RIGHT",
+    "logoHint": "The logo in the top right corner of the main view. Hide it for a clean view.",
     "glass": "LIQUID GLASS",
     "glassDescription": "Fluid, refractive glass with lit edges — tune blur, refraction, tint, opacity and corners below. Uses more GPU than the other themes.",
     "glass_tintHue": "TINT COLOR",

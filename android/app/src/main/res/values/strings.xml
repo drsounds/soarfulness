@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <!-- The product flavor's edition, sent to the web app as AppEdition/<id> in the user agent
+         (EditionConfig.java, src/core/apps/edition.ts). Each flavor overrides it, with its name,
+         under android/app/src/<flavor>/res/values/strings.xml. -->
+    <string name="app_edition" translatable="false">soarfulness</string>
     <string name="app_name">Soarfulness</string>
     <string name="title_activity_main">Soarfulness</string>
     <string name="package_name">se.soarfulness.app.gen8</string>

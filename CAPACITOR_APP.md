@@ -318,6 +318,45 @@ Picture-in-Picture window when you press Home, like a video (the PIP app,
 to 11 from `MainActivity.onUserLeaveHint`. The page hides its HUD while in
 PiP. See `website/docs/features/picture-in-picture.md`.
 
+## Product flavors: Soarfulness and Aquafulness
+
+`android/app/build.gradle` has one flavor per edition (dimension `edition`):
+
+- `soarfulness`: `se.soarfulness.app.gen8`, every app. Same package id as
+  before, so installed apps update in place.
+- `aquafulness`: `se.aquafulness.app.gen9`, named Aquafulness
+  (`android/app/src/aquafulness/res/values/strings.xml`), swimming only: no
+  other camera modes, no whirlpool, no hood.
+
+Both share the code and the web bundle. Which apps the web app offers comes
+from the `AppEdition/<flavor>` tag MainActivity adds to the WebView's user
+agent (see `EditionConfig.java` and the editions section of
+`website/docs/architecture/plugin-refactor.md`). Gradle tasks now carry the
+flavor: `assembleSoarfulnessDebug`, `bundleAquafulnessRelease`, and so on;
+outputs land in `app/build/outputs/apk/<flavor>/debug/app-<flavor>-debug.apk`
+and `bundle/<flavor>Release/app-<flavor>-release.aab`. In Android Studio,
+pick the flavor under Build Variants.
+
+The **Capacitor Android build** workflow builds debug APKs of both flavors on
+every run; a manual run's `flavor` input (soarfulness, aquafulness or both)
+picks which release AABs are built and submitted. Before the first
+Aquafulness submit, create the app `se.aquafulness.app.gen9` in Play Console
+and upload one AAB by hand (the Play API can't create an app). Both flavors
+are signed with the same upload key. App Links in the manifest still name the
+Soarfulness hosts; Aquafulness opens them only after the user picks it,
+since `assetlinks.json` lists only the Soarfulness package.
+
+## Fullscreen
+
+The app runs immersive: the status bar and the navigation bar are hidden
+(`MainActivity.hideSystemBars()`, also drawn under a notch). A swipe from an
+edge shows them for a moment. They are hidden again whenever the window gets
+focus back, because dialogs, the share sheet, file pickers and leaving
+Picture-in-Picture can bring them back. `plugins.SystemBars.hidden` in
+`capacitor.config.ts` stops Capacitor's built-in SystemBars plugin from
+showing them when it loads. The HUD's fullscreen button is hidden in the
+app, since there is nothing to toggle.
+
 ## Play Store signing
 
 **This app needs its own upload keystore, separate from `native/`'s.**

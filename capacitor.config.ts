@@ -7,6 +7,9 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // public/ — straight out of the APK's bundled assets; no network is needed
 // to launch or run the core experience. See CAPACITOR_APP.md.
 const config: CapacitorConfig = {
+  // The Soarfulness flavor's id. Every Android product flavor sets its own
+  // applicationId in android/app/build.gradle (Aquafulness is
+  // se.aquafulness.app.gen9); this one only names the Capacitor project.
   // Distinct from native/'s `se.aquafulness.app.gen7` and from the
   // aqua-wave-dream sibling fork's Capacitor app — despite sharing origin,
   // Soartify/soarfulness and drsounds/aqua-wave-dream ship as two separate
@@ -25,6 +28,13 @@ const config: CapacitorConfig = {
     allowMixedContent: false,
   },
   plugins: {
+    // Fullscreen: Capacitor's built-in SystemBars plugin shows the status and
+    // navigation bars when it loads unless told otherwise, which undid the
+    // immersive mode. MainActivity.hideSystemBars() keeps them hidden after
+    // that (swipe from an edge to peek). See CAPACITOR_APP.md's "Fullscreen".
+    SystemBars: {
+      hidden: true,
+    },
     // Native LiveUpdatePlugin (android/.../LiveUpdatePlugin.java): pulls the
     // web app currently deployed here into the app in the background and
     // switches to it on the next launch, so web-only changes reach installed
