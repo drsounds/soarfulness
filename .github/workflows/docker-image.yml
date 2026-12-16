@@ -249,5 +249,15 @@ jobs:
             -H "Authorization: Bearer ${COOLIFY_API_TOKEN}" \
             -H "Content-Type: application/json" \
             -d "{\"docker_registry_image_tag\": \"${IMAGE_TAG}\"}"
-          curl -fsS "${COOLIFY_BASE_URL}/api/v1/deploy?uuid=${COOLIFY_APP_UUID}&force=false" \
-            -H "Authorization: Bearer ${COOLIFY_API_TOKEN}"
+          # Start the deploy. This Coolify answered GET /api/v1/deploy with
+          # 405 (run #61), so try POST first and GET for versions that only
+          # take GET. The image tag update above is what has to succeed; a
+          # refused trigger is a warning (before #194 there was no trigger).
+          deploy_url="${COOLIFY_BASE_URL}/api/v1/deploy?uuid=${COOLIFY_APP_UUID}&force=false"
+          if curl -fsS -X POST "$deploy_url" -H "Authorization: Bearer ${COOLIFY_API_TOKEN}"; then
+            echo
+          elif curl -fsS "$deploy_url" -H "Authorization: Bearer ${COOLIFY_API_TOKEN}"; then
+            echo
+          else
+            echo "::warning::Coolify refused the deploy trigger for ${{ matrix.edition }}; the image tag was updated. Check the application's auto deploy setting in Coolify."
+          fi
