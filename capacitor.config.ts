@@ -9,7 +9,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const config: CapacitorConfig = {
   // The Soarfulness flavor's id. Every Android product flavor sets its own
   // applicationId in android/app/build.gradle (Aquafulness is
-  // se.aquafulness.app.gen9); this one only names the Capacitor project.
+  // se.aquafulness.app.gen09); this one only names the Capacitor project.
   // Distinct from native/'s `se.aquafulness.app.gen7` and from the
   // aqua-wave-dream sibling fork's Capacitor app — despite sharing origin,
   // Soartify/soarfulness and drsounds/aqua-wave-dream ship as two separate

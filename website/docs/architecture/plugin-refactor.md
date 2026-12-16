@@ -323,7 +323,7 @@ The SKUs in `core/apps/skus.ts` are the product editions:
 | SKU | Android flavor | Package id | Apps |
 | --- | --- | --- | --- |
 | `full` | `soarfulness` | `se.soarfulness.app.gen8` | every app |
-| `aquafulness` | `aquafulness` | `se.aquafulness.app.gen9` | all but `fly`, `swing`, `bodyflight`, `watercraft`, `ride`, `tornado`, `streamify`, `hood` (swimming only, no whirlpool, no hood) |
+| `aquafulness` | `aquafulness` | `se.aquafulness.app.gen09` | all but `fly`, `swing`, `bodyflight`, `watercraft`, `ride`, `tornado`, `streamify`, `hood` (swimming only, no whirlpool, no hood) |
 
 Every flavor ships the same web bundle and pulls the same live updates, so
 the edition is picked at runtime: the flavor's `R.string.app_edition`
