@@ -2,7 +2,13 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readAppFlagConfig } from "./appFlags";
-import { editionFromUserAgent } from "./edition";
+import {
+  EDITIONS,
+  buildEdition,
+  editionFromHost,
+  editionFromUserAgent,
+  editionSku,
+} from "./edition";
 import { AppFlags } from "./flags";
 import { AppRegistry } from "./registry";
 import { SKUS } from "./skus";
@@ -27,6 +33,53 @@ describe("edition (Android flavor)", () => {
     expect(editionFromUserAgent(ua)).toBe("aquafulness");
     expect(editionFromUserAgent("Mozilla/5.0 Chrome/131.0")).toBeUndefined();
     expect(editionFromUserAgent(undefined)).toBeUndefined();
+  });
+
+  test("is read from the site's host name", () => {
+    expect(editionFromHost("aquafulness.app.spacify.se")).toBe("aquafulness");
+    expect(editionFromHost("Soarfulness.app.spacify.se:443")).toBe("soarfulness");
+    expect(editionFromHost("soarfulness.lovable.app")).toBe("soarfulness");
+    expect(editionFromHost("localhost:8080")).toBeUndefined();
+    expect(editionFromHost(undefined)).toBeUndefined();
+  });
+
+  test("each edition names a known SKU and its own site", () => {
+    expect(editionSku("aquafulness")).toBe("aquafulness");
+    expect(editionSku("soarfulness")).toBe("full");
+    expect(editionSku("nope")).toBeUndefined();
+    for (const e of Object.values(EDITIONS)) expect(SKUS[e.sku]?.id).toBe(e.sku);
+    const hosts = Object.values(EDITIONS).map((e) => new URL(e.publicUrl).host);
+    expect(new Set(hosts).size).toBe(hosts.length);
+  });
+
+  test("matches the Android flavors' ids and update sites", () => {
+    const gradle = readFileSync(join(import.meta.dir, "../../../android/app/build.gradle"), "utf8");
+    const strings = (flavor: string) =>
+      readFileSync(
+        join(import.meta.dir, `../../../android/app/src/${flavor}/res/values/strings.xml`),
+        "utf8",
+      );
+    for (const e of Object.values(EDITIONS)) {
+      expect(gradle).toContain(`applicationId "${e.androidAppId}"`);
+      expect(gradle).toContain(`appLinkHost: "${new URL(e.publicUrl).host}"`);
+      const res = strings(e.id === "soarfulness" ? "main" : e.id);
+      expect(res).toContain(
+        `<string name="live_update_url" translatable="false">${e.publicUrl}</string>`,
+      );
+    }
+  });
+
+  test("the Docker image's VITE_APP_EDITION is the fallback", () => {
+    const before = process.env.VITE_APP_EDITION;
+    try {
+      process.env.VITE_APP_EDITION = "aquafulness";
+      expect(buildEdition()).toBe("aquafulness");
+      process.env.VITE_APP_EDITION = "nope";
+      expect(buildEdition()).toBeUndefined();
+    } finally {
+      if (before === undefined) delete process.env.VITE_APP_EDITION;
+      else process.env.VITE_APP_EDITION = before;
+    }
   });
 
   test("picks a known SKU over VITE_APP_SKU and ignores unknown ones", () => {

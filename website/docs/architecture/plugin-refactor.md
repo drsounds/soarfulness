@@ -325,17 +325,26 @@ The SKUs in `core/apps/skus.ts` are the product editions:
 | `full` | `soarfulness` | `se.soarfulness.app.gen8` | every app |
 | `aquafulness` | `aquafulness` | `se.aquafulness.app.gen09` | all but `fly`, `swing`, `bodyflight`, `watercraft`, `ride`, `tornado`, `streamify`, `hood` (swimming only, no whirlpool, no hood) |
 
-Every flavor ships the same web bundle and pulls the same live updates, so
-the edition is picked at runtime: the flavor's `R.string.app_edition`
+Each edition has its own site (`EDITIONS` in `core/apps/edition.ts`):
+soarfulness.app.spacify.se and aquafulness.app.spacify.se, each served by
+its own Docker image (`--build-arg APP_EDITION=…`) and each the live update
+source of its Android flavor. Every flavor runs the same web code, so the
+edition is picked at runtime, in this order: the WebView's user agent tag,
+the site's host name, then the image's build-time `VITE_APP_EDITION`.
+Share links (`PUBLIC_APP_URL`) and the Play link follow the edition.
+
+The user agent tag works like this: the flavor's `R.string.app_edition`
 (`android/app/src/<flavor>/res/values/strings.xml`) is appended to the
 WebView's user agent as `AppEdition/<id>` (`EditionConfig.java`), and
 `core/apps/edition.ts` reads it back before `catalog.ts` builds the flags. A
-known edition wins over `VITE_APP_SKU`; browsers have no tag and use
-`VITE_APP_SKU` (default `full`). The Aquafulness SKU is a deny list, so a new
+known edition wins over `VITE_APP_SKU`; with no edition at all (localhost,
+previews) `VITE_APP_SKU` applies (default `full`). The Aquafulness SKU is a deny list, so a new
 app shows up in Aquafulness too unless you add it there. To add an edition:
-add a SKU, a flavor in `android/app/build.gradle` with its own
-`applicationId`, its `strings.xml`, and an entry in the release matrix of
-`.github/workflows/capacitor-android-build.yml`.
+add a SKU, an `EDITIONS` entry, a flavor in `android/app/build.gradle` with
+its own `applicationId` and `appLinkHost`, its `strings.xml` (with
+`live_update_url`), the Dockerfile's `APP_EDITION` check, and entries in the
+matrices of `.github/workflows/capacitor-android-build.yml` and
+`docker-image.yml`.
 
 Turning an app on turns on its dependencies; turning one off turns off its
 dependents. `setEnabled(id, enabled)` returns the changes, shutdowns first.

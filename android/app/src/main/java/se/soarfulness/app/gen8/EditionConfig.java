@@ -11,7 +11,8 @@ import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
 
 /**
- * Tells the web app which product flavor (edition) it runs in.
+ * Tells the web app which product flavor (edition) it runs in, and points the flavor's live updates
+ * at its own site.
  *
  * <p>Every flavor (android/app/build.gradle {@code productFlavors}) ships the same web bundle and
  * pulls the same live updates, so the edition can't be baked into the JavaScript. Instead the
@@ -24,6 +25,10 @@ import org.json.JSONObject;
  * tag added into the app's files dir and loads that; MainActivity passes it to the Bridge before
  * super.onCreate(). Any failure returns null, and the Bridge loads the bundled config as usual
  * (the web app then falls back to its default edition).
+ *
+ * <p>It also sets {@code plugins.LiveUpdate.url} to R.string.live_update_url, so each flavor pulls
+ * new web bundles from its own site (Soarfulness: soarfulness.app.spacify.se, Aquafulness:
+ * aquafulness.app.spacify.se) and a deploy to one site only updates that flavor.
  */
 final class EditionConfig {
 
@@ -47,6 +52,21 @@ final class EditionConfig {
             String existing = android.optString("appendUserAgent", json.optString("appendUserAgent", ""));
             String tag = "AppEdition/" + edition;
             android.put("appendUserAgent", existing.isEmpty() ? tag : existing + " " + tag);
+
+            String updateUrl = context.getString(R.string.live_update_url);
+            if (!updateUrl.isEmpty()) {
+                JSONObject plugins = json.optJSONObject("plugins");
+                if (plugins == null) {
+                    plugins = new JSONObject();
+                    json.put("plugins", plugins);
+                }
+                JSONObject liveUpdate = plugins.optJSONObject("LiveUpdate");
+                if (liveUpdate == null) {
+                    liveUpdate = new JSONObject();
+                    plugins.put("LiveUpdate", liveUpdate);
+                }
+                liveUpdate.put("url", updateUrl);
+            }
 
             File dir = new File(context.getFilesDir(), DIR);
             if (!dir.isDirectory() && !dir.mkdirs()) return null;

@@ -94,6 +94,20 @@ commit. The Capacitor app pulls its live updates from this instance (see
 
 ## Running in a container
 
+There is one image per edition, like the Android flavors. The build arg
+`APP_EDITION` picks it (`soarfulness`, the default, or `aquafulness`), and
+CI publishes `ghcr.io/drsounds/soarfulness` and `ghcr.io/drsounds/aquafulness`
+(`.github/workflows/docker-image.yml`). Each one is deployed to its own
+Coolify application: `vars.COOLIFY_APP_UUID` serves
+soarfulness.app.spacify.se, and `vars.COOLIFY_AQUAFULNESS_APP_UUID` serves
+aquafulness.app.spacify.se. The deploy is skipped while that variable is
+unset. An image shows its edition's apps and share links on any domain.
+
+```sh
+docker build --build-arg APP_EDITION=aquafulness -t aquafulness .
+docker compose up --build aquafulness   # http://localhost:3001
+```
+
 The image matches the self-hosted deploy: dependencies install from
 `bun.lock`, the app builds with `bun run build:prod`, and `serve.mjs` serves
 it under Bun (server-side rendering, cached static assets, and the same

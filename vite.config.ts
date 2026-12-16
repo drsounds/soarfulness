@@ -32,7 +32,7 @@ const lovableConfig = defineConfig({
   vite: {
     define: { __BUILD_INFO__: JSON.stringify(buildInfo) },
     server: {
-        allowedHosts: ['soarfulness.app.spacify.se']
+        allowedHosts: ['soarfulness.app.spacify.se', 'aquafulness.app.spacify.se']
     },
     plugins: [
       VitePWA({
