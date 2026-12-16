@@ -65,7 +65,7 @@ describe("edition (Android flavor)", () => {
       expect(gradle).toContain(`appLinkHost: "${new URL(e.publicUrl).host}"`);
       const res = strings(e.id === "soarfulness" ? "main" : e.id);
       expect(res).toContain(
-        `<string name="live_update_url" translatable="false">${e.publicUrl}</string>`,
+        `<string name="live_update_url" translatable="false">${e.updateUrl}</string>`,
       );
     }
   });

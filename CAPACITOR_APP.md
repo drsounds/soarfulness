@@ -330,8 +330,8 @@ PiP. See `website/docs/features/picture-in-picture.md`.
 
 Each flavor has its own site, and pulls its live updates from it:
 Soarfulness from `https://soarfulness.app.spacify.se`, Aquafulness from
-`https://aquafulness.app.spacify.se` (app.aquafulness.se serves the same
-image and opens in the app too) (`R.string.live_update_url`, which
+`https://aquafulness.app.spacify.se` (its shared links use
+`https://app.aquafulness.se`, the same image, which opens in the app too) (`R.string.live_update_url`, which
 `EditionConfig.java` writes over `plugins.LiveUpdate.url`). Each site runs
 its own Docker image (README's "Running in a container"), so a deploy of one
 only updates that flavor. App Links follow the flavor too: the

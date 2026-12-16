@@ -326,8 +326,8 @@ The SKUs in `core/apps/skus.ts` are the product editions:
 | `aquafulness` | `aquafulness` | `se.aquafulness.app.gen09` | all but `fly`, `swing`, `bodyflight`, `watercraft`, `ride`, `tornado`, `streamify`, `hood` (swimming only, no whirlpool, no hood) |
 
 Each edition has its own site (`EDITIONS` in `core/apps/edition.ts`):
-soarfulness.app.spacify.se and aquafulness.app.spacify.se (also
-app.aquafulness.se), each served by
+soarfulness.app.spacify.se and aquafulness.app.spacify.se (Aquafulness
+share links use app.aquafulness.se, the same image), each served by
 its own Docker image (`--build-arg APP_EDITION=…`) and each the live update
 source of its Android flavor. Every flavor runs the same web code, so the
 edition is picked at runtime, in this order: the WebView's user agent tag,
