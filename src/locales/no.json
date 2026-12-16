@@ -1938,6 +1938,8 @@
     "dark": "MØRKT",
     "blur": "GLASSEFFEKT (BLUR)",
     "blurHint": "Uskarphetseffekten bak paneler. Av som standard for bedre ytelse.",
+    "logo": "LOGO ØVERST TIL HØYRE",
+    "logoHint": "Logoen øverst til høyre i hovedvisningen. Skjul den for en ren visning.",
     "glass": "LIQUID GLASS",
     "glassDescription": "Flytende, lysbrytende glass med lyse kanter — juster uskarphet, brytning, tonefarge, opasitet og hjørner nedenfor. Bruker mer GPU enn de andre temaene.",
     "glass_tintHue": "TONEFARGE",

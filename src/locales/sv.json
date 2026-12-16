@@ -1938,6 +1938,8 @@
     "dark": "MÖRKT",
     "blur": "GLASEFFEKT (BLUR)",
     "blurHint": "Suddighetseffekten bakom paneler. Avstängd som standard för bättre prestanda.",
+    "logo": "LOGOTYP UPPE TILL HÖGER",
+    "logoHint": "Logotypen i huvudvyns övre högra hörn. Dölj den för en ren vy.",
     "glass": "LIQUID GLASS",
     "glassDescription": "Flytande, brytande glas med ljusa kanter — anpassa oskärpa, brytning, tonfärg, opacitet och hörn nedan. Drar mer GPU än övriga teman.",
     "glass_tintHue": "TONFÄRG",

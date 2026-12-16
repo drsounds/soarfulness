@@ -16,11 +16,16 @@ export function parseIdList(raw: string | undefined): string[] {
 /**
  * The build-time config: VITE_APP_SKU picks an edition, VITE_APPS_ENABLED is
  * an allow list and VITE_APPS_DISABLED a deny list (comma separated app ids).
+ * `edition` (the Android flavor, see edition.ts) wins over VITE_APP_SKU when
+ * it names a known SKU.
  */
-export function readAppFlagConfig(env: Record<string, string | undefined>): AppFlagConfig {
+export function readAppFlagConfig(
+  env: Record<string, string | undefined>,
+  edition?: string,
+): AppFlagConfig {
   const enabled = parseIdList(env.VITE_APPS_ENABLED);
   return {
-    sku: env.VITE_APP_SKU || DEFAULT_SKU,
+    sku: (edition && SKUS[edition] ? edition : undefined) || env.VITE_APP_SKU || DEFAULT_SKU,
     enabled: enabled.length ? enabled : undefined,
     disabled: parseIdList(env.VITE_APPS_DISABLED),
   };
@@ -46,8 +51,9 @@ export function createAppFlags(
   registry: AppRegistry,
   env: Record<string, string | undefined>,
   storage?: Storage,
+  edition?: string,
 ): AppFlags {
-  return new AppFlags(registry, readAppFlagConfig(env), {
+  return new AppFlags(registry, readAppFlagConfig(env, edition), {
     skus: SKUS,
     userDisabled: readUserDisabled(storage),
     persist: (ids) => {

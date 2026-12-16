@@ -23,6 +23,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // One flavor per product edition. They share the code and the web bundle; each has its own
+    // package id (its own Play Store listing) and app name (src/<flavor>/res/values/strings.xml),
+    // and tells the web app which set of apps to offer (R.string.app_edition → the WebView user
+    // agent → src/core/apps/skus.ts). Tasks: assembleSoarfulnessDebug, bundleAquafulnessRelease…
+    flavorDimensions = ["edition"]
+    productFlavors {
+        // Every app. Keeps the original package id so existing installs update in place.
+        soarfulness {
+            dimension "edition"
+            applicationId "se.soarfulness.app.gen8"
+        }
+        // Swimming only: no other camera modes, no whirlpool, no hood (the "aquafulness" SKU).
+        aquafulness {
+            dimension "edition"
+            applicationId "se.aquafulness.app.gen9"
+        }
+    }
     signingConfigs {
         // Real key material comes from environment variables at *build*
         // time (CI decodes the ANDROID_UPLOAD_KEYSTORE_BASE64 secret to a

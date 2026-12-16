@@ -322,6 +322,12 @@ button:not(:disabled):active,
 /* Performance: fully disables backdrop-filter (glass blur) app-wide.
    Off by default (see DEFAULT_UI_THEME_SETTINGS in src/lib/uiTheme.ts) —
    the toggle in Tema settings turns it back on. */
+/* LOGOTYP (uiTheme.ts logoHidden): the top right brand mark (the "brand"
+   Movable in routes/index.tsx) is hidden. */
+[data-ui-logo="hidden"] [data-movable="brand"] {
+  display: none !important;
+}
+
 [data-ui-blur="off"] * {
   /* Prefixed first: the CSS minifier collapses the pair into whichever
      comes last, and with the unprefixed one first it kept only the

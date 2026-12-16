@@ -1,4 +1,5 @@
 import { createAppFlags } from "./appFlags";
+import { currentEdition } from "./edition";
 import { AppRegistry } from "./registry";
 import type { AnyAppDefinition } from "./types";
 
@@ -14,12 +15,14 @@ const modules = import.meta.glob<{ default: AnyAppDefinition }>("../../apps/*/ap
 
 export const appRegistry = new AppRegistry(Object.values(modules).map((m) => m.default));
 
-// Which of the installed apps are on: the build's edition (VITE_APP_SKU,
-// VITE_APPS_ENABLED, VITE_APPS_DISABLED) minus what the user switched off.
+// Which of the installed apps are on: the build's edition (the Android
+// flavor from edition.ts, else VITE_APP_SKU; then VITE_APPS_ENABLED,
+// VITE_APPS_DISABLED) minus what the user switched off.
 export const appFlags = createAppFlags(
   appRegistry,
   import.meta.env,
   typeof window === "undefined" ? undefined : window.localStorage,
+  currentEdition(),
 );
 
 if (import.meta.env.DEV) {

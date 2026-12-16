@@ -35,6 +35,10 @@ export type UiThemeSettings = {
   // so the energy-saving default (no blur anywhere) is untouched until
   // someone opts into this theme.
   glass: LiquidGlassSettings;
+  // LOGOTYP: hides the brand mark in the top right corner of the main view.
+  // Applied as data-ui-logo on <html> (styles.css hides the "brand" Movable),
+  // so the inline init script below hides it before first paint too.
+  logoHidden: boolean;
 };
 
 export type LiquidGlassSettings = {
@@ -77,6 +81,7 @@ export const DEFAULT_UI_THEME_SETTINGS: UiThemeSettings = {
   colorScheme: "dark",
   blurEnabled: false,
   glass: DEFAULT_LIQUID_GLASS,
+  logoHidden: false,
 };
 
 const STORAGE_KEY = "aquafulness:ui-theme:v1";
@@ -109,6 +114,7 @@ function sanitize(raw: unknown): UiThemeSettings {
     blurEnabled:
       typeof p.blurEnabled === "boolean" ? p.blurEnabled : DEFAULT_UI_THEME_SETTINGS.blurEnabled,
     glass: sanitizeGlass(p.glass),
+    logoHidden: p.logoHidden === true,
   };
 }
 
@@ -137,6 +143,7 @@ export function applyUiThemeToDom(s: UiThemeSettings) {
   // Liquid Glass theme's own backdrop-filter survives with blurEnabled off.
   root.setAttribute("data-ui-blur", isGlass ? "glass" : s.blurEnabled ? "on" : "off");
   root.classList.toggle("dark", !usesColorScheme(s.theme) || s.colorScheme === "dark");
+  root.setAttribute("data-ui-logo", s.logoHidden ? "hidden" : "shown");
   root.style.setProperty("--ui-scifi-hue", String(s.scifiAccentHue));
   root.style.setProperty("--ui-spa-hue", String(s.spaAccentHue));
   const refract = isGlass && s.glass.refraction > 0 && supportsBackdropSvgFilter();
@@ -271,6 +278,7 @@ export const UI_THEME_INIT_SCRIPT = `(function(){try{
   var root = document.documentElement;
   root.setAttribute("data-ui-theme", theme);
   root.setAttribute("data-ui-blur", theme === "glass" ? "glass" : blur ? "on" : "off");
+  root.setAttribute("data-ui-logo", s.logoHidden === true ? "hidden" : "shown");
   root.classList.toggle("dark", (theme !== "spa" && theme !== "glass") || scheme === "dark");
   if (theme === "glass") {
     // Refraction needs the SVG filter element, which only exists once the

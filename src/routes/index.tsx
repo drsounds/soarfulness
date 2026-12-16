@@ -2011,6 +2011,9 @@ function SplashScreen() {
   const [starting, setStarting] = useState(false);
   const [buildNow, setBuildNow] = useState(() => Date.now());
   const [showFullBuildDate, setShowFullBuildDate] = useState(false);
+  // Editions without FARKOST (e.g. Aquafulness, core/apps/skus.ts) skip the
+  // watercraft quick start.
+  const watercraftOn = useAppEnabled(appFlags, "watercraft");
 
   useEffect(() => {
     const interval = window.setInterval(() => setBuildNow(Date.now()), 60_000);
@@ -2061,14 +2064,16 @@ function SplashScreen() {
           {/* Quick-start straight into the raft: same bath, cameraMode
               forced to "watercraft" for this one launch (not written back to
               the visitor's saved settings — see settingsOverride above). */}
-          <button
-            type="button"
-            onClick={() => void startBath({ cameraMode: "watercraft" })}
-            disabled={starting}
-            className="min-w-[220px] cursor-pointer rounded-full border border-[#0b3d5c]/25 bg-white/40 px-8 py-3 text-sm font-medium tracking-[0.08em] text-[#0b3d5c] backdrop-blur-sm transition-colors hover:bg-white/60 disabled:cursor-default disabled:opacity-70"
-          >
-            Watercraft (build mode)
-          </button>
+          {watercraftOn && (
+            <button
+              type="button"
+              onClick={() => void startBath({ cameraMode: "watercraft" })}
+              disabled={starting}
+              className="min-w-[220px] cursor-pointer rounded-full border border-[#0b3d5c]/25 bg-white/40 px-8 py-3 text-sm font-medium tracking-[0.08em] text-[#0b3d5c] backdrop-blur-sm transition-colors hover:bg-white/60 disabled:cursor-default disabled:opacity-70"
+            >
+              Watercraft (build mode)
+            </button>
+          )}
 
           <Link
             to="/about"
@@ -3326,6 +3331,11 @@ export function Aquafulness() {
   const [phoneOpen, setPhoneOpen] = useState(false);
   const [uiVisible, setUiVisible] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // The Android app is always fullscreen (immersive, MainActivity hides the
+  // status and navigation bars), so the HUD's fullscreen button only shows in
+  // browsers. Set after mount so server and client markup match.
+  const [nativeApp, setNativeApp] = useState(false);
+  useEffect(() => setNativeApp(Capacitor.isNativePlatform()), []);
   const [shareBathOpen, setShareBathOpen] = useState(false);
   // Edit mode: freezes wave time and all camera bob/drift/walk physics so TV
   // panels can be moved/rotated/resized precisely without the world (or the
@@ -15078,6 +15088,7 @@ export function Aquafulness() {
             </button>
             </Movable>
 
+            {!nativeApp && (
             <Movable id="topbar:fullscreen" label={t("hud.fullscreenEnterAria")}>
             <button
               onClick={toggleFullscreen}
@@ -15117,6 +15128,7 @@ export function Aquafulness() {
               )}
             </button>
             </Movable>
+            )}
 
             <Movable id="topbar:share" label={t("hud.shareBathAria")}>
             <button

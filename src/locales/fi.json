@@ -1938,6 +1938,8 @@
     "dark": "TUMMA",
     "blur": "LASIEFEKTI (SUMENNUS)",
     "blurHint": "Paneelien takana näkyvä sumennusefekti. Oletuksena pois päältä paremman suorituskyvyn vuoksi.",
+    "logo": "LOGO OIKEALLA YLHÄÄLLÄ",
+    "logoHint": "Logo päänäkymän oikeassa yläkulmassa. Piilota se, niin näkymä on siisti.",
     "glass": "LIQUID GLASS",
     "glassDescription": "Virtaavaa, valoa taittavaa lasia valaistuin reunoin — säädä sumennus, taittuminen, sävy, peittävyys ja kulmat alla. Kuormittaa näytönohjainta enemmän kuin muut teemat.",
     "glass_tintHue": "SÄVYVÄRI",
