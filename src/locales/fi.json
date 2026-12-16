@@ -1532,6 +1532,7 @@
     "invalidLibraryFile": "Tiedostoa ei voitu lukea — tarkista, että se on kelvollinen Aquafulness-vientitiedosto.",
     "invalidPresetFile": "Esiasetustiedostoa ei voitu lukea — varmista, että se on kelvollinen JSON-tiedosto.",
     "invalidStateFile": "Tilatiedostoa ei voitu lukea — varmista, että se on kelvollinen JSON-tiedosto.",
+    "exportFailed": "Tiedostoa ei voitu tallentaa. Mitään ei viety.",
     "library": "KAIKKI TALLENNETUT",
     "libraryImported": "{{count}} tallennettua tilaa tuotiin.",
     "load": "LATAA",

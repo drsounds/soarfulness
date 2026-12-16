@@ -17,6 +17,19 @@ export interface DeviceFilesPlugin {
     data: string;
     encoding: "utf8" | "base64";
   }): Promise<{ saved: boolean }>;
+  /**
+   * Appends base64 `data` to a temp file in the app's cache (a new one when
+   * no id is given). Missing from APKs older than the chunked save.
+   */
+  appendToTempFile(options: { id?: string; data: string }): Promise<{ id: string }>;
+  /**
+   * Opens the "save as" picker and copies the temp file there; the temp
+   * file is deleted either way. Resolves saved: false when cancelled.
+   */
+  saveTempFile(options: { id: string; filename: string; mimeType: string }): Promise<{
+    saved: boolean;
+  }>;
+  discardTempFile(options: { id: string }): Promise<void>;
   /** Resolves with no data when the user backs out of the picker. */
   /**
    * Rejects with code "TOO_LARGE" when maxBytes is given and the file is
@@ -61,13 +74,43 @@ function base64ToBytes(data: string): Uint8Array<ArrayBuffer> {
   return bytes;
 }
 
-// Saves `blob` as `filename`. Resolves false if the user cancelled the
-// app's save picker (a browser download can't report that).
-export async function saveFileToDevice(filename: string, blob: Blob): Promise<boolean> {
-  if (hasDeviceFiles()) {
-    const mimeType = blob.type || "application/octet-stream";
+// Bytes per appendToTempFile call (a multiple of 3, so each chunk's base64
+// has no padding in the middle of the file). Keeps every bridge message
+// well under a megabyte however big the file is.
+export const SAVE_CHUNK_BYTES = 3 * 128 * 1024;
+
+function isUnimplemented(err: unknown) {
+  return (err as { code?: unknown } | null)?.code === "UNIMPLEMENTED";
+}
+
+// The native half of saveFileToDevice. Streams the file into a temp file in
+// chunks, then opens the picker with only the temp file's id. Sending the
+// whole file with the picker call (saveFile) crashed the app on big files
+// such as EXPORTERA ALLA SPARADE: Capacitor saves a pending picker call's
+// options in the activity's instance state, and Android kills the app with
+// TransactionTooLargeException once that passes ~1 MB. saveFile is kept as a
+// fallback for APKs that don't have the chunked methods yet.
+export async function saveFileWithPlugin(
+  plugin: DeviceFilesPlugin,
+  filename: string,
+  blob: Blob,
+  chunkBytes = SAVE_CHUNK_BYTES,
+): Promise<boolean> {
+  // Without parameters (some engines add ";charset=utf-8"): the picker
+  // matches on the bare type.
+  const mimeType = blob.type.split(";")[0].trim() || "application/octet-stream";
+  let id: string | undefined;
+  try {
+    // At least one call, so an empty file still gets a temp file.
+    for (let offset = 0; offset === 0 || offset < blob.size; offset += chunkBytes) {
+      const data = await blobToBase64(blob.slice(offset, offset + chunkBytes));
+      ({ id } = await plugin.appendToTempFile({ id, data }));
+    }
+  } catch (err) {
+    if (id) void plugin.discardTempFile({ id }).catch(() => {});
+    if (!isUnimplemented(err) || id) throw err;
     const text = isTextType(mimeType);
-    const { saved } = await DeviceFiles.saveFile({
+    const { saved } = await plugin.saveFile({
       filename,
       mimeType,
       data: text ? await blob.text() : await blobToBase64(blob),
@@ -75,6 +118,15 @@ export async function saveFileToDevice(filename: string, blob: Blob): Promise<bo
     });
     return saved;
   }
+  const { saved } = await plugin.saveTempFile({ id: id!, filename, mimeType });
+  return saved;
+}
+
+// Saves `blob` as `filename`. Resolves false if the user cancelled the
+// app's save picker (a browser download can't report that); rejects if the
+// file couldn't be written.
+export async function saveFileToDevice(filename: string, blob: Blob): Promise<boolean> {
+  if (hasDeviceFiles()) return saveFileWithPlugin(DeviceFiles, filename, blob);
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

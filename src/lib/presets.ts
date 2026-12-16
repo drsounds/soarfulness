@@ -47,19 +47,26 @@ export function extractPresetData(raw: unknown): Record<string, unknown> | null 
 
 // Saves `obj` as a JSON file on the user's device — the "export" half of the
 // File API preset feature. See src/lib/deviceFiles.ts for why this isn't a
-// plain blob download inside the Android app.
-export function downloadJsonFile(filename: string, obj: unknown): Promise<boolean> {
+// plain blob download inside the Android app. Never rejects: resolves false
+// when cancelled or failed, and calls `onError` (e.g. to tell the user) on
+// failure.
+export function downloadJsonFile(
+  filename: string,
+  obj: unknown,
+  onError?: (err: unknown) => void,
+): Promise<boolean> {
+  const fail = (err: unknown) => {
+    console.error("Saving file failed", err);
+    onError?.(err);
+    return false;
+  };
   try {
     const json = JSON.stringify(obj);
     if (json === undefined) throw new TypeError("Value is not JSON serializable");
     const blob = new Blob([json], { type: "application/json" });
-    return saveFileToDevice(filename, blob).catch((err) => {
-      console.error("Saving file failed", err);
-      return false;
-    });
+    return saveFileToDevice(filename, blob).catch(fail);
   } catch (err) {
-    console.error("Saving file failed", err);
-    return Promise.resolve(false);
+    return Promise.resolve(fail(err));
   }
 }
 
