@@ -822,6 +822,16 @@ export type SettingsPanelProps = {
   setSwingLeftAngle: Dispatch<SetStateAction<number>>;
   swingRightAngle: number;
   setSwingRightAngle: Dispatch<SetStateAction<number>>;
+  swingForwardPace: number;
+  setSwingForwardPace: Dispatch<SetStateAction<number>>;
+  swingBackwardPace: number;
+  setSwingBackwardPace: Dispatch<SetStateAction<number>>;
+  swingLeftPace: number;
+  setSwingLeftPace: Dispatch<SetStateAction<number>>;
+  swingRightPace: number;
+  setSwingRightPace: Dispatch<SetStateAction<number>>;
+  swingMirror: boolean;
+  setSwingMirror: Dispatch<SetStateAction<boolean>>;
   swingCameraTilt: boolean;
   setSwingCameraTilt: Dispatch<SetStateAction<boolean>>;
   swingXFactor: number;
@@ -1961,6 +1971,16 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setSwingLeftAngle,
     swingRightAngle,
     setSwingRightAngle,
+    swingForwardPace,
+    setSwingForwardPace,
+    swingBackwardPace,
+    setSwingBackwardPace,
+    swingLeftPace,
+    setSwingLeftPace,
+    swingRightPace,
+    setSwingRightPace,
+    swingMirror,
+    setSwingMirror,
     swingCameraTilt,
     setSwingCameraTilt,
     swingXFactor,
@@ -4190,6 +4210,60 @@ export function SettingsPanel(props: SettingsPanelProps) {
               step={1}
               onDec={() => setSwingRightAngle((v) => Math.max(0, v - 1))}
               onInc={() => setSwingRightAngle((v) => Math.min(180, v + 1))}
+            />
+            <SettingRow
+              label={t("dial.camera.swingForwardPace")}
+              mode="number"
+              value={`${swingForwardPace.toFixed(2)}x`}
+              rawValue={swingForwardPace}
+              onSet={(v) => setSwingForwardPace(v)}
+              min={0.1}
+              max={5}
+              step={0.05}
+              onDec={() => setSwingForwardPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
+              onInc={() => setSwingForwardPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+            />
+            <SettingRow
+              label={t("dial.camera.swingBackwardPace")}
+              mode="number"
+              value={`${swingBackwardPace.toFixed(2)}x`}
+              rawValue={swingBackwardPace}
+              onSet={(v) => setSwingBackwardPace(v)}
+              min={0.1}
+              max={5}
+              step={0.05}
+              onDec={() => setSwingBackwardPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
+              onInc={() => setSwingBackwardPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+            />
+            <SettingRow
+              label={t("dial.camera.swingLeftPace")}
+              mode="number"
+              value={`${swingLeftPace.toFixed(2)}x`}
+              rawValue={swingLeftPace}
+              onSet={(v) => setSwingLeftPace(v)}
+              min={0.1}
+              max={5}
+              step={0.05}
+              onDec={() => setSwingLeftPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
+              onInc={() => setSwingLeftPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+            />
+            <SettingRow
+              label={t("dial.camera.swingRightPace")}
+              mode="number"
+              value={`${swingRightPace.toFixed(2)}x`}
+              rawValue={swingRightPace}
+              onSet={(v) => setSwingRightPace(v)}
+              min={0.1}
+              max={5}
+              step={0.05}
+              onDec={() => setSwingRightPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
+              onInc={() => setSwingRightPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+            />
+            <SettingRow
+              label={t("dial.camera.swingMirror")}
+              value={onOff(swingMirror)}
+              onDec={() => setSwingMirror(false)}
+              onInc={() => setSwingMirror(true)}
             />
             <SettingRow
               label={t("dial.camera.swingCameraTilt")}
