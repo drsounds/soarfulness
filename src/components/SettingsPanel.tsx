@@ -4218,10 +4218,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingForwardPace}
               onSet={(v) => setSwingForwardPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingForwardPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingForwardPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingForwardPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingBackwardPace")}
@@ -4230,10 +4230,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingBackwardPace}
               onSet={(v) => setSwingBackwardPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingBackwardPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingBackwardPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingBackwardPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingLeftPace")}
@@ -4242,10 +4242,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingLeftPace}
               onSet={(v) => setSwingLeftPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingLeftPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingLeftPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingLeftPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingRightPace")}
@@ -4254,10 +4254,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingRightPace}
               onSet={(v) => setSwingRightPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingRightPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingRightPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingRightPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingMirror")}

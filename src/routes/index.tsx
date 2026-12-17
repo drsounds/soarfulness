@@ -4635,6 +4635,9 @@ export function Aquafulness() {
   // instead of t * omega, so changing GUNGA HASTIGHET/INTENSITET mid-swing
   // never makes the pendulum jump.
   const swingPhaseRef = useRef(0);
+  // Lift/fall (vertical) phase: always the plain shared tempo, so the
+  // per-direction paces never speed up or slow down the rise and fall.
+  const swingLiftPhaseRef = useRef(0);
   // Sideways (left/right) phase, a quarter turn ahead of swingPhaseRef so
   // equal paces reproduce the old cos(phase) side motion.
   const swingSidePhaseRef = useRef(Math.PI / 2);
@@ -10889,8 +10892,10 @@ export function Aquafulness() {
         swingKeepSpeedScale;
       // GUNGA TEMPO per direction: each half of the arc runs at its own
       // pace on top of the shared tempo (forward/back on the main phase,
-      // left/right on the side phase).
+      // left/right on the side phase). The lift/fall cycle keeps its own
+      // unpaced phase so these paces don't change how fast it rises/falls.
       const swingDPhase = swingOmegaNow * physDt * speedRef.current;
+      swingLiftPhaseRef.current += swingDPhase;
       swingPhaseRef.current = advanceSwingPhase(
         swingPhaseRef.current,
         swingDPhase,
@@ -10904,8 +10909,9 @@ export function Aquafulness() {
         swingLeftPaceRef.current,
       );
       const swingPhaseNow = swingPhaseRef.current;
+      const swingLiftPhaseNow = swingLiftPhaseRef.current;
       const swingAmpRadNow = THREE.MathUtils.degToRad(Math.min(75, 40 * swingIntensityNow));
-      const swingThetaNow = swingAmpRadNow * Math.sin(swingPhaseNow);
+      const swingThetaNow = swingAmpRadNow * Math.sin(swingLiftPhaseNow);
       swingThetaRef.current = swingThetaNow;
 
       // Apply joystick velocity (game-pad style): stick.y up = forward (-z), x = strafe.
@@ -11322,7 +11328,12 @@ export function Aquafulness() {
         const gungaSwingY =
           swingPositionYRef.current +
           swingHeightRef.current *
-            swingYWaveformValue(swingYWaveformRef.current, theta, swingPhaseNow, swingAmpRadNow);
+            swingYWaveformValue(
+              swingYWaveformRef.current,
+              theta,
+              swingLiftPhaseNow,
+              swingAmpRadNow,
+            );
         // GUNGA's swing carries the whole FREAK OUT ride and camera, while
         // the ride's own arm swing is layered on top.
         const rawSwingY = swingHookWorld
@@ -16154,7 +16165,7 @@ export function Aquafulness() {
                         label={t("dial.camera.swingForwardPace")}
                         value={swingForwardPace}
                         min={0.1}
-                        max={5}
+                        max={15}
                         step={0.05}
                         curve={2}
                         format={(v) => `${v.toFixed(2)}×`}
@@ -16164,7 +16175,7 @@ export function Aquafulness() {
                         label={t("dial.camera.swingBackwardPace")}
                         value={swingBackwardPace}
                         min={0.1}
-                        max={5}
+                        max={15}
                         step={0.05}
                         curve={2}
                         format={(v) => `${v.toFixed(2)}×`}
@@ -16174,7 +16185,7 @@ export function Aquafulness() {
                         label={t("dial.camera.swingLeftPace")}
                         value={swingLeftPace}
                         min={0.1}
-                        max={5}
+                        max={15}
                         step={0.05}
                         curve={2}
                         format={(v) => `${v.toFixed(2)}×`}
@@ -16184,7 +16195,7 @@ export function Aquafulness() {
                         label={t("dial.camera.swingRightPace")}
                         value={swingRightPace}
                         min={0.1}
-                        max={5}
+                        max={15}
                         step={0.05}
                         curve={2}
                         format={(v) => `${v.toFixed(2)}×`}
