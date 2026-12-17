@@ -4132,10 +4132,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingPositionY}
               onSet={(v) => setSwingPositionY(v)}
               min={0}
-              max={100}
+              max={1000}
               step={1}
               onDec={() => setSwingPositionY((v) => Math.max(0, +(v - 1).toFixed(0)))}
-              onInc={() => setSwingPositionY((v) => (v >= 100 ? v + 1 : Math.min(100, v + 1)))}
+              onInc={() => setSwingPositionY((v) => (v >= 1000 ? v + 1 : Math.min(1000, v + 1)))}
             />
             <SettingRow
               label={t("dial.camera.swingIntensity")}
@@ -4290,10 +4290,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingHeight}
               onSet={(v) => setSwingHeight(v)}
               min={0}
-              max={100}
+              max={1000}
               step={1}
               onDec={() => setSwingHeight((v) => Math.max(0, +(v - 1).toFixed(0)))}
-              onInc={() => setSwingHeight((v) => (v >= 100 ? v + 1 : Math.min(100, v + 1)))}
+              onInc={() => setSwingHeight((v) => (v >= 1000 ? v + 1 : Math.min(1000, v + 1)))}
             />
             <SettingRow
               label={t("dial.camera.swingKeepSpeed")}

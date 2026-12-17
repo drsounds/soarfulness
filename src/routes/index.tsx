@@ -16256,7 +16256,7 @@ export function Aquafulness() {
                         label={t("dial.camera.swingPositionY")}
                         value={swingPositionY}
                         min={0}
-                        max={100}
+                        max={1000}
                         step={1}
                         curve={2}
                         format={(v) => `${v.toFixed(0)}m`}
@@ -16267,7 +16267,7 @@ export function Aquafulness() {
                         label={t("dial.camera.swingHeight")}
                         value={swingHeight}
                         min={0}
-                        max={100}
+                        max={1000}
                         step={1}
                         curve={2}
                         format={(v) => `${v.toFixed(0)}m`}
