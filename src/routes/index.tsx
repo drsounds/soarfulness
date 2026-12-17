@@ -15829,6 +15829,7 @@ export function Aquafulness() {
           !(cameraDrawerOpen && cameraDrawerTab === "freakout") && (
             <Movable id="hud:ride-overlay" label={t("shortcuts.element.rideOverlay")} className="pointer-events-auto absolute left-[calc(env(safe-area-inset-left,0px)+1rem)] top-[calc(env(safe-area-inset-top,0px)+5.5rem)] z-20 flex max-h-[calc(100%-22rem)] max-w-[calc(100%-2rem)] flex-col items-start gap-1.5 overflow-y-auto">
               <PadSlider
+                id="dial.camera.freakOutOverlaySwingSpeed"
                 label={t("dial.camera.freakOutOverlaySwingSpeed")}
                 value={freakOutSwingSpeed}
                 min={0}
@@ -15839,6 +15840,7 @@ export function Aquafulness() {
                 onChange={setFreakOutSwingSpeed}
               />
               <PadSlider
+                id="dial.camera.freakOutOverlaySwingAngle"
                 label={t("dial.camera.freakOutOverlaySwingAngle")}
                 value={freakOutSwingAngle}
                 min={0}
@@ -15848,6 +15850,7 @@ export function Aquafulness() {
                 onChange={setFreakOutSwingAngle}
               />
               <PadSlider
+                id="dial.camera.freakOutOverlaySwingAxis"
                 label={t("dial.camera.freakOutOverlaySwingAxis")}
                 value={freakOutSwingAxis}
                 min={0}
@@ -15857,6 +15860,7 @@ export function Aquafulness() {
                 onChange={setFreakOutSwingAxis}
               />
               <PadSlider
+                id="dial.camera.freakOutOverlaySwingAngle2"
                 label={t("dial.camera.freakOutOverlaySwingAngle2")}
                 value={freakOutSwingAngle2}
                 min={0}
@@ -15866,6 +15870,7 @@ export function Aquafulness() {
                 onChange={setFreakOutSwingAngle2}
               />
               <PadSlider
+                id="dial.camera.freakOutOverlaySwingAxis2"
                 label={t("dial.camera.freakOutOverlaySwingAxis2")}
                 value={freakOutSwingAxis2}
                 min={0}
@@ -15875,6 +15880,7 @@ export function Aquafulness() {
                 onChange={setFreakOutSwingAxis2}
               />
               <PadSlider
+                id="dial.camera.freakOutOverlayRotationSpeed"
                 label={t("dial.camera.freakOutOverlayRotationSpeed")}
                 value={freakOutRotationSpeed}
                 min={0}
@@ -15914,6 +15920,7 @@ export function Aquafulness() {
               </div>
               {freakOutRotationKickOn && (
                 <PadSlider
+                  id="dial.camera.freakOutOverlayKickStrength"
                   label={t("dial.camera.freakOutOverlayKickStrength")}
                   value={freakOutRotationKick}
                   min={0}
@@ -16013,6 +16020,7 @@ export function Aquafulness() {
                   {cameraDrawerTab === "float" && (
                     <>
                       <PadSlider
+                        id="hud.slider.wave"
                         label={t("hud.slider.wave")}
                         value={waveAmp}
                         min={0}
@@ -16023,6 +16031,7 @@ export function Aquafulness() {
                         onChange={setWaveAmp}
                       />
                       <PadSlider
+                        id="hud.slider.tempo"
                         label={t("hud.slider.tempo")}
                         value={waveSpeed}
                         min={0}
@@ -16036,6 +16045,7 @@ export function Aquafulness() {
                       so half speed (0.5×) and double (2×) should sit equally
                       far from 1×. */}
                       <PadSlider
+                        id="hud.slider.frequency"
                         label={t("hud.slider.frequency")}
                         value={waveFreq}
                         min={WAVE_FREQ_MIN}
@@ -16050,6 +16060,7 @@ export function Aquafulness() {
                   {cameraDrawerTab === "noclip" && (
                     <>
                       <PadSlider
+                        id="dial.camera.noclipSpeed"
                         label={t("dial.camera.noclipSpeed")}
                         value={noclipSpeed}
                         min={0.2}
@@ -16060,6 +16071,7 @@ export function Aquafulness() {
                         onChange={setNoclipSpeed}
                       />
                       <PadSlider
+                        id="dial.camera.noclipFallRiseSpeed"
                         label={t("dial.camera.noclipFallRiseSpeed")}
                         value={noclipFallRiseSpeed}
                         min={2}
@@ -16074,6 +16086,7 @@ export function Aquafulness() {
                   {cameraDrawerTab === "bodyflight" && (
                     <>
                       <PadSlider
+                        id="dial.camera.bodyflightAirflow"
                         label={t("dial.camera.bodyflightAirflow")}
                         value={bodyflightAirflow}
                         min={0}
@@ -16083,6 +16096,7 @@ export function Aquafulness() {
                         onChange={setBodyflightAirflow}
                       />
                       <PadSlider
+                        id="dial.camera.bodyflightGravity"
                         label={t("dial.camera.bodyflightGravity")}
                         value={bodyflightGravity}
                         min={0}
@@ -16092,6 +16106,7 @@ export function Aquafulness() {
                         onChange={setBodyflightGravity}
                       />
                       <PadSlider
+                        id="dial.camera.bodyflightHoverHeight"
                         label={t("dial.camera.bodyflightHoverHeight")}
                         value={bodyflightHoverHeight}
                         min={BODYFLIGHT_HOVER_MIN}
@@ -16106,6 +16121,7 @@ export function Aquafulness() {
                   {cameraDrawerTab === "swing" && (
                     <>
                       <PadSlider
+                        id="dial.camera.swingIntensity"
                         label={t("dial.camera.swingIntensity")}
                         value={swingIntensity}
                         min={0.0001}
@@ -16116,6 +16132,7 @@ export function Aquafulness() {
                         onChange={setSwingIntensity}
                       />
                       <PadSlider
+                        id="dial.camera.swingSpeed"
                         label={t("dial.camera.swingSpeed")}
                         value={swingSpeed}
                         min={0.1}
@@ -16126,6 +16143,7 @@ export function Aquafulness() {
                         onChange={setSwingSpeed}
                       />
                       <PadSlider
+                        id="dial.camera.swingForwardAngle"
                         label={t("dial.camera.swingForwardAngle")}
                         value={swingForwardAngle}
                         min={0}
@@ -16135,6 +16153,7 @@ export function Aquafulness() {
                         onChange={setSwingForwardAngleUi}
                       />
                       <PadSlider
+                        id="dial.camera.swingBackwardAngle"
                         label={t("dial.camera.swingBackwardAngle")}
                         value={swingBackwardAngle}
                         min={0}
@@ -16144,6 +16163,7 @@ export function Aquafulness() {
                         onChange={setSwingBackwardAngleUi}
                       />
                       <PadSlider
+                        id="dial.camera.swingLeftAngle"
                         label={t("dial.camera.swingLeftAngle")}
                         value={swingLeftAngle}
                         min={0}
@@ -16153,6 +16173,7 @@ export function Aquafulness() {
                         onChange={setSwingLeftAngleUi}
                       />
                       <PadSlider
+                        id="dial.camera.swingRightAngle"
                         label={t("dial.camera.swingRightAngle")}
                         value={swingRightAngle}
                         min={0}
@@ -16162,6 +16183,7 @@ export function Aquafulness() {
                         onChange={setSwingRightAngleUi}
                       />
                       <PadSlider
+                        id="dial.camera.swingForwardPace"
                         label={t("dial.camera.swingForwardPace")}
                         value={swingForwardPace}
                         min={0.1}
@@ -16172,6 +16194,7 @@ export function Aquafulness() {
                         onChange={setSwingForwardPaceUi}
                       />
                       <PadSlider
+                        id="dial.camera.swingBackwardPace"
                         label={t("dial.camera.swingBackwardPace")}
                         value={swingBackwardPace}
                         min={0.1}
@@ -16182,6 +16205,7 @@ export function Aquafulness() {
                         onChange={setSwingBackwardPaceUi}
                       />
                       <PadSlider
+                        id="dial.camera.swingLeftPace"
                         label={t("dial.camera.swingLeftPace")}
                         value={swingLeftPace}
                         min={0.1}
@@ -16192,6 +16216,7 @@ export function Aquafulness() {
                         onChange={setSwingLeftPaceUi}
                       />
                       <PadSlider
+                        id="dial.camera.swingRightPace"
                         label={t("dial.camera.swingRightPace")}
                         value={swingRightPace}
                         min={0.1}
@@ -16227,21 +16252,23 @@ export function Aquafulness() {
                         {t(swingCameraTilt ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.camera.swingPositionY"
                         label={t("dial.camera.swingPositionY")}
                         value={swingPositionY}
                         min={0}
-                        max={20000}
-                        step={100}
+                        max={100}
+                        step={1}
                         curve={2}
                         format={(v) => `${v.toFixed(0)}m`}
                         onChange={setSwingPositionY}
                       />
                       <PadSlider
+                        id="dial.camera.swingHeight"
                         label={t("dial.camera.swingHeight")}
                         value={swingHeight}
                         min={0}
-                        max={mx("swingHeight") * 0.2}
-                        step={100}
+                        max={100}
+                        step={1}
                         curve={2}
                         format={(v) => `${v.toFixed(0)}m`}
                         onChange={setSwingHeight}
@@ -16281,6 +16308,7 @@ export function Aquafulness() {
                         {t("dial.env.torusRings")}: {t(torusRingsOn ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.env.torusScale"
                         label={t("dial.env.torusScale")}
                         value={torusScale}
                         min={0.1}
@@ -16291,6 +16319,7 @@ export function Aquafulness() {
                         onChange={setTorusScale}
                       />
                       <PadSlider
+                        id="dial.env.torusTube"
                         label={t("dial.env.torusTube")}
                         value={torusTube}
                         min={0.01}
@@ -16301,6 +16330,7 @@ export function Aquafulness() {
                         onChange={setTorusTube}
                       />
                       <PadSlider
+                        id="common.opacity"
                         label={t("common.opacity")}
                         value={torusOpacity}
                         min={0}
@@ -16310,6 +16340,7 @@ export function Aquafulness() {
                         onChange={setTorusOpacity}
                       />
                       <PadSlider
+                        id="dial.env.torusCellSize"
                         label={t("dial.env.torusCellSize")}
                         value={torusCellSize}
                         min={0}
@@ -16320,6 +16351,7 @@ export function Aquafulness() {
                         onChange={setTorusCellSize}
                       />
                       <PadSlider
+                        id="dial.env.torusVerticalSpacing"
                         label={t("dial.env.torusVerticalSpacing")}
                         value={torusVerticalSpacing}
                         min={0}
@@ -16330,6 +16362,7 @@ export function Aquafulness() {
                         onChange={setTorusVerticalSpacing}
                       />
                       <PadSlider
+                        id="dial.env.torusVerticalCount"
                         label={t("dial.env.torusVerticalCount")}
                         value={torusVerticalCount}
                         min={1}
@@ -16358,6 +16391,7 @@ export function Aquafulness() {
                         {t("dial.env.midClouds")}: {t(midCloudsOn ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.env.midCloudsHeight"
                         label={t("dial.env.midCloudsHeight")}
                         value={midCloudsHeight}
                         min={0.05}
@@ -16379,6 +16413,7 @@ export function Aquafulness() {
                         {t("dial.env.skyClouds")}: {t(skyCloudsOn ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.env.skyCloudsAltitude"
                         label={t("dial.env.skyCloudsAltitude")}
                         value={skyCloudsAltitude}
                         min={SKY_CLOUDS_ALTITUDE_MIN}
@@ -16443,6 +16478,7 @@ export function Aquafulness() {
                   {cameraDrawerTab === "level" && (
                     <>
                       <PadSlider
+                        id="dial.water.driftSpeed"
                         label={t("dial.water.driftSpeed")}
                         value={depthDriftSpeed}
                         min={-20}
@@ -16465,6 +16501,7 @@ export function Aquafulness() {
                         {t(depthDriftSineOn ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.water.driftSineAmp"
                         label={t("dial.water.driftSineAmp")}
                         value={depthDriftSineAmp}
                         min={0}
@@ -16475,6 +16512,7 @@ export function Aquafulness() {
                         onChange={setDepthDriftSineAmp}
                       />
                       <PadSlider
+                        id="dial.water.driftSineSpeed"
                         label={t("dial.water.driftSineSpeed")}
                         value={depthDriftSineSpeed}
                         min={0.01}
@@ -16485,6 +16523,7 @@ export function Aquafulness() {
                         onChange={setDepthDriftSineSpeed}
                       />
                       <PadSlider
+                        id="dial.water.driftSinePhase"
                         label={t("dial.water.driftSinePhase")}
                         value={depthDriftSinePhase}
                         min={0}
@@ -16545,6 +16584,7 @@ export function Aquafulness() {
                         {t("dial.camera.freakOut")}: {t(freakOutOn ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.camera.freakOutSwingAngle"
                         label={t("dial.camera.freakOutSwingAngle")}
                         value={freakOutSwingAngle}
                         min={0}
@@ -16554,6 +16594,7 @@ export function Aquafulness() {
                         onChange={setFreakOutSwingAngle}
                       />
                       <PadSlider
+                        id="dial.camera.freakOutSwingAxis"
                         label={t("dial.camera.freakOutSwingAxis")}
                         value={freakOutSwingAxis}
                         min={0}
@@ -16563,6 +16604,7 @@ export function Aquafulness() {
                         onChange={setFreakOutSwingAxis}
                       />
                       <PadSlider
+                        id="dial.camera.freakOutSwingSpeed"
                         label={t("dial.camera.freakOutSwingSpeed")}
                         value={freakOutSwingSpeed}
                         min={0}
@@ -16573,6 +16615,7 @@ export function Aquafulness() {
                         onChange={setFreakOutSwingSpeed}
                       />
                       <PadSlider
+                        id="dial.camera.freakOutSwingLength"
                         label={t("dial.camera.freakOutSwingLength")}
                         value={freakOutSwingLength}
                         min={0}
@@ -16583,6 +16626,7 @@ export function Aquafulness() {
                         onChange={setFreakOutSwingLength}
                       />
                       <PadSlider
+                        id="dial.camera.freakOutFloatYOffset"
                         label={t("dial.camera.freakOutFloatYOffset")}
                         value={freakOutFloatYOffset}
                         min={0}
@@ -16619,6 +16663,7 @@ export function Aquafulness() {
                         {t(freakOutRotationOn ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.camera.freakOutRotationSpeed"
                         label={t("dial.camera.freakOutRotationSpeed")}
                         value={freakOutRotationSpeed}
                         min={0}
@@ -16629,6 +16674,7 @@ export function Aquafulness() {
                         onChange={setFreakOutRotationSpeed}
                       />
                       <PadSlider
+                        id="dial.camera.freakOutRotationPeakSpeed"
                         label={t("dial.camera.freakOutRotationPeakSpeed")}
                         value={freakOutRotationPeakSpeed}
                         min={0}
@@ -16638,6 +16684,7 @@ export function Aquafulness() {
                         onChange={setFreakOutRotationPeakSpeed}
                       />
                       <PadSlider
+                        id="dial.camera.freakOutRotationRecovery"
                         label={t("dial.camera.freakOutRotationRecovery")}
                         value={freakOutRotationRecovery}
                         min={0.25}
@@ -16661,6 +16708,7 @@ export function Aquafulness() {
                       </button>
                       {freakOutRotationKickOn && (
                         <PadSlider
+                          id="dial.camera.freakOutRotationKick"
                           label={t("dial.camera.freakOutRotationKick")}
                           value={freakOutRotationKick}
                           min={0}
@@ -16671,6 +16719,7 @@ export function Aquafulness() {
                         />
                       )}
                       <PadSlider
+                        id="dial.camera.freakOutRingRadius"
                         label={t("dial.camera.freakOutRingRadius")}
                         value={freakOutRingRadius}
                         min={0}
@@ -16787,6 +16836,7 @@ export function Aquafulness() {
                       {freakOutSeatsOn && (
                         <>
                           <PadSlider
+                            id="dial.camera.freakOutSeatCount"
                             label={t("dial.camera.freakOutSeatCount")}
                             value={freakOutSeatCount}
                             min={1}
@@ -16796,6 +16846,7 @@ export function Aquafulness() {
                             onChange={(v) => setFreakOutSeatCount(Math.round(v))}
                           />
                           <PadSlider
+                            id="dial.camera.freakOutCameraSeat"
                             label={t("dial.camera.freakOutCameraSeat")}
                             value={Math.min(freakOutCameraSeat, freakOutSeatCount)}
                             min={1}
@@ -16807,6 +16858,7 @@ export function Aquafulness() {
                             }
                           />
                           <PadSlider
+                            id="dial.camera.freakOutSeatPostLength"
                             label={t("dial.camera.freakOutSeatPostLength")}
                             value={freakOutSeatPostLength}
                             min={0.5}
@@ -16887,6 +16939,7 @@ export function Aquafulness() {
                       </button>
                       {freakOutRotationOscillate && (
                         <PadSlider
+                          id="dial.camera.freakOutRotationOscillateSpeed"
                           label={t("dial.camera.freakOutRotationOscillateSpeed")}
                           value={freakOutRotationOscillateSpeed}
                           min={0.05}
@@ -16929,6 +16982,7 @@ export function Aquafulness() {
                         {t("dial.camera.tornado")}: {t(tornadoOn ? "common.on" : "common.off")}
                       </button>
                       <PadSlider
+                        id="dial.camera.tornadoRadius"
                         label={t("dial.camera.tornadoRadius")}
                         value={tornadoRadius}
                         min={0}
@@ -16939,6 +16993,7 @@ export function Aquafulness() {
                         onChange={setTornadoRadius}
                       />
                       <PadSlider
+                        id="dial.camera.tornadoSpeed"
                         label={t("dial.camera.tornadoSpeed")}
                         value={tornadoSpeed}
                         min={0}
@@ -16960,6 +17015,7 @@ export function Aquafulness() {
                         cameraMode === "swing" ||
                         cameraMode === "bodyflight") && (
                         <PadSlider
+                          id="dial.camera.tornadoOpening"
                           label={t("dial.camera.tornadoOpening")}
                           value={tornadoOpening}
                           min={3}
@@ -16973,6 +17029,7 @@ export function Aquafulness() {
                         cameraMode === "swing" ||
                         cameraMode === "bodyflight") && (
                         <PadSlider
+                          id="dial.camera.tornadoCenterDepth"
                           label={t("dial.camera.tornadoCenterDepth")}
                           value={tornadoCenterDepth}
                           min={0}
@@ -17035,6 +17092,7 @@ export function Aquafulness() {
                         </button>
                           {tornadoAutoResetOn && (
                             <PadSlider
+                              id="dial.camera.tornadoAutoResetDelay"
                               label={t("dial.camera.tornadoAutoResetDelay")}
                               value={tornadoAutoResetDelay}
                               min={0}
@@ -17081,6 +17139,7 @@ export function Aquafulness() {
                       </button>
                       {tornadoCloudOn && cameraMode !== "float" && (
                         <PadSlider
+                          id="dial.camera.tornadoCloudYOffset"
                           label={t("dial.camera.tornadoCloudYOffset")}
                           value={tornadoCloudYOffset}
                           min={-200}
@@ -17106,6 +17165,7 @@ export function Aquafulness() {
                       {(tornadoSequenceOn ||
                         (cameraMode === "float" && tornadoCameraBehavior === "down")) && (
                         <PadSlider
+                          id="dial.camera.tornadoSequenceDragSpeed"
                           label={t("dial.camera.tornadoSequenceDragSpeed")}
                           value={tornadoSequenceDragSpeed}
                           min={1}
@@ -17119,6 +17179,7 @@ export function Aquafulness() {
                       {tornadoSequenceOn && (
                         <>
                           <PadSlider
+                            id="dial.camera.tornadoSequenceDragDuration"
                             label={t("dial.camera.tornadoSequenceDragDuration")}
                             value={tornadoSequenceDragDuration}
                             min={0.5}
@@ -17128,6 +17189,7 @@ export function Aquafulness() {
                             onChange={setTornadoSequenceDragDuration}
                           />
                           <PadSlider
+                            id="dial.camera.tornadoSequenceStayDuration"
                             label={t("dial.camera.tornadoSequenceStayDuration")}
                             value={tornadoSequenceStayDuration}
                             min={0}
@@ -17147,6 +17209,7 @@ export function Aquafulness() {
                             {t(TORNADO_SEQUENCE_EXIT_MODE_LABEL_KEYS[tornadoSequenceExitMode])}
                           </button>
                           <PadSlider
+                            id="dial.camera.tornadoSequenceExitSpeed"
                             label={t("dial.camera.tornadoSequenceExitSpeed")}
                             value={tornadoSequenceExitSpeed}
                             min={1}
@@ -17159,6 +17222,7 @@ export function Aquafulness() {
                           {tornadoSequenceExitMode === "lift" && (
                             <>
                               <PadSlider
+                                id="dial.camera.tornadoSequenceLiftHeight"
                                 label={t("dial.camera.tornadoSequenceLiftHeight")}
                                 value={tornadoSequenceLiftHeight}
                                 min={5}
@@ -17169,6 +17233,7 @@ export function Aquafulness() {
                                 onChange={setTornadoSequenceLiftHeight}
                               />
                               <PadSlider
+                                id="dial.camera.tornadoSequencePauseDuration"
                                 label={t("dial.camera.tornadoSequencePauseDuration")}
                                 value={tornadoSequencePauseDuration}
                                 min={0}
