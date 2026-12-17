@@ -68,7 +68,7 @@ import { SWIMMER_DEFAULTS } from "@/apps/swimmer/settings";
 import { FLY_DEFAULTS } from "@/apps/fly/settings";
 import { BODYFLIGHT_DEFAULTS } from "@/apps/bodyflight/settings";
 import { SWING_DEFAULTS } from "@/apps/swing/settings";
-import { swingPendulumAngles } from "@/apps/swing/pendulum";
+import { advanceSwingPhase, mirrorSwingPatch, swingPendulumAngles } from "@/apps/swing/pendulum";
 import { TORNADO_DEFAULTS } from "@/apps/tornado/settings";
 import {
   dragFinished,
@@ -2943,6 +2943,65 @@ export function Aquafulness() {
   const [swingBackwardAngle, setSwingBackwardAngle] = useState(initial.swingBackwardAngle);
   const [swingLeftAngle, setSwingLeftAngle] = useState(initial.swingLeftAngle);
   const [swingRightAngle, setSwingRightAngle] = useState(initial.swingRightAngle);
+  const [swingForwardPace, setSwingForwardPace] = useState(initial.swingForwardPace);
+  const [swingBackwardPace, setSwingBackwardPace] = useState(initial.swingBackwardPace);
+  const [swingLeftPace, setSwingLeftPace] = useState(initial.swingLeftPace);
+  const [swingRightPace, setSwingRightPace] = useState(initial.swingRightPace);
+  const [swingMirror, setSwingMirror] = useState(initial.swingMirror);
+  // SPEGLA MOTSATT: the setters the UI uses. With mirroring on, setting one
+  // direction also sets its opposite (forward<->back, left<->right) to the
+  // same value; the plain setters above are for presets, links and reset.
+  const mirroredSwingSetter =
+    (
+      own: Dispatch<SetStateAction<number>>,
+      other: Dispatch<SetStateAction<number>>,
+      current: number,
+    ): Dispatch<SetStateAction<number>> =>
+    (action) => {
+      const next = typeof action === "function" ? action(current) : action;
+      own(next);
+      if (swingMirror) other(next);
+    };
+  const setSwingForwardAngleUi = mirroredSwingSetter(
+    setSwingForwardAngle,
+    setSwingBackwardAngle,
+    swingForwardAngle,
+  );
+  const setSwingBackwardAngleUi = mirroredSwingSetter(
+    setSwingBackwardAngle,
+    setSwingForwardAngle,
+    swingBackwardAngle,
+  );
+  const setSwingLeftAngleUi = mirroredSwingSetter(
+    setSwingLeftAngle,
+    setSwingRightAngle,
+    swingLeftAngle,
+  );
+  const setSwingRightAngleUi = mirroredSwingSetter(
+    setSwingRightAngle,
+    setSwingLeftAngle,
+    swingRightAngle,
+  );
+  const setSwingForwardPaceUi = mirroredSwingSetter(
+    setSwingForwardPace,
+    setSwingBackwardPace,
+    swingForwardPace,
+  );
+  const setSwingBackwardPaceUi = mirroredSwingSetter(
+    setSwingBackwardPace,
+    setSwingForwardPace,
+    swingBackwardPace,
+  );
+  const setSwingLeftPaceUi = mirroredSwingSetter(
+    setSwingLeftPace,
+    setSwingRightPace,
+    swingLeftPace,
+  );
+  const setSwingRightPaceUi = mirroredSwingSetter(
+    setSwingRightPace,
+    setSwingLeftPace,
+    swingRightPace,
+  );
   const [swingCameraTilt, setSwingCameraTilt] = useState(initial.swingCameraTilt);
   // Additional horizontal sway layered over the directional pendulum angles.
   const [swingXFactor, setSwingXFactor] = useState(initial.swingXFactor);
@@ -3941,6 +4000,11 @@ export function Aquafulness() {
     swingBackwardAngle,
     swingLeftAngle,
     swingRightAngle,
+    swingForwardPace,
+    swingBackwardPace,
+    swingLeftPace,
+    swingRightPace,
+    swingMirror,
     swingCameraTilt,
     swingXFactor,
     swingHeight,
@@ -4391,6 +4455,11 @@ export function Aquafulness() {
     swingBackwardAngle,
     swingLeftAngle,
     swingRightAngle,
+    swingForwardPace,
+    swingBackwardPace,
+    swingLeftPace,
+    swingRightPace,
+    swingMirror,
     swingCameraTilt,
     swingXFactor,
     swingHeight,
@@ -4557,11 +4626,18 @@ export function Aquafulness() {
   const swingBackwardAngleRef = useRef(swingBackwardAngle);
   const swingLeftAngleRef = useRef(swingLeftAngle);
   const swingRightAngleRef = useRef(swingRightAngle);
+  const swingForwardPaceRef = useRef(swingForwardPace);
+  const swingBackwardPaceRef = useRef(swingBackwardPace);
+  const swingLeftPaceRef = useRef(swingLeftPace);
+  const swingRightPaceRef = useRef(swingRightPace);
   const swingCameraTiltRef = useRef(swingCameraTilt);
   // Accumulated pendulum phase (radians): integrated from omega each frame
   // instead of t * omega, so changing GUNGA HASTIGHET/INTENSITET mid-swing
   // never makes the pendulum jump.
   const swingPhaseRef = useRef(0);
+  // Sideways (left/right) phase, a quarter turn ahead of swingPhaseRef so
+  // equal paces reproduce the old cos(phase) side motion.
+  const swingSidePhaseRef = useRef(Math.PI / 2);
   const swingXFactorRef = useRef(swingXFactor);
   const swingHeightRef = useRef(swingHeight);
   const swingYWaveformRef = useRef(swingYWaveform);
@@ -5607,6 +5683,12 @@ export function Aquafulness() {
     swingRightAngleRef.current = swingRightAngle;
   }, [swingRightAngle]);
   useEffect(() => {
+    swingForwardPaceRef.current = swingForwardPace;
+    swingBackwardPaceRef.current = swingBackwardPace;
+    swingLeftPaceRef.current = swingLeftPace;
+    swingRightPaceRef.current = swingRightPace;
+  }, [swingForwardPace, swingBackwardPace, swingLeftPace, swingRightPace]);
+  useEffect(() => {
     swingCameraTiltRef.current = swingCameraTilt;
   }, [swingCameraTilt]);
   useEffect(() => {
@@ -6212,6 +6294,11 @@ export function Aquafulness() {
     setSwingBackwardAngle(DEFAULTS.swingBackwardAngle);
     setSwingLeftAngle(DEFAULTS.swingLeftAngle);
     setSwingRightAngle(DEFAULTS.swingRightAngle);
+    setSwingForwardPace(DEFAULTS.swingForwardPace);
+    setSwingBackwardPace(DEFAULTS.swingBackwardPace);
+    setSwingLeftPace(DEFAULTS.swingLeftPace);
+    setSwingRightPace(DEFAULTS.swingRightPace);
+    setSwingMirror(DEFAULTS.swingMirror);
     setSwingCameraTilt(DEFAULTS.swingCameraTilt);
     setSwingXFactor(DEFAULTS.swingXFactor);
     setSwingHeight(DEFAULTS.swingHeight);
@@ -6299,7 +6386,10 @@ export function Aquafulness() {
   // resetToDefaults, this *does* touch envId/envEra/envTime/surfaceId
   // (reset only restores sceneId/spawnLocationId), since a preset is meant to
   // fully recreate a saved look.
-  const applySettingsPatch = (patch: Partial<Persisted>) => {
+  const applySettingsPatch = (rawPatch: Partial<Persisted>) => {
+    // SPEGLA MOTSATT: a single-direction swing angle/pace (voice, shortcut)
+    // also sets its opposite; presets and links carry both and pass as-is.
+    const patch = mirrorSwingPatch(rawPatch, rawPatch.swingMirror ?? swingMirror);
     if (patch.decorations !== undefined)
       deco.setDecorations(sanitizeDecorations(patch.decorations));
     if (patch.waveAmp !== undefined) setWaveAmp(patch.waveAmp);
@@ -6519,6 +6609,11 @@ export function Aquafulness() {
     if (patch.swingBackwardAngle !== undefined) setSwingBackwardAngle(patch.swingBackwardAngle);
     if (patch.swingLeftAngle !== undefined) setSwingLeftAngle(patch.swingLeftAngle);
     if (patch.swingRightAngle !== undefined) setSwingRightAngle(patch.swingRightAngle);
+    if (patch.swingForwardPace !== undefined) setSwingForwardPace(patch.swingForwardPace);
+    if (patch.swingBackwardPace !== undefined) setSwingBackwardPace(patch.swingBackwardPace);
+    if (patch.swingLeftPace !== undefined) setSwingLeftPace(patch.swingLeftPace);
+    if (patch.swingRightPace !== undefined) setSwingRightPace(patch.swingRightPace);
+    if (patch.swingMirror !== undefined) setSwingMirror(patch.swingMirror);
     if (patch.swingCameraTilt !== undefined) setSwingCameraTilt(patch.swingCameraTilt);
     if (patch.swingXFactor !== undefined) setSwingXFactor(patch.swingXFactor);
     if (patch.swingHeight !== undefined) setSwingHeight(patch.swingHeight);
@@ -10792,7 +10887,22 @@ export function Aquafulness() {
         swingIntensityNow *
         Math.max(0.1, Math.min(5, swingSpeedRef.current)) *
         swingKeepSpeedScale;
-      swingPhaseRef.current += swingOmegaNow * physDt * speedRef.current;
+      // GUNGA TEMPO per direction: each half of the arc runs at its own
+      // pace on top of the shared tempo (forward/back on the main phase,
+      // left/right on the side phase).
+      const swingDPhase = swingOmegaNow * physDt * speedRef.current;
+      swingPhaseRef.current = advanceSwingPhase(
+        swingPhaseRef.current,
+        swingDPhase,
+        swingForwardPaceRef.current,
+        swingBackwardPaceRef.current,
+      );
+      swingSidePhaseRef.current = advanceSwingPhase(
+        swingSidePhaseRef.current,
+        swingDPhase,
+        swingRightPaceRef.current,
+        swingLeftPaceRef.current,
+      );
       const swingPhaseNow = swingPhaseRef.current;
       const swingAmpRadNow = THREE.MathUtils.degToRad(Math.min(75, 40 * swingIntensityNow));
       const swingThetaNow = swingAmpRadNow * Math.sin(swingPhaseNow);
@@ -11251,6 +11361,7 @@ export function Aquafulness() {
           swingLeftAngleRef.current,
           swingRightAngleRef.current,
           swingIntensityNow,
+          swingSidePhaseRef.current,
         );
         _swingRightAxis.set(rightX, 0, rightZ);
         _swingBackAxis.set(sinY, 0, cosY);
@@ -13897,13 +14008,23 @@ export function Aquafulness() {
     swingSpeed,
     setSwingSpeed,
     swingForwardAngle,
-    setSwingForwardAngle,
+    setSwingForwardAngle: setSwingForwardAngleUi,
     swingBackwardAngle,
-    setSwingBackwardAngle,
+    setSwingBackwardAngle: setSwingBackwardAngleUi,
     swingLeftAngle,
-    setSwingLeftAngle,
+    setSwingLeftAngle: setSwingLeftAngleUi,
     swingRightAngle,
-    setSwingRightAngle,
+    setSwingRightAngle: setSwingRightAngleUi,
+    swingForwardPace,
+    setSwingForwardPace: setSwingForwardPaceUi,
+    swingBackwardPace,
+    setSwingBackwardPace: setSwingBackwardPaceUi,
+    swingLeftPace,
+    setSwingLeftPace: setSwingLeftPaceUi,
+    swingRightPace,
+    setSwingRightPace: setSwingRightPaceUi,
+    swingMirror,
+    setSwingMirror,
     swingCameraTilt,
     setSwingCameraTilt,
     swingXFactor,
@@ -16000,7 +16121,7 @@ export function Aquafulness() {
                         max={180}
                         step={1}
                         format={(v) => `${v.toFixed(0)}°`}
-                        onChange={setSwingForwardAngle}
+                        onChange={setSwingForwardAngleUi}
                       />
                       <PadSlider
                         label={t("dial.camera.swingBackwardAngle")}
@@ -16009,7 +16130,7 @@ export function Aquafulness() {
                         max={180}
                         step={1}
                         format={(v) => `${v.toFixed(0)}°`}
-                        onChange={setSwingBackwardAngle}
+                        onChange={setSwingBackwardAngleUi}
                       />
                       <PadSlider
                         label={t("dial.camera.swingLeftAngle")}
@@ -16018,7 +16139,7 @@ export function Aquafulness() {
                         max={180}
                         step={1}
                         format={(v) => `${v.toFixed(0)}°`}
-                        onChange={setSwingLeftAngle}
+                        onChange={setSwingLeftAngleUi}
                       />
                       <PadSlider
                         label={t("dial.camera.swingRightAngle")}
@@ -16027,8 +16148,60 @@ export function Aquafulness() {
                         max={180}
                         step={1}
                         format={(v) => `${v.toFixed(0)}°`}
-                        onChange={setSwingRightAngle}
+                        onChange={setSwingRightAngleUi}
                       />
+                      <PadSlider
+                        label={t("dial.camera.swingForwardPace")}
+                        value={swingForwardPace}
+                        min={0.1}
+                        max={5}
+                        step={0.05}
+                        curve={2}
+                        format={(v) => `${v.toFixed(2)}×`}
+                        onChange={setSwingForwardPaceUi}
+                      />
+                      <PadSlider
+                        label={t("dial.camera.swingBackwardPace")}
+                        value={swingBackwardPace}
+                        min={0.1}
+                        max={5}
+                        step={0.05}
+                        curve={2}
+                        format={(v) => `${v.toFixed(2)}×`}
+                        onChange={setSwingBackwardPaceUi}
+                      />
+                      <PadSlider
+                        label={t("dial.camera.swingLeftPace")}
+                        value={swingLeftPace}
+                        min={0.1}
+                        max={5}
+                        step={0.05}
+                        curve={2}
+                        format={(v) => `${v.toFixed(2)}×`}
+                        onChange={setSwingLeftPaceUi}
+                      />
+                      <PadSlider
+                        label={t("dial.camera.swingRightPace")}
+                        value={swingRightPace}
+                        min={0.1}
+                        max={5}
+                        step={0.05}
+                        curve={2}
+                        format={(v) => `${v.toFixed(2)}×`}
+                        onChange={setSwingRightPaceUi}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setSwingMirror((v) => !v)}
+                        aria-pressed={swingMirror}
+                        className={`rounded-full border px-4 py-1.5 text-[10px] font-light tracking-[0.2em] transition active:scale-95 ${
+                          swingMirror
+                            ? "ui-line-3 ui-tint-2 ui-ink"
+                            : "ui-line-2 ui-surface ui-ink-muted"
+                        }`}
+                      >
+                        {t("dial.camera.swingMirror")}
+                      </button>
                       <button
                         type="button"
                         onClick={() => setSwingCameraTilt((v) => !v)}

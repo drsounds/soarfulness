@@ -12,6 +12,16 @@ export type SwingSettings = {
   swingBackwardAngle: number;
   swingLeftAngle: number;
   swingRightAngle: number;
+  // GUNGA TEMPO per direction: multiplies GUNGA HASTIGHET while the swing
+  // is in that half of its arc (1 = the shared tempo). Forward/back pace the
+  // forward-back swing, left/right the sideways one.
+  swingForwardPace: number;
+  swingBackwardPace: number;
+  swingLeftPace: number;
+  swingRightPace: number;
+  // SPEGLA MOTSATT: setting an angle or pace in one direction also sets the
+  // opposite direction (forward<->back, left<->right) to the same value.
+  swingMirror: boolean;
   // When enabled, the view tilts with GUNGA and the RIDE pendulum in every
   // camera mode; position and ride motion are unchanged when it is off.
   swingCameraTilt: boolean;
@@ -49,6 +59,11 @@ export const SWING_DEFAULTS: SwingSettings = {
   swingBackwardAngle: 40,
   swingLeftAngle: 0,
   swingRightAngle: 0,
+  swingForwardPace: 1,
+  swingBackwardPace: 1,
+  swingLeftPace: 1,
+  swingRightPace: 1,
+  swingMirror: true,
   swingCameraTilt: true,
   swingXFactor: 0,
   swingHeight: 336.4,
