@@ -39,7 +39,7 @@ export function swingPendulumAngles(
 
 /** A pace multiplier that can't stall or run away (typed values included). */
 export function safeSwingPace(pace: number): number {
-  return Number.isFinite(pace) ? Math.max(0.05, Math.min(20, pace)) : 1;
+  return Number.isFinite(pace) ? Math.max(0.05, Math.min(60, pace)) : 1;
 }
 
 /**

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { parseTypedNumber } from "@/components/SettingRow";
+import { parseMaxInput, setPadSliderMax, usePadSliderMax } from "@/lib/padSliderMax";
 
 // Shared between the main HUD's settings dialog (routes/index.tsx) and its
 // clone rendered as the "Inställningar" app inside the virtual phone's bathOS
@@ -180,15 +181,19 @@ function padSliderPos(value: number, min: number, max: number, curve: PadSliderC
 // track/thumb rendering entirely unless every ::-webkit-slider-thumb /
 // ::-moz-range-thumb pseudo-element is hand-styled to replace it.
 export function PadSlider({
+  id,
   label,
   value,
   min,
-  max,
+  max: defaultMax,
   step,
   curve = 1,
   format,
   onChange,
 }: {
+  // Stable key for the user's max override (the label's i18n key). Falls
+  // back to the label text.
+  id?: string;
   label: string;
   value: number;
   min: number;
@@ -201,7 +206,20 @@ export function PadSlider({
   format?: (v: number) => string;
   onChange: (v: number) => void;
 }) {
+  const { t } = useTranslation();
+  // OVERRIDE MAX: tap the readout to type a different top for this slider
+  // (kept per slider in localStorage); clear it to go back to the default.
+  const overrideKey = id ?? label;
+  const overrideMax = usePadSliderMax(overrideKey);
+  const max = overrideMax !== undefined && overrideMax > min ? overrideMax : defaultMax;
+  const [editingMax, setEditingMax] = useState(false);
+  const [maxDraft, setMaxDraft] = useState("");
+  const commitMax = () => {
+    setPadSliderMax(overrideKey, parseMaxInput(maxDraft, min));
+    setEditingMax(false);
+  };
   const curved = curve !== 1;
+  const fmt = format ?? ((v: number) => `${+v.toFixed(2)}`);
   return (
     <div className="ui-surface flex items-center gap-2 rounded-full border px-3 py-1.5 backdrop-blur-md">
       <span className="ui-ink-muted whitespace-nowrap text-[9px] font-light tracking-[0.28em]">
@@ -225,10 +243,39 @@ export function PadSlider({
         aria-valuetext={format ? format(value) : undefined}
         className="h-4 w-32 cursor-pointer accent-[var(--ui-accent)]"
       />
-      {format && (
-        <span className="ui-ink w-12 shrink-0 text-right text-[10px] font-medium tabular-nums tracking-wider">
-          {format(value)}
+      {editingMax ? (
+        <span className="flex shrink-0 items-center gap-1">
+          <span className="ui-ink-muted text-[8px] tracking-[0.2em]">{t("common.max")}</span>
+          <input
+            type="text"
+            inputMode="decimal"
+            autoFocus
+            value={maxDraft}
+            placeholder={`${+defaultMax.toFixed(2)}`}
+            onChange={(e) => setMaxDraft(e.target.value)}
+            onBlur={commitMax}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") commitMax();
+              if (e.key === "Escape") setEditingMax(false);
+            }}
+            aria-label={t("common.overrideMaxAria", { label })}
+            className="ui-ink w-14 rounded border border-current/30 bg-transparent px-1 text-right text-[10px] tabular-nums"
+          />
         </span>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            setMaxDraft(overrideMax !== undefined ? `${overrideMax}` : "");
+            setEditingMax(true);
+          }}
+          title={t("common.overrideMaxHint")}
+          aria-label={t("common.overrideMaxAria", { label })}
+          className="ui-ink w-14 shrink-0 text-right text-[10px] font-medium tabular-nums tracking-wider"
+        >
+          {fmt(value)}
+          {overrideMax !== undefined && <span className="ui-ink-muted">*</span>}
+        </button>
       )}
     </div>
   );

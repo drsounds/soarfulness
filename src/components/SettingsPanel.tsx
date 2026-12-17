@@ -4132,10 +4132,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingPositionY}
               onSet={(v) => setSwingPositionY(v)}
               min={0}
-              max={20000}
-              step={100}
-              onDec={() => setSwingPositionY((v) => Math.max(0, +(v - 100).toFixed(0)))}
-              onInc={() => setSwingPositionY((v) => Math.min(20000, +(v + 100).toFixed(0)))}
+              max={1000}
+              step={1}
+              onDec={() => setSwingPositionY((v) => Math.max(0, +(v - 1).toFixed(0)))}
+              onInc={() => setSwingPositionY((v) => (v >= 1000 ? v + 1 : Math.min(1000, v + 1)))}
             />
             <SettingRow
               label={t("dial.camera.swingIntensity")}
@@ -4218,10 +4218,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingForwardPace}
               onSet={(v) => setSwingForwardPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingForwardPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingForwardPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingForwardPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingBackwardPace")}
@@ -4230,10 +4230,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingBackwardPace}
               onSet={(v) => setSwingBackwardPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingBackwardPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingBackwardPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingBackwardPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingLeftPace")}
@@ -4242,10 +4242,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingLeftPace}
               onSet={(v) => setSwingLeftPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingLeftPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingLeftPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingLeftPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingRightPace")}
@@ -4254,10 +4254,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingRightPace}
               onSet={(v) => setSwingRightPace(v)}
               min={0.1}
-              max={5}
+              max={15}
               step={0.05}
               onDec={() => setSwingRightPace((v) => Math.max(0.1, +(v - 0.05).toFixed(2)))}
-              onInc={() => setSwingRightPace((v) => Math.min(5, +(v + 0.05).toFixed(2)))}
+              onInc={() => setSwingRightPace((v) => Math.min(15, +(v + 0.05).toFixed(2)))}
             />
             <SettingRow
               label={t("dial.camera.swingMirror")}
@@ -4290,12 +4290,10 @@ export function SettingsPanel(props: SettingsPanelProps) {
               rawValue={swingHeight}
               onSet={(v) => setSwingHeight(v)}
               min={0}
-              max={mx("swingHeight") * 0.2}
-              step={100}
-              onDec={() => setSwingHeight((v) => Math.max(0, +(v - 100).toFixed(0)))}
-              onInc={() =>
-                setSwingHeight((v) => Math.min(mx("swingHeight") * 0.2, +(v + 100).toFixed(0)))
-              }
+              max={1000}
+              step={1}
+              onDec={() => setSwingHeight((v) => Math.max(0, +(v - 1).toFixed(0)))}
+              onInc={() => setSwingHeight((v) => (v >= 1000 ? v + 1 : Math.min(1000, v + 1)))}
             />
             <SettingRow
               label={t("dial.camera.swingKeepSpeed")}
