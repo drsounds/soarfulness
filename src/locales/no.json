@@ -2207,5 +2207,21 @@
       "empty": "Ingen kontroller ennå. Trykk lenge på en innstilling for å legge til.",
       "showAll": "VIS {{count}} SKJULTE ELEMENT(ER)"
     }
+  },
+  "airResistance": {
+    "title": "LUFTMOTSTAND",
+    "on": "LUFTMOTSTAND",
+    "hint": "Bare over vannet. Beveger du deg fortere enn terskelen, suser vindlyden kraftigere, avhengig av hvor hardt lufta møter deg og fra hvilken side. Høyere opp kommer høydevindene til lag for lag. Krever LYD.",
+    "strength": "LUFTMOTSTANDSSTYRKE",
+    "threshold": "FARTSTERSKEL",
+    "vertical": "OGSÅ STIGE & FALLE",
+    "layers": "HØYDEVINDER",
+    "layersStrength": "HØYDEVINDSSTYRKE",
+    "addLayer": "+ LEGG TIL LAG",
+    "layerN": "LAG {{n}}",
+    "layerHeight": "STARTER PÅ HØYDE",
+    "layerRamp": "TONES INN OVER",
+    "layerSpeed": "LAGETS VINDSTYRKE",
+    "resetLayers": "STANDARDLAG"
   }
 }

@@ -2212,5 +2212,21 @@
       "empty": "Inga kontroller än. Långtryck på en inställning för att lägga till.",
       "showAll": "VISA {{count}} DOLDA ELEMENT"
     }
+  },
+  "airResistance": {
+    "title": "LUFTMOTSTÅND",
+    "on": "LUFTMOTSTÅND",
+    "hint": "Bara ovanför vattnet. Rör du dig fortare än tröskeln brusar vindljudet starkare, beroende på hur hårt luften möter dig och från vilket håll. Högre upp tillkommer höjdvindarna lager för lager. Kräver LJUD.",
+    "strength": "LUFTMOTSTÅNDSSTYRKA",
+    "threshold": "FARTTRÖSKEL",
+    "vertical": "ÄVEN STIGA & FALLA",
+    "layers": "HÖJDVINDAR",
+    "layersStrength": "HÖJDVINDSSTYRKA",
+    "addLayer": "+ LÄGG TILL LAGER",
+    "layerN": "LAGER {{n}}",
+    "layerHeight": "BÖRJAR PÅ HÖJD",
+    "layerRamp": "TONAS IN ÖVER",
+    "layerSpeed": "LAGRETS VINDSTYRKA",
+    "resetLayers": "STANDARDLAGER"
   }
 }

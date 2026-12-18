@@ -45,6 +45,8 @@ import { CollisionPanel } from "@/apps/collision/CollisionPanel";
 import type { CollisionSettings } from "@/apps/collision/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
+import { AirResistancePanel } from "@/apps/air-resistance/AirResistancePanel";
+import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
 import { RoamingPanel } from "@/apps/roaming/RoamingPanel";
 import type { RoamingSettings } from "@/apps/roaming/settings";
 import { GamepadPanel } from "@/apps/gamepad/GamepadPanel";
@@ -614,6 +616,7 @@ export type SettingsPanelProps = {
   decorations: DecorationControls;
   // VIND: the wind list, its effects and sound (apps/wind/WindPanel.tsx).
   wind: WindControls;
+  airResistance: AppSettingsHandle<AirResistanceSettings>;
   snow: AppSettingsHandle<SnowSettings>;
   retro: AppSettingsHandle<RetroSettings>;
   analogTv: AppSettingsHandle<AnalogTvSettings>;
@@ -5843,6 +5846,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           </div>
         </Findable>
         <WindSettings c={props.wind} />
+        <AirResistancePanel airResistance={props.airResistance} />
         <SnowPanel snow={props.snow} />
         <RainPanel rain={props.rain} />
       </G>

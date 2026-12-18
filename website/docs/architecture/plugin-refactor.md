@@ -47,6 +47,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 
 | id | name | kind | settings group | depends on | main files |
 | --- | --- | --- | --- | --- | --- |
+| `air-resistance` | LUFTMOTSTÅND | environment | weather | wind | `airResistance.ts`, `AirResistanceRuntime.ts`, `AirResistancePanel.tsx` |
 | `aurora` | NORRSKEN | scene-fx | weather | day-night | `Aurora.ts`, `AuroraRuntime.ts` |
 | `clouds-3d` | 3D-MOLN | scene-fx | clouds | | `clouds3d.ts`, `Clouds3dRuntime.ts` |
 | `collision` | KOLLISION | motion | drift | | `SceneCollision.ts`, `CollisionPanel.tsx` |

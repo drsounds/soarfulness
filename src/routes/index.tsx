@@ -107,6 +107,9 @@ import { WAVE_SHAPE_DEFAULTS } from "@/apps/wave-shape/settings";
 import { sanitizeWaveShapePoints, WAVE_SHAPE_LUT_SIZE } from "@/apps/wave-shape/waveCurve";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
 import { STREAMIFY_DEFAULTS } from "@/apps/streamify/settings";
+import { AIR_RESISTANCE_DEFAULTS } from "@/apps/air-resistance/settings";
+import { sanitizeAirLayers } from "@/apps/air-resistance/airResistance";
+import airResistanceApp from "@/apps/air-resistance/app";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS } from "@/apps/roaming/settings";
@@ -1787,6 +1790,7 @@ const DEFAULTS: Persisted = {
   ...WIND_DEFAULTS,
   ...OPEN_DRIFT_DEFAULTS,
   ...STREAMIFY_DEFAULTS,
+  ...AIR_RESISTANCE_DEFAULTS,
   ...COLLISION_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
@@ -2609,6 +2613,12 @@ export function Aquafulness() {
   const { reset: resetOpendrift, patch: patchOpendrift } = openDrift;
   // STRÖMMAR: scene streams and whirlpools (apps/streamify).
   const streamify = useAppSettings(STREAMIFY_DEFAULTS, initial);
+  // LUFTMOTSTÅND (apps/air-resistance): optional air rush + altitude wind layers.
+  const airResistance = useAppSettings(AIR_RESISTANCE_DEFAULTS, initial, {
+    airResistanceLayers: sanitizeAirLayers,
+  });
+  const airResistanceSettingsRef = useRef(airResistance.values);
+  airResistanceSettingsRef.current = airResistance.values;
   // ROAMING (apps/roaming): move with the Roaming app's motion broadcasts.
   const roaming = useAppSettings(ROAMING_DEFAULTS, initial);
   // GAMEPAD (apps/gamepad): game controller → HUD sticks + a few buttons.
@@ -3896,6 +3906,7 @@ export function Aquafulness() {
     openDriftMagnitude,
     openDriftDirection,
     ...streamify.values,
+    ...airResistance.values,
     ...collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -4353,6 +4364,7 @@ export function Aquafulness() {
     openDriftMagnitude,
     openDriftDirection,
     streamify.values,
+    airResistance.values,
     collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -6261,6 +6273,7 @@ export function Aquafulness() {
     setWindKeepWaterSound(DEFAULTS.windKeepWaterSound);
     resetOpendrift();
     streamify.reset();
+    airResistance.reset();
     collision.reset();
     roaming.reset();
     gamepad.reset();
@@ -6565,6 +6578,7 @@ export function Aquafulness() {
     if (patch.windKeepWaterSound !== undefined) setWindKeepWaterSound(patch.windKeepWaterSound);
     patchOpendrift(patch);
     streamify.patch(patch);
+    airResistance.patch(patch);
     collision.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
@@ -9965,6 +9979,7 @@ export function Aquafulness() {
     const apps = new AppHost(appRegistry, { scene }, appFlags);
     const aurora = apps.runtime(auroraApp);
     const wind = apps.runtime(windApp);
+    const airResistanceRt = apps.runtime(airResistanceApp);
     const openDrift = apps.runtime(openDriftApp);
     const streamifyRt = apps.runtime(streamifyApp);
     streamifyRtRef.current = streamifyRt;
@@ -13068,6 +13083,10 @@ export function Aquafulness() {
         fireworksAudioOnRef.current && !indoorsNow,
         apps.isOn("wind") ? windSettingsRef.current : windOff(windSettingsRef.current),
         windSoundUrlRef.current,
+        // LUFTMOTSTÅND: own motion and the altitude layers, above water only.
+        apps.isOn("air-resistance")
+          ? airResistanceRt.input(dt, -depth, airResistanceSettingsRef.current)
+          : null,
       );
 
       // Underwater tone-down factor: fades color/contrast as camera dips below surface.
@@ -13972,6 +13991,7 @@ export function Aquafulness() {
     setSurgeRotationSpeed,
     openDrift,
     streamify,
+    airResistance,
     collision,
     roaming,
     gamepad,

@@ -311,3 +311,58 @@ export function altitudeMix(heightAboveWater: number) {
     breeze: 16 * ss(15, 600, h),
   };
 }
+
+// ---------------------------------------------------------------------------
+// Air resistance hook: another app (apps/air-resistance, LUFTMOTSTÅND) can
+// reshape what the ears hear above the water without wind importing it.
+
+/**
+ * Extra air for the wind sound this frame, from LUFTMOTSTÅND. All values are
+ * already faded by height (0 at and under the water surface).
+ */
+export type AirResistanceInput = {
+  /** Extra wind (m/s, world x / z) from the altitude layers at this height. */
+  layerWind: { x: number; z: number };
+  /** Multiplier on the camera's own motion in the apparent wind. */
+  motionStrength: number;
+  /** Own speed (m/s) below which own motion makes no air rush. */
+  threshold: number;
+  /** Count climbing and falling (vertical motion) as air resistance too. */
+  vertical: boolean;
+};
+
+/**
+ * 0..1: how much of the camera's own motion counts as air rushing past, for
+ * an own speed `speed` and a threshold (m/s). Silent below the threshold,
+ * eases in over the next half threshold (at least 1 m/s), full above.
+ */
+export function motionGate(speed: number, threshold: number) {
+  const thr = Math.max(0, threshold);
+  const band = Math.max(1, thr * 0.5);
+  const u = clamp((speed - thr) / band, 0, 1);
+  return u * u * (3 - 2 * u);
+}
+
+/**
+ * The apparent wind with LUFTMOTSTÅND: the wind (and altitude layers) minus
+ * the camera's own motion, scaled by strength and gated by the threshold.
+ * Vertical motion adds a non-directional rush (like HÖJDLJUD's breeze).
+ */
+export function hearAir(
+  wind: { x: number; z: number },
+  camVel: { x: number; y: number; z: number },
+  forward: { x: number; z: number },
+  breeze: number,
+  air: AirResistanceInput,
+): WindHearing & { motion: number } {
+  const own = Math.hypot(camVel.x, camVel.z, air.vertical ? camVel.y : 0);
+  const m = Math.max(0, air.motionStrength) * motionGate(own, air.threshold);
+  const vertical = air.vertical ? Math.abs(camVel.y) * m : 0;
+  const hearing = hearWind(
+    { x: wind.x + air.layerWind.x, z: wind.z + air.layerWind.z },
+    { x: camVel.x * m, z: camVel.z * m },
+    forward,
+    Math.hypot(breeze, vertical),
+  );
+  return { ...hearing, motion: own * m };
+}
