@@ -2212,5 +2212,21 @@
       "empty": "No controls yet. Long-press a setting to add one.",
       "showAll": "SHOW {{count}} HIDDEN ELEMENT(S)"
     }
+  },
+  "airResistance": {
+    "title": "AIR RESISTANCE",
+    "on": "AIR RESISTANCE",
+    "hint": "Above the water only. Moving faster than the threshold makes the wind sound rush louder, depending on how hard the air meets you and from which side. Higher up, the altitude winds join in layer by layer. Needs SOUND.",
+    "strength": "AIR RESISTANCE STRENGTH",
+    "threshold": "SPEED THRESHOLD",
+    "vertical": "CLIMB & FALL TOO",
+    "layers": "ALTITUDE WINDS",
+    "layersStrength": "ALTITUDE WIND STRENGTH",
+    "addLayer": "+ ADD LAYER",
+    "layerN": "LAYER {{n}}",
+    "layerHeight": "STARTS AT HEIGHT",
+    "layerRamp": "FADES IN OVER",
+    "layerSpeed": "LAYER WIND SPEED",
+    "resetLayers": "DEFAULT LAYERS"
   }
 }

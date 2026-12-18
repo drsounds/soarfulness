@@ -2,7 +2,15 @@ import * as THREE from "three";
 import type { AppRuntime } from "@/core/apps/types";
 import { WindAudio } from "./WindAudio";
 import type { WindSettings } from "./settings";
-import { WindField, altitudeMix, getWindAt, hearWind, steerWaveDir } from "./wind";
+import {
+  WindField,
+  altitudeMix,
+  getWindAt,
+  hearAir,
+  hearWind,
+  steerWaveDir,
+  type AirResistanceInput,
+} from "./wind";
 
 /**
  * VIND inside the render loop. Wind has no scene objects of its own; it
@@ -27,7 +35,7 @@ export class WindRuntime implements AppRuntime<WindSettings> {
   private wind = { x: 0, z: 0, speed: 0, bearing: 0, gust: 0 };
   private readonly camPrev = new THREE.Vector3();
   private camPrevOk = false;
-  private readonly camVel = { x: 0, z: 0 };
+  private readonly camVel = { x: 0, y: 0, z: 0 };
   private readonly fwd = new THREE.Vector3();
 
   /** Advances the live wind and its sway. */
@@ -65,6 +73,9 @@ export class WindRuntime implements AppRuntime<WindSettings> {
    * and brightened by where it meets the head. HÖJDLJUD adds the surface
    * noise just above the water and a breeze that grows with altitude.
    * `depth` is how far the camera is under the surface (m, negative above).
+   * `air` (LUFTMOTSTÅND, apps/air-resistance) is null when that is off;
+   * otherwise own motion past its threshold and the altitude layers' winds
+   * make the air rush louder, even with no winds added.
    */
   sound(
     dt: number,
@@ -73,15 +84,18 @@ export class WindRuntime implements AppRuntime<WindSettings> {
     audioOn: boolean,
     s: Readonly<WindSettings>,
     soundUrl = "",
+    air: AirResistanceInput | null = null,
   ) {
     const cp = camera.position;
     if (this.camPrevOk && dt > 0) {
       const vx = (cp.x - this.camPrev.x) / dt;
+      const vy = (cp.y - this.camPrev.y) / dt;
       const vz = (cp.z - this.camPrev.z) / dt;
       // Ignore teleports (VÄRLDSGRÄNS wrap, respawn).
-      if (Math.hypot(vx, vz) < 400) {
+      if (Math.hypot(vx, vy, vz) < 400) {
         const k = 1 - Math.exp(-dt / 0.25);
         this.camVel.x += (vx - this.camVel.x) * k;
+        this.camVel.y += (vy - this.camVel.y) * k;
         this.camVel.z += (vz - this.camVel.z) * k;
       }
     }
@@ -92,18 +106,25 @@ export class WindRuntime implements AppRuntime<WindSettings> {
     const alt = altitudeMix(-depth);
     const w = getWindAt(-depth);
     camera.getWorldDirection(this.fwd);
-    const hearing = hearWind(
-      soundOn ? w : { x: 0, z: 0 },
-      this.camVel,
-      { x: this.fwd.x, z: this.fwd.z },
-      altOn ? alt.breeze : 0,
-    );
+    const fwd = { x: this.fwd.x, z: this.fwd.z };
+    const ownWind = soundOn ? w : { x: 0, z: 0 };
+    const breeze = altOn ? alt.breeze : 0;
+    let airLevel = false;
+    let hearing;
+    if (air) {
+      const a = hearAir(ownWind, this.camVel, fwd, breeze, air);
+      hearing = a;
+      airLevel = a.motion > 0.05 || Math.hypot(air.layerWind.x, air.layerWind.z) > 0.05;
+    } else {
+      hearing = hearWind(ownWind, this.camVel, fwd, breeze);
+    }
     this.audio.update({
-      enabled: (soundOn || altOn) && audioOn,
+      enabled: (soundOn || altOn || !!air) && audioOn,
       volume: s.windSoundVolume,
       hearing,
-      // Own motion alone (no winds, no HÖJDLJUD) makes no wind sound.
-      windLevel: (soundOn && w.speed > 0.05) || (altOn && alt.breeze > 0.05) ? 1 : 0,
+      // Own motion alone (no winds, no HÖJDLJUD) makes no wind sound, unless
+      // LUFTMOTSTÅND is on.
+      windLevel: (soundOn && w.speed > 0.05) || (altOn && alt.breeze > 0.05) || airLevel ? 1 : 0,
       surfaceLevel: altOn ? alt.surface : 0,
       underwater: depth > 0 ? Math.min(1, depth / 0.6) : 0,
       speed: s.windSoundSpeed,

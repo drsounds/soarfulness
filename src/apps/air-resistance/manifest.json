@@ -1,0 +1,14 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "air-resistance",
+  "name": "LUFTMOTSTÅND",
+  "title": "Air resistance",
+  "version": "1.0.0",
+  "description": "Optional air resistance above the water: moving fast makes the wind sound rush louder depending on the air against you, and new winds join in layer by layer as you climb, with user-set heights and strengths.",
+  "kind": "environment",
+  "archetype": "weather",
+  "settingsGroup": "weather",
+  "dependencies": {
+    "wind": "^1.0.0"
+  }
+}

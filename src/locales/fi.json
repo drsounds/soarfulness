@@ -2207,5 +2207,21 @@
       "empty": "Ei vielä säätimiä. Paina asetusta pitkään lisätäksesi.",
       "showAll": "NÄYTÄ {{count}} PIILOTETTUA"
     }
+  },
+  "airResistance": {
+    "title": "ILMANVASTUS",
+    "on": "ILMANVASTUS",
+    "hint": "Vain veden yläpuolella. Kun liikut kynnystä nopeammin, tuulen ääni kohisee voimakkaammin sen mukaan, kuinka kovaa ilma osuu sinuun ja mistä suunnasta. Ylempänä korkeustuulet liittyvät mukaan kerros kerrokselta. Vaatii ÄÄNEN.",
+    "strength": "ILMANVASTUKSEN VOIMAKKUUS",
+    "threshold": "NOPEUSKYNNYS",
+    "vertical": "MYÖS NOUSU & PUTOAMINEN",
+    "layers": "KORKEUSTUULET",
+    "layersStrength": "KORKEUSTUULTEN VOIMAKKUUS",
+    "addLayer": "+ LISÄÄ KERROS",
+    "layerN": "KERROS {{n}}",
+    "layerHeight": "ALKAA KORKEUDELTA",
+    "layerRamp": "VOIMISTUU MATKALLA",
+    "layerSpeed": "KERROKSEN TUULI",
+    "resetLayers": "OLETUSKERROKSET"
   }
 }

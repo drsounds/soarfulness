@@ -20,6 +20,9 @@ export type CatalogEntry = {
 };
 
 export const SETTING_CATALOG: CatalogEntry[] = [
+  { key: "airResistanceLayersOn", label: "airResistance.layers", bool: true },
+  { key: "airResistanceOn", label: "airResistance.on", bool: true },
+  { key: "airResistanceVertical", label: "airResistance.vertical", bool: true },
   { key: "analogTvChromaBleed", label: "dial.camera.analogTvChromaBleed", min: 0, max: 1, step: 0.05 },
   { key: "analogTvCurvature", label: "dial.camera.analogTvCurvature", min: 0, max: 1, step: 0.05 },
   { key: "analogTvDetune", label: "dial.camera.analogTvDetune", min: 0, max: 1, step: 0.05 },
