@@ -358,6 +358,7 @@ import {
 } from "@/lib/ocean/fftOceanSpectrum";
 import sandTextureAsset from "@/assets/sand_cc0_512.jpg.asset.json";
 import { createSandTexture } from "@/lib/sandTexture";
+import { buildCenterDensePlane } from "@/lib/densePlane";
 import {
   RaytracedWater,
   RT_FLOOR_GLSL,
@@ -1456,22 +1457,45 @@ const DEFAULT_SPAWN_LOCATION: SpawnLocation = {
   yaw: DEFAULT_START_YAW,
 };
 
+// A manifest's locations/places are written in the scene's own coordinates,
+// so they move, turn and scale along with the model (applyManifest below):
+// "x": 0, "z": 0 is the model's origin wherever the manifest places it, and
+// "yaw" is relative to the model's facing. y stays a world height (0 = the
+// water line) so a spawn point floats on the water rather than jumping by
+// the manifest's position[1], which only lifts/sinks the model itself.
+// A manifest with no locations spawns at the model's origin.
 function resolveSpawnLocations(manifest: SceneManifest | null | undefined): SpawnLocation[] {
-  const raw = manifest?.locations ?? manifest?.places ?? [];
+  if (!manifest) return [DEFAULT_SPAWN_LOCATION];
+  const raw = manifest.locations ?? manifest.places ?? [];
+  const d2r = (d: number) => (d * Math.PI) / 180;
+  const p = manifest.position ?? [0, 0, 0];
+  const r = manifest.rotation ?? [0, 0, 0];
+  const euler = new THREE.Euler(d2r(r[0] ?? 0), d2r(r[1] ?? 0), d2r(r[2] ?? 0));
+  const s = manifest.scale ?? 1;
+  const scale = Array.isArray(s)
+    ? new THREE.Vector3(s[0] ?? 1, s[1] ?? 1, s[2] ?? 1)
+    : new THREE.Vector3(s, s, s);
+  const toWorld = (loc: Omit<SpawnLocation, "id" | "name">) => {
+    const v = new THREE.Vector3(loc.x, 0, loc.z).multiply(scale).applyEuler(euler);
+    return {
+      x: v.x + (p[0] ?? 0),
+      y: loc.y,
+      z: v.z + (p[2] ?? 0),
+      yaw: loc.yaw + euler.y,
+    };
+  };
   const resolved = raw
     .map((loc, i) => {
       const name = loc.name?.trim() || `${DEFAULT_SPAWN_LOCATION.name} ${i + 1}`;
       return {
         id: loc.id?.trim() || name,
         name,
-        x: loc.x ?? 0,
-        y: loc.y ?? 0,
-        z: loc.z ?? 0,
-        yaw: loc.yaw ?? 0,
+        ...toWorld({ x: loc.x ?? 0, y: loc.y ?? 0, z: loc.z ?? 0, yaw: loc.yaw ?? 0 }),
       };
     })
     .filter((loc) => loc.id.length > 0);
-  return resolved.length > 0 ? resolved : [DEFAULT_SPAWN_LOCATION];
+  if (resolved.length > 0) return resolved;
+  return [{ ...DEFAULT_SPAWN_LOCATION, ...toWorld({ ...DEFAULT_SPAWN_LOCATION }) }];
 }
 
 // Resolved bob settings the animation loop consumes; null means static.
@@ -9168,8 +9192,9 @@ export function Aquafulness() {
     // ofarligt prestandamässigt eftersom golvet är platt (ingen vertex-
     // förskjutning, bara fragment-shadad färg), så färre segment räcker på
     // den enorma ytan.
-    const floorGeo = new THREE.PlaneGeometry(FLOOR_SIZE, FLOOR_SIZE, 32, 32);
-    floorGeo.rotateX(-Math.PI / 2);
+    // Fine cells under the camera, coarse ones at the edge — see
+    // lib/densePlane.ts for the seam/stretch this avoids.
+    const floorGeo = buildCenterDensePlane(FLOOR_SIZE);
     // Real CC0 sand photo (ambientCG Ground054, 512px) – loaded lazily so the
     // scene renders even if the CDN request is slow. Starts as procedural
     // grain so a missing photo (it only exists on Lovable's hosting) never
@@ -9358,8 +9383,9 @@ export function Aquafulness() {
         vec3 applyTurbidity(vec3 col) {
           if (uTurbidity <= 0.001) return col;
           // Distance from the depth buffer, not from interpolating vWorld:
-          // this seafloor is one 200,000-unit plane with only 32 segments,
-          // so its vertices sit thousands of units apart. A triangle with
+          // this seafloor is one huge plane whose outer vertices sit
+          // thousands of units apart (lib/densePlane.ts keeps the cells
+          // under the camera small, but not the far ones). A triangle with
           // one corner almost underfoot and the other two kilometers away
           // makes the rasterizer's perspective-correct interpolation of any
           // world-space varying (vWorld included) collapse — every nearby
@@ -9443,8 +9469,7 @@ export function Aquafulness() {
     // Mid-water drifting cloud layer (separate mesh, reuses cloud shader path).
     // Same generous size as the floor for the same reason — no visible edge
     // before the horizon regardless of FJÄRRSIKT.
-    const midCloudGeo = new THREE.PlaneGeometry(200000, 200000, 8, 8);
-    midCloudGeo.rotateX(-Math.PI / 2);
+    const midCloudGeo = buildCenterDensePlane(200000);
     const midCloudUniforms = {
       uColor: { value: new THREE.Color(0xffffff) },
       uTextured: { value: 0 },
@@ -9484,8 +9509,7 @@ export function Aquafulness() {
     // gets a proper cloud deck. Reuses the floor cloud shader verbatim.
     // Same extent as the seafloor (FLOOR_SIZE), not YTA-scaled — the top
     // layer covers exactly as much as the bottom.
-    const skyCloudGeo = new THREE.PlaneGeometry(FLOOR_SIZE, FLOOR_SIZE, 8, 8);
-    skyCloudGeo.rotateX(-Math.PI / 2);
+    const skyCloudGeo = buildCenterDensePlane(FLOOR_SIZE);
     const skyCloudUniforms = {
       uColor: { value: new THREE.Color(0xffffff) },
       uTextured: { value: 0 },
