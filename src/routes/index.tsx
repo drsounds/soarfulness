@@ -217,7 +217,7 @@ import {
   type VerticalMode,
 } from "@/components/Joystick";
 import { CameraModeIcon, HudIconButton } from "@/components/HudControls";
-import { FerrisWheel, LifeBuoy, Tornado, Wind } from "lucide-react";
+import { FerrisWheel, LifeBuoy, Mountain, Tornado, Wind } from "lucide-react";
 import { hsvToRgb } from "@/lib/waterTint";
 import { sanitizeCustomWaterTypes } from "@/lib/waterTypes";
 import { lookSpinDeltas } from "@/lib/lookSpin";
@@ -15448,6 +15448,27 @@ export function Aquafulness() {
             >
               <Wind className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
             </HudIconButton>
+          </Movable>
+          {/* SCENERY: the scene/environment picker from the first settings
+              group ("state"), on the main view too. Opens the same
+              ScenerySelectorDialog. */}
+          <Movable id="hud:scenery" label={t("sceneryPresets.buttonTitle")}>
+            <ScenerySelectorButton
+              {...settingsPanelProps}
+              trigger={(open) => (
+                <HudIconButton
+                  label={t("sceneryPresets.buttonTitle")}
+                  ariaLabel={t("sceneryPresets.buttonAriaLabel")}
+                  onClick={() => {
+                    setSettingsOpen(false);
+                    setWindPanelOpen(false);
+                    open();
+                  }}
+                >
+                  <Mountain className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                </HudIconButton>
+              )}
+            />
           </Movable>
         </div>
         {shortcutsAppOn && shortcutVisibility && (
