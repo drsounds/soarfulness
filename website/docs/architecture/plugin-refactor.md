@@ -49,7 +49,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | --- | --- | --- | --- | --- | --- |
 | `air-resistance` | LUFTMOTSTÅND | environment | weather | wind | `airResistance.ts`, `AirResistanceRuntime.ts`, `AirResistancePanel.tsx` |
 | `aurora` | NORRSKEN | scene-fx | weather | day-night | `Aurora.ts`, `AuroraRuntime.ts` |
-| `clouds-3d` | 3D-MOLN | scene-fx | clouds | | `clouds3d.ts`, `Clouds3dRuntime.ts` |
+| `clouds-3d` | 3D-MOLN | scene-fx | clouds | | `clouds3d.ts`, `cloudLayers.ts`, `Clouds3dRuntime.ts`, `CustomCloudLayerFx.ts`, `FlatCloudSheet.ts`, `CloudMaskTexture.ts`, `Clouds3dPanel.tsx`, `CloudMaskEditor.tsx` |
 | `collision` | KOLLISION | motion | drift | | `SceneCollision.ts`, `CollisionPanel.tsx` |
 | `confetti` | KONFETTI | scene-fx | events | | `Confetti.ts` |
 | `day-night` | DYGNSBYTE | environment | time | | `dayNightBackdrop.ts`, `daylightTint.ts` |
