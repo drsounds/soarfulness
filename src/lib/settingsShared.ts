@@ -32,6 +32,7 @@ import type { PipSettings } from "@/apps/pip/settings";
 import type { VoiceSettings } from "@/apps/voice/settings";
 import type { WindSettings } from "@/apps/wind/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
+import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import type { DecorationsSettings } from "@/apps/decorations/settings";
 import type { CustomWaterType } from "@/lib/waterTypes";
 import { OPEN_DRIFT_SETTING_KEYS } from "@/apps/open-drift/settings";
@@ -43,6 +44,7 @@ import { RETRO_SETTING_KEYS } from "@/apps/retro/settings";
 import { ANALOG_TV_SETTING_KEYS } from "@/apps/analog-tv/settings";
 import { WIND_SETTING_KEYS } from "@/apps/wind/settings";
 import { AIR_RESISTANCE_SETTING_KEYS } from "@/apps/air-resistance/settings";
+import { BACKDROP_3D_SETTING_KEYS } from "@/apps/backdrop-3d/settings";
 import { DAY_NIGHT_SETTING_KEYS } from "@/apps/day-night/settings";
 import { SNOW_SETTING_KEYS } from "@/apps/snow/settings";
 import { CLOUDS_3D_SETTING_KEYS } from "@/apps/clouds-3d/settings";
@@ -685,6 +687,7 @@ export type Persisted = {
   VoiceSettings &
   WindSettings &
   AirResistanceSettings &
+  Backdrop3dSettings &
   SwimmerSettings &
   FlySettings &
   BodyflightSettings &
@@ -921,6 +924,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
   miljo: [
     ...WIND_SETTING_KEYS,
     ...AIR_RESISTANCE_SETTING_KEYS,
+    ...BACKDROP_3D_SETTING_KEYS,
     "timeOfDay",
     "midCloudsOn",
     "midCloudsHeight",
