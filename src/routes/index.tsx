@@ -273,6 +273,8 @@ import {
 } from "@/lib/settingsShared";
 import clouds3dApp from "@/apps/clouds-3d/app";
 import { CLOUDS_3D_DEFAULTS } from "@/apps/clouds-3d/settings";
+import { sanitizeCloudStyle, sanitizeCustomCloudLayers } from "@/apps/clouds-3d/cloudLayers";
+import type { ExtendCloudSlot } from "@/apps/clouds-3d/Clouds3dRuntime";
 import skyPuffsApp from "@/apps/sky-puffs/app";
 import { SKY_PUFFS_DEFAULTS } from "@/apps/sky-puffs/settings";
 import {
@@ -2534,7 +2536,13 @@ export function Aquafulness() {
     // Not clamped to the slider's range: a typed-in override is kept.
     return v;
   });
-  const clouds3d = useAppSettings(CLOUDS_3D_DEFAULTS, initial);
+  const clouds3d = useAppSettings(CLOUDS_3D_DEFAULTS, initial, {
+    bottomClouds3dStyle: (v) => sanitizeCloudStyle(v),
+    midClouds3dStyle: (v) => sanitizeCloudStyle(v),
+    skyClouds3dStyle: (v) => sanitizeCloudStyle(v),
+    extendClouds3dStyle: (v) => sanitizeCloudStyle(v),
+    clouds3dLayers: sanitizeCustomCloudLayers,
+  });
   const { bottomClouds3d, midClouds3d, skyClouds3d } = clouds3d.values;
   const {
     bottomClouds3d: setBottomClouds3d,
@@ -3864,9 +3872,7 @@ export function Aquafulness() {
     midCloudsHeight,
     skyCloudsOn,
     skyCloudsAltitude,
-    bottomClouds3d,
-    midClouds3d,
-    skyClouds3d,
+    ...clouds3d.values,
     bottomCloudsScale,
     skyCloudsScale,
     cloudFadeSpeed,
@@ -4322,9 +4328,7 @@ export function Aquafulness() {
     midCloudsHeight,
     skyCloudsOn,
     skyCloudsAltitude,
-    bottomClouds3d,
-    midClouds3d,
-    skyClouds3d,
+    clouds3d.values,
     bottomCloudsScale,
     skyCloudsScale,
     cloudFadeSpeed,
@@ -13132,12 +13136,27 @@ export function Aquafulness() {
       // Unlike the procedural sky dome, the cloud decks are separate
       // transparent meshes, so they stay on over a skybox environment or a
       // backdrop image too — only the dome itself is replaced by those.
-      const extendGateOn =
-        worldBoundaryOnRef.current &&
-        worldBoundaryYExtendRef.current &&
-        skyCloudsOnRef.current &&
-        !lowEnd;
+      const extendBandsOn =
+        worldBoundaryOnRef.current && worldBoundaryYExtendRef.current && !lowEnd;
+      const extendGateOn = extendBandsOn && skyCloudsOnRef.current;
       const extendFadeStep = Math.min(1, dt * cloudFadeSpeedRef.current);
+      // 3D-MOLN's puffs for the same altitude bands; filled whenever the
+      // bands exist, so the puffs can show without the flat layers too.
+      const extend3dSlots: ExtendCloudSlot[] = [];
+      if (extendBandsOn) {
+        const baseIdx = Math.floor((camYRef.current ?? 0) / EXTEND_CLOUD_LAYER_SPACING);
+        const half = Math.floor(EXTEND_CLOUD_LAYER_COUNT / 2);
+        for (let i = 0; i < EXTEND_CLOUD_LAYER_COUNT; i++) {
+          const index = baseIdx + (i - half);
+          const jitter = cloudLayerJitter(index);
+          extend3dSlots.push({
+            index,
+            y: index * EXTEND_CLOUD_LAYER_SPACING + levelY,
+            jitterX: jitter.x,
+            jitterZ: jitter.z,
+          });
+        }
+      }
       if (extendGateOn) {
         const spacing = EXTEND_CLOUD_LAYER_SPACING;
         const camYNow = camYRef.current ?? 0;
@@ -13293,31 +13312,34 @@ export function Aquafulness() {
       skyClouds.visible = skyCloudFadeRef.current > 0.003;
 
       // 3D-MOLN: each puff layer follows its flat deck's altitude and
-      // on/off state (bottom only while BOTTEN is MOLN), fading with the
-      // same MOLN TONING speed.
+      // on/off state (bottom only while BOTTEN is MOLN) unless its style
+      // shows it on its own, fading with the same MOLN TONING speed. Also
+      // the INFINITE CLOUD LAYERS' bands and the user's own MOLNLAGER.
       clouds3dFx.update(
         {
           time: t,
           dt,
           fadeSpeed: cloudFadeSpeedRef.current,
           camX,
+          camY: camera.position.y,
           camZ,
           effectiveDepth,
           levelY,
           midHeight: midCloudsHeightRef.current,
-          skyY: skyClouds.position.y,
+          skyY: skyCloudsAltitudeRef.current + levelY,
           bottomDeckOn: bot.id === "clouds",
-          midDeckOn: midCloudsOnRef.current,
+          midDeckOn: midCloudsOnRef.current && !lowEnd,
           skyDeckOn: skyCloudsTargetOn,
+          extendDeckOn: extendGateOn,
+          extendSlots: extend3dSlots,
           sunDir: uniforms.uSunDir.value,
           turbidity: floorUniforms.uTurbidity.value,
           underwater: uniforms.uUnderwater.value,
           fogColor: uniforms.uWaterDeep.value,
           insideIndoors,
+          lowEnd,
         },
-        apps.isOn("clouds-3d")
-          ? clouds3dSettingsRef.current
-          : { bottomClouds3d: false, midClouds3d: false, skyClouds3d: false },
+        apps.isOn("clouds-3d") ? clouds3dSettingsRef.current : CLOUDS_3D_DEFAULTS,
       );
       renderer.setClearColor(0x032033, envActive ? 1 : 0);
 
@@ -14529,12 +14551,7 @@ export function Aquafulness() {
     setSkyCloudsOn,
     skyCloudsAltitude,
     setSkyCloudsAltitude,
-    bottomClouds3d,
-    setBottomClouds3d,
-    midClouds3d,
-    setMidClouds3d,
-    skyClouds3d,
-    setSkyClouds3d,
+    clouds3d,
     bottomCloudsScale,
     setBottomCloudsScale,
     skyCloudsScale,
