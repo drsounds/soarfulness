@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Mountain } from "lucide-react";
 import type { AppSceneryPreset, SavedSceneryPreset, SceneryData } from "@/lib/sceneryPresets";
@@ -56,12 +57,24 @@ type ScenerySelectorProps = {
   deleteSceneryPreset: (id: string) => void;
 };
 
-export function ScenerySelectorButton(props: ScenerySelectorProps) {
+export function ScenerySelectorButton({
+  trigger,
+  ...props
+}: ScenerySelectorProps & {
+  /**
+   * Draws the button that opens the dialog instead of the small round one
+   * used in the settings panel (the main view's shortcut uses a HUD icon).
+   */
+  trigger?: (open: () => void) => ReactNode;
+}) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
     <>
+      {trigger ? (
+        trigger(() => setOpen(true))
+      ) : (
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -71,7 +84,14 @@ export function ScenerySelectorButton(props: ScenerySelectorProps) {
       >
         <Mountain className="h-3.5 w-3.5" strokeWidth={2} />
       </button>
-      {open && <ScenerySelectorDialog {...props} onClose={() => setOpen(false)} />}
+      )}
+      {/* Portaled to <body>: the main view shortcut sits inside a Movable,
+          whose transform would otherwise trap this fixed overlay. */}
+      {open &&
+        createPortal(
+          <ScenerySelectorDialog {...props} onClose={() => setOpen(false)} />,
+          document.body,
+        )}
     </>
   );
 }
