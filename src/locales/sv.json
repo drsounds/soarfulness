@@ -2228,5 +2228,18 @@
     "layerRamp": "TONAS IN ÖVER",
     "layerSpeed": "LAGRETS VINDSTYRKA",
     "resetLayers": "STANDARDLAGER"
+  },
+  "backdrop3d": {
+    "title": "3D-BAKGRUND",
+    "on": "3D-BAKGRUND",
+    "hint": "Hittar husen, öarna och träden längs bakgrundens horisont och ställer upp dem som riktiga 3D-former med fotot som textur, så att de förskjuts när du rör dig i stället för att vara målade på en sfär. Himlen bakom fylls i, och deras ändar och sidor tonar mjukt ut så att ingen skarv syns från något håll. Kräver en miljöbakgrund.",
+    "distance": "AVSTÅND TILL OBJEKTEN",
+    "parallax": "STÅ KVAR PÅ PLATS",
+    "depth": "OBJEKTENS DJUP",
+    "depthVariation": "HÖGA NÄRMARE",
+    "minHeight": "MINSTA OBJEKTHÖJD",
+    "edgeFade": "UTTONING I ÄNDARNA",
+    "sideFade": "UTTONING AV SIDOTEXTUR",
+    "debug": "VISA OBJEKTENS YTOR"
   }
 }

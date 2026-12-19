@@ -49,6 +49,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | --- | --- | --- | --- | --- | --- |
 | `air-resistance` | LUFTMOTSTÅND | environment | weather | wind | `airResistance.ts`, `AirResistanceRuntime.ts`, `AirResistancePanel.tsx` |
 | `aurora` | NORRSKEN | scene-fx | weather | day-night | `Aurora.ts`, `AuroraRuntime.ts` |
+| `backdrop-3d` | 3D-BAKGRUND | environment | time | day-night | `skyline.ts`, `cleanPlate.ts`, `objectGeometry.ts`, `BackdropObjects.ts`, `Backdrop3dRuntime.ts`, `Backdrop3dPanel.tsx` (shading shared with the env dome: `lib/envPanoShade.ts`) |
 | `clouds-3d` | 3D-MOLN | scene-fx | clouds | | `clouds3d.ts`, `Clouds3dRuntime.ts` |
 | `collision` | KOLLISION | motion | drift | | `SceneCollision.ts`, `CollisionPanel.tsx` |
 | `confetti` | KONFETTI | scene-fx | events | | `Confetti.ts` |
@@ -247,6 +248,7 @@ Runtimes so far:
 | --- | --- | --- |
 | `aurora` | `AuroraRuntime` | `glow`, `glowElevation` (water reflection) |
 | `snow` | `SnowRuntime` | `updateCover()` early in the frame, `cover` (backdrop dome uniforms) |
+| `backdrop-3d` | `Backdrop3dRuntime` | `shareEnvUniforms()` once, `sync()` / `wantsDome()` where the env dome is set up (returns the clean-plate textures the dome shows) |
 | `confetti` | `ConfettiRuntime` | |
 | `fireworks` | `FireworksRuntime` | `lightPos`, `lightCol` (ocean shader lights) |
 | `neon` | `NeonRuntime` | `setResolution()` on resize |

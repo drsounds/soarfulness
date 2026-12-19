@@ -2228,5 +2228,18 @@
     "layerRamp": "FADES IN OVER",
     "layerSpeed": "LAYER WIND SPEED",
     "resetLayers": "DEFAULT LAYERS"
+  },
+  "backdrop3d": {
+    "title": "3D BACKDROP",
+    "on": "3D BACKDROP OBJECTS",
+    "hint": "Finds the buildings, islands and trees on the skybox's skyline and stands them up as real 3D shapes with the photo as their texture, so they shift as you move instead of being painted on a sphere. The sky behind them is filled in, and their ends and sides fade softly so no seam shows from any direction. Needs an environment skybox.",
+    "distance": "OBJECT DISTANCE",
+    "parallax": "STAY IN PLACE",
+    "depth": "OBJECT DEPTH",
+    "depthVariation": "TALL ONES NEARER",
+    "minHeight": "MIN OBJECT HEIGHT",
+    "edgeFade": "END FADE",
+    "sideFade": "SIDE TEXTURE FADE",
+    "debug": "SHOW OBJECT FACES"
   }
 }

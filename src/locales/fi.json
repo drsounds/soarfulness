@@ -2223,5 +2223,18 @@
     "layerRamp": "VOIMISTUU MATKALLA",
     "layerSpeed": "KERROKSEN TUULI",
     "resetLayers": "OLETUSKERROKSET"
+  },
+  "backdrop3d": {
+    "title": "3D-TAUSTA",
+    "on": "3D-TAUSTA",
+    "hint": "Etsii taustakuvan horisontista rakennukset, saaret ja puut ja nostaa ne oikeiksi 3D-muodoiksi, joiden pintana on valokuva, joten ne siirtyvät liikkuessasi eivätkä ole maalattuina pallon pintaan. Taivas niiden takana täytetään, ja niiden päädyt ja sivut häivytetään pehmeästi, jotta saumaa ei näy mistään suunnasta. Vaatii ympäristötaustan.",
+    "distance": "KOHTEIDEN ETÄISYYS",
+    "parallax": "PYSY PAIKALLAAN",
+    "depth": "KOHTEIDEN SYVYYS",
+    "depthVariation": "KORKEAT LÄHEMPÄNÄ",
+    "minHeight": "PIENIN KOHTEEN KORKEUS",
+    "edgeFade": "PÄÄTYJEN HÄIVYTYS",
+    "sideFade": "SIVUPINTOJEN HÄIVYTYS",
+    "debug": "NÄYTÄ KOHTEIDEN PINNAT"
   }
 }
