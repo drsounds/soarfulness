@@ -46,6 +46,8 @@ import type { CollisionSettings } from "@/apps/collision/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
 import { AirResistancePanel } from "@/apps/air-resistance/AirResistancePanel";
+import { Clouds3dPanel } from "@/apps/clouds-3d/Clouds3dPanel";
+import type { Clouds3dSettings } from "@/apps/clouds-3d/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
 import { RoamingPanel } from "@/apps/roaming/RoamingPanel";
 import type { RoamingSettings } from "@/apps/roaming/settings";
@@ -1317,12 +1319,8 @@ export type SettingsPanelProps = {
   setSkyCloudsOn: Dispatch<SetStateAction<boolean>>;
   skyCloudsAltitude: number;
   setSkyCloudsAltitude: Dispatch<SetStateAction<number>>;
-  bottomClouds3d: boolean;
-  setBottomClouds3d: Dispatch<SetStateAction<boolean>>;
-  midClouds3d: boolean;
-  setMidClouds3d: Dispatch<SetStateAction<boolean>>;
-  skyClouds3d: boolean;
-  setSkyClouds3d: Dispatch<SetStateAction<boolean>>;
+  // 3D-MOLN: per-layer puffs + MOLNLAGER (apps/clouds-3d/Clouds3dPanel.tsx).
+  clouds3d: AppSettingsHandle<Clouds3dSettings>;
   bottomCloudsScale: number;
   setBottomCloudsScale: Dispatch<SetStateAction<number>>;
   skyCloudsScale: number;
@@ -2423,12 +2421,6 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setSkyCloudsOn,
     skyCloudsAltitude,
     setSkyCloudsAltitude,
-    bottomClouds3d,
-    setBottomClouds3d,
-    midClouds3d,
-    setMidClouds3d,
-    skyClouds3d,
-    setSkyClouds3d,
     bottomCloudsScale,
     setBottomCloudsScale,
     skyCloudsScale,
@@ -5522,24 +5514,6 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onInc={() => setSkyCloudsAltitude((v) => Math.min(SKY_CLOUDS_ALTITUDE_MAX, v + 50))}
         />
         <SettingRow
-          label={t("dial.env.bottomClouds3d")}
-          value={onOff(bottomClouds3d)}
-          onDec={() => setBottomClouds3d(false)}
-          onInc={() => setBottomClouds3d(true)}
-        />
-        <SettingRow
-          label={t("dial.env.midClouds3d")}
-          value={onOff(midClouds3d)}
-          onDec={() => setMidClouds3d(false)}
-          onInc={() => setMidClouds3d(true)}
-        />
-        <SettingRow
-          label={t("dial.env.skyClouds3d")}
-          value={onOff(skyClouds3d)}
-          onDec={() => setSkyClouds3d(false)}
-          onInc={() => setSkyClouds3d(true)}
-        />
-        <SettingRow
           label={t("dial.env.bottomCloudsScale")}
           mode="number"
           value={`${bottomCloudsScale.toFixed(2)}x`}
@@ -5579,6 +5553,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onDec={() => setCloudFadeSpeed((v) => Math.max(0.2, +(v - 0.2).toFixed(1)))}
           onInc={() => setCloudFadeSpeed((v) => Math.min(12, +(v + 0.2).toFixed(1)))}
         />
+        <Clouds3dPanel clouds3d={props.clouds3d} />
         <SettingRow
           label={t("dial.env.skyPuffs")}
           value={onOff(skyPuffsOn)}

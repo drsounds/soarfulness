@@ -93,6 +93,7 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "envDaylightTintStrength", label: "dial.env.daylightTintStrength", min: 0, max: 1, step: 0.05 },
   { key: "envDayNightAutoOn", label: "dial.env.dayNightAuto", bool: true },
   { key: "envSunTintOn", label: "dial.env.sunTint", bool: true },
+  { key: "extendClouds3d", label: "clouds3d.extend", bool: true },
   { key: "extremeLimits", label: "dial.camera.extremeLimits", bool: true },
   { key: "fireworksDistance", label: "dial.env.fireworksDistance", min: 50, max: 1500, step: 25, int: true },
   { key: "fireworksIntensity", label: "dial.env.fireworksIntensity", min: 0, step: 0.05, maxLimit: "fireworksIntensity" },
