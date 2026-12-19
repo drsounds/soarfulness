@@ -2224,6 +2224,19 @@
     "layerSpeed": "LAGETS VINDSTYRKE",
     "resetLayers": "STANDARDLAG"
   },
+  "backdrop3d": {
+    "title": "3D-BAKGRUNN",
+    "on": "3D-BAKGRUNN",
+    "hint": "Finner husene, øyene og trærne langs bakgrunnens horisont og stiller dem opp som ekte 3D-former med bildet som tekstur, så de forskyves når du beveger deg, i stedet for å være malt på en kule. Himmelen bak fylles inn, og endene og sidene toner mykt ut så ingen skjøt synes fra noen retning. Krever en miljøbakgrunn.",
+    "distance": "AVSTAND TIL OBJEKTENE",
+    "parallax": "BLI PÅ PLASS",
+    "depth": "OBJEKTENES DYBDE",
+    "depthVariation": "HØYE NÆRMERE",
+    "minHeight": "MINSTE OBJEKTHØYDE",
+    "edgeFade": "UTTONING I ENDENE",
+    "sideFade": "UTTONING AV SIDETEKSTUR",
+    "debug": "VIS OBJEKTENES FLATER"
+  },
   "clouds3d": {
     "title": "3D-SKYER",
     "extend": "UENDELIGE LAG 3D",

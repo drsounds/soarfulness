@@ -2224,6 +2224,19 @@
     "layerSpeed": "LAGETS VINDSTYRKE",
     "resetLayers": "STANDARDLAG"
   },
+  "backdrop3d": {
+    "title": "3D-BAGGRUND",
+    "on": "3D-BAGGRUND",
+    "hint": "Finder husene, øerne og træerne langs baggrundens horisont og stiller dem op som rigtige 3D-former med fotoet som tekstur, så de forskydes, når du bevæger dig, i stedet for at være malet på en kugle. Himlen bagved udfyldes, og deres ender og sider toner blødt ud, så ingen samling ses fra nogen retning. Kræver en miljøbaggrund.",
+    "distance": "AFSTAND TIL OBJEKTERNE",
+    "parallax": "BLIV PÅ STEDET",
+    "depth": "OBJEKTERNES DYBDE",
+    "depthVariation": "HØJE TÆTTERE PÅ",
+    "minHeight": "MINDSTE OBJEKTHØJDE",
+    "edgeFade": "UDTONING I ENDERNE",
+    "sideFade": "UDTONING AF SIDETEKSTUR",
+    "debug": "VIS OBJEKTERNES FLADER"
+  },
   "clouds3d": {
     "title": "3D-SKYER",
     "extend": "UENDELIGE LAG 3D",

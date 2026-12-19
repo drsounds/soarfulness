@@ -1,0 +1,16 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "backdrop-3d",
+  "name": "3D-BAKGRUND",
+  "title": "3D backdrop objects",
+  "version": "1.0.0",
+  "description": "Finds the objects in an environment skybox (buildings, islands, trees along the skyline) and stands them up as real 3D shapes textured with the skybox photo, so they shift with parallax and have volume instead of being painted on a sphere. The sky behind them is filled in on the dome, and their ends and side faces fade so no seam shows from any direction.",
+  "kind": "environment",
+  "archetype": "time",
+  "settingsGroup": "time",
+  "defaultEnabled": false,
+  "dependencies": {
+    "day-night": "^1.0.0"
+  },
+  "order": 5
+}

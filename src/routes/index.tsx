@@ -110,6 +110,9 @@ import { STREAMIFY_DEFAULTS } from "@/apps/streamify/settings";
 import { AIR_RESISTANCE_DEFAULTS } from "@/apps/air-resistance/settings";
 import { sanitizeAirLayers } from "@/apps/air-resistance/airResistance";
 import airResistanceApp from "@/apps/air-resistance/app";
+import { BACKDROP_3D_DEFAULTS } from "@/apps/backdrop-3d/settings";
+import backdrop3dApp from "@/apps/backdrop-3d/app";
+import { ENV_PANO_SHADE_GLSL, ENV_PANO_UNIFORMS_GLSL } from "@/lib/envPanoShade";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS } from "@/apps/roaming/settings";
@@ -1793,6 +1796,7 @@ const DEFAULTS: Persisted = {
   ...OPEN_DRIFT_DEFAULTS,
   ...STREAMIFY_DEFAULTS,
   ...AIR_RESISTANCE_DEFAULTS,
+  ...BACKDROP_3D_DEFAULTS,
   ...COLLISION_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
@@ -2627,6 +2631,10 @@ export function Aquafulness() {
   });
   const airResistanceSettingsRef = useRef(airResistance.values);
   airResistanceSettingsRef.current = airResistance.values;
+  // 3D-BAKGRUND (apps/backdrop-3d): skybox objects stood up as 3D shapes.
+  const backdrop3d = useAppSettings(BACKDROP_3D_DEFAULTS, initial);
+  const backdrop3dSettingsRef = useRef(backdrop3d.values);
+  backdrop3dSettingsRef.current = backdrop3d.values;
   // ROAMING (apps/roaming): move with the Roaming app's motion broadcasts.
   const roaming = useAppSettings(ROAMING_DEFAULTS, initial);
   // GAMEPAD (apps/gamepad): game controller → HUD sticks + a few buttons.
@@ -3913,6 +3921,7 @@ export function Aquafulness() {
     openDriftDirection,
     ...streamify.values,
     ...airResistance.values,
+    ...backdrop3d.values,
     ...collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -4369,6 +4378,7 @@ export function Aquafulness() {
     openDriftDirection,
     streamify.values,
     airResistance.values,
+    backdrop3d.values,
     collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -6278,6 +6288,7 @@ export function Aquafulness() {
     resetOpendrift();
     streamify.reset();
     airResistance.reset();
+    backdrop3d.reset();
     collision.reset();
     roaming.reset();
     gamepad.reset();
@@ -6583,6 +6594,7 @@ export function Aquafulness() {
     patchOpendrift(patch);
     streamify.patch(patch);
     airResistance.patch(patch);
+    backdrop3d.patch(patch);
     collision.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
@@ -9881,94 +9893,11 @@ export function Aquafulness() {
         }
       `,
       fragmentShader: `
-        uniform sampler2D uEnvTex;
-        uniform float uRotY;
-        uniform vec3 uTint;
-        uniform sampler2D uEnvTexNight;
-        uniform float uNightMix;
-        uniform float uRotYNight;
-        uniform vec3 uTintNight;
-        uniform float uSunTint;
-        uniform vec3 uSunTintColor;
-        uniform float uSunTintSpread;
-        uniform vec3 uSunDir;
-        uniform vec3 uSunColor;
-        uniform float uSunDisc;
-        uniform float uSunDiscRadius;
-        uniform float uSunDiscGlow;
-        uniform float uSnowCover;
-        uniform vec3 uSnowLight;
-        uniform float uSnowGray;
-        uniform float uUnderwater;
-        uniform float uTurbidity;
-        uniform vec3 uFogColor;
+        ${ENV_PANO_UNIFORMS_GLSL}
+        ${ENV_PANO_SHADE_GLSL}
         varying vec3 vDir;
-        vec2 panoUv(vec3 dir, float rotY) {
-          float cr = cos(rotY);
-          float sr = sin(rotY);
-          vec3 d = vec3(cr * dir.x - sr * dir.z, dir.y, sr * dir.x + cr * dir.z);
-          return vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
-        }
         void main() {
-          vec3 d = normalize(vDir);
-          // sRGB texture samples come back linear; this material writes
-          // display values directly like every other custom shader here.
-          vec3 col = pow(texture2D(uEnvTex, panoUv(d, uRotY)).rgb, vec3(1.0 / 2.2)) * uTint;
-          if (uNightMix > 0.001) {
-            vec3 night = pow(texture2D(uEnvTexNight, panoUv(d, uRotYNight)).rgb, vec3(1.0 / 2.2)) * uTintNight;
-            col = mix(col, night, uNightMix);
-          }
-          // SOLTONING: at sunrise/sunset, warm the panorama in the sun's
-          // color — most toward the sun and near the horizon — plus a soft
-          // glow around the sun itself.
-          if (uSunTint > 0.001) {
-            float toward = max(dot(normalize(d.xz + 1e-4), normalize(uSunDir.xz + 1e-4)), 0.0);
-            float horizon = 1.0 - abs(d.y);
-            // HIMMELSLJUS: uSunTintSpread widens it up to the whole sky.
-            float shape = (0.35 + 0.65 * toward * toward) * (0.4 + 0.6 * horizon * horizon);
-            float k = min(1.0, uSunTint * mix(shape, 1.0, uSunTintSpread));
-            vec3 warm = uSunTintColor;
-            col *= mix(vec3(1.0), warm, k);
-            col += warm * uSunTint * pow(max(dot(d, normalize(uSunDir)), 0.0), mix(12.0, 3.0, uSunTintSpread)) * 0.35;
-          }
-          // SOL I HIMLEN: a sun disc plus halo at the time-of-day sun
-          // position, hidden once it's below the horizon line.
-          if (uSunDisc > 0.001) {
-            vec3 sd = normalize(uSunDir);
-            float ang = acos(clamp(dot(d, sd), -1.0, 1.0));
-            float r = max(uSunDiscRadius, 1e-4);
-            float disc = 1.0 - smoothstep(r * 0.8, r, ang);
-            float halo = exp(-ang / (r * 3.0)) * 0.6 + exp(-ang / (r * 14.0)) * 0.25;
-            float vis = smoothstep(-0.015, 0.01, d.y) * smoothstep(-0.12, 0.0, sd.y);
-            vec3 sc = uSunColor / max(max(uSunColor.r, uSunColor.g), max(uSunColor.b, 1e-3));
-            vec3 core = mix(vec3(1.0, 0.98, 0.92), sc, 0.45);
-            col = mix(col, core * 1.4, disc * vis * uSunDisc);
-            col += sc * halo * uSunDiscGlow * vis * uSunDisc;
-          }
-          if (uSnowCover > 0.001) {
-            // SNÖTÄCKE: the ground below the horizon gets snow, keeping
-            // some of its light/dark detail. The snow is lit like the rest
-            // of the scene (uSnowLight): white by day, dim moonlit blue at
-            // night, and the photo's own lights (windows, lamps) stay on
-            // top of it. Colors are kept, just a little colder; GRÅ
-            // BAKGRUND (uSnowGray) washes the whole backdrop out to gray.
-            float lum = dot(col, vec3(0.299, 0.587, 0.114));
-            float k = clamp(uSnowCover, 0.0, 1.0);
-            float light = max(dot(uSnowLight, vec3(0.299, 0.587, 0.114)), 0.05);
-            float relLum = lum / light;
-            col = mix(col, vec3(lum) * vec3(0.95, 0.98, 1.05), mix(0.12, 0.55, uSnowGray) * k);
-            vec3 orig = col;
-            float ground = 1.0 - smoothstep(-0.02, 0.12, d.y);
-            float snowAmt = k * mix(0.35, 0.85, ground) * smoothstep(0.02, 0.35, relLum + 0.15);
-            vec3 snow = vec3(0.88, 0.91, 0.97) * (0.8 + 0.3 * min(relLum, 1.5)) * uSnowLight;
-            col = mix(col, snow, snowAmt);
-            col = mix(col, max(col, orig), 1.0 - light);
-          }
-          if (uUnderwater > 0.001) {
-            float murk = clamp(uUnderwater * (0.25 + uTurbidity * 0.7), 0.0, 1.0);
-            col = mix(col, uFogColor, murk);
-          }
-          gl_FragColor = vec4(col, 1.0);
+          gl_FragColor = vec4(envPanoShade(normalize(vDir), 0.0, 1.0), 1.0);
         }
       `,
     });
@@ -9984,6 +9913,7 @@ export function Aquafulness() {
     const aurora = apps.runtime(auroraApp);
     const wind = apps.runtime(windApp);
     const airResistanceRt = apps.runtime(airResistanceApp);
+    const backdrop3dRt = apps.runtime(backdrop3dApp);
     const openDrift = apps.runtime(openDriftApp);
     const streamifyRt = apps.runtime(streamifyApp);
     streamifyRtRef.current = streamifyRt;
@@ -10046,6 +9976,7 @@ export function Aquafulness() {
       hood: hoodSettingsRef,
       voice: voiceSettingsRef,
       streamify: streamifySettingsRef,
+      "backdrop-3d": backdrop3dSettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -10069,6 +10000,8 @@ export function Aquafulness() {
     // SNÖTÄCKE (apps/snow) also whitens the backdrop dome.
     const snowCover = snow.cover;
     envDomeUniforms.uSnowLight = snowCover.uLight;
+    // 3D-BAKGRUND shades its objects with the dome's own uniforms.
+    backdrop3dRt.shareEnvUniforms(envDomeUniforms);
     const envTint = new THREE.Color(1, 1, 1);
     const envTintScratch = new THREE.Color();
     const envTintNight = new THREE.Color(1, 1, 1);
@@ -10607,15 +10540,33 @@ export function Aquafulness() {
       envDomeUniforms.uSunDisc.value = look.sunDiscOn ? 1 : 0;
       envDomeUniforms.uSunDiscRadius.value = ((look.sunDiscSize / 2) * Math.PI) / 180;
       envDomeUniforms.uSunDiscGlow.value = look.sunDiscGlow;
+      // 3D-BAKGRUND: the skybox's objects stand in front of the dome as 3D
+      // shapes, so the dome shows its "clean plate" copies of the skyboxes
+      // (sky painted in where the objects stood) once they're ready.
+      const backdrop3dSettings = apps.isOn("backdrop-3d")
+        ? backdrop3dSettingsRef.current
+        : { ...backdrop3dSettingsRef.current, backdrop3dOn: false };
+      const backdrop3dTex = backdrop3dRt.sync(
+        envDayTex,
+        envNightTex,
+        envDayTex ? envRotOf(envDayTex) : 0,
+        envNightTex ? envRotOf(envNightTex) : 0,
+        backdrop3dSettings,
+      );
       const useEnvDome =
         envTex !== null &&
-        (envTintOn || envBlending || sunTint > 0.001 || snowCover.cover > 0.001 || look.sunDiscOn);
+        (envTintOn ||
+          envBlending ||
+          sunTint > 0.001 ||
+          snowCover.cover > 0.001 ||
+          look.sunDiscOn ||
+          backdrop3dRt.wantsDome(envDayTex, backdrop3dSettings));
       envDome.visible = useEnvDome;
       if (useEnvDome && envDayTex) {
-        envDomeUniforms.uEnvTex.value = envDayTex;
+        envDomeUniforms.uEnvTex.value = backdrop3dTex.day ?? envDayTex;
         envDomeUniforms.uRotY.value = envRotOf(envDayTex);
         envDomeUniforms.uTint.value.copy(envTint);
-        envDomeUniforms.uEnvTexNight.value = envNightTex ?? whiteTex;
+        envDomeUniforms.uEnvTexNight.value = backdrop3dTex.night ?? envNightTex ?? whiteTex;
         envDomeUniforms.uNightMix.value = nightMix;
         envDomeUniforms.uRotYNight.value = envNightTex ? envRotOf(envNightTex) : 0;
         envDomeUniforms.uTintNight.value.copy(envTintNight);
@@ -14014,6 +13965,7 @@ export function Aquafulness() {
     openDrift,
     streamify,
     airResistance,
+    backdrop3d,
     collision,
     roaming,
     gamepad,

@@ -49,6 +49,8 @@ import { AirResistancePanel } from "@/apps/air-resistance/AirResistancePanel";
 import { Clouds3dPanel } from "@/apps/clouds-3d/Clouds3dPanel";
 import type { Clouds3dSettings } from "@/apps/clouds-3d/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
+import { Backdrop3dPanel } from "@/apps/backdrop-3d/Backdrop3dPanel";
+import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import { RoamingPanel } from "@/apps/roaming/RoamingPanel";
 import type { RoamingSettings } from "@/apps/roaming/settings";
 import { GamepadPanel } from "@/apps/gamepad/GamepadPanel";
@@ -619,6 +621,7 @@ export type SettingsPanelProps = {
   // VIND: the wind list, its effects and sound (apps/wind/WindPanel.tsx).
   wind: WindControls;
   airResistance: AppSettingsHandle<AirResistanceSettings>;
+  backdrop3d: AppSettingsHandle<Backdrop3dSettings>;
   snow: AppSettingsHandle<SnowSettings>;
   retro: AppSettingsHandle<RetroSettings>;
   analogTv: AppSettingsHandle<AnalogTvSettings>;
@@ -1834,6 +1837,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
   const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
+  const backdrop3dAppOn = useAppEnabled(appFlags, "backdrop-3d");
   const {
     restoreCameraPosition,
     resetToDefaults,
@@ -5809,6 +5813,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
                 />
               </>
             )}
+            {backdrop3dAppOn && <Backdrop3dPanel backdrop3d={props.backdrop3d} />}
           </>
         )}
       </G>
