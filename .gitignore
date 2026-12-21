@@ -30,3 +30,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Android live-update bundle (bun run build:native-update)
+native-bundle/

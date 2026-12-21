@@ -26,7 +26,10 @@ export type Edition = {
   sku: string;
   /** The site shared links point at (PUBLIC_APP_URL) and App Links open. */
   publicUrl: string;
-  /** Where the Android flavor pulls live updates from (R.string.live_update_url). */
+  /**
+   * Where the Android flavor pulls live updates from (R.string.live_update_url):
+   * the site's /native bundle, built like the APK's (web-only apps left out).
+   */
   updateUrl: string;
   /** The Android flavor's applicationId (its Play Store listing). */
   androidAppId: string;
@@ -40,7 +43,7 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     name: "Soarfulness",
     sku: "full",
     publicUrl: "https://soarfulness.app.spacify.se",
-    updateUrl: "https://soarfulness.app.spacify.se",
+    updateUrl: "https://soarfulness.app.spacify.se/native",
     androidAppId: "se.soarfulness.app.gen8",
     otherHosts: ["soarfulness.lovable.app"],
   },
@@ -49,7 +52,7 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     name: "Aquafulness",
     sku: "aquafulness",
     publicUrl: "https://app.aquafulness.se",
-    updateUrl: "https://app.aquafulness.se",
+    updateUrl: "https://app.aquafulness.se/native",
     androidAppId: "se.aquafulness.app.gen09",
     otherHosts: ["aquafulness.app.spacify.se"],
   },
@@ -60,7 +63,7 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     name: "Roamnium",
     sku: "full",
     publicUrl: "https://roamnium.app.spacify.se",
-    updateUrl: "https://roamnium.app.spacify.se",
+    updateUrl: "https://roamnium.app.spacify.se/native",
     androidAppId: "se.roamnium.app",
   },
 };

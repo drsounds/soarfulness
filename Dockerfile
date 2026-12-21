@@ -68,6 +68,12 @@ ARG APP_EDITION=soarfulness
 RUN case "$APP_EDITION" in soarfulness|aquafulness|roamnium) ;; *) echo "Unknown APP_EDITION '$APP_EDITION'" >&2; exit 1 ;; esac
 ENV VITE_APP_EDITION=${APP_EDITION}
 
+# The Android app's live updates come from /native: the same web app built
+# the way the APK's bundle is (build:capacitor: web-only apps left out, a
+# static index.html), kept in native-bundle/ and served by serve.mjs. Built
+# first because both builds write .output/.
+RUN bun run build:native-update
+
 RUN bun run build:prod
 
 # ---- runtime -------------------------------------------------------------
@@ -81,6 +87,7 @@ ENV PORT=3000
 ENV HOST=0.0.0.0
 
 COPY --from=build --chown=bun:bun /app/.output ./.output
+COPY --from=build --chown=bun:bun /app/native-bundle ./native-bundle
 COPY --chown=bun:bun serve.mjs ./
 USER bun
 
