@@ -1550,6 +1550,7 @@
     "invalidPresetFile": "Kunne ikke lese presetfilen — kontroller at den er en gyldig JSON-fil.",
     "invalidStateFile": "Kunne ikke lese tilstandsfilen — kontroller at den er en gyldig JSON-fil.",
     "exportFailed": "Kunne ikke lagre filen. Ingenting ble eksportert.",
+    "exportNeedsAppUpdate": "Filen er for stor for denne versjonen av appen. Oppdater appen og prøv igjen. Ingenting ble eksportert.",
     "library": "ALT LAGRET",
     "libraryImported": "{{count}} lagrede moduser ble lest inn.",
     "load": "LAST INN",

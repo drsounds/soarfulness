@@ -1550,6 +1550,7 @@
     "invalidPresetFile": "Kunne ikke læse presetfilen — kontrollér at den er en gyldig JSON-fil.",
     "invalidStateFile": "Kunne ikke læse tilstandsfilen — kontrollér at den er en gyldig JSON-fil.",
     "exportFailed": "Kunne ikke gemme filen. Intet blev eksporteret.",
+    "exportNeedsAppUpdate": "Filen er for stor til denne version af appen. Opdater appen, og prøv igen. Intet blev eksporteret.",
     "library": "ALT GEMT",
     "libraryImported": "{{count}} gemte tilstande blev indlæst.",
     "load": "INDLÆS",

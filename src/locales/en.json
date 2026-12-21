@@ -1550,6 +1550,7 @@
     "invalidPresetFile": "Could not read the preset file — make sure it's a valid JSON file.",
     "invalidStateFile": "Could not read the state file — make sure it's a valid JSON file.",
     "exportFailed": "Couldn't save the file. Nothing was exported.",
+    "exportNeedsAppUpdate": "This file is too big for this version of the app. Update the app and try again. Nothing was exported.",
     "library": "EVERYTHING SAVED",
     "libraryImported": "Imported {{count}} saved modes.",
     "load": "LOAD",

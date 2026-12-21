@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { saveFileWithPlugin, type DeviceFilesPlugin } from "./deviceFiles";
+import {
+  LEGACY_SAVE_MAX_CHARS,
+  isAppUpdateRequired,
+  saveFileWithPlugin,
+  type DeviceFilesPlugin,
+} from "./deviceFiles";
 
 // An in-memory stand-in for the native DeviceFilesPlugin's temp-file methods.
 function fakePlugin(opts: { chunked?: boolean; pick?: boolean; failOnChunk?: number } = {}) {
@@ -108,5 +113,13 @@ describe("saveFileWithPlugin", () => {
     expect(await saveFileWithPlugin(plugin, "all.json", blob, 999)).toBe(true);
     expect(calls.map((c) => c.method)).toEqual(["saveFile"]);
     expect(new TextDecoder().decode(saved[0].bytes)).toBe(json);
+  });
+
+  test("older APKs refuse a file too big for one call instead of crashing", async () => {
+    const { plugin, calls } = fakePlugin({ chunked: false });
+    const big = new Blob(["x".repeat(LEGACY_SAVE_MAX_CHARS + 1)], { type: "application/json" });
+    const err = await saveFileWithPlugin(plugin, "all.json", big).catch((e) => e);
+    expect(isAppUpdateRequired(err)).toBe(true);
+    expect(calls.some((c) => c.method === "saveFile")).toBe(false);
   });
 });
