@@ -2223,6 +2223,20 @@
       "showAll": "SHOW {{count}} HIDDEN ELEMENT(S)"
     }
   },
+  "sceneTransform": {
+    "title": "SCENE PLACEMENT",
+    "reset": "RESET",
+    "fromManifest": "{{scene}} sits where its scene file places it. Change a value to override it for this scene only.",
+    "overridden": "Your own placement of {{scene}}, saved for this scene only.",
+    "position": "POSITION",
+    "rotation": "ROTATION",
+    "scale": "SCALE",
+    "scaleUniform": "SCALE (ALL)",
+    "mixed": "MIXED",
+    "reset_position": "RESET POSITION",
+    "reset_rotation": "RESET ROTATION",
+    "reset_scale": "RESET SCALE"
+  },
   "airResistance": {
     "title": "AIR RESISTANCE",
     "on": "AIR RESISTANCE",

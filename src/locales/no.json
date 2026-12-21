@@ -2218,6 +2218,20 @@
       "showAll": "VIS {{count}} SKJULTE ELEMENT(ER)"
     }
   },
+  "sceneTransform": {
+    "title": "SCENEPLASSERING",
+    "reset": "TILBAKESTILL",
+    "fromManifest": "{{scene}} står der scenefilen plasserer den. Endre en verdi for å overstyre den for bare denne scenen.",
+    "overridden": "Din egen plassering av {{scene}}, lagret for bare denne scenen.",
+    "position": "POSISJON",
+    "rotation": "ROTASJON",
+    "scale": "SKALA",
+    "scaleUniform": "SKALA (ALLE)",
+    "mixed": "BLANDET",
+    "reset_position": "TILBAKESTILL POSISJON",
+    "reset_rotation": "TILBAKESTILL ROTASJON",
+    "reset_scale": "TILBAKESTILL SKALA"
+  },
   "airResistance": {
     "title": "LUFTMOTSTAND",
     "on": "LUFTMOTSTAND",

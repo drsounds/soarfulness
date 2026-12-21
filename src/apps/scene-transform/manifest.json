@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "scene-transform",
+  "name": "SCENPLACERING",
+  "title": "Scene placement",
+  "version": "1.0.0",
+  "description": "Override where the current scene's model sits: its position, rotation and scale, saved per scene on top of what the scene's manifest says. Spawn points, collision, indoor areas and shadows follow the new placement.",
+  "kind": "content",
+  "archetype": "aspect",
+  "switchable": false,
+  "settingsGroup": "place",
+  "dependencies": {}
+}

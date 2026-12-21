@@ -10,6 +10,7 @@ import {
 } from "@/routes/index";
 import { InvalidBathLink } from "@/components/InvalidBathLink";
 import { mergeLinkedDecorations } from "@/apps/decorations/decorations";
+import { mergeLinkedSceneTransforms } from "@/apps/scene-transform/sceneTransform";
 import { GAMEPAD_SETTING_KEYS } from "@/apps/gamepad/settings";
 import { VOICE_SETTING_KEYS } from "@/apps/voice/settings";
 import { PIP_DEVICE_KEYS } from "@/apps/pip/settings";
@@ -59,6 +60,7 @@ function BatheRoute() {
         // DEKORATIONER: the link's scenes are laid over the visitor's own
         // decoration layouts instead of wiping them (src/apps/decorations/decorations.ts).
         let stored: unknown;
+        let storedTransforms: unknown;
         // GAMEPAD: the controller mapping belongs to this device, not to the
         // bath, so links never carry it (not in PRESET_ALL_FIELDS) and the
         // visitor's own gamepad* settings survive the seed. Same for the
@@ -67,6 +69,7 @@ function BatheRoute() {
         try {
           const prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "{}");
           stored = prev?.decorations;
+          storedTransforms = prev?.sceneTransformOverrides;
           for (const k of [
             ...GAMEPAD_SETTING_KEYS,
             ...ROAMING_DEVICE_KEYS,
@@ -83,6 +86,11 @@ function BatheRoute() {
             ...payload.s,
             ...deviceLocal,
             decorations: mergeLinkedDecorations(stored, payload.s.decorations),
+            // SCENPLACERING: the link's scene placement over the visitor's others.
+            sceneTransformOverrides: mergeLinkedSceneTransforms(
+              storedTransforms,
+              payload.s.sceneTransformOverrides,
+            ),
           }),
         );
         if (payload.c) {
