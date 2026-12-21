@@ -3,6 +3,7 @@ import { Findable } from "@/components/settingsNav";
 import { SettingRow } from "@/components/SettingRow";
 import type { AppSettingsHandle } from "@/core/apps/useAppSettings";
 import { ASTRAL_BODY_AVAILABLE } from "./astralAvailable";
+import { SWING_JOG_BASE_HZ } from "./animation";
 import { naturalFloatEyeAboveWater } from "./bodyPhysics";
 import { PLAYER_V2_SUIT_PATTERNS, type PlayerV2Settings } from "./settings";
 
@@ -270,6 +271,70 @@ export function PlayerV2Panel({ playerV2 }: { playerV2: AppSettingsHandle<Player
               value={v.playerV2HarnessColor}
               onChange={(c) => s.playerV2HarnessColor(c)}
             />
+          )}
+          <SettingRow
+            label={t("playerV2.swingJogOn")}
+            value={onOff(v.playerV2SwingJogOn)}
+            onDec={() => s.playerV2SwingJogOn(false)}
+            onInc={() => s.playerV2SwingJogOn(true)}
+          />
+          {v.playerV2SwingJogOn && (
+            <>
+              <SettingRow
+                label={t("playerV2.swingJogSpeed")}
+                mode="number"
+                value={`${(v.playerV2SwingJogSpeed * SWING_JOG_BASE_HZ).toFixed(2)} /s`}
+                rawValue={v.playerV2SwingJogSpeed}
+                onSet={(x) => s.playerV2SwingJogSpeed(Math.max(0, Math.min(5, x)))}
+                min={0}
+                max={3}
+                step={0.1}
+                onDec={() => s.playerV2SwingJogSpeed((x) => Math.max(0, +(x - 0.1).toFixed(1)))}
+                onInc={() => s.playerV2SwingJogSpeed((x) => Math.min(5, +(x + 0.1).toFixed(1)))}
+              />
+              <SettingRow
+                label={t("playerV2.swingJogIntensity")}
+                mode="number"
+                value={pct(v.playerV2SwingJogIntensity)}
+                rawValue={v.playerV2SwingJogIntensity}
+                onSet={(x) => s.playerV2SwingJogIntensity(Math.max(0, Math.min(2.5, x)))}
+                min={0}
+                max={2.5}
+                step={0.1}
+                onDec={() => s.playerV2SwingJogIntensity((x) => Math.max(0, +(x - 0.1).toFixed(1)))}
+                onInc={() =>
+                  s.playerV2SwingJogIntensity((x) => Math.min(2.5, +(x + 0.1).toFixed(1)))
+                }
+              />
+              <SettingRow
+                label={t("playerV2.swingJogSlowBottom")}
+                mode="number"
+                value={pct(v.playerV2SwingJogSlowBottom)}
+                rawValue={v.playerV2SwingJogSlowBottom}
+                onSet={(x) => s.playerV2SwingJogSlowBottom(Math.max(0, Math.min(1, x)))}
+                min={0}
+                max={1}
+                step={0.05}
+                onDec={() =>
+                  s.playerV2SwingJogSlowBottom((x) => Math.max(0, +(x - 0.05).toFixed(2)))
+                }
+                onInc={() =>
+                  s.playerV2SwingJogSlowBottom((x) => Math.min(1, +(x + 0.05).toFixed(2)))
+                }
+              />
+              <SettingRow
+                label={t("playerV2.swingJogSlowTop")}
+                mode="number"
+                value={pct(v.playerV2SwingJogSlowTop)}
+                rawValue={v.playerV2SwingJogSlowTop}
+                onSet={(x) => s.playerV2SwingJogSlowTop(Math.max(0, Math.min(1, x)))}
+                min={0}
+                max={1}
+                step={0.05}
+                onDec={() => s.playerV2SwingJogSlowTop((x) => Math.max(0, +(x - 0.05).toFixed(2)))}
+                onInc={() => s.playerV2SwingJogSlowTop((x) => Math.min(1, +(x + 0.05).toFixed(2)))}
+              />
+            </>
           )}
         </>
       )}

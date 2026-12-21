@@ -1,5 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { BodyAnimator, swimPose, targetPose, treadPose, type AnimInput } from "./animation";
+import {
+  BodyAnimator,
+  jogPose,
+  swimPose,
+  swingJogPace,
+  targetPose,
+  treadPose,
+  type AnimInput,
+} from "./animation";
 
 const still: AnimInput = {
   dt: 1 / 60,
@@ -55,5 +63,61 @@ describe("animator", () => {
     const p = a.update({ ...still, dt: NaN, speed: Infinity, vSpeed: NaN });
     expect(Number.isFinite(p.pitch)).toBe(true);
     expect(Number.isFinite(p.knee[0])).toBe(true);
+  });
+});
+
+describe("aqua jogging in the swing", () => {
+  const swing: AnimInput = { ...still, swinging: true };
+  test("jogs in the harness when swing jog is on, hangs when off", () => {
+    expect(targetPose({ ...swing, swingJog: { speed: 1, intensity: 1 } })).toBe("jog");
+    expect(targetPose({ ...swing, swingJog: null })).toBe("hang");
+    expect(targetPose(swing)).toBe("hang");
+  });
+  test("intensity scales the stride", () => {
+    const big = jogPose(0.25, 2);
+    const normal = jogPose(0.25, 1);
+    const still0 = jogPose(0.25, 0);
+    expect(Math.abs(big.hip[0].x - 0.35)).toBeGreaterThan(Math.abs(normal.hip[0].x - 0.35));
+    expect(still0.hip[0].x).toBeCloseTo(still0.hip[1].x, 5);
+  });
+  test("speed sets the stride rate", () => {
+    const hipSwing = (speed: number) => {
+      const a = new BodyAnimator();
+      const i = { ...swing, swingJog: { speed, intensity: 1 } };
+      settle(a, i, 3);
+      // Count how often the left hip crosses forward over 4 s.
+      let last = a.update(i).hip[0].x;
+      let crossings = 0;
+      for (let k = 0; k < 240; k++) {
+        const x = a.update(i).hip[0].x;
+        if ((last - 0.35) * (x - 0.35) < 0) crossings++;
+        last = x;
+      }
+      return crossings;
+    };
+    expect(hipSwing(0)).toBe(0);
+    expect(hipSwing(2)).toBeGreaterThan(hipSwing(1));
+  });
+});
+
+describe("swing jog pace over the arc", () => {
+  test("slows at the bottom and top, full pace mid-arc", () => {
+    expect(swingJogPace(0, 0.5, 0)).toBeCloseTo(0.5, 5);
+    expect(swingJogPace(1, 0, 0.8)).toBeCloseTo(0.2, 5);
+    expect(swingJogPace(0.5, 1, 1)).toBeCloseTo(1, 5);
+    expect(swingJogPace(1, 1, 1)).toBe(0);
+    expect(swingJogPace(0.2, 0, 0)).toBe(1);
+  });
+  test("the animator follows the arc", () => {
+    const a = new BodyAnimator();
+    const jog = { speed: 1, intensity: 1, slowBottom: 0.6, slowTop: 0.9 };
+    const i = { ...still, swinging: true, swingJog: jog };
+    for (let k = 0; k < 300; k++) a.update({ ...i, swingTilt: 0.5 * Math.cos(k / 30) });
+    a.update({ ...i, swingTilt: 0.5 });
+    expect(a.swingPace).toBeCloseTo(0.1, 2);
+    a.update({ ...i, swingTilt: 0 });
+    expect(a.swingPace).toBeCloseTo(0.4, 2);
+    a.update({ ...i, swingTilt: 0.25 });
+    expect(a.swingPace).toBeCloseTo(1, 2);
   });
 });

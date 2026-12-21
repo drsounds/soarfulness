@@ -2377,6 +2377,11 @@
     "harnessHeading": "GUNGSELE",
     "harnessOn": "SELE",
     "harnessColor": "SELEFÄRG",
+    "swingJogOn": "AQUAJOGGING I GUNGAN",
+    "swingJogSpeed": "JOGGTAKT",
+    "swingJogIntensity": "JOGGINTENSITET",
+    "swingJogSlowBottom": "SAKTA I BOTTEN",
+    "swingJogSlowTop": "SAKTA I TOPPEN",
     "pattern": {
       "plain": "ENFÄRGAD",
       "stripes": "RANDIG",

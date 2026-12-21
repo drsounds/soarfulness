@@ -2377,6 +2377,11 @@
     "harnessHeading": "SWING HARNESS",
     "harnessOn": "HARNESS",
     "harnessColor": "HARNESS COLOR",
+    "swingJogOn": "SWING AQUA JOGGING",
+    "swingJogSpeed": "JOG SPEED",
+    "swingJogIntensity": "JOG INTENSITY",
+    "swingJogSlowBottom": "SLOW AT BOTTOM",
+    "swingJogSlowTop": "SLOW AT TOP",
     "pattern": {
       "plain": "PLAIN",
       "stripes": "STRIPES",

@@ -202,6 +202,7 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "playerV2BeltOn", label: "playerV2.beltOn", bool: true },
   { key: "playerV2HarnessOn", label: "playerV2.harnessOn", bool: true },
   { key: "playerV2On", label: "playerV2.on", bool: true },
+  { key: "playerV2SwingJogOn", label: "playerV2.swingJogOn", bool: true },
   { key: "rainAmount", label: "dial.env.rainAmount", min: 0, step: 500, maxLimit: "rainAmount", int: true },
   { key: "rainColor", label: "dial.env.rainColor", options: "RAIN_COLORS" },
   { key: "rainDropLength", label: "dial.env.rainDropLength", min: 0.1, max: 4, step: 0.1 },
