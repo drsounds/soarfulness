@@ -66,6 +66,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | `scene-transform` | SCENPLACERING | content | place | | `sceneTransform.ts`, `SceneTransformPanel.tsx` (applied by the scene loader in `routes/index.tsx`) |
 | `shortcuts` | GENVÄGAR | feature | shortcuts | | `config.ts`, `store.ts`, `visibility.ts`, `rows.ts`, `Movable.tsx`, `ShortcutTray.tsx`, `ShortcutsHost.tsx`, `ShortcutsPanel.tsx` |
 | `voice` | VOICE | feature | voice | | `commands.ts`, `VoiceCommandRegistry.ts`, `settingTargets.ts`, `speechEngines.ts`, `VoiceRuntime.ts`, `VoicePanel.tsx` |
+| `player-v2` | SPELARE V2 | bather | bather | | `bodyPhysics.ts`, `animation.ts`, `skeleton.ts`, `AstralBody.ts`, `hostBridge.ts`, `SwimSuit.ts` (model: `public/apps/suit`), `FloatBelt.ts`, `SwingHarness.ts`, `PlayerV2Runtime.ts`, `PlayerV2Panel.tsx` (belt float line + belt-off buoyancy run in the host's float block). Web only (`webOnly`): native builds use `src/native-stubs/player-v2/` |
 | `retro` | RETRO | screen-fx | graphics | | `retroShader.ts` |
 | `rain` | REGN | scene-fx | weather | day-night, wind | `Rainfall.ts`, `RainAudio.ts` |
 | `sky-puffs` | MOLNPUFFAR | scene-fx | clouds | | `SkyPuffsRuntime.ts` |

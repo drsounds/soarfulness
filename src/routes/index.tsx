@@ -115,6 +115,14 @@ import { STREAMIFY_DEFAULTS } from "@/apps/streamify/settings";
 import { AIR_RESISTANCE_DEFAULTS } from "@/apps/air-resistance/settings";
 import { sanitizeAirLayers } from "@/apps/air-resistance/airResistance";
 import airResistanceApp from "@/apps/air-resistance/app";
+import { PLAYER_V2_DEFAULTS, PLAYER_V2_NORMALIZERS } from "@/apps/player-v2/settings";
+import playerV2App from "@/apps/player-v2/app";
+import {
+  playerV2Active,
+  playerV2BeltLift,
+  playerV2BuoyancyStep,
+  playerV2NaturalBuoyancy,
+} from "@/apps/player-v2/hostBridge";
 import { BACKDROP_3D_DEFAULTS } from "@/apps/backdrop-3d/settings";
 import backdrop3dApp from "@/apps/backdrop-3d/app";
 import { ENV_PANO_SHADE_GLSL, ENV_PANO_UNIFORMS_GLSL } from "@/lib/envPanoShade";
@@ -1808,6 +1816,7 @@ const DEFAULTS: Persisted = {
   ...OPEN_DRIFT_DEFAULTS,
   ...STREAMIFY_DEFAULTS,
   ...AIR_RESISTANCE_DEFAULTS,
+  ...PLAYER_V2_DEFAULTS,
   ...BACKDROP_3D_DEFAULTS,
   ...SCENE_TRANSFORM_DEFAULTS,
   ...COLLISION_DEFAULTS,
@@ -2644,6 +2653,11 @@ export function Aquafulness() {
   });
   const airResistanceSettingsRef = useRef(airResistance.values);
   airResistanceSettingsRef.current = airResistance.values;
+  // SPELARE V2 (apps/player-v2): astral body + bathing suit + float belt +
+  // swing harness, with the camera in the body's head.
+  const playerV2 = useAppSettings(PLAYER_V2_DEFAULTS, initial, PLAYER_V2_NORMALIZERS);
+  const playerV2SettingsRef = useRef(playerV2.values);
+  playerV2SettingsRef.current = playerV2.values;
   // 3D-BAKGRUND (apps/backdrop-3d): skybox objects stood up as 3D shapes.
   const backdrop3d = useAppSettings(BACKDROP_3D_DEFAULTS, initial);
   const backdrop3dSettingsRef = useRef(backdrop3d.values);
@@ -3950,6 +3964,7 @@ export function Aquafulness() {
     openDriftDirection,
     ...streamify.values,
     ...airResistance.values,
+    ...playerV2.values,
     ...backdrop3d.values,
     ...sceneTransform.values,
     ...collision.values,
@@ -4408,6 +4423,7 @@ export function Aquafulness() {
     openDriftDirection,
     streamify.values,
     airResistance.values,
+    playerV2.values,
     backdrop3d.values,
     sceneTransform.values,
     collision.values,
@@ -6326,6 +6342,7 @@ export function Aquafulness() {
     resetOpendrift();
     streamify.reset();
     airResistance.reset();
+    playerV2.reset();
     backdrop3d.reset();
     collision.reset();
     roaming.reset();
@@ -6632,6 +6649,7 @@ export function Aquafulness() {
     patchOpendrift(patch);
     streamify.patch(patch);
     airResistance.patch(patch);
+    playerV2.patch(patch);
     backdrop3d.patch(patch);
     sceneTransform.patch(patch);
     collision.patch(patch);
@@ -9960,6 +9978,9 @@ export function Aquafulness() {
     const aurora = apps.runtime(auroraApp);
     const wind = apps.runtime(windApp);
     const airResistanceRt = apps.runtime(airResistanceApp);
+    // SPELARE V2 is web-only: native builds have no app (a null stand-in).
+    const playerV2Def: typeof playerV2App | null = playerV2App;
+    const playerV2Rt = playerV2Def ? apps.runtime(playerV2Def) : null;
     const backdrop3dRt = apps.runtime(backdrop3dApp);
     const openDrift = apps.runtime(openDriftApp);
     const streamifyRt = apps.runtime(streamifyApp);
@@ -10021,6 +10042,7 @@ export function Aquafulness() {
       fireworks: fireworksSettingsRef,
       confetti: confettiSettingsRef,
       hood: hoodSettingsRef,
+      "player-v2": playerV2SettingsRef,
       voice: voiceSettingsRef,
       streamify: streamifySettingsRef,
       "backdrop-3d": backdrop3dSettingsRef,
@@ -12291,8 +12313,19 @@ export function Aquafulness() {
         const liftOffset = Math.max(-cap, Math.min(cap, rawLift));
         // HUVA's KLÄDER PÅVERKAR FLYTFÖRMÅGA: the float suit and the clothes
         // worn over it move the float line (0 while HUVA is off).
+        // SPELARE V2: with the float belt on, the waves lift the belt and
+        // the belt holds the body (eyes = camera) up by the waist; with it
+        // off, natural buoyancy below replaces this spring altogether.
+        const pv2 = playerV2SettingsRef.current;
+        const pv2On = apps.isOn("player-v2");
+        const pv2BeltLift = pv2On ? playerV2BeltLift(pv2) : 0;
         const targetY =
-          anticipSurf + heightRef.current - diveOffset + liftOffset + clothingBuoyancyOffset();
+          anticipSurf +
+          heightRef.current -
+          diveOffset +
+          liftOffset +
+          clothingBuoyancyOffset() +
+          pv2BeltLift;
 
         if (camYRef.current === null) camYRef.current = targetY;
         // Cutting stiffness in the previous pass fixed the hard bounce but
@@ -12318,9 +12351,32 @@ export function Aquafulness() {
         const zeta = rising ? 0.6 : 0.85 + peakK * 0.1;
         const c = 2 * zeta * Math.sqrt(k);
         const gravity = (1.2 + 3 * amp) * b * sub - (1.0 + 2 * amp) * b * lift;
-        const ay = k * (targetY - camYRef.current) - c * camVYRef.current - gravity;
-        camVYRef.current += ay * physDt;
-        camYRef.current += camVYRef.current * physDt;
+        if (pv2On && playerV2NaturalBuoyancy(pv2)) {
+          // SPELARE V2, belt off: the body's own buoyancy against gravity
+          // and water drag; NAV forward swims where you look (up/down),
+          // HÖJD swims straight up/down. The sea bed (DJUP) stops it.
+          const pitchNow = pitchRef.current;
+          const swim = Math.max(
+            -1,
+            Math.min(1, stickRef.current.y * Math.sin(pitchNow) + vertStickRef.current.y),
+          );
+          const next = playerV2BuoyancyStep(
+            pv2,
+            { y: camYRef.current, vy: camVYRef.current },
+            {
+              surfaceY: surfaceY,
+              floorY: -Math.max(0.5, floorDepthRef.current) - levelY,
+              swim,
+            },
+            physDt,
+          );
+          camYRef.current = next.y;
+          camVYRef.current = next.vy;
+        } else {
+          const ay = k * (targetY - camYRef.current) - c * camVYRef.current - gravity;
+          camVYRef.current += ay * physDt;
+          camYRef.current += camVYRef.current * physDt;
+        }
 
         // "Sway" drift — phase-locked to the vertical wave heave so the body
         // swings in rhythm with the up/down bob instead of on an unrelated
@@ -13361,6 +13417,17 @@ export function Aquafulness() {
       // aurora, neon, string lights, snow, rain, fireworks, confetti, hood,
       // and the underwater fog overlay.
       underwaterFog.setElement(underwaterFogElRef.current);
+      // SPELARE V2: which way the body faces and how it hangs while swinging
+      // (the pendulum's last tilt and arm, from the swing branch above).
+      if (playerV2Rt && playerV2Active(playerV2SettingsRef.current)) {
+        const swingingNow = camMode === "swing";
+        playerV2Rt.setPose({
+          yaw: yawRef.current,
+          swinging: swingingNow,
+          hang: swingingNow ? _swingQuat : null,
+          ropeLength: swingingNow ? Math.max(0.5, _swingArm.length()) : 40,
+        });
+      }
       apps.frame(appFrame, appSettings);
       // NORRSKEN is reflected in the water.
       uniforms.uAuroraGlow.value.copy(aurora.glow);
@@ -13459,6 +13526,10 @@ export function Aquafulness() {
           composer.render();
         } else {
           renderer.render(scene, camera);
+        }
+        // SPELARE V2: the body parts closer than the near plane, on top.
+        if (playerV2Rt && playerV2Active(playerV2SettingsRef.current) && apps.isOn("player-v2")) {
+          playerV2Rt.renderNear(renderer, camera);
         }
       }
       // From the window the scene shows in (a Document PiP window has its own frames).
@@ -14058,6 +14129,7 @@ export function Aquafulness() {
     openDrift,
     streamify,
     airResistance,
+    playerV2,
     backdrop3d,
     sceneTransform,
     sceneManifestBase,

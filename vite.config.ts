@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 import { liveUpdateManifest } from "./scripts/vite-plugin-live-update-manifest";
+import { webOnlyApps } from "./scripts/vite-plugin-web-only-apps";
 
 const getGitCommit = () => {
   try {
@@ -35,6 +36,9 @@ const lovableConfig = defineConfig({
         allowedHosts: ['soarfulness.app.spacify.se', 'aquafulness.app.spacify.se', 'app.aquafulness.se']
     },
     plugins: [
+      // Native builds (EXCLUDE_WEB_ONLY_APPS=1, set by build:capacitor) leave
+      // apps marked "webOnly" out of the bundle.
+      webOnlyApps(),
       VitePWA({
         registerType: "autoUpdate",
         injectRegister: null,

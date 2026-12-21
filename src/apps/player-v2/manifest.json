@@ -1,0 +1,16 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "player-v2",
+  "name": "SPELARE V2",
+  "title": "Player v2 (astral body)",
+  "version": "1.0.0",
+  "description": "Optional v2 player: a transparent, glowing astral body with the camera in its head, wearing the 3D bathing suit (public/apps/suit) with a float belt that carries it in the waves, a swing harness on the suit's straps, and natural buoyancy when the belt is off.",
+  "kind": "bather",
+  "archetype": "clothing",
+  "settingsGroup": "bather",
+  "order": 85,
+  "dependencies": {},
+  "webOnly": true,
+  "i18nNamespace": "playerV2",
+  "settingsPrefix": "playerV2"
+}

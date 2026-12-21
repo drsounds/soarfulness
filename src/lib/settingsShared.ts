@@ -32,6 +32,7 @@ import type { PipSettings } from "@/apps/pip/settings";
 import type { VoiceSettings } from "@/apps/voice/settings";
 import type { WindSettings } from "@/apps/wind/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
+import type { PlayerV2Settings } from "@/apps/player-v2/settings";
 import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import type { DecorationsSettings } from "@/apps/decorations/settings";
 import type { SceneTransformSettings } from "@/apps/scene-transform/settings";
@@ -45,6 +46,7 @@ import { RETRO_SETTING_KEYS } from "@/apps/retro/settings";
 import { ANALOG_TV_SETTING_KEYS } from "@/apps/analog-tv/settings";
 import { WIND_SETTING_KEYS } from "@/apps/wind/settings";
 import { AIR_RESISTANCE_SETTING_KEYS } from "@/apps/air-resistance/settings";
+import { PLAYER_V2_SETTING_KEYS } from "@/apps/player-v2/settings";
 import { BACKDROP_3D_SETTING_KEYS } from "@/apps/backdrop-3d/settings";
 import { DAY_NIGHT_SETTING_KEYS } from "@/apps/day-night/settings";
 import { SNOW_SETTING_KEYS } from "@/apps/snow/settings";
@@ -689,6 +691,7 @@ export type Persisted = {
   VoiceSettings &
   WindSettings &
   AirResistanceSettings &
+  PlayerV2Settings &
   Backdrop3dSettings &
   SwimmerSettings &
   FlySettings &
@@ -859,6 +862,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "gogglesIntensity",
     "gogglesFpsCap",
     ...HOOD_SETTING_KEYS,
+    ...PLAYER_V2_SETTING_KEYS,
     "targetFps",
     "resolutionScale",
     "lowGraphicsMode",
