@@ -103,6 +103,51 @@
       "usual": "SOM VANLIGT"
     }
   },
+  "cameraViews": {
+    "title": "KAMERAVYER",
+    "hint": "Varifrån huvudskärmen ser den badande. Med SPELARE V2 på ser du kroppen, dräkten och bältet utifrån.",
+    "view": "VY",
+    "mode": {
+      "eye": "FÖRSTA PERSON",
+      "orbit": "RUNT DEN BADANDE",
+      "zoomTrack": "ZOOMA UT + FÖLJ",
+      "zoomFreeze": "ZOOMA UT + FRYS"
+    },
+    "side": {
+      "label": "SIDA",
+      "behind": "BAKOM",
+      "left": "VÄNSTER",
+      "front": "FRAMIFRÅN",
+      "right": "HÖGER"
+    },
+    "angle": "VINKEL",
+    "distance": "AVSTÅND",
+    "height": "HÖJD",
+    "zoom": "ZOOMA UT",
+    "zoomTime": "ZOOMTID",
+    "zoomAgain": "ZOOMA UT IGEN",
+    "lensHeading": "OBJEKTIV",
+    "aperture": "BLÄNDARE",
+    "focus": "FOKUS",
+    "focusAuto": "PÅ DEN BADANDE",
+    "maxBlur": "MEST OSKÄRPA",
+    "windowsHeading": "VYFÖNSTER",
+    "addWindow": "LÄGG TILL VYFÖNSTER",
+    "removeWindow": "TA BORT FÖNSTER",
+    "windowN": "FÖNSTER {{n}}",
+    "windowsHint": "Dra ett fönster i flyttknappen och ändra storlek i hörnet. Dra i bilden för att svänga runt den badande; nyp eller scrolla för avståndet.",
+    "windowFps": "FÖNSTER-FPS",
+    "everyFrame": "VARJE BILD",
+    "windowRes": "FÖNSTERUPPLÖSNING",
+    "fov": "BILDVINKEL",
+    "window": {
+      "move": "Flytta fönster",
+      "resize": "Ändra storlek",
+      "close": "Stäng fönster",
+      "turnLeft": "Sväng vänster",
+      "turnRight": "Sväng höger"
+    }
+  },
   "common": {
     "against": "MOT",
     "auto": "AUTO",
@@ -2305,7 +2350,7 @@
   "playerV2": {
     "title": "SPELARE V2",
     "on": "SPELARE V2",
-    "hint": "En astralkropp med kameran i huvudet, klädd i 3D-baddräkten med ett flytbälte runt. I vattnet bär bältet kroppen; när du gungar gör en sele på dräktens axelband det. Ta av bältet för att sjunka och simma med egen flytkraft.",
+    "hint": "Du bär 3D-baddräkten med ett flytbälte runt. I vattnet bär bältet dig; när du gungar gör en sele på dräktens axelband det. Ta av bältet för att sjunka och simma med egen flytkraft.",
     "viewDistance": "SE BAKIFRÅN",
     "firstPerson": "FÖRSTA PERSON",
     "bodyHeading": "ASTRALKROPP",
@@ -2339,6 +2384,7 @@
       "checks": "RUTIG",
       "waves": "VÅGOR",
       "scales": "FJÄLL"
-    }
+    },
+    "hintBody": "På webbplatsen bärs de av en astralkropp med kameran i huvudet."
   }
 }

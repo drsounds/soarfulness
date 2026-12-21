@@ -103,6 +103,51 @@
       "usual": "KUTEN TAVALLISESTI"
     }
   },
+  "cameraViews": {
+    "title": "KAMERANÄKYMÄT",
+    "hint": "Mistä päänäyttö näkee uimarin. Kun PELAAJA V2 on päällä, näet kehon, puvun ja vyön ulkopuolelta.",
+    "view": "NÄKYMÄ",
+    "mode": {
+      "eye": "ENSIMMÄINEN PERSOONA",
+      "orbit": "UIMARIN YMPÄRILLÄ",
+      "zoomTrack": "LOITONNA + SEURAA",
+      "zoomFreeze": "LOITONNA + PYSÄYTÄ"
+    },
+    "side": {
+      "label": "PUOLI",
+      "behind": "TAKAA",
+      "left": "VASEN",
+      "front": "EDESTÄ",
+      "right": "OIKEA"
+    },
+    "angle": "KULMA",
+    "distance": "ETÄISYYS",
+    "height": "KORKEUS",
+    "zoom": "LOITONNA",
+    "zoomTime": "LOITONNUKSEN AIKA",
+    "zoomAgain": "LOITONNA UUDELLEEN",
+    "lensHeading": "OBJEKTIIVI",
+    "aperture": "AUKKO",
+    "focus": "TARKENNUS",
+    "focusAuto": "UIMARIIN",
+    "maxBlur": "ENIMMÄISSUMEUS",
+    "windowsHeading": "NÄKYMÄIKKUNAT",
+    "addWindow": "LISÄÄ IKKUNA",
+    "removeWindow": "POISTA IKKUNA",
+    "windowN": "IKKUNA {{n}}",
+    "windowsHint": "Vedä ikkunaa siirtopainikkeesta ja muuta kokoa kulmasta. Vedä kuvassa kääntyäksesi uimarin ympäri; nipistä tai vieritä etäisyyttä varten.",
+    "windowFps": "IKKUNAN FPS",
+    "everyFrame": "JOKA KUVA",
+    "windowRes": "IKKUNAN TARKKUUS",
+    "fov": "KUVAKULMA",
+    "window": {
+      "move": "Siirrä ikkunaa",
+      "resize": "Muuta kokoa",
+      "close": "Sulje ikkuna",
+      "turnLeft": "Käänny vasemmalle",
+      "turnRight": "Käänny oikealle"
+    }
+  },
   "common": {
     "against": "VASTAAN",
     "auto": "AUTO",
@@ -2300,7 +2345,7 @@
   "playerV2": {
     "title": "PELAAJA V2",
     "on": "PELAAJA V2",
-    "hint": "Astraaliruumis, jonka päässä kamera on, puettuna 3D-uimapukuun ja kellukevyöhön. Vedessä vyö kantaa kehoa; keinuessa sen tekevät puvun olkaimiin kiinnitetyt valjaat. Riisu vyö, niin vajoat ja uit omalla nosteellasi.",
+    "hint": "Sinulla on 3D-uimapuku ja kellukevyö. Vedessä vyö kantaa sinua; keinuessa sen tekevät puvun olkaimiin kiinnitetyt valjaat. Riisu vyö, niin vajoat ja uit omalla nosteellasi.",
     "viewDistance": "KATSO TAKAA",
     "firstPerson": "ENSIMMÄINEN PERSOONA",
     "bodyHeading": "ASTRAALIRUUMIS",
@@ -2334,6 +2379,7 @@
       "checks": "RUUDUT",
       "waves": "AALLOT",
       "scales": "SUOMUT"
-    }
+    },
+    "hintBody": "Verkkosivustolla niitä kantaa astraaliruumis, jonka päässä kamera on."
   }
 }

@@ -117,6 +117,10 @@ import { sanitizeAirLayers } from "@/apps/air-resistance/airResistance";
 import airResistanceApp from "@/apps/air-resistance/app";
 import { PLAYER_V2_DEFAULTS, PLAYER_V2_NORMALIZERS } from "@/apps/player-v2/settings";
 import playerV2App from "@/apps/player-v2/app";
+import cameraViewsApp from "@/apps/camera-views/app";
+import { CAMERA_VIEWS_DEFAULTS, CAMERA_VIEWS_NORMALIZERS } from "@/apps/camera-views/settings";
+import { ViewWindows } from "@/apps/camera-views/ViewWindows";
+import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
 import {
   playerV2Active,
   playerV2BeltLift,
@@ -1817,6 +1821,7 @@ const DEFAULTS: Persisted = {
   ...STREAMIFY_DEFAULTS,
   ...AIR_RESISTANCE_DEFAULTS,
   ...PLAYER_V2_DEFAULTS,
+  ...CAMERA_VIEWS_DEFAULTS,
   ...BACKDROP_3D_DEFAULTS,
   ...SCENE_TRANSFORM_DEFAULTS,
   ...COLLISION_DEFAULTS,
@@ -2658,6 +2663,11 @@ export function Aquafulness() {
   const playerV2 = useAppSettings(PLAYER_V2_DEFAULTS, initial, PLAYER_V2_NORMALIZERS);
   const playerV2SettingsRef = useRef(playerV2.values);
   playerV2SettingsRef.current = playerV2.values;
+  // KAMERAVYER (apps/camera-views): views round the bather, zoom-out,
+  // aperture (depth of field) and extra view windows on the main screen.
+  const cameraViews = useAppSettings(CAMERA_VIEWS_DEFAULTS, initial, CAMERA_VIEWS_NORMALIZERS);
+  const cameraViewsSettingsRef = useRef(cameraViews.values);
+  cameraViewsSettingsRef.current = cameraViews.values;
   // 3D-BAKGRUND (apps/backdrop-3d): skybox objects stood up as 3D shapes.
   const backdrop3d = useAppSettings(BACKDROP_3D_DEFAULTS, initial);
   const backdrop3dSettingsRef = useRef(backdrop3d.values);
@@ -2966,6 +2976,7 @@ export function Aquafulness() {
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const pipActive = usePictureInPicture(pip.values, pipAppOn, {
     message: t("pip.placeholder"),
     back: t("pip.back"),
@@ -3965,6 +3976,7 @@ export function Aquafulness() {
     ...streamify.values,
     ...airResistance.values,
     ...playerV2.values,
+    ...cameraViews.values,
     ...backdrop3d.values,
     ...sceneTransform.values,
     ...collision.values,
@@ -4424,6 +4436,7 @@ export function Aquafulness() {
     streamify.values,
     airResistance.values,
     playerV2.values,
+    cameraViews.values,
     backdrop3d.values,
     sceneTransform.values,
     collision.values,
@@ -6343,6 +6356,7 @@ export function Aquafulness() {
     streamify.reset();
     airResistance.reset();
     playerV2.reset();
+    cameraViews.reset();
     backdrop3d.reset();
     collision.reset();
     roaming.reset();
@@ -6650,6 +6664,7 @@ export function Aquafulness() {
     streamify.patch(patch);
     airResistance.patch(patch);
     playerV2.patch(patch);
+    cameraViews.patch(patch);
     backdrop3d.patch(patch);
     sceneTransform.patch(patch);
     collision.patch(patch);
@@ -8014,6 +8029,11 @@ export function Aquafulness() {
     // resolutionScale sync below for what keeps it matching afterwards).
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
+    // KAMERAVYER aperture: depth of field focused on the bather. Only on
+    // (and only costing its extra depth render) while BLÄNDARE is set.
+    const bokehPass = new BokehPass(scene, camera, { focus: 10, aperture: 0, maxblur: 0.02 });
+    bokehPass.enabled = false;
+    composer.addPass(bokehPass);
     const chromaticAberrationPass = new ShaderPass(CHROMATIC_ABERRATION_SHADER);
     chromaticAberrationPass.renderToScreen = true;
     composer.addPass(chromaticAberrationPass);
@@ -9978,9 +9998,9 @@ export function Aquafulness() {
     const aurora = apps.runtime(auroraApp);
     const wind = apps.runtime(windApp);
     const airResistanceRt = apps.runtime(airResistanceApp);
-    // SPELARE V2 is web-only: native builds have no app (a null stand-in).
-    const playerV2Def: typeof playerV2App | null = playerV2App;
-    const playerV2Rt = playerV2Def ? apps.runtime(playerV2Def) : null;
+    // SPELARE V2 ships everywhere; native builds only lack its astral body.
+    const playerV2Rt = apps.runtime(playerV2App);
+    const cameraViewsRt = apps.runtime(cameraViewsApp);
     const backdrop3dRt = apps.runtime(backdrop3dApp);
     const openDrift = apps.runtime(openDriftApp);
     const streamifyRt = apps.runtime(streamifyApp);
@@ -10043,6 +10063,7 @@ export function Aquafulness() {
       confetti: confettiSettingsRef,
       hood: hoodSettingsRef,
       "player-v2": playerV2SettingsRef,
+      "camera-views": cameraViewsSettingsRef,
       voice: voiceSettingsRef,
       streamify: streamifySettingsRef,
       "backdrop-3d": backdrop3dSettingsRef,
@@ -13429,6 +13450,13 @@ export function Aquafulness() {
         });
       }
       apps.frame(appFrame, appSettings);
+      // KAMERAVYER: the main camera moves to its view (round the bather, or
+      // a zoom-out) once every app has seen the eyes; the sky domes follow.
+      if (apps.isOn("camera-views")) {
+        cameraViewsRt.place(camera);
+        sky.position.copy(camera.position);
+        envDome.position.copy(camera.position);
+      }
       // NORRSKEN is reflected in the water.
       uniforms.uAuroraGlow.value.copy(aurora.glow);
       uniforms.uAuroraElev.value = aurora.glowElevation;
@@ -13487,7 +13515,15 @@ export function Aquafulness() {
         const chromaticOn = chromaticAberrationOnRef.current && !lowEnd;
         const retroOn = retroOnRef.current && apps.isOn("retro");
         const analogTvOn = analogTvSettingsRef.current.analogTvOn && apps.isOn("analog-tv");
-        if (chromaticOn || retroOn || analogTvOn) {
+        const dof = apps.isOn("camera-views") ? cameraViewsRt.depthOfField() : null;
+        if (chromaticOn || retroOn || analogTvOn || dof) {
+          bokehPass.enabled = !!dof;
+          if (dof) {
+            const bu = bokehPass.uniforms as Record<string, { value: number }>;
+            bu.focus.value = dof.focus;
+            bu.aperture.value = dof.aperture;
+            bu.maxblur.value = dof.maxblur;
+          }
           chromaticAberrationPass.enabled = chromaticOn;
           retroPass.enabled = retroOn;
           analogTvPass.enabled = analogTvOn;
@@ -13531,6 +13567,10 @@ export function Aquafulness() {
         if (playerV2Rt && playerV2Active(playerV2SettingsRef.current) && apps.isOn("player-v2")) {
           playerV2Rt.renderNear(renderer, camera);
         }
+        // KAMERAVYER windows: extra views drawn onto their screen rectangles.
+        if (apps.isOn("camera-views") && cameraViewsRt.hasWindows()) {
+          cameraViewsRt.renderWindows(renderer, scene, camera);
+        }
       }
       // From the window the scene shows in (a Document PiP window has its own frames).
       raf = requestSceneFrame(animate);
@@ -13546,6 +13586,7 @@ export function Aquafulness() {
       saveCameraPoseNow();
       renderer.dispose();
       chromaticAberrationPass.dispose();
+      bokehPass.dispose();
       retroPass.dispose();
       analogTvPass.dispose();
       composer.dispose();
@@ -14130,6 +14171,7 @@ export function Aquafulness() {
     streamify,
     airResistance,
     playerV2,
+    cameraViews,
     backdrop3d,
     sceneTransform,
     sceneManifestBase,
@@ -15050,6 +15092,13 @@ export function Aquafulness() {
         data-pip-canvas=""
         className="absolute inset-0 touch-none"
       />
+      {/* KAMERAVYER view windows: frames over the pictures drawn in the canvas. */}
+      {cameraViewsAppOn && (
+        <ViewWindows
+          windows={cameraViews.values.camViewWindows}
+          setWindows={cameraViews.setters.camViewWindows}
+        />
+      )}
 
       {/* Boot overlay — covers the gap between mounting the WebGL canvas and
           the initial scene/skybox/surface (picked up from saved settings)

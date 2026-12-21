@@ -2,10 +2,12 @@ import { useTranslation } from "react-i18next";
 import { Findable } from "@/components/settingsNav";
 import { SettingRow } from "@/components/SettingRow";
 import type { AppSettingsHandle } from "@/core/apps/useAppSettings";
+import { ASTRAL_BODY_AVAILABLE } from "./astralAvailable";
 import { naturalFloatEyeAboveWater } from "./bodyPhysics";
 import { PLAYER_V2_SUIT_PATTERNS, type PlayerV2Settings } from "./settings";
 
-// SPELARE V2 dials, under BADARE: the switch, the astral body, the bathing
+// SPELARE V2 dials, under BADARE: the switch, the astral body (web only:
+// native builds have none, see astralAvailable.ts), the bathing
 // suit (color, pattern), the float belt (on/off, depth, color), the swing
 // harness and, with the belt off, natural buoyancy and swimming.
 
@@ -71,7 +73,10 @@ export function PlayerV2Panel({ playerV2 }: { playerV2: AppSettingsHandle<Player
       />
       {v.playerV2On && (
         <>
-          <p className="ui-ink-muted py-1 text-xs font-light leading-snug">{t("playerV2.hint")}</p>
+          <p className="ui-ink-muted py-1 text-xs font-light leading-snug">
+            {t("playerV2.hint")}
+            {ASTRAL_BODY_AVAILABLE && <> {t("playerV2.hintBody")}</>}
+          </p>
           <SettingRow
             label={t("playerV2.viewDistance")}
             mode="number"
@@ -89,7 +94,6 @@ export function PlayerV2Panel({ playerV2 }: { playerV2: AppSettingsHandle<Player
             onInc={() => s.playerV2ViewDistance((x) => Math.min(10, +(x + 0.5).toFixed(1)))}
           />
 
-          <Heading>{t("playerV2.bodyHeading")}</Heading>
           <SettingRow
             label={t("playerV2.height")}
             mode="number"
@@ -102,35 +106,40 @@ export function PlayerV2Panel({ playerV2 }: { playerV2: AppSettingsHandle<Player
             onDec={() => s.playerV2Height((x) => Math.max(0.5, +(x - 0.05).toFixed(2)))}
             onInc={() => s.playerV2Height((x) => Math.min(3, +(x + 0.05).toFixed(2)))}
           />
-          <ColorRow
-            label={t("playerV2.bodyColor")}
-            value={v.playerV2BodyColor}
-            onChange={(c) => s.playerV2BodyColor(c)}
-          />
-          <SettingRow
-            label={t("playerV2.bodyOpacity")}
-            mode="number"
-            value={pct(v.playerV2BodyOpacity)}
-            rawValue={v.playerV2BodyOpacity}
-            onSet={(x) => s.playerV2BodyOpacity(Math.max(0, Math.min(1, x)))}
-            min={0}
-            max={1}
-            step={0.05}
-            onDec={() => s.playerV2BodyOpacity((x) => Math.max(0, +(x - 0.05).toFixed(2)))}
-            onInc={() => s.playerV2BodyOpacity((x) => Math.min(1, +(x + 0.05).toFixed(2)))}
-          />
-          <SettingRow
-            label={t("playerV2.glow")}
-            mode="number"
-            value={pct(v.playerV2Glow)}
-            rawValue={v.playerV2Glow}
-            onSet={(x) => s.playerV2Glow(Math.max(0, x))}
-            min={0}
-            max={3}
-            step={0.1}
-            onDec={() => s.playerV2Glow((x) => Math.max(0, +(x - 0.1).toFixed(2)))}
-            onInc={() => s.playerV2Glow((x) => Math.min(3, +(x + 0.1).toFixed(2)))}
-          />
+          {ASTRAL_BODY_AVAILABLE && (
+            <>
+              <Heading>{t("playerV2.bodyHeading")}</Heading>
+              <ColorRow
+                label={t("playerV2.bodyColor")}
+                value={v.playerV2BodyColor}
+                onChange={(c) => s.playerV2BodyColor(c)}
+              />
+              <SettingRow
+                label={t("playerV2.bodyOpacity")}
+                mode="number"
+                value={pct(v.playerV2BodyOpacity)}
+                rawValue={v.playerV2BodyOpacity}
+                onSet={(x) => s.playerV2BodyOpacity(Math.max(0, Math.min(1, x)))}
+                min={0}
+                max={1}
+                step={0.05}
+                onDec={() => s.playerV2BodyOpacity((x) => Math.max(0, +(x - 0.05).toFixed(2)))}
+                onInc={() => s.playerV2BodyOpacity((x) => Math.min(1, +(x + 0.05).toFixed(2)))}
+              />
+              <SettingRow
+                label={t("playerV2.glow")}
+                mode="number"
+                value={pct(v.playerV2Glow)}
+                rawValue={v.playerV2Glow}
+                onSet={(x) => s.playerV2Glow(Math.max(0, x))}
+                min={0}
+                max={3}
+                step={0.1}
+                onDec={() => s.playerV2Glow((x) => Math.max(0, +(x - 0.1).toFixed(2)))}
+                onInc={() => s.playerV2Glow((x) => Math.min(3, +(x + 0.1).toFixed(2)))}
+              />
+            </>
+          )}
 
           <Heading>{t("playerV2.suitHeading")}</Heading>
           <ColorRow

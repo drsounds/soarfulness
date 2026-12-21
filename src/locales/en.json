@@ -103,6 +103,51 @@
       "usual": "AS USUAL"
     }
   },
+  "cameraViews": {
+    "title": "CAMERA VIEWS",
+    "hint": "Where the main screen sees the bather from. With PLAYER V2 on you see your body, suit and belt from outside.",
+    "view": "VIEW",
+    "mode": {
+      "eye": "FIRST PERSON",
+      "orbit": "AROUND THE BATHER",
+      "zoomTrack": "ZOOM OUT + TRACK",
+      "zoomFreeze": "ZOOM OUT + FREEZE"
+    },
+    "side": {
+      "label": "SIDE",
+      "behind": "BEHIND",
+      "left": "LEFT",
+      "front": "FRONT",
+      "right": "RIGHT"
+    },
+    "angle": "ANGLE",
+    "distance": "DISTANCE",
+    "height": "HEIGHT",
+    "zoom": "ZOOM OUT BY",
+    "zoomTime": "ZOOM TIME",
+    "zoomAgain": "ZOOM OUT AGAIN",
+    "lensHeading": "LENS",
+    "aperture": "APERTURE",
+    "focus": "FOCUS",
+    "focusAuto": "ON THE BATHER",
+    "maxBlur": "MOST BLUR",
+    "windowsHeading": "VIEW WINDOWS",
+    "addWindow": "ADD VIEW WINDOW",
+    "removeWindow": "REMOVE WINDOW",
+    "windowN": "WINDOW {{n}}",
+    "windowsHint": "Drag a window by its move button and resize it from the corner. Drag in the picture to turn round the bather; pinch or scroll to change the distance.",
+    "windowFps": "WINDOW FPS",
+    "everyFrame": "EVERY FRAME",
+    "windowRes": "WINDOW RESOLUTION",
+    "fov": "FIELD OF VIEW",
+    "window": {
+      "move": "Move window",
+      "resize": "Resize window",
+      "close": "Close window",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right"
+    }
+  },
   "common": {
     "against": "AGAINST",
     "auto": "AUTO",
@@ -2305,7 +2350,7 @@
   "playerV2": {
     "title": "PLAYER V2",
     "on": "PLAYER V2",
-    "hint": "An astral body with the camera in its head, wearing the 3D bathing suit with a float belt around it. In the water the belt carries the body; while swinging, a harness on the suit's shoulder straps does. Take the belt off to sink and swim with your own buoyancy.",
+    "hint": "You wear the 3D bathing suit with a float belt around it. In the water the belt carries you; while swinging, a harness on the suit's shoulder straps does. Take the belt off to sink and swim with your own buoyancy.",
     "viewDistance": "VIEW FROM BEHIND",
     "firstPerson": "FIRST PERSON",
     "bodyHeading": "ASTRAL BODY",
@@ -2339,6 +2384,7 @@
       "checks": "CHECKS",
       "waves": "WAVES",
       "scales": "SCALES"
-    }
+    },
+    "hintBody": "On the web site an astral body with the camera in its head wears them."
   }
 }

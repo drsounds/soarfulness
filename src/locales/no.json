@@ -103,6 +103,51 @@
       "usual": "SOM VANLIG"
     }
   },
+  "cameraViews": {
+    "title": "KAMERAVISNINGER",
+    "hint": "Hvor hovedskjermen ser den badende fra. Med SPILLER V2 på ser du kroppen, drakten og beltet utenfra.",
+    "view": "VISNING",
+    "mode": {
+      "eye": "FØRSTEPERSON",
+      "orbit": "RUNDT DEN BADENDE",
+      "zoomTrack": "ZOOM UT + FØLG",
+      "zoomFreeze": "ZOOM UT + FRYS"
+    },
+    "side": {
+      "label": "SIDE",
+      "behind": "BAK",
+      "left": "VENSTRE",
+      "front": "FORFRA",
+      "right": "HØYRE"
+    },
+    "angle": "VINKEL",
+    "distance": "AVSTAND",
+    "height": "HØYDE",
+    "zoom": "ZOOM UT",
+    "zoomTime": "ZOOMTID",
+    "zoomAgain": "ZOOM UT IGJEN",
+    "lensHeading": "OBJEKTIV",
+    "aperture": "BLENDER",
+    "focus": "FOKUS",
+    "focusAuto": "PÅ DEN BADENDE",
+    "maxBlur": "MEST USKARPHET",
+    "windowsHeading": "VISNINGSVINDUER",
+    "addWindow": "LEGG TIL VINDU",
+    "removeWindow": "FJERN VINDU",
+    "windowN": "VINDU {{n}}",
+    "windowsHint": "Dra et vindu i flytteknappen og endre størrelse i hjørnet. Dra i bildet for å svinge rundt den badende; knip eller rull for avstanden.",
+    "windowFps": "VINDU-FPS",
+    "everyFrame": "HVERT BILDE",
+    "windowRes": "VINDUSOPPLØSNING",
+    "fov": "BILDEVINKEL",
+    "window": {
+      "move": "Flytt vindu",
+      "resize": "Endre størrelse",
+      "close": "Lukk vindu",
+      "turnLeft": "Sving venstre",
+      "turnRight": "Sving høyre"
+    }
+  },
   "common": {
     "against": "MOT",
     "auto": "AUTO",
@@ -2300,7 +2345,7 @@
   "playerV2": {
     "title": "SPILLER V2",
     "on": "SPILLER V2",
-    "hint": "En astralkropp med kameraet i hodet, kledd i 3D-badedrakten med et flytebelte rundt. I vannet bærer beltet kroppen; når du huske, gjør en sele på draktens skulderstropper det. Ta av beltet for å synke og svømme med egen oppdrift.",
+    "hint": "Du har på deg 3D-badedrakten med et flytebelte rundt. I vannet bærer beltet deg; når du husker, gjør en sele på draktens skulderstropper det. Ta av beltet for å synke og svømme med egen oppdrift.",
     "viewDistance": "SE BAKFRA",
     "firstPerson": "FØRSTEPERSON",
     "bodyHeading": "ASTRALKROPP",
@@ -2334,6 +2379,7 @@
       "checks": "RUTETE",
       "waves": "BØLGER",
       "scales": "SKJELL"
-    }
+    },
+    "hintBody": "På nettstedet bæres de av en astralkropp med kameraet i hodet."
   }
 }

@@ -168,7 +168,8 @@ itself is the update server.
 
 **Where updates come from: `/native`, not the web site itself.** The
 web site can carry apps that must never reach the Android app (apps whose
-manifest says `"webOnly": true`, such as SPELARE V2; see
+manifest says `"webOnly": true`, and files an app lists in
+`"webOnlyFiles"`, such as SPELARE V2's astral body; see
 `scripts/vite-plugin-web-only-apps.ts`). So the site also serves a second
 build of the same commit made the way the APK's bundle is: `bun run
 build:native-update` runs `build:capacitor` (`EXCLUDE_WEB_ONLY_APPS=1`,

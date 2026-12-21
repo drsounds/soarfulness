@@ -108,6 +108,21 @@
     "settingsPrefix": {
       "type": "string",
       "description": "Prefix of the app's settings keys (their VOICE catalog entries are dropped from native builds when webOnly)."
+    },
+    "webOnlyFiles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "File names in the app's folder left out of native builds (the app itself ships): every import of one gets src/native-stubs/<id>/<name> instead."
+    },
+    "webOnlyI18nKeys": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Keys inside i18nNamespace dropped from native builds (texts of the webOnlyFiles)."
+    },
+    "webOnlySettings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Settings keys whose VOICE catalog entries are dropped from native builds."
     }
   }
 }

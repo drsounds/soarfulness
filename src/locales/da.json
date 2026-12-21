@@ -103,6 +103,51 @@
       "usual": "SOM SÆDVANLIG"
     }
   },
+  "cameraViews": {
+    "title": "KAMERAVISNINGER",
+    "hint": "Hvor hovedskærmen ser den badende fra. Med SPILLER V2 slået til ser du kroppen, dragten og bæltet udefra.",
+    "view": "VISNING",
+    "mode": {
+      "eye": "FØRSTEPERSON",
+      "orbit": "RUNDT OM DEN BADENDE",
+      "zoomTrack": "ZOOM UD + FØLG",
+      "zoomFreeze": "ZOOM UD + FRYS"
+    },
+    "side": {
+      "label": "SIDE",
+      "behind": "BAGFRA",
+      "left": "VENSTRE",
+      "front": "FORFRA",
+      "right": "HØJRE"
+    },
+    "angle": "VINKEL",
+    "distance": "AFSTAND",
+    "height": "HØJDE",
+    "zoom": "ZOOM UD",
+    "zoomTime": "ZOOMTID",
+    "zoomAgain": "ZOOM UD IGEN",
+    "lensHeading": "OBJEKTIV",
+    "aperture": "BLÆNDE",
+    "focus": "FOKUS",
+    "focusAuto": "PÅ DEN BADENDE",
+    "maxBlur": "MEST USKARPHED",
+    "windowsHeading": "VISNINGSVINDUER",
+    "addWindow": "TILFØJ VINDUE",
+    "removeWindow": "FJERN VINDUE",
+    "windowN": "VINDUE {{n}}",
+    "windowsHint": "Træk et vindue i flytteknappen og ændr størrelse i hjørnet. Træk i billedet for at dreje rundt om den badende; knib eller rul for afstanden.",
+    "windowFps": "VINDUES-FPS",
+    "everyFrame": "HVERT BILLEDE",
+    "windowRes": "VINDUESOPLØSNING",
+    "fov": "BILLEDVINKEL",
+    "window": {
+      "move": "Flyt vindue",
+      "resize": "Ændr størrelse",
+      "close": "Luk vindue",
+      "turnLeft": "Drej til venstre",
+      "turnRight": "Drej til højre"
+    }
+  },
   "common": {
     "against": "MOD",
     "auto": "AUTO",
@@ -2300,7 +2345,7 @@
   "playerV2": {
     "title": "SPILLER V2",
     "on": "SPILLER V2",
-    "hint": "En astralkrop med kameraet i hovedet, iført 3D-badedragten med et svømmebælte omkring. I vandet bærer bæltet kroppen; når du gynger, gør en sele på dragtens skulderstropper det. Tag bæltet af for at synke og svømme med egen opdrift.",
+    "hint": "Du bærer 3D-badedragten med et svømmebælte omkring. I vandet bærer bæltet dig; når du gynger, gør en sele på dragtens skulderstropper det. Tag bæltet af for at synke og svømme med egen opdrift.",
     "viewDistance": "SE BAGFRA",
     "firstPerson": "FØRSTEPERSON",
     "bodyHeading": "ASTRALKROP",
@@ -2334,6 +2379,7 @@
       "checks": "TERNET",
       "waves": "BØLGER",
       "scales": "SKÆL"
-    }
+    },
+    "hintBody": "På webstedet bæres de af en astralkrop med kameraet i hovedet."
   }
 }

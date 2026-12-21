@@ -71,6 +71,15 @@ export type AppManifest = {
   /** Prefix of the app's settings keys. */
   settingsPrefix?: string;
   /**
+   * File names in the app's folder that native builds leave out while the
+   * rest of the app ships (src/native-stubs/<id>/ stands in for them).
+   */
+  webOnlyFiles?: string[];
+  /** Keys inside i18nNamespace that native builds drop. */
+  webOnlyI18nKeys?: string[];
+  /** Settings keys whose VOICE entries native builds drop. */
+  webOnlySettings?: string[];
+  /**
    * False for apps the user can't switch off from APPS because other core
    * code depends on them (default true).
    */
