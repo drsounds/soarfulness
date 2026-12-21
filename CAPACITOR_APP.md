@@ -318,7 +318,7 @@ Picture-in-Picture window when you press Home, like a video (the PIP app,
 to 11 from `MainActivity.onUserLeaveHint`. The page hides its HUD while in
 PiP. See `website/docs/features/picture-in-picture.md`.
 
-## Product flavors: Soarfulness and Aquafulness
+## Product flavors: Soarfulness, Aquafulness and Roamnium
 
 `android/app/build.gradle` has one flavor per edition (dimension `edition`):
 
@@ -330,6 +330,12 @@ PiP. See `website/docs/features/picture-in-picture.md`.
   notification glyph in the icon's pink)
   (`android/app/src/aquafulness/res/values/strings.xml`), swimming only: no
   other camera modes, no whirlpool, no hood.
+- `roamnium`: `se.roamnium.app`, named Roamnium, the surrealistic adventure docugame
+  edition. Every app for now (SKU `full`); its own scenes, sequences and dialog come
+  later. Icon: the Soarfulness icon with the swimsuit in the Romanian flag
+  (`android/app/src/roamnium/res`, from `resources/roamnium/icon_fg.png`). Its site and
+  live updates are `https://roamnium.app.spacify.se` (Docker edition `roamnium`, Coolify
+  variable `COOLIFY_ROAMNIUM_APP_UUID`).
 
 Each flavor has its own site, and pulls its live updates from it:
 Soarfulness from `https://soarfulness.app.spacify.se`, Aquafulness from
@@ -350,9 +356,10 @@ outputs land in `app/build/outputs/apk/<flavor>/debug/app-<flavor>-debug.apk`
 and `bundle/<flavor>Release/app-<flavor>-release.aab`. In Android Studio,
 pick the flavor under Build Variants.
 
-The **Capacitor Android build** workflow builds debug APKs of both flavors on
-every run; a manual run's `flavor` input (soarfulness, aquafulness or both)
-picks which release AABs are built and submitted. Before the first
+The **Capacitor Android build** workflow builds debug APKs of every flavor on
+every run; a manual run's `flavor` input (soarfulness, aquafulness, roamnium,
+both = Soarfulness and Aquafulness, or all) picks which release AABs are built
+and submitted. The same first-upload-by-hand step applies to `se.roamnium.app`. Before the first
 Aquafulness submit, create the app `se.aquafulness.app.gen09` in Play Console
 and upload one AAB by hand (the Play API can't create an app). Both flavors
 are signed with the same upload key. Put the Aquafulness Play App Signing
@@ -418,7 +425,11 @@ flavor has its own adaptive layers. Soarfulness (`src/main/res`) uses
 clouds), rendered to the PNGs next to them. Aquafulness (`src/aquafulness/res`)
 uses `resources/aquafulness/icon_fg.png` (pink swimmer with wave bands) and
 `icon_bg.png` (blue-green waves); its monochrome layer and notification glyph
-are only the swimmer, cut out of the foreground. Each flavor also has a monochrome layer, legacy
+are only the swimmer, cut out of the foreground. Roamnium (`src/roamnium/res`) is the
+Soarfulness icon with the swimsuit in the Romanian flag: `resources/roamnium/icon_fg.png`
+is the Soarfulness foreground recoloured (blue, yellow, red stripes), and the flavor
+only overrides the foreground and legacy PNGs and the accent colour (flag blue, yellow
+at night); background, monochrome and notification glyph come from `src/main/res`. Each flavor also has a monochrome layer, legacy
 square and round PNGs, and its notification glyph and accent colour
 (`ic_launcher_foreground_tint`). Don't re-run the icon part of the command
 below, because it would overwrite them.

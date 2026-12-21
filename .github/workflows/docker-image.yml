@@ -8,6 +8,7 @@ name: Docker image
 # APP_EDITION):
 #   soarfulness  ghcr.io/<owner>/soarfulness   (every app)
 #   aquafulness  ghcr.io/<owner>/aquafulness   (swimming only)
+#   roamnium     ghcr.io/<owner>/roamnium      (the adventure docugame)
 # Each is deployed to its own Coolify application (see the deploy job).
 #
 # Runs on pushes to main, on v* tags, and manually via workflow_dispatch.
@@ -57,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        edition: [soarfulness, aquafulness]
+        edition: [soarfulness, aquafulness, roamnium]
     env:
       IMAGE_NAME: ${{ github.repository_owner }}/${{ matrix.edition }}
       TEST_IMAGE: ${{ matrix.edition }}-ci:test
@@ -144,7 +145,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        edition: [soarfulness, aquafulness]
+        edition: [soarfulness, aquafulness, roamnium]
     env:
       IMAGE_NAME: ${{ github.repository_owner }}/${{ matrix.edition }}
     steps:
@@ -217,8 +218,9 @@ jobs:
   # Each edition has its own Coolify application, pulling its own image:
   #   soarfulness  vars.COOLIFY_APP_UUID              (soarfulness.app.spacify.se)
   #   aquafulness  vars.COOLIFY_AQUAFULNESS_APP_UUID  (aquafulness.app.spacify.se)
+  #   roamnium     vars.COOLIFY_ROAMNIUM_APP_UUID     (roamnium.app.spacify.se)
   # An edition whose variable is unset is skipped, so this stays green until
-  # the Aquafulness application exists in Coolify.
+  # its application (Aquafulness, Roamnium) exists in Coolify.
   deploy:
     name: Deploy ${{ matrix.edition }} to Coolify
     needs: publish
@@ -232,6 +234,8 @@ jobs:
             app_uuid_var: COOLIFY_APP_UUID
           - edition: aquafulness
             app_uuid_var: COOLIFY_AQUAFULNESS_APP_UUID
+          - edition: roamnium
+            app_uuid_var: COOLIFY_ROAMNIUM_APP_UUID
     steps:
       - name: Update image tag and deploy
         env:

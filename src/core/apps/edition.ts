@@ -1,5 +1,6 @@
-// Which product edition this page runs as: Soarfulness (every app) or
-// Aquafulness (swimming only, see skus.ts).
+// Which product edition this page runs as: Soarfulness (every app),
+// Aquafulness (swimming only, see skus.ts) or Roamnium (the adventure
+// docugame; every app for now).
 //
 // Each edition has its own Android product flavor (android/app/build.gradle
 // `productFlavors`) and its own site, which is also where that flavor pulls
@@ -9,7 +10,8 @@
 // 1. In the Android app, MainActivity appends `AppEdition/<flavor>` to the
 //    WebView's user agent before the page loads (EditionConfig.java).
 // 2. In a browser, the site's host name picks it (aquafulness.app.spacify.se
-//    and app.aquafulness.se are Aquafulness).
+//    and app.aquafulness.se are Aquafulness, roamnium.app.spacify.se is
+//    Roamnium).
 // 3. Otherwise the build's VITE_APP_EDITION, which each Docker image sets
 //    (Dockerfile ARG APP_EDITION), so an image serves its edition on any
 //    domain, also the server render.
@@ -50,6 +52,16 @@ export const EDITIONS: Readonly<Record<string, Edition>> = {
     updateUrl: "https://app.aquafulness.se",
     androidAppId: "se.aquafulness.app.gen09",
     otherHosts: ["aquafulness.app.spacify.se"],
+  },
+  // The surrealistic adventure docugame. Every app for now; its own scenes,
+  // sequences and dialog come later (then likely its own SKU).
+  roamnium: {
+    id: "roamnium",
+    name: "Roamnium",
+    sku: "full",
+    publicUrl: "https://roamnium.app.spacify.se",
+    updateUrl: "https://roamnium.app.spacify.se",
+    androidAppId: "se.roamnium.app",
   },
 };
 

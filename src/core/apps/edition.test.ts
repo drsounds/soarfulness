@@ -40,6 +40,7 @@ describe("edition (Android flavor)", () => {
     expect(editionFromHost("Soarfulness.app.spacify.se:443")).toBe("soarfulness");
     expect(editionFromHost("soarfulness.lovable.app")).toBe("soarfulness");
     expect(editionFromHost("app.aquafulness.se")).toBe("aquafulness");
+    expect(editionFromHost("roamnium.app.spacify.se")).toBe("roamnium");
     expect(editionFromHost("localhost:8080")).toBeUndefined();
     expect(editionFromHost(undefined)).toBeUndefined();
   });
@@ -47,6 +48,7 @@ describe("edition (Android flavor)", () => {
   test("each edition names a known SKU and its own site", () => {
     expect(editionSku("aquafulness")).toBe("aquafulness");
     expect(editionSku("soarfulness")).toBe("full");
+    expect(editionSku("roamnium")).toBe("full");
     expect(editionSku("nope")).toBeUndefined();
     for (const e of Object.values(EDITIONS)) expect(SKUS[e.sku]?.id).toBe(e.sku);
     const hosts = Object.values(EDITIONS).map((e) => new URL(e.publicUrl).host);

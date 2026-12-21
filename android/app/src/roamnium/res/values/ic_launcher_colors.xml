@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roamnium: notification accent (setColor, ic_stat_notification tint) in the flag's blue. -->
+<resources>
+    <color name="ic_launcher_foreground_tint">#002B7F</color>
+</resources>

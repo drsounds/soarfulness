@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roamnium launcher icon: the Soarfulness icon (sky gradient with clouds background, swing
+     foreground) with the swimsuit in the Romanian flag (blue, yellow, red). Background, monochrome
+     and notification glyph come from src/main/res; this flavor only overrides the foreground and
+     the legacy PNGs. Monochrome = white silhouette of the foreground, for themed icons.
+     Sources: resources/roamnium/icon_fg.png and resources/soarfulness/icon_bg.svg. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
+</adaptive-icon>

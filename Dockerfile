@@ -17,6 +17,7 @@
 # Editions: build one image per Android flavor with --build-arg APP_EDITION:
 #   soarfulness (default)  every app, serves soarfulness.app.spacify.se
 #   aquafulness            swimming only, serves aquafulness.app.spacify.se
+#   roamnium               every app (the adventure docugame), serves roamnium.app.spacify.se
 # The edition is baked into the build (VITE_APP_EDITION / VITE_APP_SKU, see
 # src/core/apps/edition.ts), so the image shows its own set of apps and
 # share links on any domain, and each flavor's live updates come from its
@@ -64,7 +65,7 @@ ENV VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY=${VITE_LOVABLE_CONNECTOR_GOO
 # Which edition this image serves (see the header). Unknown values fail the
 # build instead of silently shipping Soarfulness.
 ARG APP_EDITION=soarfulness
-RUN case "$APP_EDITION" in soarfulness|aquafulness) ;; *) echo "Unknown APP_EDITION '$APP_EDITION'" >&2; exit 1 ;; esac
+RUN case "$APP_EDITION" in soarfulness|aquafulness|roamnium) ;; *) echo "Unknown APP_EDITION '$APP_EDITION'" >&2; exit 1 ;; esac
 ENV VITE_APP_EDITION=${APP_EDITION}
 
 RUN bun run build:prod
