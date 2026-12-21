@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Soarfulness launcher icon: full 108dp layers (sky gradient with clouds background, green swing
+<!-- Soarfulness launcher icon: full 108dp layers (sky gradient with clouds background, pink swing
      foreground), so no insets. Monochrome = white silhouette of the foreground, for themed icons.
      Sources: resources/soarfulness/icon_fg.svg and icon_bg.svg (rendered to the .png next to them). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
