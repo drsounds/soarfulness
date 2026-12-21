@@ -62,6 +62,15 @@ export type AppManifest = {
    */
   order?: number;
   /**
+   * Only on the web site: native builds leave the app out
+   * (scripts/vite-plugin-web-only-apps.ts) and the native app keeps it off.
+   */
+  webOnly?: boolean;
+  /** Top-level key of the app's texts in src/locales/*.json. */
+  i18nNamespace?: string;
+  /** Prefix of the app's settings keys. */
+  settingsPrefix?: string;
+  /**
    * False for apps the user can't switch off from APPS because other core
    * code depends on them (default true).
    */

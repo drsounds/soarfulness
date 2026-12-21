@@ -9,5 +9,8 @@
   "archetype": "clothing",
   "settingsGroup": "bather",
   "order": 85,
-  "dependencies": {}
+  "dependencies": {},
+  "webOnly": true,
+  "i18nNamespace": "playerV2",
+  "settingsPrefix": "playerV2"
 }

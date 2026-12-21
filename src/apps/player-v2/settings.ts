@@ -85,3 +85,10 @@ export function sanitizePlayerV2SuitPattern(v: unknown): PlayerV2SuitPattern {
     ? (v as PlayerV2SuitPattern)
     : "plain";
 }
+
+/** Per-key normalizers for useAppSettings (stored values can be anything). */
+export const PLAYER_V2_NORMALIZERS: {
+  [K in keyof PlayerV2Settings]?: (v: PlayerV2Settings[K]) => PlayerV2Settings[K];
+} = {
+  playerV2SuitPattern: sanitizePlayerV2SuitPattern,
+};

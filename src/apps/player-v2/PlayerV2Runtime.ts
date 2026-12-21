@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { AppRuntime, FrameContext, SceneAppContext } from "@/core/apps/types";
+import { BodyAnimator } from "./animation";
 import { AstralBody } from "./AstralBody";
 import { clampHeight, REFERENCE_HEIGHT } from "./bodyPhysics";
 import { FloatBelt } from "./FloatBelt";
@@ -51,6 +52,11 @@ export class PlayerV2Runtime implements AppRuntime<PlayerV2Settings> {
   private readonly nearWaterMat: THREE.MeshBasicMaterial;
   private waterY = -1e9;
   private readonly yawQ = new THREE.Quaternion();
+  /** Tips round the eyes for the pose's pitch (prone swimming, leaning jog). */
+  private readonly frameGroup = new THREE.Group();
+  private readonly animator = new BodyAnimator();
+  private readonly lastEye = new THREE.Vector3();
+  private hasLastEye = false;
   private readonly fwd = new THREE.Vector3();
   private static readonly Y = new THREE.Vector3(0, 1, 0);
 
@@ -58,7 +64,8 @@ export class PlayerV2Runtime implements AppRuntime<PlayerV2Settings> {
     this.scene = ctx.scene;
     this.root.name = "player-v2";
     this.root.visible = false;
-    this.root.add(this.body.mesh, this.suit.root, this.belt.root, this.harness.root);
+    this.frameGroup.add(this.body.group, this.suit.root, this.belt.root, this.harness.root);
+    this.root.add(this.frameGroup);
     this.scene.add(this.root);
     this.nearWaterMat = new THREE.MeshBasicMaterial({
       color: "#1a5a7a",
@@ -79,8 +86,37 @@ export class PlayerV2Runtime implements AppRuntime<PlayerV2Settings> {
 
   frame(f: FrameContext, s: Readonly<PlayerV2Settings>) {
     this.root.visible = s.playerV2On;
-    if (!s.playerV2On) return;
+    if (!s.playerV2On) {
+      this.hasLastEye = false;
+      return;
+    }
     const cam = f.camera;
+    // How the eyes move (teleports and respawns aside) drives the animation.
+    let speed = 0;
+    let vSpeed = 0;
+    if (this.hasLastEye && f.dt > 1e-4) {
+      const dx = cam.position.x - this.lastEye.x;
+      const dy = cam.position.y - this.lastEye.y;
+      const dz = cam.position.z - this.lastEye.z;
+      speed = Math.hypot(dx, dz) / f.dt;
+      vSpeed = dy / f.dt;
+      if (speed > 60 || Math.abs(vSpeed) > 60) {
+        speed = 0;
+        vSpeed = 0;
+      }
+    }
+    this.lastEye.copy(cam.position);
+    this.hasLastEye = true;
+    const pose = this.animator.update({
+      dt: f.dt,
+      speed,
+      vSpeed,
+      eyeAboveWater: f.eyeAboveWater,
+      swinging: this.pose.swinging,
+      beltOn: s.playerV2BeltOn,
+    });
+    this.body.applyPose(pose);
+    this.frameGroup.rotation.set(pose.pitch, 0, 0);
     // The eyes are the camera.
     this.root.position.copy(cam.position);
     this.yawQ.setFromAxisAngle(PlayerV2Runtime.Y, this.pose.yaw);

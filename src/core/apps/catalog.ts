@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { createAppFlags } from "./appFlags";
 import { currentEdition, editionSku } from "./edition";
 import { AppRegistry } from "./registry";
@@ -9,11 +10,17 @@ import type { AnyAppDefinition } from "./types";
 // stays behind each app's createRuntime and can move to dynamic imports
 // later without changing this file's API.
 
-const modules = import.meta.glob<{ default: AnyAppDefinition }>("../../apps/*/app.ts", {
+const modules = import.meta.glob<{ default: AnyAppDefinition | null }>("../../apps/*/app.ts", {
   eager: true,
 });
 
-export const appRegistry = new AppRegistry(Object.values(modules).map((m) => m.default));
+// A web-only app's app.ts is a null stand-in in native builds
+// (scripts/vite-plugin-web-only-apps.ts), so it is simply not installed.
+export const appRegistry = new AppRegistry(
+  Object.values(modules)
+    .map((m) => m.default)
+    .filter((d): d is AnyAppDefinition => d !== null),
+);
 
 // Which of the installed apps are on: the build's edition (the Android
 // flavor or the site's host, see edition.ts, else VITE_APP_SKU; then VITE_APPS_ENABLED,
@@ -23,6 +30,14 @@ export const appFlags = createAppFlags(
   import.meta.env,
   typeof window === "undefined" ? undefined : window.localStorage,
   editionSku(currentEdition()),
+  // Inside the native app, web-only apps stay off even when a bundle that
+  // has them arrives (a live update from the web site).
+  Capacitor.isNativePlatform()
+    ? appRegistry
+        .list()
+        .filter((a) => a.manifest.webOnly)
+        .map((a) => a.manifest.id)
+    : [],
 );
 
 if (import.meta.env.DEV) {

@@ -9,7 +9,7 @@
     "build:dev": "vite build --mode development",
     "build:prod": "cross-env NITRO_PRESET=standard vite build",
     "start": "bun serve.mjs",
-    "build:capacitor": "cross-env NITRO_PRESET=node-server vite build && node scripts/capacitor-snapshot-shell.mjs",
+    "build:capacitor": "cross-env NITRO_PRESET=node-server EXCLUDE_WEB_ONLY_APPS=1 vite build && node scripts/capacitor-snapshot-shell.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",

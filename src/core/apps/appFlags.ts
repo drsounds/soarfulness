@@ -52,8 +52,14 @@ export function createAppFlags(
   env: Record<string, string | undefined>,
   storage?: Storage,
   edition?: string,
+  /** Apps this platform never runs (web-only apps inside the native app). */
+  platformDisabled: readonly string[] = [],
 ): AppFlags {
-  return new AppFlags(registry, readAppFlagConfig(env, edition), {
+  const config = readAppFlagConfig(env, edition);
+  if (platformDisabled.length) {
+    config.disabled = [...(config.disabled ?? []), ...platformDisabled];
+  }
+  return new AppFlags(registry, config, {
     skus: SKUS,
     userDisabled: readUserDisabled(storage),
     persist: (ids) => {
