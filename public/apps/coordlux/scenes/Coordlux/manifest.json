@@ -1,6 +1,6 @@
 {
   "name": "Coordlux",
-  "position": [0, 0, 0],
+  "position": [0, -5, 0],
   "rotation": [0, 0, 0],
   "scale": 2.5,
   "bob": { "follow": false }
