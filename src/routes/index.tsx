@@ -105,6 +105,11 @@ import { DAY_NIGHT_DEFAULTS } from "@/apps/day-night/settings";
 import { UNDERWATER_FOG_DEFAULTS } from "@/apps/underwater-fog/settings";
 import { WAVE_SHAPE_DEFAULTS } from "@/apps/wave-shape/settings";
 import { sanitizeWaveShapePoints, WAVE_SHAPE_LUT_SIZE } from "@/apps/wave-shape/waveCurve";
+import {
+  DEFAULT_WAVE_HEIGHT_CURVE,
+  DEFAULT_WAVE_SPEED_CURVE,
+  sanitizeMoveCurve,
+} from "@/apps/roaming/moveCurve";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
 import { STREAMIFY_DEFAULTS } from "@/apps/streamify/settings";
 import { AIR_RESISTANCE_DEFAULTS } from "@/apps/air-resistance/settings";
@@ -2636,7 +2641,10 @@ export function Aquafulness() {
   const backdrop3dSettingsRef = useRef(backdrop3d.values);
   backdrop3dSettingsRef.current = backdrop3d.values;
   // ROAMING (apps/roaming): move with the Roaming app's motion broadcasts.
-  const roaming = useAppSettings(ROAMING_DEFAULTS, initial);
+  const roaming = useAppSettings(ROAMING_DEFAULTS, initial, {
+    roamingWaveHeightCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_HEIGHT_CURVE),
+    roamingWaveSpeedCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_SPEED_CURVE),
+  });
   // GAMEPAD (apps/gamepad): game controller → HUD sticks + a few buttons.
   const gamepad = useAppSettings(GAMEPAD_DEFAULTS, initial);
   // VOICE (apps/voice): voice commands for modes, moves and every setting.
@@ -4624,6 +4632,11 @@ export function Aquafulness() {
   const lastNativeDepthSyncMsRef = useRef(0);
 
   // Live values consumed inside the RAF loop.
+  // ampRef / speedRef are the WAVE height and speed the frame actually uses:
+  // the dials (waveAmpBaseRef / waveSpeedBaseRef) times ROAMING's MOVEMENT
+  // WAVES multipliers, applied at the top of every frame.
+  const waveAmpBaseRef = useRef(waveAmp);
+  const waveSpeedBaseRef = useRef(waveSpeed);
   const ampRef = useRef(waveAmp);
   const todRef = useRef(timeOfDay);
   const speedRef = useRef(waveSpeed);
@@ -5084,12 +5097,14 @@ export function Aquafulness() {
   // of snapping straight to it. See the physics loop below.
   const noclipVertVelRef = useRef(0);
   useEffect(() => {
+    waveAmpBaseRef.current = waveAmp;
     ampRef.current = waveAmp;
   }, [waveAmp]);
   useEffect(() => {
     todRef.current = timeOfDay;
   }, [timeOfDay]);
   useEffect(() => {
+    waveSpeedBaseRef.current = waveSpeed;
     speedRef.current = waveSpeed;
   }, [waveSpeed]);
   useEffect(() => {
@@ -10245,6 +10260,12 @@ export function Aquafulness() {
         }
       }
 
+      // ROAMING → MOVEMENT WAVES (apps/roaming/moveCurve.ts): the faster you
+      // move, the higher and faster the waves, by last step's multipliers
+      // (1 and 1 while it is off). The phase is accumulated, so changing
+      // the speed never jumps the waves.
+      ampRef.current = waveAmpBaseRef.current * roamingRt.waveMul.amp;
+      speedRef.current = waveSpeedBaseRef.current * roamingRt.waveMul.speed;
       waveT += physDt * speedRef.current;
       const t = waveT;
       dyingWaveT += physDt * dyingSpeedRef.current;

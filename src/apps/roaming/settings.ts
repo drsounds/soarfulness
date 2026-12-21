@@ -3,12 +3,31 @@
 // slice). The defaults are spread into DEFAULTS in routes/index.tsx.
 
 import { DEFAULT_ROAMING_GESTURE_MAP_CODE } from "./gestures";
+import {
+  DEFAULT_WAVE_HEIGHT_CURVE,
+  DEFAULT_WAVE_SPEED_CURVE,
+  type MoveCurvePoint,
+} from "./moveCurve";
 
 export type RoamingSettings = {
   // ROAMING: move the bather with the motion broadcasts of the Roaming
   // Android app (apps/roaming/RoamingMotion.ts). Off by default, and inert
   // outside the Android app (no broadcasts reach a browser).
   roamingOn: boolean;
+  /**
+   * MOVE THE BATHER: walking, running and leaning push the bather (the
+   * original ROAMING mode). Can be switched off to use only MOVEMENT WAVES.
+   */
+  roamingMoveOn: boolean;
+  /**
+   * MOVEMENT WAVES: the faster you move, the higher and faster the waves
+   * run, following the two curves below. Works with or without MOVE.
+   */
+  roamingWavesOn: boolean;
+  /** Movement (x 0..1) → multiplier of the WAVE height (apps/roaming/moveCurve.ts). */
+  roamingWaveHeightCurve: MoveCurvePoint[];
+  /** Movement (x 0..1) → multiplier of the WAVE SPEED. */
+  roamingWaveSpeedCurve: MoveCurvePoint[];
   /** Top speed at full motion intensity, as a share of NAV speed (1 = 100 %). */
   roamingStrength: number;
   /** Seconds to close most of the gap when the motion asks for more speed. */
@@ -41,6 +60,10 @@ export type RoamingSettings = {
 
 export const ROAMING_DEFAULTS: RoamingSettings = {
   roamingOn: false,
+  roamingMoveOn: true,
+  roamingWavesOn: false,
+  roamingWaveHeightCurve: DEFAULT_WAVE_HEIGHT_CURVE,
+  roamingWaveSpeedCurve: DEFAULT_WAVE_SPEED_CURVE,
   roamingStrength: 1,
   roamingAccel: 0.8,
   roamingGlide: 2.5,

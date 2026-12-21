@@ -14,6 +14,9 @@ import {
 } from "./gestures";
 import { lastRoamingMotion, onRoamingMotion, roamingAvailable } from "./roamingBridge";
 import type { RoamingMotionEvent } from "./RoamingMotion";
+import { currentRoamingRuntime } from "./RoamingRuntime";
+import { MoveCurveEditor } from "./MoveCurveEditor";
+import { DEFAULT_WAVE_HEIGHT_CURVE, DEFAULT_WAVE_SPEED_CURVE } from "./moveCurve";
 import type { RoamingSettings } from "./settings";
 
 // ROAMING dials. Reads and writes the app's settings handle
@@ -27,6 +30,10 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
   const onOff = (v: boolean) => (v ? t("common.on") : t("common.off"));
   const {
     roamingOn,
+    roamingMoveOn,
+    roamingWavesOn,
+    roamingWaveHeightCurve,
+    roamingWaveSpeedCurve,
     roamingStrength,
     roamingAccel,
     roamingGlide,
@@ -57,6 +64,22 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
     if (!roamingOn) return;
     return onRoamingMotion(setLast);
   }, [roamingOn]);
+  // MOVEMENT WAVES: poll the live movement level and multipliers for the
+  // curve markers (the runtime lives in the render loop, not in React).
+  const [live, setLive] = useState<{ level: number; amp: number; speed: number } | null>(null);
+  useEffect(() => {
+    if (!roamingOn || !roamingWavesOn) {
+      setLive(null);
+      return;
+    }
+    const read = () => {
+      const rt = currentRoamingRuntime();
+      setLive(rt ? { level: rt.motion.level, amp: rt.waveMul.amp, speed: rt.waveMul.speed } : null);
+    };
+    read();
+    const id = window.setInterval(read, 120);
+    return () => window.clearInterval(id);
+  }, [roamingOn, roamingWavesOn]);
   const map = useMemo(() => decodeGestureMap(roamingGestureMap), [roamingGestureMap]);
   const liveGesture = last ? gestureFor(last) : null;
   const hint =
@@ -105,17 +128,90 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
                 : t("dial.roaming.waiting")}
           </p>
           <SettingRow
-            label={t("dial.roaming.strength")}
-            mode="number"
-            value={`${Math.round(roamingStrength * 100)}%`}
-            rawValue={roamingStrength}
-            onSet={(v) => setRoamingStrength(v)}
-            min={0}
-            max={3}
-            step={0.05}
-            onDec={() => setRoamingStrength((v) => step(v, -0.05, 0, 3))}
-            onInc={() => setRoamingStrength((v) => step(v, 0.05, 0, 3))}
+            label={t("dial.roaming.moveOn")}
+            value={onOff(roamingMoveOn)}
+            onDec={() => s.roamingMoveOn(false)}
+            onInc={() => s.roamingMoveOn(true)}
           />
+          <SettingRow
+            label={t("dial.roaming.wavesOn")}
+            value={onOff(roamingWavesOn)}
+            onDec={() => s.roamingWavesOn(false)}
+            onInc={() => s.roamingWavesOn(true)}
+          />
+          <p className={hint}>{t("dial.roaming.modesHint")}</p>
+          {roamingWavesOn && (
+            <Findable label={t("dial.roaming.wavesOn")}>
+              <div className="flex w-full max-w-[22rem] flex-col gap-1.5 self-center pt-1">
+                {(
+                  [
+                    {
+                      key: "roamingWaveHeightCurve",
+                      label: t("dial.roaming.heightCurve"),
+                      value: roamingWaveHeightCurve,
+                      fallback: DEFAULT_WAVE_HEIGHT_CURVE,
+                      color: "#38bdf8",
+                      now: live?.amp,
+                    },
+                    {
+                      key: "roamingWaveSpeedCurve",
+                      label: t("dial.roaming.speedCurve"),
+                      value: roamingWaveSpeedCurve,
+                      fallback: DEFAULT_WAVE_SPEED_CURVE,
+                      color: "#a78bfa",
+                      now: live?.speed,
+                    },
+                  ] as const
+                ).map((c) => (
+                  <div key={c.key} className="flex flex-col gap-1" data-roaming-curve={c.key}>
+                    <div className="flex items-center gap-2">
+                      <span className="flex-1 text-[10px] tracking-[0.2em] ui-ink">
+                        {c.label}
+                        {c.now !== undefined && (
+                          <span className="ui-ink-muted"> · ×{c.now.toFixed(2)}</span>
+                        )}
+                      </span>
+                      <button
+                        type="button"
+                        className={btn}
+                        disabled={JSON.stringify(c.value) === JSON.stringify(c.fallback)}
+                        onClick={() => s[c.key](c.fallback.map((p) => ({ ...p })))}
+                      >
+                        {t("dial.roaming.resetCurve")}
+                      </button>
+                    </div>
+                    <MoveCurveEditor
+                      points={c.value}
+                      fallback={c.fallback}
+                      onChange={(v) => s[c.key](v)}
+                      level={live ? live.level : null}
+                      color={c.color}
+                      ariaLabel={c.label}
+                    />
+                  </div>
+                ))}
+                <p className="text-[10px] font-light leading-snug ui-ink-faint">
+                  {t("dial.roaming.curveHint", {
+                    level: Math.round((live?.level ?? 0) * 100),
+                  })}
+                </p>
+              </div>
+            </Findable>
+          )}
+          {roamingMoveOn && (
+            <SettingRow
+              label={t("dial.roaming.strength")}
+              mode="number"
+              value={`${Math.round(roamingStrength * 100)}%`}
+              rawValue={roamingStrength}
+              onSet={(v) => setRoamingStrength(v)}
+              min={0}
+              max={3}
+              step={0.05}
+              onDec={() => setRoamingStrength((v) => step(v, -0.05, 0, 3))}
+              onInc={() => setRoamingStrength((v) => step(v, 0.05, 0, 3))}
+            />
+          )}
           <SettingRow
             label={t("dial.roaming.accel")}
             mode="number"
