@@ -48,8 +48,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # EXCLUDE_WEB_ONLY_APPS: apps marked "webOnly" in their manifest
-      # (e.g. player-v2, SPELARE V2) are left out of the bundle the APK ships
+      # EXCLUDE_WEB_ONLY_APPS: apps marked "webOnly" in their manifest, and
+      # files an app lists in "webOnlyFiles" (e.g. SPELARE V2's astral body),
+      # are left out of the bundle the APK ships
       # (scripts/vite-plugin-web-only-apps.ts). build:capacitor sets it too.
       - name: Build web bundle
         env:
@@ -59,7 +60,7 @@ jobs:
       - name: Check web-only apps were left out
         run: |
           set -euo pipefail
-          if grep -rlE "player-v2-astral-body|player-v2-harness|playerV2[A-Z]" .output/public --include="*.js"; then
+          if grep -rlE "player-v2-astral-body" .output/public --include="*.js"; then
             echo "::error::web-only app code found in the native bundle"
             exit 1
           fi

@@ -54,6 +54,8 @@ import type { Clouds3dSettings } from "@/apps/clouds-3d/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
 import { PlayerV2Panel } from "@/apps/player-v2/PlayerV2Panel";
 import type { PlayerV2Settings } from "@/apps/player-v2/settings";
+import { CameraViewsPanel } from "@/apps/camera-views/CameraViewsPanel";
+import type { CameraViewsSettings } from "@/apps/camera-views/settings";
 import { Backdrop3dPanel } from "@/apps/backdrop-3d/Backdrop3dPanel";
 import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import { RoamingPanel } from "@/apps/roaming/RoamingPanel";
@@ -628,6 +630,7 @@ export type SettingsPanelProps = {
   airResistance: AppSettingsHandle<AirResistanceSettings>;
   // SPELARE V2: the optional astral-body player (apps/player-v2).
   playerV2: AppSettingsHandle<PlayerV2Settings>;
+  cameraViews: AppSettingsHandle<CameraViewsSettings>;
   // SCENPLACERING (apps/scene-transform): per-scene placement overrides and
   // the current scene's own manifest transform (null until it has loaded).
   sceneTransform: AppSettingsHandle<SceneTransformSettings>;
@@ -1845,6 +1848,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const roamingAppOn = useAppEnabled(appFlags, "roaming");
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
   const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
@@ -4530,6 +4534,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onDec={() => setWakeLock(false)}
           onInc={() => setWakeLock(true)}
         />
+        {cameraViewsAppOn && <CameraViewsPanel cameraViews={props.cameraViews} />}
       </G>
       <G id="bather">
         <SettingRow

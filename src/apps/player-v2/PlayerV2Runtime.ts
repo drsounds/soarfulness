@@ -2,6 +2,7 @@ import * as THREE from "three";
 import type { AppRuntime, FrameContext, SceneAppContext } from "@/core/apps/types";
 import { BodyAnimator } from "./animation";
 import { AstralBody } from "./AstralBody";
+import { ASTRAL_BODY_AVAILABLE } from "./astralAvailable";
 import { clampHeight, REFERENCE_HEIGHT } from "./bodyPhysics";
 import { FloatBelt } from "./FloatBelt";
 import { sanitizePlayerV2SuitPattern, type PlayerV2Settings } from "./settings";
@@ -64,7 +65,10 @@ export class PlayerV2Runtime implements AppRuntime<PlayerV2Settings> {
     this.scene = ctx.scene;
     this.root.name = "player-v2";
     this.root.visible = false;
-    this.frameGroup.add(this.body.group, this.suit.root, this.belt.root, this.harness.root);
+    this.frameGroup.add(this.suit.root, this.belt.root, this.harness.root);
+    // Native builds have no astral body (an empty stand-in): the suit, belt
+    // and harness are the player there.
+    if (ASTRAL_BODY_AVAILABLE) this.frameGroup.add(this.body.group);
     this.root.add(this.frameGroup);
     this.scene.add(this.root);
     this.nearWaterMat = new THREE.MeshBasicMaterial({
