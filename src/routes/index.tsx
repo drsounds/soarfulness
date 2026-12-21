@@ -138,13 +138,7 @@ import { PIP_DEFAULTS } from "@/apps/pip/settings";
 import { usePictureInPicture } from "@/apps/pip/usePictureInPicture";
 import { cancelSceneFrame, requestSceneFrame, sceneFpsCap } from "@/apps/pip/pipFrames";
 import { VOICE_DEFAULTS } from "@/apps/voice/settings";
-import {
-  WIND_DEFAULTS,
-  WIND_SYNTH_SOURCE,
-  windOff,
-  windSoundOptions,
-  type WindSettings,
-} from "@/apps/wind/settings";
+import { WIND_DEFAULTS, resolveWindTrack, windOff, type WindSettings } from "@/apps/wind/settings";
 import { DECORATIONS_DEFAULTS } from "@/apps/decorations/settings";
 import { SCENE_TRANSFORM_DEFAULTS } from "@/apps/scene-transform/settings";
 import {
@@ -3730,28 +3724,14 @@ export function Aquafulness() {
   };
   const windSettingsRef = useRef(windSettings);
   windSettingsRef.current = windSettings;
-  // The wind sound the settings pick: "" (synthesized) or the selected
-  // recorded track's url. An id that isn't offered anymore resolves to ""
-  // too — the same "nothing to play but the synth's HÖJDLJUD layers" state
-  // as before any track was ever chosen.
-  const windSoundUrl = useMemo(() => {
-    if (windSoundSource === WIND_SYNTH_SOURCE) return "";
-    const track = windSoundOptions(appSounds).find((s) => s.id === windSoundSource);
-    return track?.url ?? "";
-  }, [appSounds, windSoundSource]);
+  // The recorded wind the settings pick: the selected track's url, or the
+  // stock recording for "" or an id that isn't offered anymore.
+  const windSoundUrl = useMemo(
+    () => resolveWindTrack(appSounds, windSoundSource)?.url ?? "",
+    [appSounds, windSoundSource],
+  );
   const windSoundUrlRef = useRef(windSoundUrl);
   windSoundUrlRef.current = windSoundUrl;
-  // GUNGA plays the recorded wind instead of the synthesized one (whose
-  // pitch climbs with the swing's speed): the chosen track, or else the
-  // stock recorded wind in public/apps/wind ("the-wind").
-  const windSwingSoundUrl = useMemo(() => {
-    if (windSoundUrl) return windSoundUrl;
-    const tracks = windSoundOptions(appSounds);
-    const stock = tracks.find((s) => s.id === "wind2") ?? tracks[0];
-    return stock?.url ?? "";
-  }, [appSounds, windSoundUrl]);
-  const windSwingSoundUrlRef = useRef(windSwingSoundUrl);
-  windSwingSoundUrlRef.current = windSwingSoundUrl;
   const openDriftSettingsRef = useRef(openDrift.values);
   openDriftSettingsRef.current = openDrift.values;
   const streamifySettingsRef = useRef(streamify.values);
@@ -13180,12 +13160,12 @@ export function Aquafulness() {
         depth,
         fireworksAudioOnRef.current && !indoorsNow,
         apps.isOn("wind") ? windSettingsRef.current : windOff(windSettingsRef.current),
-        camMode === "swing" ? windSwingSoundUrlRef.current : windSoundUrlRef.current,
+        windSoundUrlRef.current,
         // LUFTMOTSTÅND: own motion and the altitude layers, above water only.
         apps.isOn("air-resistance")
           ? airResistanceRt.input(dt, -depth, airResistanceSettingsRef.current)
           : null,
-        // GUNGA: no rushing blow from the swing's own motion, natural pitch.
+        // GUNGA: no rushing blow from the swing's own motion.
         camMode === "swing",
       );
 

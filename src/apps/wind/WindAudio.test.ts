@@ -62,79 +62,62 @@ g.Audio = class {
   }
 };
 
-const frame = (underwater: number, surfaceLevel: number, src = ""): WindSoundFrame => ({
+const TRACK = "/apps/wind/sounds/wind.m4a";
+const frame = (underwater: number, src = TRACK): WindSoundFrame => ({
   enabled: true,
   volume: 0.6,
   hearing: { apparent: 8, facing: 0.5, pan: 0 },
   windLevel: 1,
-  surfaceLevel,
   underwater,
   src,
 });
 
 // One minute of floating on a swell that washes over the camera at each
-// crest: under water, back up, surface noise rising and falling.
-function swell(a: WindAudio, src = "") {
+// crest: under water and back up.
+function swell(a: WindAudio, src = TRACK) {
   for (let i = 0; i < 3600; i++) {
     clock += 1 / 60;
     const d = -0.2 + 0.9 * Math.max(0, Math.sin((2 * Math.PI * clock) / 8)) ** 2;
-    a.update(frame(d > 0 ? Math.min(1, d / 0.6) : 0, d < 0 ? 0.01 : 0, src));
+    a.update(frame(d > 0 ? Math.min(1, d / 0.6) : 0, src));
   }
 }
+
+type El = { playbackRate: number; preservesPitch: boolean; paused: boolean };
+const elOf = (a: WindAudio) => (a as unknown as { el: El }).el;
 
 describe("WindAudio", () => {
   afterEach(() => {
     for (const k of Object.keys(calls)) delete calls[k];
   });
 
-  it("does not stop and restart with the waves (synth)", () => {
+  it("does not stop and restart the recorded wind with the waves", () => {
     const a = new WindAudio();
     swell(a);
     expect(calls.resume ?? 0).toBe(1);
     expect(calls.suspend ?? 0).toBe(0);
-    a.dispose();
-  });
-
-  it("does not pause and replay a recorded track with the waves", () => {
-    const a = new WindAudio();
-    swell(a, "/apps/wind/sounds/wind.mp3");
     expect(calls.play ?? 0).toBe(1);
     expect(calls.pause ?? 0).toBe(0);
     a.dispose();
   });
 
-  it("applies VINDLJUD TEMPO and TONHÖJD to a recorded track", () => {
+  it("plays nothing without a track (no synthesized wind)", () => {
     const a = new WindAudio();
-    const f = {
-      ...frame(0, 0, "/apps/wind/sounds/wind.mp3"),
-      hearing: { apparent: 0, facing: 0, pan: 0 },
-    };
-    clock += 1;
-    a.update({ ...f, speed: 1.5 });
-    const el = (a as unknown as { el: { playbackRate: number; preservesPitch: boolean } }).el;
-    expect(el.playbackRate).toBeCloseTo(0.94 * 1.5, 3);
-    expect(el.preservesPitch).toBe(true);
-    clock += 1;
-    a.update({ ...f, speed: 1, pitch: 0.8 });
-    expect(el.playbackRate).toBeCloseTo(0.94 * 0.8, 3);
-    expect(el.preservesPitch).toBe(false);
+    swell(a, "");
+    expect(calls.resume ?? 0).toBe(0);
+    expect(calls.play ?? 0).toBe(0);
     a.dispose();
   });
 
-  it("plays a recorded track at its natural rate and pitch while swinging", () => {
+  it("keeps the natural pitch whatever the wind does", () => {
     const a = new WindAudio();
-    const f = {
-      ...frame(0, 0, "/apps/wind/sounds/wind.mp3"),
-      hearing: { apparent: 30, facing: 1, pan: 0 },
-      speed: 2,
-      pitch: 1.5,
-      naturalRate: true,
-    };
     clock += 1;
-    a.update(f);
-    const el = (a as unknown as { el: { playbackRate: number; preservesPitch: boolean } }).el;
-    expect(el.playbackRate).toBe(1);
-    expect(el.preservesPitch).toBe(true);
+    a.update({ ...frame(0), hearing: { apparent: 30, facing: 1, pan: 0 } });
+    expect(elOf(a).playbackRate).toBe(1);
+    expect(elOf(a).preservesPitch).toBe(true);
+    clock += 1;
+    a.update({ ...frame(0), hearing: { apparent: 2, facing: -1, pan: 0 }, speed: 1.5 });
+    expect(elOf(a).playbackRate).toBeCloseTo(1.5, 5);
+    expect(elOf(a).preservesPitch).toBe(true);
     a.dispose();
   });
 });

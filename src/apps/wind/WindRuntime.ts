@@ -78,8 +78,8 @@ export class WindRuntime implements AppRuntime<WindSettings> {
    * otherwise own motion past its threshold and the altitude layers' winds
    * make the air rush louder, even with no winds added.
    * `swinging` (GUNGA): the swing's own motion is not heard as wind (no
-   * rushing blow back and forth) and a recorded track plays at its natural
-   * rate and pitch.
+   * rushing blow back and forth). The sound is always a recorded track at
+   * its natural pitch; the wind's strength only sets its volume.
    */
   sound(
     dt: number,
@@ -131,13 +131,10 @@ export class WindRuntime implements AppRuntime<WindSettings> {
       // Own motion alone (no winds, no HÖJDLJUD) makes no wind sound, unless
       // LUFTMOTSTÅND is on.
       windLevel: (soundOn && w.speed > 0.05) || (altOn && alt.breeze > 0.05) || airLevel ? 1 : 0,
-      surfaceLevel: altOn ? alt.surface : 0,
       underwater: depth > 0 ? Math.min(1, depth / 0.6) : 0,
       speed: s.windSoundSpeed,
-      pitch: s.windSoundPitch,
       underwaterLevel: s.windUnderwaterOn ? Math.max(0, Math.min(1, s.windUnderwaterLevel)) : 0,
       src: soundUrl,
-      naturalRate: swinging,
     });
   }
 
