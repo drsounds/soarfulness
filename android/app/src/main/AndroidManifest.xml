@@ -27,7 +27,8 @@
                  The hosts come from the flavor (build.gradle manifestPlaceholders):
                  Soarfulness opens soarfulness.app.spacify.se and the old
                  soarfulness.lovable.app (links shared before the move);
-                 Aquafulness opens app.aquafulness.se and aquafulness.app.spacify.se. -->
+                 Aquafulness opens app.aquafulness.se and aquafulness.app.spacify.se;
+                 Roamnium opens roamnium.app.spacify.se. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

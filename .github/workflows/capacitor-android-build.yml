@@ -34,14 +34,16 @@ on:
           - beta
           - production
       flavor:
-        description: "Which app (product flavor) to build a release of and submit: soarfulness (se.soarfulness.app.gen8), aquafulness (se.aquafulness.app.gen09) or both"
+        description: "Which app (product flavor) to build a release of and submit: soarfulness (se.soarfulness.app.gen8), aquafulness (se.aquafulness.app.gen09), roamnium (se.roamnium.app), both (Soarfulness and Aquafulness) or all three"
         required: false
         default: soarfulness
         type: choice
         options:
           - soarfulness
           - aquafulness
+          - roamnium
           - both
+          - all
 
 # The web bundling itself (`build:capacitor` + `cap sync android`) runs
 # once, in the `web-bundle` job (build-capacitor-web-bundle.yml, shared
@@ -87,9 +89,12 @@ jobs:
           # (android/app/build.gradle) with its Gradle task name and package id.
           soar='{"flavor":"soarfulness","task":"Soarfulness","package":"se.soarfulness.app.gen8"}'
           aqua='{"flavor":"aquafulness","task":"Aquafulness","package":"se.aquafulness.app.gen09"}'
+          roam='{"flavor":"roamnium","task":"Roamnium","package":"se.roamnium.app"}'
           case "$FLAVOR_INPUT" in
             aquafulness) list="[$aqua]" ;;
+            roamnium) list="[$roam]" ;;
             both) list="[$soar,$aqua]" ;;
+            all) list="[$soar,$aqua,$roam]" ;;
             *) list="[$soar]" ;;
           esac
           echo "release-flavors=$list" >> "$GITHUB_OUTPUT"
@@ -148,10 +153,10 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
-      # Every product flavor (Soarfulness and Aquafulness) in one Gradle run.
+      # Every product flavor (Soarfulness, Aquafulness and Roamnium) in one Gradle run.
       - name: Build debug APKs
         working-directory: android
-        run: ./gradlew assembleSoarfulnessDebug assembleAquafulnessDebug
+        run: ./gradlew assembleSoarfulnessDebug assembleAquafulnessDebug assembleRoamniumDebug
 
       # Push builds always publish a debug APK per flavor for verification.
       # Manual runs with signing configured publish the release AAB instead.
@@ -171,6 +176,14 @@ jobs:
           path: android/app/build/outputs/apk/aquafulness/debug/app-aquafulness-debug.apk
           retention-days: 3
 
+      - name: Upload Roamnium debug APK
+        if: github.event_name == 'push' || steps.flags.outputs.has-signing != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: roamnium-capacitor-debug-apk
+          path: android/app/build/outputs/apk/roamnium/debug/app-roamnium-debug.apk
+          retention-days: 3
+
   release-aab:
     name: Build & publish signed release AAB
     needs: [web-bundle, debug-apk]
@@ -186,7 +199,7 @@ jobs:
       # "soarfulness" can equal one (e.g. the key alias). An empty output
       # then made fromJSON fail before the job even started.
       matrix:
-        flavor: ${{ fromJSON(github.event.inputs.flavor == 'both' && '["soarfulness","aquafulness"]' || github.event.inputs.flavor == 'aquafulness' && '["aquafulness"]' || '["soarfulness"]') }}
+        flavor: ${{ fromJSON('{"soarfulness":["soarfulness"],"aquafulness":["aquafulness"],"roamnium":["roamnium"],"both":["soarfulness","aquafulness"],"all":["soarfulness","aquafulness","roamnium"]}')[github.event.inputs.flavor || 'soarfulness'] }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -254,7 +267,7 @@ jobs:
           ANDROID_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
           ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
           ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
-        run: ./gradlew bundle${{ matrix.flavor == 'aquafulness' && 'Aquafulness' || 'Soarfulness' }}Release
+        run: ./gradlew bundle${{ fromJSON('{"soarfulness":"Soarfulness","aquafulness":"Aquafulness","roamnium":"Roamnium"}')[matrix.flavor] }}Release
 
       - name: Upload release AAB
         uses: actions/upload-artifact@v4
@@ -276,8 +289,8 @@ jobs:
     needs: [debug-apk, release-aab]
     if: github.event_name == 'workflow_dispatch' && needs.debug-apk.outputs.has-play-submit == 'true'
     runs-on: ubuntu-latest
-    # Aquafulness (se.aquafulness.app.gen09) needs its Play Console app created
-    # and a first AAB uploaded by hand before this can submit to it: the Play
+    # Aquafulness (se.aquafulness.app.gen09) and Roamnium (se.roamnium.app) each
+    # need their Play Console app created and a first AAB uploaded by hand before this can submit to it: the Play
     # API can't create an app. See CAPACITOR_APP.md's "Product flavors".
     strategy:
       fail-fast: false
@@ -287,7 +300,7 @@ jobs:
       # "soarfulness" can equal one (e.g. the key alias). An empty output
       # then made fromJSON fail before the job even started.
       matrix:
-        flavor: ${{ fromJSON(github.event.inputs.flavor == 'both' && '["soarfulness","aquafulness"]' || github.event.inputs.flavor == 'aquafulness' && '["aquafulness"]' || '["soarfulness"]') }}
+        flavor: ${{ fromJSON('{"soarfulness":["soarfulness"],"aquafulness":["aquafulness"],"roamnium":["roamnium"],"both":["soarfulness","aquafulness"],"all":["soarfulness","aquafulness","roamnium"]}')[github.event.inputs.flavor || 'soarfulness'] }}
     steps:
       - name: Download release AAB
         uses: actions/download-artifact@v4
@@ -306,7 +319,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: ${{ matrix.flavor == 'aquafulness' && 'se.aquafulness.app.gen09' || 'se.soarfulness.app.gen8' }}
+          packageName: ${{ fromJSON('{"soarfulness":"se.soarfulness.app.gen8","aquafulness":"se.aquafulness.app.gen09","roamnium":"se.roamnium.app"}')[matrix.flavor] }}
           releaseFiles: android/app/build/outputs/bundle/release/app-${{ matrix.flavor }}-release.aab
           track: ${{ github.event.inputs.track || 'internal' }}
 
@@ -319,6 +332,6 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: ${{ matrix.flavor == 'aquafulness' && 'se.aquafulness.app.gen09' || 'se.soarfulness.app.gen8' }}
+          packageName: ${{ fromJSON('{"soarfulness":"se.soarfulness.app.gen8","aquafulness":"se.aquafulness.app.gen09","roamnium":"se.roamnium.app"}')[matrix.flavor] }}
           releaseFiles: android/app/build/outputs/bundle/release/app-${{ matrix.flavor }}-release.aab
           track: ${{ github.event.inputs.track || 'internal' }}

@@ -1,5 +1,6 @@
 # Production:  docker compose up --build            -> http://localhost:3000
 # Aquafulness: docker compose up --build aquafulness -> http://localhost:3001
+# Roamnium:    docker compose up --build roamnium    -> http://localhost:3002
 # Dev server:  docker compose up --build dev        -> http://localhost:8080
 services:
   app:
@@ -25,6 +26,22 @@ services:
     image: aquafulness:local
     ports:
       - "${AQUAFULNESS_PORT:-3001}:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+    restart: unless-stopped
+
+  # The Roamnium edition (the adventure docugame), as its own image.
+  roamnium:
+    profiles: ["roamnium"]
+    build:
+      context: .
+      target: runtime
+      args:
+        APP_EDITION: roamnium
+    image: roamnium:local
+    ports:
+      - "${ROAMNIUM_PORT:-3002}:3000"
     environment:
       PORT: "3000"
       HOST: "0.0.0.0"

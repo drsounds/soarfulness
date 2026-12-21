@@ -26,7 +26,8 @@ android {
     // One flavor per product edition. They share the code and the web bundle; each has its own
     // package id (its own Play Store listing) and app name (src/<flavor>/res/values/strings.xml),
     // and tells the web app which set of apps to offer (R.string.app_edition → the WebView user
-    // agent → src/core/apps/skus.ts). Tasks: assembleSoarfulnessDebug, bundleAquafulnessRelease…
+    // agent → src/core/apps/skus.ts). Tasks: assembleSoarfulnessDebug, bundleAquafulnessRelease,
+    // assembleRoamniumDebug…
     flavorDimensions = ["edition"]
     productFlavors {
         // Every app. Keeps the original package id so existing installs update in place.
@@ -42,6 +43,16 @@ android {
             applicationId "se.aquafulness.app.gen09"
             // Its own site, for App Links and (src/aquafulness/res/values/strings.xml) live updates.
             manifestPlaceholders = [appLinkHost: "app.aquafulness.se", appLinkOtherHost: "aquafulness.app.spacify.se"]
+        }
+        // Roamnium: the surrealistic adventure docugame edition. Every app for now (SKU "full");
+        // its own scenes, sequences and dialog come later. Same icon as Soarfulness with a
+        // Romanian-flag swimsuit (src/roamnium/res, source resources/roamnium/icon_fg.png).
+        roamnium {
+            dimension "edition"
+            applicationId "se.roamnium.app"
+            // Its own site, for App Links and (src/roamnium/res/values/strings.xml) live updates.
+            // Only one host so far, so both placeholders name it.
+            manifestPlaceholders = [appLinkHost: "roamnium.app.spacify.se", appLinkOtherHost: "roamnium.app.spacify.se"]
         }
     }
     signingConfigs {

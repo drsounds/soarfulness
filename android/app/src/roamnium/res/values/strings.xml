@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Roamnium flavor (applicationId se.roamnium.app): overrides the Soarfulness names in
+     src/main/res/values/strings.xml. app_edition = "roamnium", the surrealistic adventure docugame
+     edition; it has every app for now (src/core/apps/edition.ts maps it to the "full" SKU). -->
+<resources>
+    <string name="app_edition" translatable="false">roamnium</string>
+    <string name="live_update_url" translatable="false">https://roamnium.app.spacify.se</string>
+    <string name="app_name">Roamnium</string>
+    <string name="title_activity_main">Roamnium</string>
+    <string name="package_name">se.roamnium.app</string>
+    <string name="custom_url_scheme">se.roamnium.app</string>
+</resources>
