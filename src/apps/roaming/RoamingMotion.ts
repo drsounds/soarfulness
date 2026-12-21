@@ -133,6 +133,12 @@ export class RoamingMotion {
   readonly vel = { x: 0, z: 0 };
   /** Target, body frame, as a share of top speed. */
   readonly target = { x: 0, z: 0 };
+  /**
+   * How much you are moving, 0..1 (share of top speed at full intensity),
+   * eased with the same speed-up / glide times as the velocity but
+   * independent of whether the bather is moved (MOVEMENT WAVES' x axis).
+   */
+  level = 0;
   /** Seconds since the last event (Infinity before the first one). */
   sinceEvent = Infinity;
   last: RoamingMotionEvent | null = null;
@@ -161,6 +167,7 @@ export class RoamingMotion {
   reset() {
     this.vel.x = this.vel.z = 0;
     this.target.x = this.target.z = 0;
+    this.level = 0;
     this.sinceEvent = Infinity;
     this.last = null;
   }
@@ -174,6 +181,11 @@ export class RoamingMotion {
     dt = Math.min(dt, 0.25);
     this.sinceEvent += dt;
     if (this.sinceEvent > STALE_AFTER) this.target.x = this.target.z = 0;
+
+    const want = Math.min(1, Math.hypot(this.target.x, this.target.z));
+    const levelTau = Math.max(0.05, want > this.level ? p.accel : p.glide);
+    this.level += (want - this.level) * (1 - Math.exp(-dt / levelTau));
+    if (want === 0 && this.level < 1e-3) this.level = 0;
 
     const max = p.on ? Math.max(0, p.maxSpeed) : 0;
     const tx = this.target.x * max;

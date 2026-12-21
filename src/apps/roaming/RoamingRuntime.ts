@@ -3,12 +3,18 @@ import { decodeGestureMap, type RoamingGestureMap, type RoamingPressAction } fro
 import { onRoamingMotion } from "./roamingBridge";
 import { RoamingGestures, routeEvent, type RoamingRoute } from "./RoamingGestures";
 import { RoamingMotion, type RoamingMotionEvent, type RoamingSpeeds } from "./RoamingMotion";
+import { evaluateMoveCurve } from "./moveCurve";
 import type { RoamingSettings } from "./settings";
+
+/** Seconds to fade MOVEMENT WAVES in or out when it is switched. */
+const WAVES_FADE = 1.5;
 
 /** What the last physics step did, for the debug window. */
 export type RoamingStepInfo = {
   /** ROAMING switched on and the app enabled. */
   on: boolean;
+  /** MOVE THE BATHER on. */
+  move: boolean;
   /** False while another mode holds the player (GUNGA with the cord). */
   allowed: boolean;
   /** Top speed used, m/s. */
@@ -49,7 +55,22 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
   /** The last fired gesture actions, newest first, for the debug window. */
   readonly fired: RoamingFired[] = [];
   private firedSeq = 0;
-  lastStep: RoamingStepInfo = { on: false, allowed: true, maxSpeed: 0, dx: 0, dz: 0 };
+  lastStep: RoamingStepInfo = {
+    on: false,
+    move: true,
+    allowed: true,
+    maxSpeed: 0,
+    dx: 0,
+    dz: 0,
+  };
+  /**
+   * MOVEMENT WAVES: multipliers of the WAVE height and WAVE SPEED for the
+   * host to apply (1 = unchanged), from the movement level through the two
+   * curves, faded in and out over WAVES_FADE seconds.
+   */
+  readonly waveMul = { amp: 1, speed: 1 };
+  /** 0..1, how far MOVEMENT WAVES is faded in. */
+  private wavesMix = 0;
 
   constructor() {
     live.add(this);
@@ -116,15 +137,17 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
     const on = s.roamingOn && allowed;
     if (on) this.gestures.tick(physDt, s.roamingRepeat);
     else this.gestures.take(); // nothing fires while held by another mode
+    const move = s.roamingMoveOn !== false;
     const maxSpeed = navSpeed * Math.max(0, s.roamingStrength);
-    this.lastStep = { on: s.roamingOn, allowed, maxSpeed, dx: 0, dz: 0 };
+    this.lastStep = { on: s.roamingOn, move, allowed, maxSpeed, dx: 0, dz: 0 };
     const d = this.motion.step(physDt, {
-      on,
+      on: on && move,
       maxSpeed,
       accel: s.roamingAccel,
       glide: s.roamingGlide,
       sideways: s.roamingSideways,
     });
+    this.stepWaves(physDt, s);
     if (d.dx === 0 && d.dz === 0) return d;
     // Same basis as the NAV stick in routes/index.tsx.
     const fwdX = -Math.sin(yaw),
@@ -140,6 +163,27 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
     return world;
   }
 
+  /** MOVEMENT WAVES: movement level → wave height / speed multipliers. */
+  private stepWaves(dt: number, s: Readonly<RoamingSettings>) {
+    const want = s.roamingOn && s.roamingWavesOn ? 1 : 0;
+    if (dt > 0) {
+      const k = Math.min(1, Math.min(dt, 0.25) / WAVES_FADE);
+      this.wavesMix =
+        want > this.wavesMix
+          ? Math.min(want, this.wavesMix + k)
+          : Math.max(want, this.wavesMix - k);
+    }
+    if (this.wavesMix <= 0) {
+      this.waveMul.amp = this.waveMul.speed = 1;
+      return;
+    }
+    // Smoothstep the fade so the waves ease in and out of the change.
+    const m = this.wavesMix * this.wavesMix * (3 - 2 * this.wavesMix);
+    const level = this.motion.level;
+    this.waveMul.amp = 1 + (evaluateMoveCurve(s.roamingWaveHeightCurve, level) - 1) * m;
+    this.waveMul.speed = 1 + (evaluateMoveCurve(s.roamingWaveSpeedCurve, level) - 1) * m;
+  }
+
   shutdown() {
     this.listen(false);
   }
@@ -148,6 +192,8 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
     this.listen(false);
     this.motion.reset();
     this.gestures.reset();
+    this.wavesMix = 0;
+    this.waveMul.amp = this.waveMul.speed = 1;
     live.delete(this);
   }
 }
