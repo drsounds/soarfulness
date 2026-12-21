@@ -52,6 +52,8 @@ import { AirResistancePanel } from "@/apps/air-resistance/AirResistancePanel";
 import { Clouds3dPanel } from "@/apps/clouds-3d/Clouds3dPanel";
 import type { Clouds3dSettings } from "@/apps/clouds-3d/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
+import { PlayerV2Panel } from "@/apps/player-v2/PlayerV2Panel";
+import type { PlayerV2Settings } from "@/apps/player-v2/settings";
 import { Backdrop3dPanel } from "@/apps/backdrop-3d/Backdrop3dPanel";
 import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import { RoamingPanel } from "@/apps/roaming/RoamingPanel";
@@ -624,6 +626,8 @@ export type SettingsPanelProps = {
   // VIND: the wind list, its effects and sound (apps/wind/WindPanel.tsx).
   wind: WindControls;
   airResistance: AppSettingsHandle<AirResistanceSettings>;
+  // SPELARE V2: the optional astral-body player (apps/player-v2).
+  playerV2: AppSettingsHandle<PlayerV2Settings>;
   // SCENPLACERING (apps/scene-transform): per-scene placement overrides and
   // the current scene's own manifest transform (null until it has loaded).
   sceneTransform: AppSettingsHandle<SceneTransformSettings>;
@@ -4718,6 +4722,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           extraLayers={hoodExtraLayers}
           setExtraLayers={setHoodExtraLayers}
         />
+        <PlayerV2Panel playerV2={props.playerV2} />
       </G>
       <G id="graphics">
         <SettingRow
