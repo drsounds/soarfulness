@@ -79,6 +79,23 @@ function base64ToBytes(data: string): Uint8Array<ArrayBuffer> {
 // well under a megabyte however big the file is.
 export const SAVE_CHUNK_BYTES = 3 * 128 * 1024;
 
+// The largest `data` the one-shot saveFile fallback may send. On APKs
+// without the chunked methods, Capacitor writes a pending picker call's
+// options into the activity's saved state twice (once itself, once through
+// the plugin's default saveInstanceState), and a Parcel stores strings as
+// UTF-16: about 4 bytes per character in a Bundle Android caps at ~1 MB,
+// shared with the rest of the activity's state. Anything bigger crashed the
+// app with TransactionTooLargeException as soon as the picker covered it.
+export const LEGACY_SAVE_MAX_CHARS = 150_000;
+
+// Rejection code when a file is too big to save safely on an APK that
+// predates the chunked save: only installing a newer APK fixes that.
+export const APP_UPDATE_REQUIRED = "APP_UPDATE_REQUIRED";
+
+export function isAppUpdateRequired(err: unknown) {
+  return (err as { code?: unknown } | null)?.code === APP_UPDATE_REQUIRED;
+}
+
 function isUnimplemented(err: unknown) {
   return (err as { code?: unknown } | null)?.code === "UNIMPLEMENTED";
 }
@@ -110,10 +127,18 @@ export async function saveFileWithPlugin(
     if (id) void plugin.discardTempFile({ id }).catch(() => {});
     if (!isUnimplemented(err) || id) throw err;
     const text = isTextType(mimeType);
+    const data = text ? await blob.text() : await blobToBase64(blob);
+    // Refuse rather than crash: the old APK would be killed with
+    // TransactionTooLargeException once the picker opens.
+    if (data.length > LEGACY_SAVE_MAX_CHARS) {
+      throw Object.assign(new Error("File too large for this app version"), {
+        code: APP_UPDATE_REQUIRED,
+      });
+    }
     const { saved } = await plugin.saveFile({
       filename,
       mimeType,
-      data: text ? await blob.text() : await blobToBase64(blob),
+      data,
       encoding: text ? "utf8" : "base64",
     });
     return saved;

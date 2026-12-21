@@ -312,7 +312,7 @@ import {
 import { buildAuditTrailFile, type AuditReason } from "@/lib/auditTrail";
 import { createAuditTrailStore } from "@/lib/auditTrailStore";
 import { onIdle } from "@/lib/idle";
-import { pickFileFromDevice, saveFileToDevice } from "@/lib/deviceFiles";
+import { isAppUpdateRequired, pickFileFromDevice, saveFileToDevice } from "@/lib/deviceFiles";
 import {
   USER_SCENE_APP_ID,
   UserSceneError,
@@ -6808,7 +6808,10 @@ export function Aquafulness() {
 
   // Shown when an export couldn't be written (cancelling the picker isn't
   // a failure and shows nothing).
-  const alertExportFailed = () => window.alert(t("presets.exportFailed"));
+  const alertExportFailed = (err?: unknown) =>
+    window.alert(
+      t(isAppUpdateRequired(err) ? "presets.exportNeedsAppUpdate" : "presets.exportFailed"),
+    );
 
   // EXPORTERA: downloads the current settings (all tabs, or just one) as a
   // JSON file via the File API.
