@@ -34,6 +34,7 @@ import type { WindSettings } from "@/apps/wind/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
 import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import type { DecorationsSettings } from "@/apps/decorations/settings";
+import type { SceneTransformSettings } from "@/apps/scene-transform/settings";
 import type { CustomWaterType } from "@/lib/waterTypes";
 import { OPEN_DRIFT_SETTING_KEYS } from "@/apps/open-drift/settings";
 import { STREAMIFY_SETTING_KEYS } from "@/apps/streamify/settings";
@@ -56,6 +57,7 @@ import { CONFETTI_SETTING_KEYS } from "@/apps/confetti/settings";
 import { NEON_SETTING_KEYS } from "@/apps/neon/settings";
 import { AURORA_SETTING_KEYS } from "@/apps/aurora/settings";
 import { DECORATIONS_SETTING_KEYS } from "@/apps/decorations/settings";
+import { SCENE_TRANSFORM_SETTING_KEYS } from "@/apps/scene-transform/settings";
 import { UNDERWATER_FOG_SETTING_KEYS } from "@/apps/underwater-fog/settings";
 import { WAVE_SHAPE_SETTING_KEYS } from "@/apps/wave-shape/settings";
 
@@ -694,7 +696,8 @@ export type Persisted = {
   SwingSettings &
   TornadoSettings &
   RideSettings &
-  DecorationsSettings;
+  DecorationsSettings &
+  SceneTransformSettings;
 
 // Which Persisted fields belong to each settings tab — drives the per-tab
 // save/load/export/import preset controls (SettingsPanel.tsx's
@@ -962,6 +965,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     ...NEON_SETTING_KEYS,
     ...AURORA_SETTING_KEYS,
     ...DECORATIONS_SETTING_KEYS,
+    ...SCENE_TRANSFORM_SETTING_KEYS,
     ...UNDERWATER_FOG_SETTING_KEYS,
   ],
   ljud: ["audioOn", "audioVol", "audioSyncSpeed", "audioSpatial", "waterSoundIdx"],

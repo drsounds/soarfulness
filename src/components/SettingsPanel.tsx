@@ -22,6 +22,9 @@ import { Link } from "@tanstack/react-router";
 import { SettingRow } from "@/components/SettingRow";
 import { SkyLookSettings } from "@/components/SkyLookSettings";
 import { DecorationSettings, type DecorationControls } from "@/apps/decorations/DecorationPanel";
+import { SceneTransformPanel } from "@/apps/scene-transform/SceneTransformPanel";
+import type { SceneTransformSettings } from "@/apps/scene-transform/settings";
+import type { ManifestTransform } from "@/apps/scene-transform/sceneTransform";
 import {
   Findable,
   G,
@@ -621,6 +624,10 @@ export type SettingsPanelProps = {
   // VIND: the wind list, its effects and sound (apps/wind/WindPanel.tsx).
   wind: WindControls;
   airResistance: AppSettingsHandle<AirResistanceSettings>;
+  // SCENPLACERING (apps/scene-transform): per-scene placement overrides and
+  // the current scene's own manifest transform (null until it has loaded).
+  sceneTransform: AppSettingsHandle<SceneTransformSettings>;
+  sceneManifestBase: ManifestTransform | null;
   backdrop3d: AppSettingsHandle<Backdrop3dSettings>;
   snow: AppSettingsHandle<SnowSettings>;
   retro: AppSettingsHandle<RetroSettings>;
@@ -5713,6 +5720,12 @@ export function SettingsPanel(props: SettingsPanelProps) {
             )}
           </div>
         </Findable>
+        <SceneTransformPanel
+          sceneTransform={props.sceneTransform}
+          sceneId={sceneId}
+          sceneName={sceneId ? (scenes.find((s) => s.id === sceneId)?.name ?? sceneId) : ""}
+          base={props.sceneManifestBase}
+        />
         <Findable label={t("decorations.title")}>
           <DecorationSettings c={props.decorations} />
         </Findable>

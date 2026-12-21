@@ -134,6 +134,13 @@ import {
   type WindSettings,
 } from "@/apps/wind/settings";
 import { DECORATIONS_DEFAULTS } from "@/apps/decorations/settings";
+import { SCENE_TRANSFORM_DEFAULTS } from "@/apps/scene-transform/settings";
+import {
+  overridesForScene,
+  sanitizeSceneTransformOverrides,
+  withTransformOverride,
+  type ManifestTransform,
+} from "@/apps/scene-transform/sceneTransform";
 import { altitudeMix, sanitizeWinds, type WindSource } from "@/apps/wind/wind";
 import windApp from "@/apps/wind/app";
 import { WindHudPanel, type WindControls } from "@/apps/wind/WindPanel";
@@ -1802,6 +1809,7 @@ const DEFAULTS: Persisted = {
   ...STREAMIFY_DEFAULTS,
   ...AIR_RESISTANCE_DEFAULTS,
   ...BACKDROP_3D_DEFAULTS,
+  ...SCENE_TRANSFORM_DEFAULTS,
   ...COLLISION_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
@@ -2640,6 +2648,13 @@ export function Aquafulness() {
   const backdrop3d = useAppSettings(BACKDROP_3D_DEFAULTS, initial);
   const backdrop3dSettingsRef = useRef(backdrop3d.values);
   backdrop3dSettingsRef.current = backdrop3d.values;
+  // SCENPLACERING (apps/scene-transform): per-scene position/rotation/scale
+  // overrides of the scene model, read by the scene loader below.
+  const sceneTransform = useAppSettings(SCENE_TRANSFORM_DEFAULTS, initial, {
+    sceneTransformOverrides: sanitizeSceneTransformOverrides,
+  });
+  const sceneTransformOverridesRef = useRef(sceneTransform.values.sceneTransformOverrides);
+  sceneTransformOverridesRef.current = sceneTransform.values.sceneTransformOverrides;
   // ROAMING (apps/roaming): move with the Roaming app's motion broadcasts.
   const roaming = useAppSettings(ROAMING_DEFAULTS, initial, {
     roamingWaveHeightCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_HEIGHT_CURVE),
@@ -3497,6 +3512,12 @@ export function Aquafulness() {
   // Non-null only when the current scene opts into bobbing; drives the model's
   // vertical motion from inside the animation loop.
   const modelBobRef = useRef<{ base: THREE.Vector3; bob: BobConfig } | null>(null);
+  // SCENPLACERING: the loaded scene's own manifest (before any override), for
+  // re-placing the model when an override changes, and for the settings rows.
+  const sceneManifestRef = useRef<SceneManifest | null>(null);
+  const [sceneManifestBase, setSceneManifestBase] = useState<ManifestTransform | null>(null);
+  // Bumped whenever the model is re-placed, so cached fits (shadows) refit.
+  const sceneTransformRevRef = useRef(0);
   // "Watercraft" camera mode's raft — block-building + brush-sculpting on a
   // raft that bobs on the real ocean; see WatercraftRig and the
   // cameraMode==="watercraft" wiring throughout this component. Built once
@@ -3930,6 +3951,7 @@ export function Aquafulness() {
     ...streamify.values,
     ...airResistance.values,
     ...backdrop3d.values,
+    ...sceneTransform.values,
     ...collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -4387,6 +4409,7 @@ export function Aquafulness() {
     streamify.values,
     airResistance.values,
     backdrop3d.values,
+    sceneTransform.values,
     collision.values,
     worldBoundaryOn,
     worldBoundarySize,
@@ -6610,6 +6633,7 @@ export function Aquafulness() {
     streamify.patch(patch);
     airResistance.patch(patch);
     backdrop3d.patch(patch);
+    sceneTransform.patch(patch);
     collision.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
@@ -7112,6 +7136,11 @@ export function Aquafulness() {
         // DEKORATIONER: only this scene's embedded models — a model stored
         // on this device ("local:") can't open anywhere else.
         decorations: decorationsForLink(deco.decorations, deco.sceneKey).decorations,
+        // SCENPLACERING: only this scene's placement override.
+        sceneTransformOverrides: overridesForScene(
+          sceneTransform.values.sceneTransformOverrides,
+          sceneId,
+        ),
       },
       c: {
         x: posRef.current.x,
@@ -10013,6 +10042,7 @@ export function Aquafulness() {
 
     // SKUGGOR shadow-camera fit, cached per loaded model (see animate()).
     let shadowFitModel: THREE.Object3D | null = null;
+    let shadowFitRev = -1;
     const shadowSphere = new THREE.Sphere();
 
     // SNÖTÄCKE (apps/snow) also whitens the backdrop dome.
@@ -10472,9 +10502,10 @@ export function Aquafulness() {
         renderer.shadowMap.enabled = shadowsActive;
         sunLight.castShadow = shadowsActive;
         if (shadowsActive) {
-          if (shadowFitModel !== model) {
+          if (shadowFitModel !== model || shadowFitRev !== sceneTransformRevRef.current) {
             new THREE.Box3().setFromObject(model).getBoundingSphere(shadowSphere);
             shadowFitModel = model;
+            shadowFitRev = sceneTransformRevRef.current;
           }
           const fitsModel = shadowSphere.radius * 1.1 <= SHADOW_MAX_HALF_SIZE;
           const half = fitsModel ? shadowSphere.radius * 1.1 : SHADOW_MAX_HALF_SIZE;
@@ -13574,6 +13605,8 @@ export function Aquafulness() {
     }
     indoorAreasRef.current = [];
     modelBobRef.current = null;
+    sceneManifestRef.current = null;
+    setSceneManifestBase(null);
     setSceneHooks([]);
 
     // The owning app is looked up from the merged catalog (see the
@@ -13615,8 +13648,16 @@ export function Aquafulness() {
       loadScene = () => loadModel("glb").catch(() => loadModel("gltf"));
     }
 
-    manifestPromise.then((manifest: SceneManifest) => {
+    manifestPromise.then((ownManifest: SceneManifest) => {
       if (cancelled) return;
+      sceneManifestRef.current = ownManifest;
+      setSceneManifestBase(ownManifest);
+      // SCENPLACERING: the player's override for this scene replaces the
+      // manifest's position/rotation/scale (spawn points follow it too).
+      const manifest = withTransformOverride(
+        ownManifest,
+        sceneTransformOverridesRef.current[sceneId],
+      );
       setSpawnLocations(resolveSpawnLocations(manifest));
       loadScene()
         .then((gltf) => {
@@ -13672,6 +13713,34 @@ export function Aquafulness() {
     // or removing another scene doesn't reload the one on screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneId, sceneAppId]);
+
+  // SCENPLACERING: re-place the loaded model when this scene's override
+  // changes, without reloading it. Declared after the loader so a scene
+  // switch clears sceneManifestRef first (the loader then applies the new
+  // scene's override itself).
+  const sceneOverrideKey = JSON.stringify(
+    (sceneId && sceneTransform.values.sceneTransformOverrides[sceneId]) || null,
+  );
+  const sceneOverrideKeySeenRef = useRef(sceneOverrideKey);
+  useEffect(() => {
+    if (sceneOverrideKeySeenRef.current === sceneOverrideKey) return;
+    sceneOverrideKeySeenRef.current = sceneOverrideKey;
+    const own = sceneManifestRef.current;
+    if (!own || !sceneId) return;
+    const manifest = withTransformOverride(own, sceneTransformOverridesRef.current[sceneId]);
+    setSpawnLocations(resolveSpawnLocations(manifest));
+    const model = modelRef.current;
+    if (!model) return;
+    applyManifest(model, manifest);
+    model.updateMatrixWorld(true);
+    indoorAreasRef.current = collectIndoorAreas(model);
+    const bob = resolveBob(manifest.bob);
+    modelBobRef.current = bob ? { base: model.position.clone(), bob } : null;
+    // Collision is built from the model's world geometry: rebuild it lazily.
+    collisionRef.current?.dispose();
+    collisionRef.current = null;
+    sceneTransformRevRef.current += 1;
+  }, [sceneOverrideKey, sceneId]);
 
   // Drop a persisted spawn-location selection that no longer exists once the
   // current scene's location list resolves (e.g. after switching scenes, or
@@ -13990,6 +14059,8 @@ export function Aquafulness() {
     streamify,
     airResistance,
     backdrop3d,
+    sceneTransform,
+    sceneManifestBase,
     collision,
     roaming,
     gamepad,

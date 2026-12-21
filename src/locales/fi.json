@@ -2218,6 +2218,20 @@
       "showAll": "NÄYTÄ {{count}} PIILOTETTUA"
     }
   },
+  "sceneTransform": {
+    "title": "KOHTAUKSEN SIJOITTELU",
+    "reset": "PALAUTA",
+    "fromManifest": "{{scene}} on siellä, mihin kohtaustiedosto sen sijoittaa. Muuta arvoa ohittaaksesi sen vain tässä kohtauksessa.",
+    "overridden": "Oma sijoittelusi kohtaukselle {{scene}}, tallennettu vain tälle kohtaukselle.",
+    "position": "SIJAINTI",
+    "rotation": "KIERTO",
+    "scale": "MITTAKAAVA",
+    "scaleUniform": "MITTAKAAVA (KAIKKI)",
+    "mixed": "SEKALAINEN",
+    "reset_position": "PALAUTA SIJAINTI",
+    "reset_rotation": "PALAUTA KIERTO",
+    "reset_scale": "PALAUTA MITTAKAAVA"
+  },
   "airResistance": {
     "title": "ILMANVASTUS",
     "on": "ILMANVASTUS",

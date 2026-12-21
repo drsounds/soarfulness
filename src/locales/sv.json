@@ -2223,6 +2223,20 @@
       "showAll": "VISA {{count}} DOLDA ELEMENT"
     }
   },
+  "sceneTransform": {
+    "title": "SCENPLACERING",
+    "reset": "ÅTERSTÄLL",
+    "fromManifest": "{{scene}} står där scenfilen placerar den. Ändra ett värde för att ändra det för just den här scenen.",
+    "overridden": "Din egen placering av {{scene}}, sparad för just den här scenen.",
+    "position": "POSITION",
+    "rotation": "ROTATION",
+    "scale": "SKALA",
+    "scaleUniform": "SKALA (ALLA)",
+    "mixed": "BLANDAD",
+    "reset_position": "ÅTERSTÄLL POSITION",
+    "reset_rotation": "ÅTERSTÄLL ROTATION",
+    "reset_scale": "ÅTERSTÄLL SKALA"
+  },
   "airResistance": {
     "title": "LUFTMOTSTÅND",
     "on": "LUFTMOTSTÅND",
