@@ -42,14 +42,21 @@ export type WindSettings = {
    * follows the wind's live speed and direction; any other value is a
    * recorded track's id from an installed app's manifest.json "sounds" list
    * (AppSoundEntry). Persisted as a plain string so a save keeps working
-   * when the track comes and goes later — an unknown id then plays nothing
-   * rather than silently falling back to the synthesized wind.
+   * when the track comes and goes later; an unknown id or "" plays the
+   * stock recording (resolveWindTrack).
    */
   windSoundSource: string;
 };
 
-/** The id of the built-in synthesized wind in the VINDLJUD source picker. */
+/**
+ * windSoundSource "" = the stock recording (WIND_DEFAULT_TRACK). It used to
+ * mean the synthesized wind, which is gone: saves holding "" now get the
+ * stock recorded wind.
+ */
 export const WIND_SYNTH_SOURCE = "";
+
+/** The stock recorded wind in public/apps/wind ("the-wind"). */
+export const WIND_DEFAULT_TRACK = "wind2";
 
 export const WIND_DEFAULTS: WindSettings = {
   // VIND (apps/wind/wind.ts): no winds until one is added from the VIND button;
@@ -95,4 +102,19 @@ export function windOff(s: Readonly<WindSettings>): WindSettings {
 /** The recorded wind sounds an installed app offers, in manifest order. */
 export function windSoundOptions(sounds: readonly AppSoundEntry[]): AppSoundEntry[] {
   return sounds.filter((s) => s.type === "wind");
+}
+
+/**
+ * The recorded wind to play for a windSoundSource id: that track, else the
+ * stock one (WIND_DEFAULT_TRACK), else the first offered. Undefined only when
+ * no app offers a wind sound at all.
+ */
+export function resolveWindTrack(
+  sounds: readonly AppSoundEntry[],
+  id: string,
+): AppSoundEntry | undefined {
+  const tracks = windSoundOptions(sounds);
+  return (
+    tracks.find((s) => s.id === id) ?? tracks.find((s) => s.id === WIND_DEFAULT_TRACK) ?? tracks[0]
+  );
 }
