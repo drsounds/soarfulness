@@ -374,9 +374,14 @@ and `bundle/<flavor>Release/app-<flavor>-release.aab`. In Android Studio,
 pick the flavor under Build Variants.
 
 The **Capacitor Android build** workflow builds debug APKs of every flavor on
-every run; a manual run's `flavor` input (soarfulness, aquafulness, roamnium,
-both = Soarfulness and Aquafulness, or all) picks which release AABs are built
-and submitted. The same first-upload-by-hand step applies to `se.roamnium.app`. Before the first
+every run. Every merge to `main` that touches the app also builds the signed
+release AAB and submits it to Play Console automatically (when the signing and
+Play secrets are set). A manual run's `flavor` input (soarfulness, aquafulness,
+roamnium, both = Soarfulness and Aquafulness, or all) picks which release AABs
+are built and submitted; for merges, the repository variable
+`ANDROID_AUTO_PUBLISH_FLAVOR` does (default soarfulness), with
+`ANDROID_AUTO_PUBLISH_TRACK` for the track (default internal) and
+`ANDROID_AUTO_PUBLISH=false` to turn automatic publishing off. The same first-upload-by-hand step applies to `se.roamnium.app`. Before the first
 Aquafulness submit, create the app `se.aquafulness.app.gen09` in Play Console
 and upload one AAB by hand (the Play API can't create an app). Both flavors
 are signed with the same upload key. Put the Aquafulness Play App Signing
@@ -427,7 +432,8 @@ permanently blocks every future upload at that number.
 `*.jks`/`*.keystore`.
 
 Automated Play Console submission (`r0adkll/upload-google-play`, gated on
-`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` and only run on manual `workflow_dispatch`)
+`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`; runs on every merge to `main` and on manual
+`workflow_dispatch`)
 has the same hard prerequisite `native/NATIVE_APP.md` documents: **you must
 upload one release through the Play Console web UI by hand first** — the
 Play Developer API rejects uploads for a `packageName` it's never seen a
