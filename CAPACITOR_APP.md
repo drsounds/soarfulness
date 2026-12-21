@@ -166,6 +166,22 @@ Play Store release, and the updated version works offline just like the
 bundled one. No third-party update service is involved: the deployed site
 itself is the update server.
 
+**Where updates come from: `/native`, not the web site itself.** The
+web site can carry apps that must never reach the Android app (apps whose
+manifest says `"webOnly": true`, such as SPELARE V2; see
+`scripts/vite-plugin-web-only-apps.ts`). So the site also serves a second
+build of the same commit made the way the APK's bundle is: `bun run
+build:native-update` runs `build:capacitor` (`EXCLUDE_WEB_ONLY_APPS=1`,
+static `index.html`) and keeps its `.output/public` as `native-bundle/`.
+The Docker image builds it before the web build, and `serve.mjs` serves it
+under `/native`. Every flavor's `R.string.live_update_url` (and
+`updateUrl` in `src/core/apps/edition.ts`) points at `<site>/native`. APKs
+from before that still ask the site root; `serve.mjs` recognises their
+updater by its `Dalvik/` user agent (Android's HttpURLConnection; the
+WebView never sends that) and answers it from `native-bundle/` too. Inside
+the app, web-only apps also stay switched off at runtime, whatever bundle
+it runs.
+
 **How a bundle gets published.** Every build (the Lovable/Cloudflare
 deploy included) writes `/capacitor-live-update.json` next to the built
 files (`scripts/vite-plugin-live-update-manifest.ts`, wired into

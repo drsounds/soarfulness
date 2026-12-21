@@ -29,3 +29,6 @@ README.md
 *.keystore
 *.keystore.password.txt
 *.jks
+
+# Android live-update bundle (bun run build:native-update)
+native-bundle/
