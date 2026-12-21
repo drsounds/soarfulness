@@ -36,6 +36,7 @@ export class WindRuntime implements AppRuntime<WindSettings> {
   private readonly camPrev = new THREE.Vector3();
   private camPrevOk = false;
   private readonly camVel = { x: 0, y: 0, z: 0 };
+  private static readonly STILL = { x: 0, y: 0, z: 0 } as const;
   private readonly fwd = new THREE.Vector3();
 
   /** Advances the live wind and its sway. */
@@ -76,6 +77,9 @@ export class WindRuntime implements AppRuntime<WindSettings> {
    * `air` (LUFTMOTSTÅND, apps/air-resistance) is null when that is off;
    * otherwise own motion past its threshold and the altitude layers' winds
    * make the air rush louder, even with no winds added.
+   * `swinging` (GUNGA): the swing's own motion is not heard as wind (no
+   * rushing blow back and forth) and a recorded track plays at its natural
+   * rate and pitch.
    */
   sound(
     dt: number,
@@ -85,6 +89,7 @@ export class WindRuntime implements AppRuntime<WindSettings> {
     s: Readonly<WindSettings>,
     soundUrl = "",
     air: AirResistanceInput | null = null,
+    swinging = false,
   ) {
     const cp = camera.position;
     if (this.camPrevOk && dt > 0) {
@@ -111,15 +116,16 @@ export class WindRuntime implements AppRuntime<WindSettings> {
     const breeze = altOn ? alt.breeze : 0;
     let airLevel = false;
     let hearing;
-    if (air) {
-      const a = hearAir(ownWind, this.camVel, fwd, breeze, air);
+    const vel = swinging ? WindRuntime.STILL : this.camVel;
+    if (air && !swinging) {
+      const a = hearAir(ownWind, vel, fwd, breeze, air);
       hearing = a;
       airLevel = a.motion > 0.05 || Math.hypot(air.layerWind.x, air.layerWind.z) > 0.05;
     } else {
-      hearing = hearWind(ownWind, this.camVel, fwd, breeze);
+      hearing = hearWind(ownWind, vel, fwd, breeze);
     }
     this.audio.update({
-      enabled: (soundOn || altOn || !!air) && audioOn,
+      enabled: (soundOn || altOn || (!!air && !swinging)) && audioOn,
       volume: s.windSoundVolume,
       hearing,
       // Own motion alone (no winds, no HÖJDLJUD) makes no wind sound, unless
@@ -131,6 +137,7 @@ export class WindRuntime implements AppRuntime<WindSettings> {
       pitch: s.windSoundPitch,
       underwaterLevel: s.windUnderwaterOn ? Math.max(0, Math.min(1, s.windUnderwaterLevel)) : 0,
       src: soundUrl,
+      naturalRate: swinging,
     });
   }
 

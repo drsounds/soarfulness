@@ -63,6 +63,11 @@ export type WindSoundFrame = {
   pitch?: number;
   /** Selected source: "" = the synthesized wind, otherwise a track URL. */
   src: string;
+  /**
+   * Play a recorded track at its natural rate and pitch: no gust nudge,
+   * TEMPO or TONHÖJD (GUNGA uses this so swinging doesn't bend the sound).
+   */
+  naturalRate?: boolean;
 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -345,10 +350,15 @@ export class WindAudio {
       // Gusts breathe a little through the rate too.
       // VINDLJUD TEMPO keeps the pitch (time-stretch); TONHÖJD resamples, so
       // a recording can only shift its pitch together with its tempo.
-      const pitchOn = Math.abs(pitch - 1) > 0.005;
+      const pitchOn = !f.naturalRate && Math.abs(pitch - 1) > 0.005;
       if (el.preservesPitch === pitchOn) el.preservesPitch = !pitchOn;
-      const rate = clamp(trackRate(f.hearing.apparent) * speed * pitch, 0.0625, 16);
-      if (Math.abs(el.playbackRate - rate) > 0.02 * Math.min(1, speed * pitch))
+      const rate = f.naturalRate
+        ? 1
+        : clamp(trackRate(f.hearing.apparent) * speed * pitch, 0.0625, 16);
+      if (
+        Math.abs(el.playbackRate - rate) >
+        (f.naturalRate ? 0.001 : 0.02 * Math.min(1, speed * pitch))
+      )
         el.playbackRate = rate;
     }
     const ctx = this.ctx;

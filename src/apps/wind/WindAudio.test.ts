@@ -120,4 +120,21 @@ describe("WindAudio", () => {
     expect(el.preservesPitch).toBe(false);
     a.dispose();
   });
+
+  it("plays a recorded track at its natural rate and pitch while swinging", () => {
+    const a = new WindAudio();
+    const f = {
+      ...frame(0, 0, "/apps/wind/sounds/wind.mp3"),
+      hearing: { apparent: 30, facing: 1, pan: 0 },
+      speed: 2,
+      pitch: 1.5,
+      naturalRate: true,
+    };
+    clock += 1;
+    a.update(f);
+    const el = (a as unknown as { el: { playbackRate: number; preservesPitch: boolean } }).el;
+    expect(el.playbackRate).toBe(1);
+    expect(el.preservesPitch).toBe(true);
+    a.dispose();
+  });
 });

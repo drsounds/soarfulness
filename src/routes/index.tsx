@@ -3741,6 +3741,17 @@ export function Aquafulness() {
   }, [appSounds, windSoundSource]);
   const windSoundUrlRef = useRef(windSoundUrl);
   windSoundUrlRef.current = windSoundUrl;
+  // GUNGA plays the recorded wind instead of the synthesized one (whose
+  // pitch climbs with the swing's speed): the chosen track, or else the
+  // stock recorded wind in public/apps/wind ("the-wind").
+  const windSwingSoundUrl = useMemo(() => {
+    if (windSoundUrl) return windSoundUrl;
+    const tracks = windSoundOptions(appSounds);
+    const stock = tracks.find((s) => s.id === "wind2") ?? tracks[0];
+    return stock?.url ?? "";
+  }, [appSounds, windSoundUrl]);
+  const windSwingSoundUrlRef = useRef(windSwingSoundUrl);
+  windSwingSoundUrlRef.current = windSwingSoundUrl;
   const openDriftSettingsRef = useRef(openDrift.values);
   openDriftSettingsRef.current = openDrift.values;
   const streamifySettingsRef = useRef(streamify.values);
@@ -13169,11 +13180,13 @@ export function Aquafulness() {
         depth,
         fireworksAudioOnRef.current && !indoorsNow,
         apps.isOn("wind") ? windSettingsRef.current : windOff(windSettingsRef.current),
-        windSoundUrlRef.current,
+        camMode === "swing" ? windSwingSoundUrlRef.current : windSoundUrlRef.current,
         // LUFTMOTSTÅND: own motion and the altitude layers, above water only.
         apps.isOn("air-resistance")
           ? airResistanceRt.input(dt, -depth, airResistanceSettingsRef.current)
           : null,
+        // GUNGA: no rushing blow from the swing's own motion, natural pitch.
+        camMode === "swing",
       );
 
       // Underwater tone-down factor: fades color/contrast as camera dips below surface.
