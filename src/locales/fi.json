@@ -2372,6 +2372,11 @@
     "harnessHeading": "KEINUVALJAAT",
     "harnessOn": "VALJAAT",
     "harnessColor": "VALJAIDEN VÄRI",
+    "swingJogOn": "VESIJUOKSU KEINUSSA",
+    "swingJogSpeed": "JUOKSUTAHTI",
+    "swingJogIntensity": "JUOKSUN VOIMAKKUUS",
+    "swingJogSlowBottom": "HIDASTUS ALHAALLA",
+    "swingJogSlowTop": "HIDASTUS YLHÄÄLLÄ",
     "pattern": {
       "plain": "YKSIVÄRINEN",
       "stripes": "RAIDAT",

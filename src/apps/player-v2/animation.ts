@@ -80,23 +80,49 @@ export function treadPose(phase: number, effort = 1): BodyPose {
   return pose;
 }
 
-/** Aqua jogging: running in deep water with the belt, arms swinging opposite. */
-export function jogPose(phase: number): BodyPose {
+/**
+ * Aqua jogging: running in deep water with the belt, arms swinging
+ * opposite. `intensity` scales how big the strides and arm swings are
+ * (1 = the normal jog, 0 = a still running stance, up to 2.5 = high knees).
+ */
+export function jogPose(phase: number, intensity = 1): BodyPose {
   const a = TAU * phase;
+  const k = Math.max(0, Math.min(2.5, Number.isFinite(intensity) ? intensity : 1));
   const pose = zeroPose();
   for (let s = 0; s < 2; s++) {
     const sh = s === 0 ? 0 : Math.PI;
     const legSwing = Math.sin(a + sh);
-    pose.hip[s] = L(0.35 + 0.65 * legSwing, 0, 0.08);
+    pose.hip[s] = L(0.35 + 0.65 * k * legSwing, 0, 0.08);
     // The knee folds most as the leg comes forward, straightens pushing back.
-    pose.knee[s] = -(0.35 + 1.0 * Math.max(0, Math.cos(a + sh)));
-    pose.ankle[s] = 0.3 + 0.3 * legSwing;
+    pose.knee[s] = -(0.35 + 1.0 * k * Math.max(0, Math.cos(a + sh)));
+    pose.ankle[s] = 0.3 + 0.3 * k * legSwing;
     // Arms swing opposite to their leg.
-    pose.shoulder[s] = L(-0.6 * legSwing, 0, 0.18);
+    pose.shoulder[s] = L(-0.6 * k * legSwing, 0, 0.18);
     pose.elbow[s] = 1.45;
   }
   pose.pitch = -0.22;
   return pose;
+}
+
+/** Jog cycles per second at swing jog speed 1. */
+export const SWING_JOG_BASE_HZ = 1.1;
+
+/**
+ * How fast the swing jog runs at this point of the arc (1 = full pace).
+ * `u` is how far out the swing is, 0 at the bottom of the arc to 1 at its
+ * top (the turning point); `slowBottom`/`slowTop` (0..1) are how much the
+ * stride slows down there (1 = stops), fading out towards the middle.
+ */
+export function swingJogPace(u: number, slowBottom: number, slowTop: number): number {
+  const c = (v: number) => Math.max(0, Math.min(1, Number.isFinite(v) ? v : 0));
+  const x = c(u);
+  const smooth = (e0: number, e1: number, v: number) => {
+    const t = c((v - e0) / (e1 - e0));
+    return t * t * (3 - 2 * t);
+  };
+  const nearBottom = 1 - smooth(0, 0.5, x);
+  const nearTop = smooth(0.5, 1, x);
+  return c(1 - c(slowBottom) * nearBottom - c(slowTop) * nearTop);
 }
 
 // Breaststroke, one cycle: pull, recover (tuck), kick, glide.
@@ -221,11 +247,26 @@ export type AnimInput = {
   eyeAboveWater: number;
   swinging: boolean;
   beltOn: boolean;
+  /**
+   * Aqua jog in the swing harness instead of hanging still: `speed`
+   * multiplies the stride rate (1 = SWING_JOG_BASE_HZ), `intensity` the
+   * stride size. Null or absent = hang relaxed.
+   */
+  swingJog?: {
+    speed: number;
+    intensity: number;
+    /** 0..1 slow-down at the bottom of the arc. */
+    slowBottom?: number;
+    /** 0..1 slow-down at the top of the arc (the turning points). */
+    slowTop?: number;
+  } | null;
+  /** The swing's tilt from hanging straight down, radians. */
+  swingTilt?: number;
 };
 
 /** Which pose the bather wants right now (before blending). */
 export function targetPose(i: AnimInput): PoseName {
-  if (i.swinging) return "hang";
+  if (i.swinging) return i.swingJog ? "jog" : "hang";
   // In the water: anywhere from under the surface to just above it.
   const inWater = i.eyeAboveWater < 0.6;
   if (!inWater) return "air";
@@ -243,6 +284,12 @@ export class BodyAnimator {
   private phase: Record<PoseName, number> = { tread: 0, jog: 0, swim: 0, hang: 0, air: 0 };
   private speed = 0;
   private vSpeed = 0;
+  /** Jog stride size, eased so switching swing on/off doesn't snap the legs. */
+  private jogIntensity = 1;
+  /** Recent peak swing tilt (rad): the arc's top, slowly forgotten. */
+  private swingAmp = 0;
+  /** Last swing pace factor (for tests and debugging). */
+  swingPace = 1;
 
   update(i: AnimInput): BodyPose {
     const dt = Math.max(0, Math.min(0.1, Number.isFinite(i.dt) ? i.dt : 0));
@@ -256,9 +303,25 @@ export class BodyAnimator {
       this.weights[n] += ((n === want ? 1 : 0) - this.weights[n]) * kb;
     }
     const sp = Math.min(3, this.speed);
+    // In the swing the jog runs at its own set pace and size; elsewhere
+    // the stride rate follows how fast the bather moves.
+    const sj = i.swinging && i.swingJog ? i.swingJog : null;
+    const fin = (v: number, d: number) => (Number.isFinite(v) ? v : d);
+    // Where in the arc the swing is: tilt over the recent peak tilt.
+    const tilt = Math.abs(fin(i.swingTilt ?? 0, 0));
+    this.swingAmp = i.swinging ? Math.max(tilt, this.swingAmp * Math.exp(-dt / 4)) : 0;
+    this.swingPace =
+      sj && this.swingAmp > 0.03
+        ? swingJogPace(tilt / this.swingAmp, fin(sj.slowBottom ?? 0, 0), fin(sj.slowTop ?? 0, 0))
+        : 1;
+    const jogHz = sj
+      ? SWING_JOG_BASE_HZ * Math.max(0, Math.min(5, fin(sj.speed, 1))) * this.swingPace
+      : 0.7 + 0.45 * sp;
+    const wantIntensity = sj ? Math.max(0, Math.min(2.5, fin(sj.intensity, 1))) : 1;
+    this.jogIntensity += (wantIntensity - this.jogIntensity) * kb;
     // Cycle rates (Hz): treading ~1, jogging and stroke rate follow speed.
     this.phase.tread += dt * 0.95;
-    this.phase.jog += dt * (0.7 + 0.45 * sp);
+    this.phase.jog += dt * jogHz;
     this.phase.swim += dt * (0.45 + 0.3 * Math.min(2, sp + Math.abs(this.vSpeed)));
     this.phase.hang += dt * 0.25;
     this.phase.air += dt * 0.2;
@@ -268,7 +331,7 @@ export class BodyAnimator {
       (this.vSpeed > 0 ? 1 : 0.4);
     return blendPoses([
       [treadPose(this.phase.tread, 1), this.weights.tread],
-      [jogPose(this.phase.jog), this.weights.jog],
+      [jogPose(this.phase.jog, this.jogIntensity), this.weights.jog],
       [swimPose(this.phase.swim, steep), this.weights.swim],
       [hangPose(this.phase.hang), this.weights.hang],
       [airPose(this.phase.air), this.weights.air],

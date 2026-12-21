@@ -42,6 +42,16 @@ export type PlayerV2Settings = {
   playerV2HarnessOn: boolean;
   /** "#rrggbb" harness webbing color. */
   playerV2HarnessColor: string;
+  /** AQUAJOGGING I GUNGAN: the body aqua jogs while swinging instead of hanging still. */
+  playerV2SwingJogOn: boolean;
+  /** Jog stride rate in the swing (1 = 1.1 strides per second, 0 = still). */
+  playerV2SwingJogSpeed: number;
+  /** Jog stride size in the swing (1 = normal, 0 = still stance, 2.5 = high knees). */
+  playerV2SwingJogIntensity: number;
+  /** 0..1 how much the jog slows at the bottom of the swing's arc (1 = stops). */
+  playerV2SwingJogSlowBottom: number;
+  /** 0..1 how much the jog slows at the top of the swing's arc (1 = stops). */
+  playerV2SwingJogSlowTop: number;
   /**
    * NATURLIG FLYTKRAFT with the belt off: the body's buoyancy when fully
    * under water, relative to its weight (+0.03 floats with the face just
@@ -71,6 +81,11 @@ export const PLAYER_V2_DEFAULTS: PlayerV2Settings = {
   playerV2BeltDepth: 0.35,
   playerV2HarnessOn: true,
   playerV2HarnessColor: "#26262b",
+  playerV2SwingJogOn: true,
+  playerV2SwingJogSpeed: 1,
+  playerV2SwingJogIntensity: 1,
+  playerV2SwingJogSlowBottom: 0.5,
+  playerV2SwingJogSlowTop: 0.5,
   playerV2Buoyancy: -0.02,
   playerV2SwimSpeed: 1.2,
   playerV2WaterDrag: 1,

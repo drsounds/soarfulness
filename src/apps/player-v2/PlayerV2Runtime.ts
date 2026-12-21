@@ -84,6 +84,14 @@ export class PlayerV2Runtime implements AppRuntime<PlayerV2Settings> {
     this.nearScene.add(this.nearSun, this.nearSun.target, this.nearSky, this.nearWater);
   }
 
+  private readonly down = new THREE.Vector3();
+
+  /** Angle (rad) between the swing's arm and straight down. */
+  private swingTilt(q: THREE.Quaternion): number {
+    this.down.set(0, -1, 0).applyQuaternion(q);
+    return Math.acos(Math.max(-1, Math.min(1, -this.down.y)));
+  }
+
   setPose(p: Partial<PlayerV2Pose>) {
     Object.assign(this.pose, p);
   }
@@ -118,6 +126,15 @@ export class PlayerV2Runtime implements AppRuntime<PlayerV2Settings> {
       eyeAboveWater: f.eyeAboveWater,
       swinging: this.pose.swinging,
       beltOn: s.playerV2BeltOn,
+      swingJog: s.playerV2SwingJogOn
+        ? {
+            speed: s.playerV2SwingJogSpeed,
+            intensity: s.playerV2SwingJogIntensity,
+            slowBottom: s.playerV2SwingJogSlowBottom,
+            slowTop: s.playerV2SwingJogSlowTop,
+          }
+        : null,
+      swingTilt: this.pose.swinging && this.pose.hang ? this.swingTilt(this.pose.hang) : 0,
     });
     this.body.applyPose(pose);
     this.frameGroup.rotation.set(pose.pitch, 0, 0);

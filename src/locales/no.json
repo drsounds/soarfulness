@@ -2372,6 +2372,11 @@
     "harnessHeading": "HUSKESELE",
     "harnessOn": "SELE",
     "harnessColor": "SELEFARGE",
+    "swingJogOn": "AQUAJOGGING I HUSKEN",
+    "swingJogSpeed": "JOGGETEMPO",
+    "swingJogIntensity": "JOGGEINTENSITET",
+    "swingJogSlowBottom": "SAKTE I BUNNEN",
+    "swingJogSlowTop": "SAKTE I TOPPEN",
     "pattern": {
       "plain": "ENSFARGET",
       "stripes": "STRIPETE",

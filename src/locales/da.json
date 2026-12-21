@@ -2372,6 +2372,11 @@
     "harnessHeading": "GYNGESELE",
     "harnessOn": "SELE",
     "harnessColor": "SELEFARVE",
+    "swingJogOn": "AQUAJOGGING I GYNGEN",
+    "swingJogSpeed": "JOGGETEMPO",
+    "swingJogIntensity": "JOGGEINTENSITET",
+    "swingJogSlowBottom": "LANGSOM I BUNDEN",
+    "swingJogSlowTop": "LANGSOM I TOPPEN",
     "pattern": {
       "plain": "ENSFARVET",
       "stripes": "STRIBET",
