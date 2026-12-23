@@ -69,8 +69,13 @@ Web Audio graph it uses in the browser/PWA build:
 is a thin JS-facing bridge — the actual `android.media.MediaPlayer`
 (entirely outside the WebView's own media pipeline) lives in
 `AmbientAudioService`, a real foreground `Service` the plugin binds to.
-It requests `AUDIOFOCUS_GAIN` once and then simply never reacts to
-focus-change callbacks, so playback is never interrupted. `src/lib/
+It never requests audio focus at all, so playback is never interrupted
+and another app's music or podcast keeps playing alongside it (asking for
+`AUDIOFOCUS_GAIN` made those apps pause when the bath started). For the
+same reason the web-side sounds that play during a bath (the VINDLJUD wind
+track, fireworks) go through Web Audio buffers, not `<audio>` elements:
+Chromium takes audio focus for a long-playing media element and pauses
+other apps. `src/lib/
 ambientAudio.ts` is the JS-side wrapper (`registerPlugin("AmbientAudio")`);
 `MainActivity.java` registers the plugin by hand since it isn't an
 npm-published Capacitor plugin `cap sync` would pick up on its own.

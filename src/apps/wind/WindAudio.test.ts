@@ -26,7 +26,12 @@ class FakeCtx {
     return clock;
   }
   createBuffer = (_c: number, len: number) => ({ getChannelData: () => new Float32Array(len) });
-  createBufferSource = node;
+  createBufferSource = () => ({
+    ...node(),
+    start: () => count("start"),
+    stop: () => count("stop"),
+  });
+  decodeAudioData = () => Promise.resolve({ duration: 10 });
   createBiquadFilter = node;
   createGain = node;
   createStereoPanner = node;
@@ -47,7 +52,12 @@ class FakeCtx {
 }
 const g = globalThis as unknown as Record<string, unknown>;
 g.window = { AudioContext: FakeCtx, addEventListener() {}, removeEventListener() {} };
+g.fetch = () =>
+  Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) });
 g.Audio = class {
+  constructor() {
+    count("element");
+  }
   paused = true;
   playbackRate = 1;
   preservesPitch = true;
@@ -90,13 +100,26 @@ describe("WindAudio", () => {
     for (const k of Object.keys(calls)) delete calls[k];
   });
 
-  it("does not stop and restart the recorded wind with the waves", () => {
+  it("does not stop and restart the recorded wind with the waves", async () => {
     const a = new WindAudio();
+    swell(a);
+    await new Promise((r) => setTimeout(r, 0));
     swell(a);
     expect(calls.resume ?? 0).toBe(1);
     expect(calls.suspend ?? 0).toBe(0);
-    expect(calls.play ?? 0).toBe(1);
-    expect(calls.pause ?? 0).toBe(0);
+    expect(calls.start ?? 0).toBe(1);
+    expect(calls.stop ?? 0).toBe(0);
+    a.dispose();
+  });
+
+  it("plays the wind through Web Audio, never an <audio> element, at the natural tempo", async () => {
+    // A media element takes Android audio focus and pauses other apps' music.
+    const a = new WindAudio();
+    swell(a);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(calls.element ?? 0).toBe(0);
+    expect(calls.play ?? 0).toBe(0);
+    expect(calls.start ?? 0).toBe(1);
     a.dispose();
   });
 
@@ -105,19 +128,22 @@ describe("WindAudio", () => {
     swell(a, "");
     expect(calls.resume ?? 0).toBe(0);
     expect(calls.play ?? 0).toBe(0);
+    expect(calls.start ?? 0).toBe(0);
     a.dispose();
   });
 
-  it("keeps the natural pitch whatever the wind does", () => {
+  it("keeps the natural pitch when TEMPO time-stretches the track", () => {
     const a = new WindAudio();
     clock += 1;
     a.update({ ...frame(0), hearing: { apparent: 30, facing: 1, pan: 0 } });
-    expect(elOf(a).playbackRate).toBe(1);
-    expect(elOf(a).preservesPitch).toBe(true);
+    expect(elOf(a)).toBeNull();
     clock += 1;
     a.update({ ...frame(0), hearing: { apparent: 2, facing: -1, pan: 0 }, speed: 1.5 });
     expect(elOf(a).playbackRate).toBeCloseTo(1.5, 5);
     expect(elOf(a).preservesPitch).toBe(true);
+    clock += 1;
+    a.update({ ...frame(0), speed: 1 });
+    expect(elOf(a)).toBeNull();
     a.dispose();
   });
 });
