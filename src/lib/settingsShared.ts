@@ -26,6 +26,8 @@ import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
 import type { CollisionSettings } from "@/apps/collision/settings";
 import { COLLISION_SETTING_KEYS } from "@/apps/collision/settings";
+import type { WhirlpoolClearSettings } from "@/apps/whirlpool-clear/settings";
+import { WHIRLPOOL_CLEAR_SETTING_KEYS } from "@/apps/whirlpool-clear/settings";
 import type { RoamingSettings } from "@/apps/roaming/settings";
 import type { GamepadSettings } from "@/apps/gamepad/settings";
 import type { PipSettings } from "@/apps/pip/settings";
@@ -687,6 +689,7 @@ export type Persisted = {
   OpenDriftSettings &
   StreamifySettings &
   CollisionSettings &
+  WhirlpoolClearSettings &
   RoamingSettings &
   GamepadSettings &
   PipSettings &
@@ -844,6 +847,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "tornadoSequenceExitSpeed",
     "tornadoSequenceLiftHeight",
     "tornadoSequencePauseDuration",
+    ...WHIRLPOOL_CLEAR_SETTING_KEYS,
     "intervalSessionOn",
     "intervalDuration",
     "intervalSessionType",

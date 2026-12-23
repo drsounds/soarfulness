@@ -131,6 +131,7 @@ import { BACKDROP_3D_DEFAULTS } from "@/apps/backdrop-3d/settings";
 import backdrop3dApp from "@/apps/backdrop-3d/app";
 import { ENV_PANO_SHADE_GLSL, ENV_PANO_UNIFORMS_GLSL } from "@/lib/envPanoShade";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
+import { WHIRLPOOL_CLEAR_DEFAULTS } from "@/apps/whirlpool-clear/settings";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
@@ -1819,6 +1820,7 @@ const DEFAULTS: Persisted = {
   ...BACKDROP_3D_DEFAULTS,
   ...SCENE_TRANSFORM_DEFAULTS,
   ...COLLISION_DEFAULTS,
+  ...WHIRLPOOL_CLEAR_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
   ...VOICE_DEFAULTS,
@@ -2627,6 +2629,9 @@ export function Aquafulness() {
   const collisionSettingsRef = useRef(collision.values);
   collisionSettingsRef.current = collision.values;
   const collisionRef = useRef<SceneCollision | null>(null);
+  const whirlpoolClear = useAppSettings(WHIRLPOOL_CLEAR_DEFAULTS, initial);
+  const whirlpoolClearSettingsRef = useRef(whirlpoolClear.values);
+  whirlpoolClearSettingsRef.current = whirlpoolClear.values;
   const {
     openDriftOn,
     openDriftCurve,
@@ -2723,6 +2728,8 @@ export function Aquafulness() {
     extraKeptSrcs: () =>
       JSON.stringify([savedPresets, savedStates]).match(/local:deco:[\w-]+/g) ?? [],
   });
+  const decoPlacingRef = useRef(deco.controls.placing);
+  decoPlacingRef.current = deco.controls.placing;
   // Named respawn points for the current scene, from its manifest's
   // "locations"/"places" list (see resolveSpawnLocations) — always at least
   // one entry (the {0,0,0} fallback when the manifest defines none).
@@ -3971,6 +3978,7 @@ export function Aquafulness() {
     ...backdrop3d.values,
     ...sceneTransform.values,
     ...collision.values,
+    ...whirlpoolClear.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -4431,6 +4439,7 @@ export function Aquafulness() {
     backdrop3d.values,
     sceneTransform.values,
     collision.values,
+    whirlpoolClear.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -6350,6 +6359,7 @@ export function Aquafulness() {
     cameraViews.reset();
     backdrop3d.reset();
     collision.reset();
+    whirlpoolClear.reset();
     roaming.reset();
     gamepad.reset();
     voice.reset();
@@ -6659,6 +6669,7 @@ export function Aquafulness() {
     backdrop3d.patch(patch);
     sceneTransform.patch(patch);
     collision.patch(patch);
+    whirlpoolClear.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
     voice.patch(patch);
@@ -10058,6 +10069,7 @@ export function Aquafulness() {
       voice: voiceSettingsRef,
       streamify: streamifySettingsRef,
       "backdrop-3d": backdrop3dSettingsRef,
+      "whirlpool-clear": whirlpoolClearSettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -13347,6 +13359,15 @@ export function Aquafulness() {
         model: modelRef.current,
         sceneId: stringLightsSceneRef.current,
         extraRoots: decorationRoot ? [decorationRoot] : [],
+        placingContent: decoPlacingRef.current,
+        // VIRVELFRIZON: the whirlpool's area, centered where the water
+        // vortex opens (uVortexCenter) and as wide as its orbit or throat.
+        whirlpool: {
+          active: tornadoTarget === 1,
+          x: posRef.current.x,
+          z: posRef.current.z,
+          radius: Math.max(tornadoRadiusRef.current, tornadoOpeningRef.current),
+        },
         lowEnd,
         pixelRatio: renderer.getPixelRatio(),
         pixelHeight: renderer.domElement.height,
@@ -14169,6 +14190,7 @@ export function Aquafulness() {
     sceneTransform,
     sceneManifestBase,
     collision,
+    whirlpoolClear,
     roaming,
     gamepad,
     voice,

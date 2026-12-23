@@ -446,6 +446,8 @@
       "tornadoCenterDepth": "PYÖRTEEN KESKUSTAN SYVYYS",
       "tornadoCameraBehavior": "PYÖRREKAMERA",
       "tornadoCenterLift": "NOSTA & KEINU KESKELLÄ",
+      "whirlpoolClear": "SIIRRÄ ESINEET POIS",
+      "whirlpoolClearMargin": "VAPAAN ALUEEN MARGINAALI",
       "tornadoAutoReset": "PYÖRTEEN AUTOMAATTINOLLAUS",
       "tornadoAutoResetDelay": "NOLLAA KUN KULUNUT",
       "tornadoReset": "NOLLAA PYÖRRE"

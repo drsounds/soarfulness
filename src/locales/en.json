@@ -446,6 +446,8 @@
       "tornadoCenterDepth": "WHIRLPOOL CENTER DEPTH",
       "tornadoCameraBehavior": "WHIRLPOOL CAMERA",
       "tornadoCenterLift": "LIFT & SWING AT CENTER",
+      "whirlpoolClear": "CLEAR WHIRLPOOL AREA",
+      "whirlpoolClearMargin": "CLEARANCE MARGIN",
       "tornadoAutoReset": "WHIRLPOOL AUTO RESET",
       "tornadoAutoResetDelay": "AUTO RESET AFTER",
       "tornadoReset": "RESET WHIRLPOOL"

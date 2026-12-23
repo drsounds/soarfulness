@@ -76,6 +76,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | `torus-rings` | BADRINGAR | scene-fx | effects | | `TorusRingField.ts`, `TorusRingsRuntime.ts` |
 | `underwater-fog` | UNDERVATTENDIS | screen-fx | weather | | `underwaterFog.ts`, `UnderwaterFogOverlay.ts` |
 | `wind` | VIND | environment | weather | | `wind.ts`, `WindAudio.ts`, `WindPanel.tsx` |
+| `whirlpool-clear` | VIRVELFRIZON | content | camera | tornado | `clearance.ts` (xz box vs circle), `WhirlpoolClearRuntime.ts` (slides scene objects and decorations out of the whirlpool's radius while it is on; reads `FrameContext.whirlpool`), `WhirlpoolClearPanel.tsx` (rows sit with TORNADO's) |
 
 Everything not listed here (waves, water material, camera modes, clouds,
 scenes, sound, the settings panel itself) is still the **core app**, in
