@@ -5,13 +5,10 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.PlaybackParams;
 import android.media.audiofx.Equalizer;
@@ -38,7 +35,7 @@ import java.io.IOException;
  *    way to say "this process is doing something the user asked for, don't kill it."
  * 2. The notification is also a visible, always-current "yes, ambient audio is really
  *    still playing" signal — for the user's own convenience, and to make future audio
- *    bugs (like the focus-loss one this plugin exists to fix) far easier to diagnose
+ *    bugs (like the focus-loss one this plugin was first written for) far easier to diagnose
  *    without adb/logcat: if the notification is gone, the service died; if it's there but
  *    silent, the bug is in MediaPlayer/Equalizer, not process lifecycle.
  *
@@ -65,13 +62,10 @@ public class AmbientAudioService extends Service {
 
     private MediaPlayer mediaPlayer;
     private Equalizer equalizer;
-    private AudioManager audioManager;
-    private AudioFocusRequest audioFocusRequest;
-    private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
-        // Deliberately empty: this is the whole point of the plugin/service. We ask
-        // for focus once so the system knows we're an active audio app (and other
-        // apps may duck for *us*), but we never pause/duck in response to losing it.
-    };
+    // No audio focus on purpose: the water sound mixes with whatever music or
+    // podcast another app plays. Asking for AUDIOFOCUS_GAIN made those apps
+    // pause the moment the bath started. Without focus, nothing interrupts this
+    // player either (losing focus only matters to apps that react to it).
 
     private float baseVolume = 1f;
     private float depthGainMultiplier = 1f;
@@ -79,7 +73,6 @@ public class AmbientAudioService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         createNotificationChannel();
     }
 
@@ -128,7 +121,6 @@ public class AmbientAudioService extends Service {
 
             player.setLooping(loop);
             player.setOnPreparedListener(mp -> {
-                requestAudioFocus();
                 mp.start();
                 showPlayingNotification();
             });
@@ -231,35 +223,6 @@ public class AmbientAudioService extends Service {
         }
     }
 
-    private void requestAudioFocus() {
-        if (audioManager == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            AudioAttributes attrs = new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                .build();
-            audioFocusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-                .setAudioAttributes(attrs)
-                .setOnAudioFocusChangeListener(focusListener)
-                .build();
-            audioManager.requestAudioFocus(audioFocusRequest);
-        } else {
-            //noinspection deprecation
-            audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
-        }
-    }
-
-    private void abandonAudioFocus() {
-        if (audioManager == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && audioFocusRequest != null) {
-            audioManager.abandonAudioFocusRequest(audioFocusRequest);
-            audioFocusRequest = null;
-        } else {
-            //noinspection deprecation
-            audioManager.abandonAudioFocus(focusListener);
-        }
-    }
-
     private void releasePlayer() {
         if (equalizer != null) {
             try {
@@ -282,7 +245,6 @@ public class AmbientAudioService extends Service {
             }
             mediaPlayer = null;
         }
-        abandonAudioFocus();
     }
 
     private void createNotificationChannel() {

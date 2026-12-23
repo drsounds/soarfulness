@@ -12,13 +12,30 @@
 // the sound is switched off. A quiet moment (a lull, the camera under a wave)
 // only turns gains down: the context and the track keep running.
 //
-// Graph: <audio> element -> gain (wind strength) -> stereo panner (a side
-// wind sits on that ear) -> lowpass (muffled under water) -> master (volume
-// dial, underwater fade) -> speakers.
+// Graph: track -> gain (wind strength) -> stereo panner (a side wind sits on
+// that ear) -> lowpass (muffled under water) -> master (volume dial,
+// underwater fade) -> speakers.
+//
+// The track is a decoded AudioBuffer looped by an AudioBufferSourceNode,
+// not an <audio> element. Chromium (Android WebView and Chrome) treats a
+// long-playing media element as media playback and takes Android audio
+// focus for it, which pauses whatever music or podcast another app is
+// playing, and pauses the element again whenever that app takes focus back.
+// Plain Web Audio takes no audio focus, so the wind mixes with other apps
+// the way the old synthesized wind did. Only a TEMPO other than 1 still
+// needs an <audio> element (its preservesPitch time-stretch has no Web Audio
+// equivalent); that is the one case where another app's audio may pause.
 
 import type { WindHearing } from "@/apps/wind/wind";
 
 type AudioCtor = typeof AudioContext;
+type TrackMode = "buffer" | "element";
+
+/** Which kind of player a TEMPO needs: Web Audio (no audio focus) unless the
+ *  track must be time-stretched with its pitch kept. Pure. */
+export function windTrackMode(speed: number): TrackMode {
+  return Math.abs(speed - 1) < 0.001 ? "buffer" : "element";
+}
 
 export type WindSoundFrame = {
   /** Wind sound wanted at all (LJUD + VINDLJUD or HÖJDLJUD). */
@@ -67,12 +84,19 @@ export class WindAudio {
   private uwAt = -1;
   private unlockBound = false;
   private lastSet = 0;
-  // The recorded track: an <audio> element looped into this graph's
-  // panner, and which url it is for ("" = none).
+  // The recorded track, looped into this graph's panner, and which url and
+  // mode it is for ("" = none). Mode "buffer" (the default, no audio focus)
+  // loops a decoded AudioBuffer; "element" is an <audio> element, only used
+  // for a TEMPO other than 1 (see the header comment).
   private el: HTMLAudioElement | null = null;
   private elSrc: MediaElementAudioSourceNode | null = null;
+  private bufSrc: AudioBufferSourceNode | null = null;
   private elGain: GainNode | null = null;
   private elUrl = "";
+  private elMode: TrackMode = "buffer";
+  /** Bumped on every track switch, so a decode that finishes late is dropped. */
+  private trackToken = 0;
+  private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
 
   private readonly onGesture = () => {
     if (this.enabled && this.ctx && this.ctx.state !== "running") {
@@ -118,54 +142,98 @@ export class WindAudio {
     return this.ctx;
   }
 
-  /**
-   * Points the recorded-track path at `url`: builds (or swaps) the looped
-   * <audio> element feeding the panner, and pauses the previous one.
-   * Returns true when an element for `url` is connected and ready.
-   */
-  private ensureTrack(url: string): HTMLAudioElement | null {
-    const ready = this.elUrl === url && this.el && this.elGain;
-    if (ready || (url === "" && this.elUrl === "")) return this.el;
+  /** Stops and disconnects the current track, whichever kind it is. */
+  private dropTrack() {
+    this.trackToken++;
     if (this.el) {
       try {
         this.el.pause();
       } catch {
         /* noop */
       }
-      // The element keeps its MediaElementSource for the context's life (a
-      // re-sourced element throws), so the old node is left connected to a
-      // silent gain instead of being torn apart.
-      if (this.elGain) this.elGain.gain.value = 0;
-      try {
-        this.elGain?.disconnect();
-      } catch {
-        /* noop */
-      }
-      try {
-        this.elSrc?.disconnect();
-      } catch {
-        /* noop */
-      }
-      this.el = null;
-      this.elSrc = null;
-      this.elGain = null;
-      this.elUrl = "";
     }
+    if (this.bufSrc) {
+      try {
+        this.bufSrc.stop();
+      } catch {
+        /* noop */
+      }
+    }
+    // An element keeps its MediaElementSource for the context's life (a
+    // re-sourced element throws), so the old node is left on a silent gain
+    // instead of being torn apart.
+    if (this.elGain) this.elGain.gain.value = 0;
+    for (const n of [this.elGain, this.elSrc, this.bufSrc]) {
+      try {
+        n?.disconnect();
+      } catch {
+        /* noop */
+      }
+    }
+    this.el = null;
+    this.elSrc = null;
+    this.bufSrc = null;
+    this.elGain = null;
+    this.elUrl = "";
+  }
+
+  private decode(url: string): Promise<AudioBuffer | null> {
+    let p = this.buffers.get(url);
+    if (!p) {
+      const ctx = this.ctx!;
+      p = fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((data) => ctx.decodeAudioData(data))
+        .catch(() => {
+          this.buffers.delete(url);
+          return null;
+        });
+      this.buffers.set(url, p);
+    }
+    return p;
+  }
+
+  /**
+   * Points the recorded-track path at `url` played as `mode`: builds (or
+   * swaps) the looped player feeding the panner and stops the previous one.
+   * Returns the <audio> element in "element" mode (null otherwise).
+   */
+  private ensureTrack(url: string, mode: TrackMode): HTMLAudioElement | null {
+    const same = this.elUrl === url && this.elMode === mode && this.elGain;
+    if (same || (url === "" && this.elUrl === "")) return this.el;
+    this.dropTrack();
     if (!url || !this.ctx || !this.panner) return null;
+    const ctx = this.ctx;
+    const panner = this.panner;
     try {
-      const el = new Audio(url);
-      el.loop = true;
-      el.crossOrigin = "anonymous";
-      el.preload = "auto";
-      const src = this.ctx.createMediaElementSource(el);
-      const gain = this.ctx.createGain();
+      const gain = ctx.createGain();
       gain.gain.value = 0;
-      src.connect(gain).connect(this.panner);
-      this.el = el;
-      this.elSrc = src;
+      gain.connect(panner);
       this.elGain = gain;
       this.elUrl = url;
-      return el;
+      this.elMode = mode;
+      if (mode === "element") {
+        const el = new Audio(url);
+        el.loop = true;
+        el.crossOrigin = "anonymous";
+        el.preload = "auto";
+        const src = ctx.createMediaElementSource(el);
+        src.connect(gain);
+        this.el = el;
+        this.elSrc = src;
+        return el;
+      }
+      const token = this.trackToken;
+      void this.decode(url).then((buf) => {
+        if (!buf || token !== this.trackToken || this.ctx !== ctx) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.connect(gain);
+        src.start();
+        this.bufSrc = src;
+      });
+      return null;
     } catch {
       return null;
     }
@@ -203,7 +271,7 @@ export class WindAudio {
     }
     // Point the element at the chosen track (first use or a track switch),
     // then start/stop it to match the settings.
-    const el = this.ensureTrack(f.enabled ? f.src : "");
+    const el = this.ensureTrack(f.enabled ? f.src : "", windTrackMode(speed));
     if (el) {
       if (wanted && el.paused) {
         el.play().catch(() => {
@@ -250,17 +318,8 @@ export class WindAudio {
       window.removeEventListener("touchend", this.onGesture, true);
       this.unlockBound = false;
     }
-    if (this.el) {
-      try {
-        this.el.pause();
-      } catch {
-        /* noop */
-      }
-      this.el = null;
-    }
-    this.elSrc = null;
-    this.elGain = null;
-    this.elUrl = "";
+    this.dropTrack();
+    this.buffers.clear();
     this.ctx?.close().catch(() => undefined);
     this.ctx = null;
     this.enabled = false;
