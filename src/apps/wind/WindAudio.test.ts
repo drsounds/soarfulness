@@ -2,10 +2,13 @@ import { afterEach, describe, expect, it } from "bun:test";
 import { WindAudio, type WindSoundFrame } from "./WindAudio";
 
 // A WebAudio stand-in that counts the calls that start and stop sound: the
-// AudioContext's resume/suspend and the recorded track's play/pause.
+// AudioContext's resume/suspend, the looped buffer sources' start/stop, and
+// any <audio> element (there must be none: it takes Android audio focus).
 const calls: Record<string, number> = {};
 const count = (k: string) => (calls[k] = (calls[k] ?? 0) + 1);
 let clock = 0;
+const sources: { buffer: unknown }[] = [];
+const tick = () => new Promise((r) => setTimeout(r, 0));
 const param = () => ({ value: 0, setTargetAtTime() {} });
 const node = () => ({
   connect: (n: unknown) => n,
@@ -25,13 +28,25 @@ class FakeCtx {
   get currentTime() {
     return clock;
   }
-  createBuffer = (_c: number, len: number) => ({ getChannelData: () => new Float32Array(len) });
-  createBufferSource = () => ({
-    ...node(),
-    start: () => count("start"),
-    stop: () => count("stop"),
-  });
-  decodeAudioData = () => Promise.resolve({ duration: 10 });
+  createBuffer = (c: number, len: number) => {
+    count("stretch");
+    const data = Array.from({ length: c }, () => new Float32Array(len));
+    return { numberOfChannels: c, sampleRate: 8000, getChannelData: (i: number) => data[i] };
+  };
+  createBufferSource = () => {
+    const src = {
+      ...node(),
+      buffer: null as unknown,
+      start: () => count("start"),
+      stop: () => count("stop"),
+    };
+    sources.push(src);
+    return src;
+  };
+  decodeAudioData = () => {
+    const data = new Float32Array(8000);
+    return Promise.resolve({ numberOfChannels: 1, sampleRate: 8000, getChannelData: () => data });
+  };
   createBiquadFilter = node;
   createGain = node;
   createStereoPanner = node;
@@ -92,18 +107,16 @@ function swell(a: WindAudio, src = TRACK) {
   }
 }
 
-type El = { playbackRate: number; preservesPitch: boolean; paused: boolean };
-const elOf = (a: WindAudio) => (a as unknown as { el: El }).el;
-
 describe("WindAudio", () => {
   afterEach(() => {
     for (const k of Object.keys(calls)) delete calls[k];
+    sources.length = 0;
   });
 
   it("does not stop and restart the recorded wind with the waves", async () => {
     const a = new WindAudio();
     swell(a);
-    await new Promise((r) => setTimeout(r, 0));
+    await tick();
     swell(a);
     expect(calls.resume ?? 0).toBe(1);
     expect(calls.suspend ?? 0).toBe(0);
@@ -112,11 +125,11 @@ describe("WindAudio", () => {
     a.dispose();
   });
 
-  it("plays the wind through Web Audio, never an <audio> element, at the natural tempo", async () => {
+  it("plays the wind through Web Audio, never an <audio> element", async () => {
     // A media element takes Android audio focus and pauses other apps' music.
     const a = new WindAudio();
     swell(a);
-    await new Promise((r) => setTimeout(r, 0));
+    await tick();
     expect(calls.element ?? 0).toBe(0);
     expect(calls.play ?? 0).toBe(0);
     expect(calls.start ?? 0).toBe(1);
@@ -132,18 +145,26 @@ describe("WindAudio", () => {
     a.dispose();
   });
 
-  it("keeps the natural pitch when TEMPO time-stretches the track", () => {
+  it("changes TEMPO with a stretched buffer, never an <audio> element", async () => {
     const a = new WindAudio();
     clock += 1;
-    a.update({ ...frame(0), hearing: { apparent: 30, facing: 1, pan: 0 } });
-    expect(elOf(a)).toBeNull();
+    a.update(frame(0));
+    await tick();
+    expect(sources.length).toBe(1);
+    expect(calls.stretch ?? 0).toBe(0);
     clock += 1;
-    a.update({ ...frame(0), hearing: { apparent: 2, facing: -1, pan: 0 }, speed: 1.5 });
-    expect(elOf(a).playbackRate).toBeCloseTo(1.5, 5);
-    expect(elOf(a).preservesPitch).toBe(true);
+    a.update({ ...frame(0), speed: 1.5 });
+    await tick();
+    expect(sources.length).toBe(2);
+    expect(calls.stretch ?? 0).toBe(1);
+    expect(sources[1].buffer).not.toBe(sources[0].buffer);
+    // The same tempo again changes nothing.
     clock += 1;
-    a.update({ ...frame(0), speed: 1 });
-    expect(elOf(a)).toBeNull();
+    a.update({ ...frame(0), speed: 1.51 });
+    await tick();
+    expect(sources.length).toBe(2);
+    expect(calls.element ?? 0).toBe(0);
+    expect(calls.play ?? 0).toBe(0);
     a.dispose();
   });
 });

@@ -17,26 +17,18 @@
 // underwater fade) -> speakers.
 //
 // The track is a decoded AudioBuffer looped by an AudioBufferSourceNode,
-// not an <audio> element. Chromium (Android WebView and Chrome) treats a
+// never an <audio> element. Chromium (Android WebView and Chrome) treats a
 // long-playing media element as media playback and takes Android audio
 // focus for it, which pauses whatever music or podcast another app is
 // playing, and pauses the element again whenever that app takes focus back.
-// Plain Web Audio takes no audio focus, so the wind mixes with other apps
-// the way the old synthesized wind did. Only a TEMPO other than 1 still
-// needs an <audio> element (its preservesPitch time-stretch has no Web Audio
-// equivalent); that is the one case where another app's audio may pause.
+// Plain Web Audio takes no audio focus, so the wind mixes with other apps.
+// TEMPO is a pitch-kept time-stretch of the decoded samples (timeStretch.ts),
+// made once per 0.05 step and crossfaded in.
 
 import type { WindHearing } from "@/apps/wind/wind";
+import { stretchChannel, tempoStep } from "@/apps/wind/timeStretch";
 
 type AudioCtor = typeof AudioContext;
-type TrackMode = "buffer" | "element";
-
-/** Which kind of player a TEMPO needs: Web Audio (no audio focus) unless the
- *  track must be time-stretched with its pitch kept. Pure. */
-export function windTrackMode(speed: number): TrackMode {
-  return Math.abs(speed - 1) < 0.001 ? "buffer" : "element";
-}
-
 export type WindSoundFrame = {
   /** Wind sound wanted at all (LJUD + VINDLJUD or HÖJDLJUD). */
   enabled: boolean;
@@ -85,25 +77,20 @@ export class WindAudio {
   private unlockBound = false;
   private lastSet = 0;
   // The recorded track, looped into this graph's panner, and which url and
-  // mode it is for ("" = none). Mode "buffer" (the default, no audio focus)
-  // loops a decoded AudioBuffer; "element" is an <audio> element, only used
-  // for a TEMPO other than 1 (see the header comment).
-  private el: HTMLAudioElement | null = null;
-  private elSrc: MediaElementAudioSourceNode | null = null;
+  // tempo step it is for ("" = none).
   private bufSrc: AudioBufferSourceNode | null = null;
-  private elGain: GainNode | null = null;
-  private elUrl = "";
-  private elMode: TrackMode = "buffer";
+  private trackGain: GainNode | null = null;
+  private trackKey = "";
   /** Bumped on every track switch, so a decode that finishes late is dropped. */
   private trackToken = 0;
-  private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
+  private readonly decoded = new Map<string, Promise<AudioBuffer | null>>();
+  private readonly stretched = new Map<string, AudioBuffer>();
 
   private readonly onGesture = () => {
     if (this.enabled && this.ctx && this.ctx.state !== "running") {
       this.ctx.resume().catch(() => {
         /* noop */
       });
-      this.el?.play().catch(() => undefined);
     }
   };
 
@@ -142,100 +129,103 @@ export class WindAudio {
     return this.ctx;
   }
 
-  /** Stops and disconnects the current track, whichever kind it is. */
+  /** Fades out and stops the current track (a short crossfade into the next). */
   private dropTrack() {
     this.trackToken++;
-    if (this.el) {
+    const ctx = this.ctx;
+    const src = this.bufSrc;
+    const gain = this.trackGain;
+    if (ctx && gain) {
       try {
-        this.el.pause();
+        gain.gain.cancelScheduledValues(ctx.currentTime);
+        gain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
       } catch {
         /* noop */
       }
     }
-    if (this.bufSrc) {
-      try {
-        this.bufSrc.stop();
-      } catch {
-        /* noop */
-      }
+    try {
+      src?.stop(ctx ? ctx.currentTime + 0.5 : 0);
+    } catch {
+      /* noop */
     }
-    // An element keeps its MediaElementSource for the context's life (a
-    // re-sourced element throws), so the old node is left on a silent gain
-    // instead of being torn apart.
-    if (this.elGain) this.elGain.gain.value = 0;
-    for (const n of [this.elGain, this.elSrc, this.bufSrc]) {
-      try {
-        n?.disconnect();
-      } catch {
-        /* noop */
+    setTimeout(() => {
+      for (const n of [src, gain]) {
+        try {
+          n?.disconnect();
+        } catch {
+          /* noop */
+        }
       }
-    }
-    this.el = null;
-    this.elSrc = null;
+    }, 600);
     this.bufSrc = null;
-    this.elGain = null;
-    this.elUrl = "";
+    this.trackGain = null;
+    this.trackKey = "";
   }
 
   private decode(url: string): Promise<AudioBuffer | null> {
-    let p = this.buffers.get(url);
+    let p = this.decoded.get(url);
     if (!p) {
       const ctx = this.ctx!;
       p = fetch(url)
         .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
         .then((data) => ctx.decodeAudioData(data))
         .catch(() => {
-          this.buffers.delete(url);
+          this.decoded.delete(url);
           return null;
         });
-      this.buffers.set(url, p);
+      this.decoded.set(url, p);
     }
     return p;
   }
 
+  /** The decoded track at a tempo step, pitch kept (made once, then cached). */
+  private atTempo(ctx: AudioContext, url: string, buf: AudioBuffer, step: number): AudioBuffer {
+    if (step === 1) return buf;
+    const key = `${step}|${url}`;
+    let out = this.stretched.get(key);
+    if (!out) {
+      const chans: Float32Array[] = [];
+      for (let c = 0; c < buf.numberOfChannels; c++) {
+        chans.push(stretchChannel(buf.getChannelData(c), step));
+      }
+      out = ctx.createBuffer(buf.numberOfChannels, chans[0].length, buf.sampleRate);
+      chans.forEach((d, c) => out!.getChannelData(c).set(d));
+      // Only the latest tempo is worth keeping around.
+      this.stretched.clear();
+      this.stretched.set(key, out);
+    }
+    return out;
+  }
+
   /**
-   * Points the recorded-track path at `url` played as `mode`: builds (or
-   * swaps) the looped player feeding the panner and stops the previous one.
-   * Returns the <audio> element in "element" mode (null otherwise).
+   * Points the recorded-track path at `url` at tempo `speed`: builds (or
+   * swaps, crossfading) the looped buffer source feeding the panner.
    */
-  private ensureTrack(url: string, mode: TrackMode): HTMLAudioElement | null {
-    const same = this.elUrl === url && this.elMode === mode && this.elGain;
-    if (same || (url === "" && this.elUrl === "")) return this.el;
+  private ensureTrack(url: string, speed: number) {
+    const step = tempoStep(speed);
+    const key = url ? `${step}|${url}` : "";
+    if (key === this.trackKey) return;
     this.dropTrack();
-    if (!url || !this.ctx || !this.panner) return null;
+    if (!url || !this.ctx || !this.panner) return;
     const ctx = this.ctx;
-    const panner = this.panner;
     try {
       const gain = ctx.createGain();
       gain.gain.value = 0;
-      gain.connect(panner);
-      this.elGain = gain;
-      this.elUrl = url;
-      this.elMode = mode;
-      if (mode === "element") {
-        const el = new Audio(url);
-        el.loop = true;
-        el.crossOrigin = "anonymous";
-        el.preload = "auto";
-        const src = ctx.createMediaElementSource(el);
-        src.connect(gain);
-        this.el = el;
-        this.elSrc = src;
-        return el;
-      }
+      gain.connect(this.panner);
+      this.trackGain = gain;
+      this.trackKey = key;
       const token = this.trackToken;
       void this.decode(url).then((buf) => {
         if (!buf || token !== this.trackToken || this.ctx !== ctx) return;
         const src = ctx.createBufferSource();
-        src.buffer = buf;
+        src.buffer = this.atTempo(ctx, url, buf, step);
         src.loop = true;
         src.connect(gain);
         src.start();
         this.bufSrc = src;
       });
-      return null;
     } catch {
-      return null;
+      /* noop */
     }
   }
 
@@ -269,21 +259,10 @@ export class WindAudio {
         }, 900);
       }
     }
-    // Point the element at the chosen track (first use or a track switch),
-    // then start/stop it to match the settings.
-    const el = this.ensureTrack(f.enabled ? f.src : "", windTrackMode(speed));
-    if (el) {
-      if (wanted && el.paused) {
-        el.play().catch(() => {
-          /* waits for a gesture — onGesture retries */
-        });
-      } else if (!wanted && !el.paused) {
-        el.pause();
-      }
-      // Natural pitch always: TEMPO time-stretches, the pitch stays put.
-      if (!el.preservesPitch) el.preservesPitch = true;
-      if (Math.abs(el.playbackRate - speed) > 0.001) el.playbackRate = speed;
-    }
+    // Point the track at the chosen recording and tempo (first use, a track
+    // switch or a TEMPO change). Starting and stopping is the context's
+    // resume/suspend above.
+    this.ensureTrack(f.enabled ? f.src : "", speed);
     const ctx = this.ctx;
     if (!ctx || !this.enabled || !this.master) return;
     // Parameter changes ~20×/s are plenty and keep the audio thread quiet.
@@ -304,7 +283,7 @@ export class WindAudio {
     // it is kept audible (a dull roar through the water, not a hum).
     this.lp!.frequency.setTargetAtTime(18000 * Math.pow(keep > 0 ? 0.05 : 0.03, uw), now, 0.1);
     this.panner!.pan.setTargetAtTime(clamp(f.hearing.pan, -1, 1) * 0.7, now, 0.25);
-    if (this.elGain) this.elGain.gain.setTargetAtTime(trackAmt, now, 0.25);
+    if (this.trackGain) this.trackGain.gain.setTargetAtTime(trackAmt, now, 0.25);
   }
 
   dispose() {
@@ -319,7 +298,8 @@ export class WindAudio {
       this.unlockBound = false;
     }
     this.dropTrack();
-    this.buffers.clear();
+    this.decoded.clear();
+    this.stretched.clear();
     this.ctx?.close().catch(() => undefined);
     this.ctx = null;
     this.enabled = false;
