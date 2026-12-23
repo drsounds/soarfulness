@@ -7,7 +7,9 @@ import {
   SKYBOX_SURFACE_ID,
 } from "@/lib/waterReflection";
 import {
+  clearStoredViewAspect,
   getViewAspectStyle,
+  isViewAspectResetShortcut,
   loadViewAspect,
   loadViewUiMode,
   VIEW_ASPECT_STORAGE_KEY,
@@ -2071,6 +2073,16 @@ function SplashScreen() {
   // Editions without FARKOST (e.g. Aquafulness, core/apps/skus.ts) skip the
   // watercraft quick start.
   const watercraftOn = useAppEnabled(appFlags, "watercraft");
+  // Aspect reset on the splash: shown while a view aspect / overlay layout
+  // other than the defaults is saved, so a ratio that pushed the settings
+  // button out of reach can be undone before entering the bath. Read in an
+  // effect since the splash is server-rendered.
+  const [aspectResetState, setAspectResetState] = useState<"hidden" | "offer" | "done">("hidden");
+  useEffect(() => {
+    if (loadViewAspect() !== "screen" || loadViewUiMode() !== "follow") {
+      setAspectResetState("offer");
+    }
+  }, []);
 
   useEffect(() => {
     const interval = window.setInterval(() => setBuildNow(Date.now()), 60_000);
@@ -2138,6 +2150,22 @@ function SplashScreen() {
           >
             {t("about.navLabel")}
           </Link>
+
+          {aspectResetState !== "hidden" && (
+            <button
+              type="button"
+              data-splash-aspect-reset=""
+              onClick={() => {
+                clearStoredViewAspect();
+                setAspectResetState("done");
+              }}
+              disabled={aspectResetState === "done"}
+              title={t("theme.aspectResetHint")}
+              className="min-w-[220px] cursor-pointer rounded-full border border-[#0b3d5c]/25 bg-white/40 px-8 py-3 text-sm font-medium tracking-[0.08em] text-[#0b3d5c] backdrop-blur-sm transition-colors hover:bg-white/60 disabled:cursor-default disabled:opacity-70"
+            >
+              {aspectResetState === "done" ? t("theme.aspectResetDone") : t("theme.aspectReset")}
+            </button>
+          )}
         </div>
       </div>
 
@@ -2286,6 +2314,23 @@ export function Aquafulness() {
       // The preference remains active for this session when storage is unavailable.
     }
   }, [viewUiMode]);
+  // Resets only the view aspect + overlay layout (nothing else), reachable
+  // from settings, the floating button shown while a ratio is set, the
+  // Ctrl/Cmd+Shift+0 shortcut, and `?resetAspect` on the URL.
+  const resetViewAspect = useCallback(() => {
+    clearStoredViewAspect();
+    setViewAspect("screen");
+    setViewUiMode("follow");
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!isViewAspectResetShortcut(e)) return;
+      e.preventDefault();
+      resetViewAspect();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [resetViewAspect]);
   // HIMMELSLJUS lives in its own store (lib/skyLook.ts) so its settings UI
   // and the render loop stay self-contained; it is seeded from the saved
   // settings here (bath links and state files land there too) and saved
@@ -14120,6 +14165,7 @@ export function Aquafulness() {
   const settingsPanelProps: SettingsPanelProps = {
     viewAspect,
     setViewAspect,
+    resetViewAspect,
     viewUiMode,
     setViewUiMode,
     wind: windControls,
@@ -15070,104 +15116,105 @@ export function Aquafulness() {
 
   const viewAspectStyle = getViewAspectStyle(viewAspect);
   return (
-    <main
-      data-pip-root=""
-      data-pip={pipActive ?? undefined}
-      data-view-aspect={viewAspect}
-      className={`overflow-hidden bg-black ${
-        viewAspect === "screen"
-          ? "relative h-dvh w-screen"
-          : "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-      }`}
-      style={viewAspectStyle}
-    >
-      {!envId && BACKDROPS[backdropIdx]?.url && (
-        <img
-          src={BACKDROPS[backdropIdx].url!}
-          alt=""
-          aria-hidden="true"
-          data-pip-scene=""
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-      )}
-      {!envId && BACKDROPS[backdropIdx]?.url && (
-        // SOLTONING over the flat backdrop: a sun-colored gradient multiplied
-        // in, faded by the render loop as the sun rises/sets.
+    <>
+      <main
+        data-pip-root=""
+        data-pip={pipActive ?? undefined}
+        data-view-aspect={viewAspect}
+        className={`overflow-hidden bg-black ${
+          viewAspect === "screen"
+            ? "relative h-dvh w-screen"
+            : "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        }`}
+        style={viewAspectStyle}
+      >
+        {!envId && BACKDROPS[backdropIdx]?.url && (
+          <img
+            src={BACKDROPS[backdropIdx].url!}
+            alt=""
+            aria-hidden="true"
+            data-pip-scene=""
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        {!envId && BACKDROPS[backdropIdx]?.url && (
+          // SOLTONING over the flat backdrop: a sun-colored gradient multiplied
+          // in, faded by the render loop as the sun rises/sets.
+          <div
+            ref={backdropSunTintRef}
+            aria-hidden="true"
+            data-pip-scene=""
+            className="pointer-events-none absolute inset-0 mix-blend-multiply"
+            style={{ opacity: 0 }}
+          />
+        )}
         <div
-          ref={backdropSunTintRef}
-          aria-hidden="true"
+          ref={mountRef}
           data-pip-scene=""
-          className="pointer-events-none absolute inset-0 mix-blend-multiply"
-          style={{ opacity: 0 }}
+          data-pip-canvas=""
+          className="absolute inset-0 touch-none"
         />
-      )}
-      <div
-        ref={mountRef}
-        data-pip-scene=""
-        data-pip-canvas=""
-        className="absolute inset-0 touch-none"
-      />
-      {/* KAMERAVYER view windows: frames over the pictures drawn in the canvas. */}
-      {cameraViewsAppOn && (
-        <ViewWindows
-          windows={cameraViews.values.camViewWindows}
-          setWindows={cameraViews.setters.camViewWindows}
-        />
-      )}
+        {/* KAMERAVYER view windows: frames over the pictures drawn in the canvas. */}
+        {cameraViewsAppOn && (
+          <ViewWindows
+            windows={cameraViews.values.camViewWindows}
+            setWindows={cameraViews.setters.camViewWindows}
+          />
+        )}
 
-      {/* Boot overlay — covers the gap between mounting the WebGL canvas and
+        {/* Boot overlay — covers the gap between mounting the WebGL canvas and
           the initial scene/skybox/surface (picked up from saved settings)
           actually having loaded, so the player sees a deliberate loading
           state instead of the model/skybox/reflection popping in piecemeal
           against a bare black canvas. Fades out once, permanently — see
           bootReady/bootOverlayMounted above. */}
-      {bootOverlayMounted && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={`absolute inset-0 z-40 flex items-center justify-center bg-black transition-opacity duration-[400ms] ${
-            bootReady ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
-        >
-          <div className="flex flex-col items-center gap-3">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/70" />
-            <p className="ui-ink-muted text-[10px] font-light tracking-[0.2em]">
-              {t("hud.loading")}
-            </p>
+        {bootOverlayMounted && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`absolute inset-0 z-40 flex items-center justify-center bg-black transition-opacity duration-[400ms] ${
+              bootReady ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
+          >
+            <div className="flex flex-col items-center gap-3">
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/70" />
+              <p className="ui-ink-muted text-[10px] font-light tracking-[0.2em]">
+                {t("hud.loading")}
+              </p>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* UNDERVATTENDIS: underwater fog gradient (MILJÖ settings), styled
+        {/* UNDERVATTENDIS: underwater fog gradient (MILJÖ settings), styled
           from the render loop. Above the 3D canvas, below the goggles
           droplets and every HUD control. */}
-      {underwaterFogOn && underwaterFogAppOn && (
-        <div
-          ref={underwaterFogElRef}
-          aria-hidden="true"
-          data-pip-scene=""
-          className="pointer-events-none absolute inset-0"
-        />
-      )}
+        {underwaterFogOn && underwaterFogAppOn && (
+          <div
+            ref={underwaterFogElRef}
+            aria-hidden="true"
+            data-pip-scene=""
+            className="pointer-events-none absolute inset-0"
+          />
+        )}
 
-      {/* Optional "swimming goggles" effect — water droplets on the lens,
+        {/* Optional "swimming goggles" effect — water droplets on the lens,
           plus optional blur (see KAMERA settings tab). Sits directly above
           the 3D canvas and below every HUD element, so it reads as being on
           the camera rather than smearing the on-screen controls. */}
-      {gogglesOn && (
-        <GogglesOverlay
-          blur={gogglesBlur}
-          loop={gogglesLoop}
-          intensity={gogglesIntensity}
-          fpsCap={gogglesFpsCap}
-          pitchRef={pitchRef}
-          camFovRef={camFovRef}
-          underwaterRef={waterUniformsRef}
-        />
-      )}
+        {gogglesOn && (
+          <GogglesOverlay
+            blur={gogglesBlur}
+            loop={gogglesLoop}
+            intensity={gogglesIntensity}
+            fpsCap={gogglesFpsCap}
+            pitchRef={pitchRef}
+            camFovRef={camFovRef}
+            underwaterRef={waterUniformsRef}
+          />
+        )}
 
-      {/* prettier-ignore */}
-      <ViewUiLayer mode={viewUiMode}>
+        {/* prettier-ignore */}
+        <ViewUiLayer mode={viewUiMode}>
       {/* GAMEPAD → DEBUG WINDOW: the pads' raw buttons/sticks and what they drive. */}
       {gamepad.values.gamepadDebug && gamepadAppOn && (
         <GamepadDebugWindow
@@ -17671,7 +17718,26 @@ export function Aquafulness() {
         }}
       />
       </ViewUiLayer>
-    </main>
+      </main>
+      {viewAspect !== "screen" && (
+        // Escape hatch outside the letterboxed view: a ratio can push the
+        // settings button off-screen, so this stays at the real screen corner.
+        <button
+          type="button"
+          data-view-aspect-reset=""
+          onClick={resetViewAspect}
+          title={t("theme.aspectResetHint")}
+          aria-label={t("theme.aspectReset")}
+          className="fixed bottom-2 left-2 z-[2147483000] rounded-full border border-white/30 bg-black/60 px-2 py-1 text-[9px] tracking-wider text-white/90 opacity-80 backdrop-blur transition hover:opacity-100 active:scale-95"
+          style={{
+            marginBottom: "env(safe-area-inset-bottom)",
+            marginLeft: "env(safe-area-inset-left)",
+          }}
+        >
+          {t("theme.aspectReset")}
+        </button>
+      )}
+    </>
   );
 }
 

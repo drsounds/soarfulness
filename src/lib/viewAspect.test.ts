@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
   getViewAspectStyle,
+  isViewAspectResetShortcut,
+  urlRequestsViewAspectReset,
   parseViewAspect,
   parseViewUiMode,
   VIEW_ASPECTS,
@@ -30,5 +32,33 @@ describe("view aspect settings", () => {
     expect(VIEW_UI_MODES).toEqual(["follow", "independent"]);
     expect(parseViewUiMode("independent")).toBe("independent");
     expect(parseViewUiMode("invalid")).toBe("follow");
+  });
+});
+
+describe("view aspect reset escape hatches", () => {
+  test("detects ?resetAspect and #resetAspect", () => {
+    expect(urlRequestsViewAspectReset("?resetAspect", "")).toBe(true);
+    expect(urlRequestsViewAspectReset("?a=1&resetAspect=1", "")).toBe(true);
+    expect(urlRequestsViewAspectReset("", "#resetAspect")).toBe(true);
+    expect(urlRequestsViewAspectReset("", "#x=1&resetAspect")).toBe(true);
+    expect(urlRequestsViewAspectReset("?bath=abc", "#other")).toBe(false);
+  });
+
+  test("Ctrl/Cmd+Shift+0 is the reset shortcut", () => {
+    const base = { ctrlKey: false, metaKey: false, shiftKey: true, altKey: false };
+    expect(isViewAspectResetShortcut({ ...base, ctrlKey: true, key: ")", code: "Digit0" })).toBe(
+      true,
+    );
+    expect(isViewAspectResetShortcut({ ...base, metaKey: true, key: "0" })).toBe(true);
+    expect(isViewAspectResetShortcut({ ...base, key: ")", code: "Digit0" })).toBe(false);
+    expect(
+      isViewAspectResetShortcut({
+        ...base,
+        ctrlKey: true,
+        shiftKey: false,
+        key: "0",
+        code: "Digit0",
+      }),
+    ).toBe(false);
   });
 });

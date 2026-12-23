@@ -468,11 +468,13 @@ function ViewAspectSettingsSection({
   onChange,
   uiMode,
   onUiModeChange,
+  onReset,
 }: {
   value: ViewAspect;
   onChange: (aspect: ViewAspect) => void;
   uiMode: ViewUiMode;
   onUiModeChange: (mode: ViewUiMode) => void;
+  onReset: () => void;
 }) {
   const { t } = useTranslation();
   const options = VIEW_ASPECTS.map((aspect) =>
@@ -515,6 +517,19 @@ function ViewAspectSettingsSection({
           )
         }
       />
+      <div className="flex flex-col gap-1 py-1">
+        <button
+          type="button"
+          className="pointer-events-auto self-start rounded-full border px-2 py-0.5 text-[9px] tracking-wider ui-line-2 ui-press transition active:scale-95 disabled:opacity-40"
+          disabled={value === "screen" && uiMode === "follow"}
+          onClick={onReset}
+        >
+          {t("theme.aspectReset")}
+        </button>
+        <p className="text-[10px] font-light leading-snug ui-ink-faint">
+          {t("theme.aspectResetHint")}
+        </p>
+      </div>
     </>
   );
 }
@@ -622,6 +637,8 @@ export type SettingsPanelProps = {
   shortcutHostGroups?: readonly SettingsGroupId[];
   viewAspect: ViewAspect;
   setViewAspect: (aspect: ViewAspect) => void;
+  /** Resets only view aspect + overlay layout back to defaults. */
+  resetViewAspect: () => void;
   viewUiMode: ViewUiMode;
   setViewUiMode: (mode: ViewUiMode) => void;
   // DEKORATIONER: the current scene's placed .glb models
@@ -6110,6 +6127,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onChange={props.setViewAspect}
           uiMode={props.viewUiMode}
           onUiModeChange={props.setViewUiMode}
+          onReset={props.resetViewAspect}
         />
       </G>
     </>
