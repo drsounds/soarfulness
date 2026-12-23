@@ -446,6 +446,8 @@
       "tornadoCenterDepth": "VIRVELENS DYBDE I SENTRUM",
       "tornadoCameraBehavior": "VIRVELKAMERA",
       "tornadoCenterLift": "LØFT & HUSK I SENTRUM",
+      "whirlpoolClear": "FLYTT UNNA GJENSTANDER",
+      "whirlpoolClearMargin": "FRISONEMARGIN",
       "tornadoAutoReset": "VIRVEL AUTO-TILBAKESTILL",
       "tornadoAutoResetDelay": "TILBAKESTILL ETTER",
       "tornadoReset": "TILBAKESTILL VIRVEL"

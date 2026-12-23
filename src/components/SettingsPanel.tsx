@@ -46,6 +46,8 @@ import { OpenDriftPanel } from "@/apps/open-drift/OpenDriftPanel";
 import { StreamifyPanel } from "@/apps/streamify/StreamifyPanel";
 import { CollisionPanel } from "@/apps/collision/CollisionPanel";
 import type { CollisionSettings } from "@/apps/collision/settings";
+import { WhirlpoolClearPanel } from "@/apps/whirlpool-clear/WhirlpoolClearPanel";
+import type { WhirlpoolClearSettings } from "@/apps/whirlpool-clear/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
 import { AirResistancePanel } from "@/apps/air-resistance/AirResistancePanel";
@@ -644,6 +646,7 @@ export type SettingsPanelProps = {
   openDrift: AppSettingsHandle<OpenDriftSettings>;
   streamify: AppSettingsHandle<StreamifySettings>;
   collision: AppSettingsHandle<CollisionSettings>;
+  whirlpoolClear: AppSettingsHandle<WhirlpoolClearSettings>;
   roaming: AppSettingsHandle<RoamingSettings>;
   gamepad: AppSettingsHandle<GamepadSettings>;
   pip: AppSettingsHandle<PipSettings>;
@@ -2566,6 +2569,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const onOff = (v: boolean) => (v ? t("common.on") : t("common.off"));
   const enabledModes = useEnabledModes();
   const tornadoAppOn = useTornadoAppOn();
+  const whirlpoolClearAppOn = useAppEnabled(appFlags, "whirlpool-clear");
   const rideAppOn = useRideAppOn();
   // EXTREME (src/lib/extremeLimits.ts): while it's off the strength/size
   // dials top out at ~25 % of their extreme max.
@@ -3927,6 +3931,17 @@ export function SettingsPanel(props: SettingsPanelProps) {
                 setTornadoRadius((v) => Math.min(mx("tornadoRadius"), +(v + 5).toFixed(0)))
               }
             />
+          )}
+        {/* VIRVELFRIZON: move scene objects and decorations out of the
+                    whirlpool's radius while it is on. */}
+        {tornadoAppOn &&
+          whirlpoolClearAppOn &&
+          (cameraMode === "float" ||
+            cameraMode === "noclip" ||
+            cameraMode === "watercraft" ||
+            cameraMode === "swing" ||
+            cameraMode === "bodyflight") && (
+            <WhirlpoolClearPanel whirlpoolClear={props.whirlpoolClear} />
           )}
         {(cameraMode === "float" ||
           cameraMode === "noclip" ||

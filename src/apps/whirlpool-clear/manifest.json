@@ -1,0 +1,12 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "whirlpool-clear",
+  "name": "VIRVELFRIZON",
+  "title": "Whirlpool clearance",
+  "version": "1.0.0",
+  "description": "When the whirlpool (VIRVEL) is switched on, scene objects and decorations whose bounding boxes reach inside its radius slide out of the way, straight away from its center, until none of them touch it. They slide back when it is switched off.",
+  "kind": "content",
+  "archetype": "camera",
+  "settingsGroup": "camera",
+  "dependencies": { "tornado": "^1.0.0" }
+}

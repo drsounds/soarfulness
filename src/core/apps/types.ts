@@ -143,6 +143,13 @@ export type FrameContext = {
   sceneId: string | null;
   /** Additional imported content roots that scene effects may follow. */
   extraRoots: THREE.Object3D[];
+  /** True while the player is placing decorations (DEKORATIONER's gizmo is live). */
+  placingContent?: boolean;
+  /**
+   * The whirlpool (VIRVEL/TORNADO): whether it is on in the current mode,
+   * its center in world xz and its radius (m).
+   */
+  whirlpool?: { active: boolean; x: number; z: number; radius: number };
   /** LOW GRAPHICS MODE: apps should halve particle counts and skip extras. */
   lowEnd: boolean;
   /** Renderer pixel ratio and drawing-buffer height (px). */

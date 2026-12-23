@@ -446,6 +446,8 @@
       "tornadoCenterDepth": "VIRVELNS DJUP I MITTEN",
       "tornadoCameraBehavior": "VIRVELKAMERA",
       "tornadoCenterLift": "LYFT & GUNGA I MITTEN",
+      "whirlpoolClear": "FLYTTA UNDAN FÖREMÅL",
+      "whirlpoolClearMargin": "FRIZONSMARGINAL",
       "tornadoAutoReset": "VIRVEL AUTOÅTERSTÄLLNING",
       "tornadoAutoResetDelay": "ÅTERSTÄLL EFTER",
       "tornadoReset": "ÅTERSTÄLL VIRVEL"

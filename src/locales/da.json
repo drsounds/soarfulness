@@ -446,6 +446,8 @@
       "tornadoCenterDepth": "HVIRVLENS DYBDE I MIDTEN",
       "tornadoCameraBehavior": "HVIRVELKAMERA",
       "tornadoCenterLift": "LØFT & GYNG I MIDTEN",
+      "whirlpoolClear": "FLYT GENSTANDE VÆK",
+      "whirlpoolClearMargin": "FRIZONEMARGIN",
       "tornadoAutoReset": "HVIRVEL AUTO-NULSTIL",
       "tornadoAutoResetDelay": "NULSTIL EFTER",
       "tornadoReset": "NULSTIL HVIRVEL"
