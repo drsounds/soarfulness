@@ -5,7 +5,7 @@ import {
   type WheelEvent as ReactWheelEvent,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Move, RotateCcw, RotateCw, X, ZoomOut } from "lucide-react";
+import { LocateFixed, Move, RotateCcw, RotateCw, X, ZoomOut } from "lucide-react";
 import { setLiveWindow } from "./liveWindows";
 import { CAM_VIEW_MODES, wrapAngle, type CamViewWindow } from "./settings";
 import { zoomOutAgain } from "./zoomTrigger";
@@ -116,7 +116,8 @@ function WindowFrame({
   };
 
   const modeIdx = Math.max(0, CAM_VIEW_MODES.indexOf(cur.mode));
-  const zoomMode = cur.mode === "zoomTrack" || cur.mode === "zoomFreeze";
+  const zoomMode = cur.mode === "zoomFreeze";
+  const fixedMode = cur.mode === "fixedTrack";
   const btn =
     "pointer-events-auto grid h-6 min-w-6 place-items-center rounded-full ui-surface px-1.5 text-[9px] tracking-[0.15em] ui-ink active:scale-95";
 
@@ -178,6 +179,16 @@ function WindowFrame({
         >
           <RotateCw className="h-3 w-3" />
         </button>
+        {fixedMode && (
+          <button
+            type="button"
+            aria-label={t("cameraViews.placeAgain")}
+            className={btn}
+            onClick={() => zoomOutAgain(`window:${w.id}`)}
+          >
+            <LocateFixed className="h-3 w-3" />
+          </button>
+        )}
         {zoomMode && (
           <button
             type="button"

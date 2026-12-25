@@ -110,8 +110,9 @@
     "mode": {
       "eye": "FØRSTEPERSON",
       "orbit": "RUNDT OM DEN BADENDE",
-      "zoomTrack": "ZOOM UD + FØLG",
-      "zoomFreeze": "ZOOM UD + FRYS"
+      "fixedTrack": "FAST + FØLG",
+      "zoomFreeze": "ZOOM UD + FRYS",
+      "follow": "BLØD FØLGNING"
     },
     "side": {
       "label": "SIDE",
@@ -126,6 +127,11 @@
     "zoom": "ZOOM UD",
     "zoomTime": "ZOOMTID",
     "zoomAgain": "ZOOM UD IGEN",
+    "placeAgain": "PLACÉR IGEN",
+    "followLag": "FØLGEFORSINKELSE",
+    "followTurnLag": "DREJEFORSINKELSE",
+    "followAimLag": "SIGTEFORSINKELSE",
+    "followLookAhead": "SE FREMAD",
     "lensHeading": "OBJEKTIV",
     "aperture": "BLÆNDE",
     "focus": "FOKUS",

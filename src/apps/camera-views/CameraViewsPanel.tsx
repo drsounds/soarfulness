@@ -16,7 +16,8 @@ import {
 import { zoomOutAgain } from "./zoomTrigger";
 
 // KAMERAVYER dials, under KAMERA: the main screen's view (first person, or
-// round the bather from a side, or a zoom-out that tracks or freezes), the
+// round the bather from a side, a fixed spot that tracks them, a zoom-out
+// that freezes, or a soft chase camera that follows them), the
 // aperture (depth of field) and the extra view windows.
 
 const btn =
@@ -50,7 +51,7 @@ function ViewSpecRows({
   const modeLabels = CAM_VIEW_MODES.map((m) => t(`cameraViews.mode.${m}`));
   const sideLabels = CAM_VIEW_SIDES.map((s) => t(`cameraViews.side.${s.id}`));
   const side = sideIndex(spec.angle);
-  const zoomMode = spec.mode === "zoomTrack" || spec.mode === "zoomFreeze";
+  const n = CAM_VIEW_MODES.length;
   const cycleSide = (dir: number) => {
     const from = side >= 0 ? side : Math.round(wrapAngle(spec.angle) / 90) % 4;
     set({ angle: CAM_VIEW_SIDES[(from + dir + 4) % 4].angle });
@@ -60,8 +61,8 @@ function ViewSpecRows({
       <SettingRow
         label={t("cameraViews.view")}
         value={modeLabels[modeIdx]}
-        onDec={() => set({ mode: CAM_VIEW_MODES[(modeIdx + 3) % 4] })}
-        onInc={() => set({ mode: CAM_VIEW_MODES[(modeIdx + 1) % 4] })}
+        onDec={() => set({ mode: CAM_VIEW_MODES[(modeIdx + n - 1) % n] })}
+        onInc={() => set({ mode: CAM_VIEW_MODES[(modeIdx + 1) % n] })}
         options={modeLabels}
         selectedIndex={modeIdx}
         onSelectIndex={(i) => set({ mode: CAM_VIEW_MODES[i] })}
@@ -115,7 +116,68 @@ function ViewSpecRows({
           />
         </>
       )}
-      {zoomMode && (
+      {spec.mode === "fixedTrack" && (
+        <div className="flex justify-center py-1">
+          <button type="button" className={btn} onClick={() => zoomOutAgain(zoomKey)}>
+            {t("cameraViews.placeAgain")}
+          </button>
+        </div>
+      )}
+      {spec.mode === "follow" && (
+        <>
+          <SettingRow
+            label={t("cameraViews.followLag")}
+            mode="number"
+            value={`${spec.followLag.toFixed(2)} s`}
+            rawValue={spec.followLag}
+            onSet={(x) => set({ followLag: Math.max(0, x) })}
+            min={0}
+            max={5}
+            step={0.05}
+            onDec={() => set({ followLag: Math.max(0, +(spec.followLag - 0.1).toFixed(2)) })}
+            onInc={() => set({ followLag: +(spec.followLag + 0.1).toFixed(2) })}
+          />
+          <SettingRow
+            label={t("cameraViews.followTurnLag")}
+            mode="number"
+            value={`${spec.followTurnLag.toFixed(2)} s`}
+            rawValue={spec.followTurnLag}
+            onSet={(x) => set({ followTurnLag: Math.max(0, x) })}
+            min={0}
+            max={5}
+            step={0.05}
+            onDec={() =>
+              set({ followTurnLag: Math.max(0, +(spec.followTurnLag - 0.1).toFixed(2)) })
+            }
+            onInc={() => set({ followTurnLag: +(spec.followTurnLag + 0.1).toFixed(2) })}
+          />
+          <SettingRow
+            label={t("cameraViews.followAimLag")}
+            mode="number"
+            value={`${spec.followAimLag.toFixed(2)} s`}
+            rawValue={spec.followAimLag}
+            onSet={(x) => set({ followAimLag: Math.max(0, x) })}
+            min={0}
+            max={2}
+            step={0.05}
+            onDec={() => set({ followAimLag: Math.max(0, +(spec.followAimLag - 0.05).toFixed(2)) })}
+            onInc={() => set({ followAimLag: +(spec.followAimLag + 0.05).toFixed(2) })}
+          />
+          <SettingRow
+            label={t("cameraViews.followLookAhead")}
+            mode="number"
+            value={`${spec.followLookAhead.toFixed(2)} s`}
+            rawValue={spec.followLookAhead}
+            onSet={(x) => set({ followLookAhead: x })}
+            min={0}
+            max={3}
+            step={0.05}
+            onDec={() => set({ followLookAhead: +(spec.followLookAhead - 0.1).toFixed(2) })}
+            onInc={() => set({ followLookAhead: +(spec.followLookAhead + 0.1).toFixed(2) })}
+          />
+        </>
+      )}
+      {spec.mode === "zoomFreeze" && (
         <>
           <SettingRow
             label={t("cameraViews.zoom")}
@@ -167,6 +229,10 @@ export function CameraViewsPanel({
     if (p.height !== undefined) s.camViewHeight(p.height);
     if (p.zoom !== undefined) s.camViewZoom(p.zoom);
     if (p.zoomTime !== undefined) s.camViewZoomTime(p.zoomTime);
+    if (p.followLag !== undefined) s.camViewFollowLag(p.followLag);
+    if (p.followTurnLag !== undefined) s.camViewFollowTurnLag(p.followTurnLag);
+    if (p.followAimLag !== undefined) s.camViewFollowAimLag(p.followAimLag);
+    if (p.followLookAhead !== undefined) s.camViewFollowLookAhead(p.followLookAhead);
   };
   const patchWindow = (id: number, p: Partial<CamViewWindow>) =>
     s.camViewWindows((prev) => prev.map((w) => (w.id === id ? { ...w, ...p } : w)));

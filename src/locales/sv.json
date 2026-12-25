@@ -110,8 +110,9 @@
     "mode": {
       "eye": "FÖRSTA PERSON",
       "orbit": "RUNT DEN BADANDE",
-      "zoomTrack": "ZOOMA UT + FÖLJ",
-      "zoomFreeze": "ZOOMA UT + FRYS"
+      "fixedTrack": "FAST + FÖLJ",
+      "zoomFreeze": "ZOOMA UT + FRYS",
+      "follow": "MJUK FÖLJNING"
     },
     "side": {
       "label": "SIDA",
@@ -126,6 +127,11 @@
     "zoom": "ZOOMA UT",
     "zoomTime": "ZOOMTID",
     "zoomAgain": "ZOOMA UT IGEN",
+    "placeAgain": "PLACERA IGEN",
+    "followLag": "FÖLJFÖRDRÖJNING",
+    "followTurnLag": "SVÄNGFÖRDRÖJNING",
+    "followAimLag": "SIKTFÖRDRÖJNING",
+    "followLookAhead": "FÖRUTSE",
     "lensHeading": "OBJEKTIV",
     "aperture": "BLÄNDARE",
     "focus": "FOKUS",
