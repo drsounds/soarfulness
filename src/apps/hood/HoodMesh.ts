@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { markEyeOnly, unmarkEyeOnly } from "@/lib/eyeOnly";
 import type { Hood, HoodConfig } from "./Hood";
 import {
   HOOD_MESH_RESOLUTION_DEFAULT,
@@ -662,6 +663,7 @@ export class HoodMesh3D {
     this.root.add(this.sentinel, this.neckGroup, this.headGroup);
     this.root.visible = false;
     this.root.name = `hood-3d-${index}`;
+    markEyeOnly(this.root);
     scene.add(this.root);
   }
 
@@ -845,6 +847,7 @@ export class HoodMesh3D {
   }
 
   dispose(): void {
+    unmarkEyeOnly(this.root);
     this.root.removeFromParent();
     (this.collar.material as THREE.Material).dispose();
     (this.hood.material as THREE.Material).dispose();
