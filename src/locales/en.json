@@ -110,8 +110,9 @@
     "mode": {
       "eye": "FIRST PERSON",
       "orbit": "AROUND THE BATHER",
-      "zoomTrack": "ZOOM OUT + TRACK",
-      "zoomFreeze": "ZOOM OUT + FREEZE"
+      "fixedTrack": "FIXED + TRACK",
+      "zoomFreeze": "ZOOM OUT + FREEZE",
+      "follow": "SOFT FOLLOW"
     },
     "side": {
       "label": "SIDE",
@@ -126,6 +127,11 @@
     "zoom": "ZOOM OUT BY",
     "zoomTime": "ZOOM TIME",
     "zoomAgain": "ZOOM OUT AGAIN",
+    "placeAgain": "PLACE AGAIN",
+    "followLag": "FOLLOW LAG",
+    "followTurnLag": "TURN LAG",
+    "followAimLag": "AIM LAG",
+    "followLookAhead": "LOOK AHEAD",
     "lensHeading": "LENS",
     "aperture": "APERTURE",
     "focus": "FOCUS",

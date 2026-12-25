@@ -110,8 +110,9 @@
     "mode": {
       "eye": "ENSIMMÄINEN PERSOONA",
       "orbit": "UIMARIN YMPÄRILLÄ",
-      "zoomTrack": "LOITONNA + SEURAA",
-      "zoomFreeze": "LOITONNA + PYSÄYTÄ"
+      "fixedTrack": "KIINTEÄ + SEURAA",
+      "zoomFreeze": "LOITONNA + PYSÄYTÄ",
+      "follow": "PEHMEÄ SEURANTA"
     },
     "side": {
       "label": "PUOLI",
@@ -126,6 +127,11 @@
     "zoom": "LOITONNA",
     "zoomTime": "LOITONNUKSEN AIKA",
     "zoomAgain": "LOITONNA UUDELLEEN",
+    "placeAgain": "SIJOITA UUDELLEEN",
+    "followLag": "SEURANNAN VIIVE",
+    "followTurnLag": "KÄÄNNÖKSEN VIIVE",
+    "followAimLag": "TÄHTÄYKSEN VIIVE",
+    "followLookAhead": "ENNAKOINTI",
     "lensHeading": "OBJEKTIIVI",
     "aperture": "AUKKO",
     "focus": "TARKENNUS",
