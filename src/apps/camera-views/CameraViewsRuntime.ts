@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { AppRuntime, FrameContext } from "@/core/apps/types";
+import { withEyeOnlyHidden } from "@/lib/eyeOnly";
 import { depthOfField } from "./aperture";
 import { withLive } from "./liveWindows";
 import { mainCamViewSpec, type CameraViewsSettings, type CamViewWindow } from "./settings";
@@ -174,7 +175,8 @@ export class CameraViewsRuntime implements AppRuntime<CameraViewsSettings> {
           renderer.setRenderTarget(v.target);
           renderer.setScissorTest(false);
           renderer.autoClear = true;
-          renderer.render(scene, c);
+          // HUVA and other first-person overlays belong to the eye view only.
+          withEyeOnlyHidden(() => renderer.render(scene, c));
         }
         // Copy onto the screen at the window's rectangle (y counts from the bottom).
         renderer.setRenderTarget(null);

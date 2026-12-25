@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { markEyeOnly, unmarkEyeOnly } from "@/lib/eyeOnly";
 
 // FLYTDRÄKT: the padded float suit the bather always wears innermost under
 // the HUVA layers. It is only ever drawn as a garment: a thick, padded
@@ -125,6 +126,7 @@ export class FloatSuit {
     this.mesh.renderOrder = 1e6 - 1;
     this.mesh.visible = false;
     this.mesh.name = "float-suit";
+    markEyeOnly(this.mesh);
     scene.add(this.mesh);
   }
 
@@ -156,6 +158,7 @@ export class FloatSuit {
   }
 
   dispose(): void {
+    unmarkEyeOnly(this.mesh);
     this.mesh.removeFromParent();
     this.geometry.dispose();
     this.material.dispose();

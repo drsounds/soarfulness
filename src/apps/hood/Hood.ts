@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { HOOD_OPENING_HEIGHT_MAX } from "./hoodLayers";
+import { markEyeOnly, unmarkEyeOnly } from "@/lib/eyeOnly";
 
 // HUVA: a hoodie hood around the bather, seen from inside it.
 //
@@ -1246,6 +1247,7 @@ export class Hood {
     this.mesh.renderOrder = 1e6 + order;
     this.mesh.visible = false;
     this.mesh.name = "hood";
+    markEyeOnly(this.mesh);
     scene.add(this.mesh);
   }
 
@@ -1510,6 +1512,7 @@ export class Hood {
   }
 
   dispose(): void {
+    unmarkEyeOnly(this.mesh);
     this.mesh.removeFromParent();
     this.geometry.dispose();
     this.material.dispose();
