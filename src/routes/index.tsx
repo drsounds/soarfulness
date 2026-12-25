@@ -77,6 +77,7 @@ import {
   dragTowardCenter,
   radiusAfterSettingChange,
   clampLiveRadius,
+  tornadoFollowYaw,
   tornadoMaxDistance,
 } from "@/apps/tornado/TornadoMotion";
 import { RIDE_DEFAULTS } from "@/apps/ride/settings";
@@ -12966,15 +12967,12 @@ export function Aquafulness() {
       // seedTornadoFacing keeps the center ahead without the lerped target
       // collapsing onto the camera when the center sits behind the old
       // look direction.
-      const followBlend = tornadoFollowCenterRef.current ? tornadoBlendRef.current : 0;
-      let followYaw = 0;
-      if (followBlend > 0) {
-        const headingToCenter =
-          Math.PI / 2 - tornadoAngleRef.current + (tornadoLiveRadiusRef.current < 0 ? Math.PI : 0);
-        let d = headingToCenter - tornadoYawBaseRef.current;
-        d = ((((d + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
-        followYaw = d * followBlend;
-      }
+      const followYaw = tornadoFollowYaw(
+        tornadoAngleRef.current,
+        tornadoLiveRadiusRef.current,
+        tornadoYawBaseRef.current,
+        tornadoFollowCenterRef.current ? tornadoBlendRef.current : 0,
+      );
       camera.lookAt(normalLookX, lookY, normalLookZ);
 
       // Rotation stick: yaw (x) + pitch (y). Integrate stick as angular velocity.
@@ -13527,11 +13525,13 @@ export function Aquafulness() {
       // and the underwater fog overlay.
       underwaterFog.setElement(underwaterFogElRef.current);
       // SPELARE V2: which way the body faces and how it hangs while swinging
-      // (the pendulum's last tilt and arm, from the swing branch above).
+      // (the pendulum's last tilt and arm, from the swing branch above). The
+      // body faces where the camera looks, so it takes the camera's whole
+      // yaw, including the whirlpool's FOLLOW CENTER turn.
       if (playerV2Rt && playerV2Active(playerV2SettingsRef.current)) {
         const swingingNow = camMode === "swing";
         playerV2Rt.setPose({
-          yaw: yawRef.current,
+          yaw: yawRef.current + followYaw,
           swinging: swingingNow,
           hang: swingingNow ? _swingQuat : null,
           ropeLength: swingingNow ? Math.max(0.5, _swingArm.length()) : 40,
