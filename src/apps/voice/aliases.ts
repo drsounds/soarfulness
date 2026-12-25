@@ -8,6 +8,7 @@ export const SETTING_ALIASES: Record<string, string[]> = {
   waveSpeed: ["wave speed", "wave tempo", "vagtempo", "vaghastighet"],
   waveDir: ["wave direction", "vagriktning"],
   waveFreq: ["wave frequency"],
+  waveTravel: ["wave travel speed", "wave travel", "crest speed"],
   swayAmp: ["sway", "sway amount", "sway strength", "svaj"],
   swaySpeed: ["sway speed", "sway tempo", "svajtempo"],
   swayBias: ["sway drift"],

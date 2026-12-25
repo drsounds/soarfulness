@@ -11,6 +11,20 @@ import {
   type MoveCurvePoint,
 } from "./moveCurve";
 
+/**
+ * What MOVEMENT WAVES' speed curves speed up: TEMPO (waveSpeed, how fast
+ * the water rises and sinks, the original behaviour), TRAVEL (FÄRDFART,
+ * waveTravel, how fast the crests run along the wave direction), or both.
+ */
+export const ROAMING_WAVE_SPEED_TARGETS = ["tempo", "travel", "both"] as const;
+export type RoamingWaveSpeedTarget = (typeof ROAMING_WAVE_SPEED_TARGETS)[number];
+
+export function sanitizeRoamingWaveSpeedTarget(v: unknown): RoamingWaveSpeedTarget {
+  return (ROAMING_WAVE_SPEED_TARGETS as readonly unknown[]).includes(v)
+    ? (v as RoamingWaveSpeedTarget)
+    : "tempo";
+}
+
 export type RoamingSettings = {
   // ROAMING: move the bather with the motion broadcasts of the Roaming
   // Android app (apps/roaming/RoamingMotion.ts). Off by default, and inert
@@ -30,6 +44,8 @@ export type RoamingSettings = {
   roamingWaveHeightCurve: MoveCurvePoint[];
   /** Movement (x 0..1) → multiplier of the WAVE SPEED. */
   roamingWaveSpeedCurve: MoveCurvePoint[];
+  /** What the WAVE SPEED curves drive, see ROAMING_WAVE_SPEED_TARGETS. */
+  roamingWaveSpeedTarget: RoamingWaveSpeedTarget;
   /**
    * SLOWDOWN CURVES: while movement falls, the waves ease down over
    * roamingWaveSlowTime and follow the two slowdown curves below instead of
@@ -78,6 +94,7 @@ export const ROAMING_DEFAULTS: RoamingSettings = {
   roamingWavesOn: false,
   roamingWaveHeightCurve: DEFAULT_WAVE_HEIGHT_CURVE,
   roamingWaveSpeedCurve: DEFAULT_WAVE_SPEED_CURVE,
+  roamingWaveSpeedTarget: "tempo",
   roamingWavesSlowOn: false,
   roamingWaveSlowTime: 5,
   roamingWaveHeightSlowCurve: DEFAULT_WAVE_HEIGHT_SLOW_CURVE,

@@ -362,6 +362,7 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "waveShapeInterp", label: "dial.wave.waveShapeInterp", options: "WAVE_SHAPE_INTERPS" },
   { key: "waveShapeOn", label: "dial.wave.waveShape", bool: true },
   { key: "waveSpeed", label: "dial.wave.speed", min: 0, max: 10, step: 0.1 },
+  { key: "waveTravel", label: "dial.wave.travel", step: 0.05 },
   { key: "worldBoundaryHeight", label: "dial.env.worldBoundaryHeight", min: 200, max: 500000, step: 200 },
   { key: "worldBoundaryOn", label: "dial.env.worldBoundary", bool: true },
   { key: "worldBoundarySize", label: "dial.env.worldBoundarySize", min: 200, max: 500000, step: 500 },

@@ -23,7 +23,7 @@ import {
   DEFAULT_WAVE_SPEED_SLOW_CURVE,
   type MoveCurvePoint,
 } from "./moveCurve";
-import type { RoamingSettings } from "./settings";
+import { ROAMING_WAVE_SPEED_TARGETS, type RoamingSettings } from "./settings";
 
 // ROAMING dials. Reads and writes the app's settings handle
 // (`useAppSettings(ROAMING_DEFAULTS, ...)` in routes/index.tsx).
@@ -40,6 +40,7 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
     roamingWavesOn,
     roamingWaveHeightCurve,
     roamingWaveSpeedCurve,
+    roamingWaveSpeedTarget,
     roamingWavesSlowOn,
     roamingWaveSlowTime,
     roamingWaveHeightSlowCurve,
@@ -259,6 +260,34 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
                     level: Math.round((live?.level ?? 0) * 100),
                   })}
                 </p>
+                <SettingRow
+                  label={t("dial.roaming.speedTarget")}
+                  value={t(`dial.roaming.speedTargetValue.${roamingWaveSpeedTarget}`)}
+                  options={ROAMING_WAVE_SPEED_TARGETS.map((v) =>
+                    t(`dial.roaming.speedTargetValue.${v}`),
+                  )}
+                  selectedIndex={Math.max(
+                    0,
+                    ROAMING_WAVE_SPEED_TARGETS.indexOf(roamingWaveSpeedTarget),
+                  )}
+                  onSelectIndex={(i) => s.roamingWaveSpeedTarget(ROAMING_WAVE_SPEED_TARGETS[i])}
+                  onDec={() => {
+                    const n = ROAMING_WAVE_SPEED_TARGETS.length;
+                    const i = Math.max(
+                      0,
+                      ROAMING_WAVE_SPEED_TARGETS.indexOf(roamingWaveSpeedTarget),
+                    );
+                    s.roamingWaveSpeedTarget(ROAMING_WAVE_SPEED_TARGETS[(i - 1 + n) % n]);
+                  }}
+                  onInc={() => {
+                    const n = ROAMING_WAVE_SPEED_TARGETS.length;
+                    const i = Math.max(
+                      0,
+                      ROAMING_WAVE_SPEED_TARGETS.indexOf(roamingWaveSpeedTarget),
+                    );
+                    s.roamingWaveSpeedTarget(ROAMING_WAVE_SPEED_TARGETS[(i + 1) % n]);
+                  }}
+                />
                 <SettingRow
                   label={t("dial.roaming.slowOn")}
                   value={onOff(roamingWavesSlowOn)}

@@ -699,6 +699,7 @@
       "dyingWaveSpeed": "DØENDE BØLGE TEMPO",
       "floatLift": "FLYD",
       "freq": "FREKVENS",
+      "travel": "VANDRINGSFART",
       "heaveSkew": "BØLGESKÆVHED",
       "height": "HØJDE",
       "peak": "TOP",
@@ -760,6 +761,12 @@
       "modesHint": "Brug én eller begge: FLYT svømmer dig frem, når du går eller løber, BEVÆGELSESBØLGER gør havet højere og hurtigere, jo mere du bevæger dig.",
       "heightCurve": "KURVE BØLGEHØJDE",
       "speedCurve": "KURVE BØLGEFART",
+      "speedTarget": "BØLGEFARTKURVEN STYRER",
+      "speedTargetValue": {
+        "tempo": "TEMPO",
+        "travel": "VANDRINGSFART",
+        "both": "BEGGE"
+      },
       "resetCurve": "NULSTIL",
       "curveHint": "Bevægelse fra venstre mod højre (stille → fuld fart), BØLGE- eller BØLGEFART-knappen ganges med kurvens højde. Træk punkterne, dobbelttryk for at tilføje eller fjerne et. Bevægelse nu: {{level}} %.",
       "slowOn": "NEDBREMSNINGSKURVER",

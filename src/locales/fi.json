@@ -699,6 +699,7 @@
       "dyingWaveSpeed": "VAIMENEVAN AALLON TEMPO",
       "floatLift": "KELLUNTA",
       "freq": "TAAJUUS",
+      "travel": "KULKUNOPEUS",
       "heaveSkew": "AALLON VINOUS",
       "height": "KORKEUS",
       "peak": "HUIPPU",
@@ -760,6 +761,12 @@
       "modesHint": "Käytä toista tai molempia: LIIKUTA uittaa sinua eteenpäin kun kävelet tai juokset, LIIKEAALLOT tekee merestä sitä korkeamman ja nopeamman mitä enemmän liikut.",
       "heightCurve": "AALLONKORKEUDEN KÄYRÄ",
       "speedCurve": "AALTONOPEUDEN KÄYRÄ",
+      "speedTarget": "NOPEUSKÄYRÄ OHJAA",
+      "speedTargetValue": {
+        "tempo": "TEMPO",
+        "travel": "KULKUNOPEUS",
+        "both": "MOLEMMAT"
+      },
       "resetCurve": "PALAUTA",
       "curveHint": "Liike vasemmalta oikealle (paikallaan → täysi vauhti), AALTO- tai AALTONOPEUS-säädin kerrotaan käyrän korkeudella. Vedä pisteitä, kaksoisnapauta lisätäksesi tai poistaaksesi pisteen. Liike nyt: {{level}} %.",
       "slowOn": "HIDASTUSKÄYRÄT",
