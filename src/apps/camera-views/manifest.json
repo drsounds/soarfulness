@@ -4,7 +4,7 @@
   "name": "KAMERAVYER",
   "title": "Camera views",
   "version": "1.0.0",
-  "description": "Where the camera looks at the bather from: first person, or from behind, the front, the left or the right at a chosen angle, distance and height; a zoom-out that then tracks the bather or freezes the camera; an aperture (depth of field) focused on the bather; and extra views in movable, resizable windows on the main screen.",
+  "description": "Where the camera looks at the bather from: first person, or from behind, the front, the left or the right at a chosen angle, distance and height; a fixed spot that stays put and turns to track the bather; a zoom-out that then freezes the camera; a soft chase camera that trails the bather with adjustable lag and look-ahead; an aperture (depth of field) focused on the bather; and extra views in movable, resizable windows on the main screen.",
   "kind": "motion",
   "archetype": "camera",
   "settingsGroup": "camera",

@@ -6,14 +6,23 @@
  * How a view follows the bather:
  * - eye: first person, the camera is the bather's eyes (as before);
  * - orbit: from a side (angle) at a distance and height, turning with the bather;
- * - zoomTrack: zooms out from the bather, then stays at that spot and keeps
- *   turning to look at them;
+ * - fixedTrack: no zoom; the camera is put at the side/distance/height spot
+ *   and stays there (it doesn't follow), turning to look at the bather
+ *   (stored as "zoomTrack" before, which now reads as this);
  * - zoomFreeze: zooms out, then the camera stops still while the bather
- *   moves freely.
+ *   moves freely;
+ * - follow: a soft chase camera (like a car game's) that trails the bather
+ *   at the side/distance/height with lag, see the follow* settings.
  */
-export type CamViewMode = "eye" | "orbit" | "zoomTrack" | "zoomFreeze";
+export type CamViewMode = "eye" | "orbit" | "fixedTrack" | "zoomFreeze" | "follow";
 
-export const CAM_VIEW_MODES: readonly CamViewMode[] = ["eye", "orbit", "zoomTrack", "zoomFreeze"];
+export const CAM_VIEW_MODES: readonly CamViewMode[] = [
+  "eye",
+  "orbit",
+  "fixedTrack",
+  "zoomFreeze",
+  "follow",
+];
 
 /** One view: the main screen's, or a window's. */
 export type CamViewSpec = {
@@ -28,6 +37,14 @@ export type CamViewSpec = {
   zoom: number;
   /** Seconds the zoom-out takes. */
   zoomTime: number;
+  /** Soft follow: seconds the camera's position takes to catch up (lag). */
+  followLag: number;
+  /** Soft follow: seconds the camera takes to swing round behind a turn. */
+  followTurnLag: number;
+  /** Soft follow: seconds the camera's aim takes to settle on the bather. */
+  followAimLag: number;
+  /** Soft follow: aim this many seconds of movement ahead of the bather. */
+  followLookAhead: number;
 };
 
 /** An extra view in a window on the main screen. */
@@ -49,6 +66,10 @@ export type CameraViewsSettings = {
   camViewHeight: number;
   camViewZoom: number;
   camViewZoomTime: number;
+  camViewFollowLag: number;
+  camViewFollowTurnLag: number;
+  camViewFollowAimLag: number;
+  camViewFollowLookAhead: number;
   /**
    * BLÄNDARE: f-number of the main camera's lens (smaller = more blur away
    * from the focus); 0 = everything sharp (no depth of field).
@@ -66,6 +87,14 @@ export type CameraViewsSettings = {
   camViewWindowRes: number;
 };
 
+/** Soft follow defaults: a gentle chase cam that settles in about a second. */
+export const FOLLOW_DEFAULTS = {
+  followLag: 0.6,
+  followTurnLag: 1.2,
+  followAimLag: 0.25,
+  followLookAhead: 0.4,
+} as const;
+
 export const CAMERA_VIEWS_DEFAULTS: CameraViewsSettings = {
   camViewMode: "eye",
   camViewAngle: 0,
@@ -73,6 +102,10 @@ export const CAMERA_VIEWS_DEFAULTS: CameraViewsSettings = {
   camViewHeight: 0.5,
   camViewZoom: 25,
   camViewZoomTime: 2,
+  camViewFollowLag: FOLLOW_DEFAULTS.followLag,
+  camViewFollowTurnLag: FOLLOW_DEFAULTS.followTurnLag,
+  camViewFollowAimLag: FOLLOW_DEFAULTS.followAimLag,
+  camViewFollowLookAhead: FOLLOW_DEFAULTS.followLookAhead,
   camViewAperture: 0,
   camViewFocus: 0,
   camViewMaxBlur: 2,
@@ -100,6 +133,8 @@ const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 export function sanitizeCamViewMode(v: unknown): CamViewMode {
+  // The old zoom-out + track mode is now the fixed (no zoom) tracking view.
+  if (v === "zoomTrack") return "fixedTrack";
   return CAM_VIEW_MODES.includes(v as CamViewMode) ? (v as CamViewMode) : "eye";
 }
 
@@ -122,6 +157,10 @@ function sanitizeWindow(v: unknown, i: number): CamViewWindow | null {
     height: num(o.height, 0.5),
     zoom: Math.max(0, num(o.zoom, 25)),
     zoomTime: Math.max(0, num(o.zoomTime, 2)),
+    followLag: Math.max(0, num(o.followLag, FOLLOW_DEFAULTS.followLag)),
+    followTurnLag: Math.max(0, num(o.followTurnLag, FOLLOW_DEFAULTS.followTurnLag)),
+    followAimLag: Math.max(0, num(o.followAimLag, FOLLOW_DEFAULTS.followAimLag)),
+    followLookAhead: num(o.followLookAhead, FOLLOW_DEFAULTS.followLookAhead),
     x: clamp(num(o.x, 0.05), 0, 1 - w),
     y: clamp(num(o.y, 0.1), 0, 1 - h),
     w,
@@ -159,6 +198,7 @@ export function newCamViewWindow(existing: readonly CamViewWindow[]): CamViewWin
     height: 0.4,
     zoom: 25,
     zoomTime: 2,
+    ...FOLLOW_DEFAULTS,
     x: n % 2 === 0 ? 0.02 : 0.64,
     y: 0.12 + Math.floor(n / 2) * 0.3,
     w: 0.34,
@@ -185,5 +225,9 @@ export function mainCamViewSpec(s: Readonly<CameraViewsSettings>): CamViewSpec {
     height: s.camViewHeight,
     zoom: s.camViewZoom,
     zoomTime: s.camViewZoomTime,
+    followLag: s.camViewFollowLag,
+    followTurnLag: s.camViewFollowTurnLag,
+    followAimLag: s.camViewFollowAimLag,
+    followLookAhead: s.camViewFollowLookAhead,
   };
 }
