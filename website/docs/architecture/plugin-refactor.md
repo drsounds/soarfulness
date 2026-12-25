@@ -63,8 +63,11 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | `roaming` | ROAMING | motion | roaming | | `RoamingMotion.ts`, `roamingBridge.ts`, `RoamingPanel.tsx`, `RoamingDebugWindow.tsx` |
 | `live-update` | UPPDATERING | feature | app | | `LiveUpdatePanel.tsx`, `useLiveUpdate.ts`, `liveUpdateStatus.ts` (native: `LiveUpdatePlugin.java`) |
 | `gamepad` | GAMEPAD | feature | gamepad | | `bindings.ts`, `GamepadMapper.ts`, `gamepadInput.ts`, `GamepadPanel.tsx`, `GamepadDebugWindow.tsx` |
+| `scene-transform` | SCENPLACERING | content | place | | `sceneTransform.ts`, `SceneTransformPanel.tsx` (applied by the scene loader in `routes/index.tsx`) |
 | `shortcuts` | GENVÄGAR | feature | shortcuts | | `config.ts`, `store.ts`, `visibility.ts`, `rows.ts`, `Movable.tsx`, `ShortcutTray.tsx`, `ShortcutsHost.tsx`, `ShortcutsPanel.tsx` |
 | `voice` | VOICE | feature | voice | | `commands.ts`, `VoiceCommandRegistry.ts`, `settingTargets.ts`, `speechEngines.ts`, `VoiceRuntime.ts`, `VoicePanel.tsx` |
+| `player-v2` | SPELARE V2 | bather | bather | | `bodyPhysics.ts`, `animation.ts`, `skeleton.ts`, `AstralBody.ts`, `astralAvailable.ts`, `hostBridge.ts`, `SwimSuit.ts` (model: `public/apps/suit`), `FloatBelt.ts`, `SwingHarness.ts`, `PlayerV2Runtime.ts`, `PlayerV2Panel.tsx` (belt float line + belt-off buoyancy run in the host's float block). Ships everywhere except the astral body (`webOnlyFiles`): native builds use `src/native-stubs/player-v2/` for it |
+| `camera-views` | KAMERAVYER | motion | camera | | `settings.ts`, `viewRig.ts` (first person / round the bather / zoom-out track or freeze), `aperture.ts` (BLÄNDARE depth of field via the host's BokehPass), `CameraViewsRuntime.ts` (`place()` after `apps.frame`, `renderWindows()` after the last render), `ViewWindows.tsx` (window frames on the main screen), `liveWindows.ts`, `zoomTrigger.ts`, `CameraViewsPanel.tsx` |
 | `retro` | RETRO | screen-fx | graphics | | `retroShader.ts` |
 | `rain` | REGN | scene-fx | weather | day-night, wind | `Rainfall.ts`, `RainAudio.ts` |
 | `sky-puffs` | MOLNPUFFAR | scene-fx | clouds | | `SkyPuffsRuntime.ts` |
@@ -73,6 +76,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | `torus-rings` | BADRINGAR | scene-fx | effects | | `TorusRingField.ts`, `TorusRingsRuntime.ts` |
 | `underwater-fog` | UNDERVATTENDIS | screen-fx | weather | | `underwaterFog.ts`, `UnderwaterFogOverlay.ts` |
 | `wind` | VIND | environment | weather | | `wind.ts`, `WindAudio.ts`, `WindPanel.tsx` |
+| `whirlpool-clear` | VIRVELFRIZON | content | camera | tornado | `clearance.ts` (xz box vs circle), `WhirlpoolClearRuntime.ts` (slides scene objects and decorations out of the whirlpool's radius while it is on; reads `FrameContext.whirlpool`), `WhirlpoolClearPanel.tsx` (rows sit with TORNADO's) |
 
 Everything not listed here (waves, water material, camera modes, clouds,
 scenes, sound, the settings panel itself) is still the **core app**, in

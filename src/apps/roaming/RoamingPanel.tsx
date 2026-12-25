@@ -16,7 +16,13 @@ import { lastRoamingMotion, onRoamingMotion, roamingAvailable } from "./roamingB
 import type { RoamingMotionEvent } from "./RoamingMotion";
 import { currentRoamingRuntime } from "./RoamingRuntime";
 import { MoveCurveEditor } from "./MoveCurveEditor";
-import { DEFAULT_WAVE_HEIGHT_CURVE, DEFAULT_WAVE_SPEED_CURVE } from "./moveCurve";
+import {
+  DEFAULT_WAVE_HEIGHT_CURVE,
+  DEFAULT_WAVE_HEIGHT_SLOW_CURVE,
+  DEFAULT_WAVE_SPEED_CURVE,
+  DEFAULT_WAVE_SPEED_SLOW_CURVE,
+  type MoveCurvePoint,
+} from "./moveCurve";
 import type { RoamingSettings } from "./settings";
 
 // ROAMING dials. Reads and writes the app's settings handle
@@ -34,6 +40,10 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
     roamingWavesOn,
     roamingWaveHeightCurve,
     roamingWaveSpeedCurve,
+    roamingWavesSlowOn,
+    roamingWaveSlowTime,
+    roamingWaveHeightSlowCurve,
+    roamingWaveSpeedSlowCurve,
     roamingStrength,
     roamingAccel,
     roamingGlide,
@@ -66,7 +76,12 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
   }, [roamingOn]);
   // MOVEMENT WAVES: poll the live movement level and multipliers for the
   // curve markers (the runtime lives in the render loop, not in React).
-  const [live, setLive] = useState<{ level: number; amp: number; speed: number } | null>(null);
+  const [live, setLive] = useState<{
+    level: number;
+    amp: number;
+    speed: number;
+    slow: number;
+  } | null>(null);
   useEffect(() => {
     if (!roamingOn || !roamingWavesOn) {
       setLive(null);
@@ -74,12 +89,24 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
     }
     const read = () => {
       const rt = currentRoamingRuntime();
-      setLive(rt ? { level: rt.motion.level, amp: rt.waveMul.amp, speed: rt.waveMul.speed } : null);
+      setLive(
+        rt
+          ? {
+              level: rt.waveEase.level,
+              amp: rt.waveMul.amp,
+              speed: rt.waveMul.speed,
+              slow: rt.waveEase.slowWeight,
+            }
+          : null,
+      );
     };
     read();
     const id = window.setInterval(read, 120);
     return () => window.clearInterval(id);
   }, [roamingOn, roamingWavesOn]);
+  /** Whether the speed-up (false) or slowdown (true) pair is driving the waves now. */
+  const curveActive = (slow: boolean) =>
+    !roamingWavesSlowOn ? !slow : live ? live.slow > 0.5 === slow : !slow;
   const map = useMemo(() => decodeGestureMap(roamingGestureMap), [roamingGestureMap]);
   const liveGesture = last ? gestureFor(last) : null;
   const hint =
@@ -152,6 +179,7 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
                       fallback: DEFAULT_WAVE_HEIGHT_CURVE,
                       color: "#38bdf8",
                       now: live?.amp,
+                      slow: false,
                     },
                     {
                       key: "roamingWaveSpeedCurve",
@@ -160,14 +188,49 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
                       fallback: DEFAULT_WAVE_SPEED_CURVE,
                       color: "#a78bfa",
                       now: live?.speed,
+                      slow: false,
                     },
-                  ] as const
+                    ...(roamingWavesSlowOn
+                      ? ([
+                          {
+                            key: "roamingWaveHeightSlowCurve",
+                            label: t("dial.roaming.heightSlowCurve"),
+                            value: roamingWaveHeightSlowCurve,
+                            fallback: DEFAULT_WAVE_HEIGHT_SLOW_CURVE,
+                            color: "#2dd4bf",
+                            now: live?.amp,
+                            slow: true,
+                          },
+                          {
+                            key: "roamingWaveSpeedSlowCurve",
+                            label: t("dial.roaming.speedSlowCurve"),
+                            value: roamingWaveSpeedSlowCurve,
+                            fallback: DEFAULT_WAVE_SPEED_SLOW_CURVE,
+                            color: "#f0abfc",
+                            now: live?.speed,
+                            slow: true,
+                          },
+                        ] as const)
+                      : []),
+                  ] as {
+                    key:
+                      | "roamingWaveHeightCurve"
+                      | "roamingWaveSpeedCurve"
+                      | "roamingWaveHeightSlowCurve"
+                      | "roamingWaveSpeedSlowCurve";
+                    label: string;
+                    value: MoveCurvePoint[];
+                    fallback: MoveCurvePoint[];
+                    color: string;
+                    now: number | undefined;
+                    slow: boolean;
+                  }[]
                 ).map((c) => (
                   <div key={c.key} className="flex flex-col gap-1" data-roaming-curve={c.key}>
                     <div className="flex items-center gap-2">
                       <span className="flex-1 text-[10px] tracking-[0.2em] ui-ink">
                         {c.label}
-                        {c.now !== undefined && (
+                        {c.now !== undefined && curveActive(c.slow) && (
                           <span className="ui-ink-muted"> · ×{c.now.toFixed(2)}</span>
                         )}
                       </span>
@@ -184,9 +247,10 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
                       points={c.value}
                       fallback={c.fallback}
                       onChange={(v) => s[c.key](v)}
-                      level={live ? live.level : null}
+                      level={live && curveActive(c.slow) ? live.level : null}
                       color={c.color}
                       ariaLabel={c.label}
+                      mirrored={c.slow}
                     />
                   </div>
                 ))}
@@ -194,6 +258,36 @@ export function RoamingPanel({ roaming }: { roaming: AppSettingsHandle<RoamingSe
                   {t("dial.roaming.curveHint", {
                     level: Math.round((live?.level ?? 0) * 100),
                   })}
+                </p>
+                <SettingRow
+                  label={t("dial.roaming.slowOn")}
+                  value={onOff(roamingWavesSlowOn)}
+                  onDec={() => s.roamingWavesSlowOn(false)}
+                  onInc={() => s.roamingWavesSlowOn(true)}
+                />
+                {roamingWavesSlowOn && (
+                  <SettingRow
+                    label={t("dial.roaming.slowTime")}
+                    mode="number"
+                    value={`${roamingWaveSlowTime.toFixed(1)} s`}
+                    rawValue={roamingWaveSlowTime}
+                    onSet={(v) => s.roamingWaveSlowTime(v)}
+                    min={0.2}
+                    max={30}
+                    step={0.5}
+                    onDec={() => s.roamingWaveSlowTime((v) => step(v, -0.5, 0.2, 30))}
+                    onInc={() => s.roamingWaveSlowTime((v) => step(v, 0.5, 0.2, 30))}
+                  />
+                )}
+                <p className="text-[10px] font-light leading-snug ui-ink-faint">
+                  {roamingWavesSlowOn
+                    ? t("dial.roaming.slowHint", {
+                        state:
+                          live && live.slow > 0.5
+                            ? t("dial.roaming.slowStateSlowing")
+                            : t("dial.roaming.slowStateRising"),
+                      })
+                    : t("dial.roaming.slowOffHint")}
                 </p>
               </div>
             </Findable>

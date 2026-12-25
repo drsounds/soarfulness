@@ -22,6 +22,9 @@ import { Link } from "@tanstack/react-router";
 import { SettingRow } from "@/components/SettingRow";
 import { SkyLookSettings } from "@/components/SkyLookSettings";
 import { DecorationSettings, type DecorationControls } from "@/apps/decorations/DecorationPanel";
+import { SceneTransformPanel } from "@/apps/scene-transform/SceneTransformPanel";
+import type { SceneTransformSettings } from "@/apps/scene-transform/settings";
+import type { ManifestTransform } from "@/apps/scene-transform/sceneTransform";
 import {
   Findable,
   G,
@@ -43,12 +46,18 @@ import { OpenDriftPanel } from "@/apps/open-drift/OpenDriftPanel";
 import { StreamifyPanel } from "@/apps/streamify/StreamifyPanel";
 import { CollisionPanel } from "@/apps/collision/CollisionPanel";
 import type { CollisionSettings } from "@/apps/collision/settings";
+import { WhirlpoolClearPanel } from "@/apps/whirlpool-clear/WhirlpoolClearPanel";
+import type { WhirlpoolClearSettings } from "@/apps/whirlpool-clear/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
 import { AirResistancePanel } from "@/apps/air-resistance/AirResistancePanel";
 import { Clouds3dPanel } from "@/apps/clouds-3d/Clouds3dPanel";
 import type { Clouds3dSettings } from "@/apps/clouds-3d/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
+import { PlayerV2Panel } from "@/apps/player-v2/PlayerV2Panel";
+import type { PlayerV2Settings } from "@/apps/player-v2/settings";
+import { CameraViewsPanel } from "@/apps/camera-views/CameraViewsPanel";
+import type { CameraViewsSettings } from "@/apps/camera-views/settings";
 import { Backdrop3dPanel } from "@/apps/backdrop-3d/Backdrop3dPanel";
 import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import { RoamingPanel } from "@/apps/roaming/RoamingPanel";
@@ -459,11 +468,13 @@ function ViewAspectSettingsSection({
   onChange,
   uiMode,
   onUiModeChange,
+  onReset,
 }: {
   value: ViewAspect;
   onChange: (aspect: ViewAspect) => void;
   uiMode: ViewUiMode;
   onUiModeChange: (mode: ViewUiMode) => void;
+  onReset: () => void;
 }) {
   const { t } = useTranslation();
   const options = VIEW_ASPECTS.map((aspect) =>
@@ -506,6 +517,19 @@ function ViewAspectSettingsSection({
           )
         }
       />
+      <div className="flex flex-col gap-1 py-1">
+        <button
+          type="button"
+          className="pointer-events-auto self-start rounded-full border px-2 py-0.5 text-[9px] tracking-wider ui-line-2 ui-press transition active:scale-95 disabled:opacity-40"
+          disabled={value === "screen" && uiMode === "follow"}
+          onClick={onReset}
+        >
+          {t("theme.aspectReset")}
+        </button>
+        <p className="text-[10px] font-light leading-snug ui-ink-faint">
+          {t("theme.aspectResetHint")}
+        </p>
+      </div>
     </>
   );
 }
@@ -613,6 +637,8 @@ export type SettingsPanelProps = {
   shortcutHostGroups?: readonly SettingsGroupId[];
   viewAspect: ViewAspect;
   setViewAspect: (aspect: ViewAspect) => void;
+  /** Resets only view aspect + overlay layout back to defaults. */
+  resetViewAspect: () => void;
   viewUiMode: ViewUiMode;
   setViewUiMode: (mode: ViewUiMode) => void;
   // DEKORATIONER: the current scene's placed .glb models
@@ -621,6 +647,13 @@ export type SettingsPanelProps = {
   // VIND: the wind list, its effects and sound (apps/wind/WindPanel.tsx).
   wind: WindControls;
   airResistance: AppSettingsHandle<AirResistanceSettings>;
+  // SPELARE V2: the optional astral-body player (apps/player-v2).
+  playerV2: AppSettingsHandle<PlayerV2Settings>;
+  cameraViews: AppSettingsHandle<CameraViewsSettings>;
+  // SCENPLACERING (apps/scene-transform): per-scene placement overrides and
+  // the current scene's own manifest transform (null until it has loaded).
+  sceneTransform: AppSettingsHandle<SceneTransformSettings>;
+  sceneManifestBase: ManifestTransform | null;
   backdrop3d: AppSettingsHandle<Backdrop3dSettings>;
   snow: AppSettingsHandle<SnowSettings>;
   retro: AppSettingsHandle<RetroSettings>;
@@ -630,6 +663,7 @@ export type SettingsPanelProps = {
   openDrift: AppSettingsHandle<OpenDriftSettings>;
   streamify: AppSettingsHandle<StreamifySettings>;
   collision: AppSettingsHandle<CollisionSettings>;
+  whirlpoolClear: AppSettingsHandle<WhirlpoolClearSettings>;
   roaming: AppSettingsHandle<RoamingSettings>;
   gamepad: AppSettingsHandle<GamepadSettings>;
   pip: AppSettingsHandle<PipSettings>;
@@ -1834,6 +1868,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const roamingAppOn = useAppEnabled(appFlags, "roaming");
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
   const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
@@ -2551,6 +2586,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const onOff = (v: boolean) => (v ? t("common.on") : t("common.off"));
   const enabledModes = useEnabledModes();
   const tornadoAppOn = useTornadoAppOn();
+  const whirlpoolClearAppOn = useAppEnabled(appFlags, "whirlpool-clear");
   const rideAppOn = useRideAppOn();
   // EXTREME (src/lib/extremeLimits.ts): while it's off the strength/size
   // dials top out at ~25 % of their extreme max.
@@ -3913,6 +3949,17 @@ export function SettingsPanel(props: SettingsPanelProps) {
               }
             />
           )}
+        {/* VIRVELFRIZON: move scene objects and decorations out of the
+                    whirlpool's radius while it is on. */}
+        {tornadoAppOn &&
+          whirlpoolClearAppOn &&
+          (cameraMode === "float" ||
+            cameraMode === "noclip" ||
+            cameraMode === "watercraft" ||
+            cameraMode === "swing" ||
+            cameraMode === "bodyflight") && (
+            <WhirlpoolClearPanel whirlpoolClear={props.whirlpoolClear} />
+          )}
         {(cameraMode === "float" ||
           cameraMode === "noclip" ||
           cameraMode === "watercraft" ||
@@ -4519,6 +4566,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onDec={() => setWakeLock(false)}
           onInc={() => setWakeLock(true)}
         />
+        {cameraViewsAppOn && <CameraViewsPanel cameraViews={props.cameraViews} />}
       </G>
       <G id="bather">
         <SettingRow
@@ -4711,6 +4759,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           extraLayers={hoodExtraLayers}
           setExtraLayers={setHoodExtraLayers}
         />
+        <PlayerV2Panel playerV2={props.playerV2} />
       </G>
       <G id="graphics">
         <SettingRow
@@ -5713,6 +5762,12 @@ export function SettingsPanel(props: SettingsPanelProps) {
             )}
           </div>
         </Findable>
+        <SceneTransformPanel
+          sceneTransform={props.sceneTransform}
+          sceneId={sceneId}
+          sceneName={sceneId ? (scenes.find((s) => s.id === sceneId)?.name ?? sceneId) : ""}
+          base={props.sceneManifestBase}
+        />
         <Findable label={t("decorations.title")}>
           <DecorationSettings c={props.decorations} />
         </Findable>
@@ -6072,6 +6127,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onChange={props.setViewAspect}
           uiMode={props.viewUiMode}
           onUiModeChange={props.setViewUiMode}
+          onReset={props.resetViewAspect}
         />
       </G>
     </>

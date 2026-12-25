@@ -96,12 +96,12 @@ describe("wind sound", () => {
     );
   });
 
-  test("a side wind pans to that ear and pitch rises with speed", () => {
+  test("a side wind pans to that ear and gets louder with speed", () => {
     // padToWorldXZ's basis: forward (0, 1) has right (-1, 0). A wind blowing
     // toward +x comes from -x, the right ear.
     const fromRight = hearWind({ x: 8, z: 0 }, { x: 0, z: 0 }, fwd, 0);
     expect(fromRight.pan).toBeCloseTo(1, 6);
-    expect(windVoice(20, 0).rushHz).toBeGreaterThan(windVoice(5, 0).rushHz);
+    expect(windVoice(20, 0).gain).toBeGreaterThan(windVoice(5, 0).gain);
   });
 
   test("altitude: water fades, surface noise peaks low, breeze grows", () => {

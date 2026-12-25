@@ -1,7 +1,15 @@
 name: Capacitor Android build
 
 on:
-  # Build a fresh APK when the web app or Android build inputs change.
+  # Every merge to main that touches the web app or the Android build
+  # builds the debug APKs and, when signing and Play secrets are set, also
+  # builds the signed release AAB and publishes it to Play Console, with no
+  # manual run needed. Repository variables (Settings > Secrets and variables
+  # > Actions > Variables) tune the automatic publish:
+  #   ANDROID_AUTO_PUBLISH          set to "false" to build only debug APKs
+  #   ANDROID_AUTO_PUBLISH_FLAVOR   soarfulness (default), aquafulness,
+  #                                 roamnium, both or all
+  #   ANDROID_AUTO_PUBLISH_TRACK    internal (default), alpha, beta, production
   push:
     branches: [main]
     paths:
@@ -19,8 +27,7 @@ on:
       - "src/**"
       - "tsconfig.json"
       - "vite.config.ts"
-  # Use workflow_dispatch when a signed release AAB or Play Console upload
-  # is needed.
+  # Manual runs still work, e.g. to publish another flavor or track.
   workflow_dispatch:
     inputs:
       track:
@@ -44,6 +51,14 @@ on:
           - roamnium
           - both
           - all
+
+# Merges close together must not publish to Play Console at the same time
+# (two edits on one app conflict). Runs queue instead of overlapping; a newer
+# queued run replaces an older one that hasn't started, so the latest main
+# is what gets published.
+concurrency:
+  group: capacitor-android-${{ github.ref }}
+  cancel-in-progress: false
 
 # The web bundling itself (`build:capacitor` + `cap sync android`) runs
 # once, in the `web-bundle` job (build-capacitor-web-bundle.yml, shared
@@ -158,8 +173,9 @@ jobs:
         working-directory: android
         run: ./gradlew assembleSoarfulnessDebug assembleAquafulnessDebug assembleRoamniumDebug
 
-      # Push builds always publish a debug APK per flavor for verification.
-      # Manual runs with signing configured publish the release AAB instead.
+      # Push builds always upload a debug APK per flavor for verification
+      # (alongside the release AAB when signing is set). Manual runs with
+      # signing configured upload only the release AAB.
       - name: Upload Soarfulness debug APK
         if: github.event_name == 'push' || steps.flags.outputs.has-signing != 'true'
         uses: actions/upload-artifact@v4
@@ -187,7 +203,8 @@ jobs:
   release-aab:
     name: Build & publish signed release AAB
     needs: [web-bundle, debug-apk]
-    if: github.event_name == 'workflow_dispatch' && needs.debug-apk.outputs.has-signing == 'true'
+    # Manual runs, and pushes to main unless ANDROID_AUTO_PUBLISH is "false".
+    if: needs.debug-apk.outputs.has-signing == 'true' && (github.event_name == 'workflow_dispatch' || vars.ANDROID_AUTO_PUBLISH != 'false')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -199,7 +216,7 @@ jobs:
       # "soarfulness" can equal one (e.g. the key alias). An empty output
       # then made fromJSON fail before the job even started.
       matrix:
-        flavor: ${{ fromJSON('{"soarfulness":["soarfulness"],"aquafulness":["aquafulness"],"roamnium":["roamnium"],"both":["soarfulness","aquafulness"],"all":["soarfulness","aquafulness","roamnium"]}')[github.event.inputs.flavor || 'soarfulness'] }}
+        flavor: ${{ fromJSON('{"soarfulness":["soarfulness"],"aquafulness":["aquafulness"],"roamnium":["roamnium"],"both":["soarfulness","aquafulness"],"all":["soarfulness","aquafulness","roamnium"]}')[github.event.inputs.flavor || vars.ANDROID_AUTO_PUBLISH_FLAVOR || 'soarfulness'] }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -287,7 +304,7 @@ jobs:
   play-submit:
     name: Submit to Play Console
     needs: [debug-apk, release-aab]
-    if: github.event_name == 'workflow_dispatch' && needs.debug-apk.outputs.has-play-submit == 'true'
+    if: needs.debug-apk.outputs.has-play-submit == 'true' && (github.event_name == 'workflow_dispatch' || vars.ANDROID_AUTO_PUBLISH != 'false')
     runs-on: ubuntu-latest
     # Aquafulness (se.aquafulness.app.gen09) and Roamnium (se.roamnium.app) each
     # need their Play Console app created and a first AAB uploaded by hand before this can submit to it: the Play
@@ -300,7 +317,7 @@ jobs:
       # "soarfulness" can equal one (e.g. the key alias). An empty output
       # then made fromJSON fail before the job even started.
       matrix:
-        flavor: ${{ fromJSON('{"soarfulness":["soarfulness"],"aquafulness":["aquafulness"],"roamnium":["roamnium"],"both":["soarfulness","aquafulness"],"all":["soarfulness","aquafulness","roamnium"]}')[github.event.inputs.flavor || 'soarfulness'] }}
+        flavor: ${{ fromJSON('{"soarfulness":["soarfulness"],"aquafulness":["aquafulness"],"roamnium":["roamnium"],"both":["soarfulness","aquafulness"],"all":["soarfulness","aquafulness","roamnium"]}')[github.event.inputs.flavor || vars.ANDROID_AUTO_PUBLISH_FLAVOR || 'soarfulness'] }}
     steps:
       - name: Download release AAB
         uses: actions/download-artifact@v4
@@ -321,7 +338,7 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: ${{ fromJSON('{"soarfulness":"se.soarfulness.app.gen8","aquafulness":"se.aquafulness.app.gen09","roamnium":"se.roamnium.app"}')[matrix.flavor] }}
           releaseFiles: android/app/build/outputs/bundle/release/app-${{ matrix.flavor }}-release.aab
-          track: ${{ github.event.inputs.track || 'internal' }}
+          track: ${{ github.event.inputs.track || vars.ANDROID_AUTO_PUBLISH_TRACK || 'internal' }}
 
       - name: Wait for Play to finish processing
         if: steps.submit.outcome == 'failure'
@@ -334,4 +351,4 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: ${{ fromJSON('{"soarfulness":"se.soarfulness.app.gen8","aquafulness":"se.aquafulness.app.gen09","roamnium":"se.roamnium.app"}')[matrix.flavor] }}
           releaseFiles: android/app/build/outputs/bundle/release/app-${{ matrix.flavor }}-release.aab
-          track: ${{ github.event.inputs.track || 'internal' }}
+          track: ${{ github.event.inputs.track || vars.ANDROID_AUTO_PUBLISH_TRACK || 'internal' }}

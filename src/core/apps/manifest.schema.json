@@ -30,7 +30,16 @@
       "type": "string"
     },
     "kind": {
-      "enum": ["scene-fx", "screen-fx", "motion", "environment", "bather", "content", "camera-mode", "feature"]
+      "enum": [
+        "scene-fx",
+        "screen-fx",
+        "motion",
+        "environment",
+        "bather",
+        "content",
+        "camera-mode",
+        "feature"
+      ]
     },
     "archetype": {
       "type": "string",
@@ -87,6 +96,33 @@
     "order": {
       "type": "number",
       "description": "Start and frame order of the app's runtime (lower first, default 0)."
+    },
+    "webOnly": {
+      "type": "boolean",
+      "description": "Only on the web site: left out of native (Capacitor/Android) builds, where src/native-stubs/<id>/ stands in for it, and switched off when running inside the native app."
+    },
+    "i18nNamespace": {
+      "type": "string",
+      "description": "Top-level key of the app's texts in src/locales/*.json (dropped from native builds when webOnly)."
+    },
+    "settingsPrefix": {
+      "type": "string",
+      "description": "Prefix of the app's settings keys (their VOICE catalog entries are dropped from native builds when webOnly)."
+    },
+    "webOnlyFiles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "File names in the app's folder left out of native builds (the app itself ships): every import of one gets src/native-stubs/<id>/<name> instead."
+    },
+    "webOnlyI18nKeys": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Keys inside i18nNamespace dropped from native builds (texts of the webOnlyFiles)."
+    },
+    "webOnlySettings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Settings keys whose VOICE catalog entries are dropped from native builds."
     }
   }
 }

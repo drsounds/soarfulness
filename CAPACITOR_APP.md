@@ -69,8 +69,13 @@ Web Audio graph it uses in the browser/PWA build:
 is a thin JS-facing bridge — the actual `android.media.MediaPlayer`
 (entirely outside the WebView's own media pipeline) lives in
 `AmbientAudioService`, a real foreground `Service` the plugin binds to.
-It requests `AUDIOFOCUS_GAIN` once and then simply never reacts to
-focus-change callbacks, so playback is never interrupted. `src/lib/
+It never requests audio focus at all, so playback is never interrupted
+and another app's music or podcast keeps playing alongside it (asking for
+`AUDIOFOCUS_GAIN` made those apps pause when the bath started). For the
+same reason the web-side sounds that play during a bath (the VINDLJUD wind
+track, fireworks) go through Web Audio buffers, not `<audio>` elements:
+Chromium takes audio focus for a long-playing media element and pauses
+other apps. `src/lib/
 ambientAudio.ts` is the JS-side wrapper (`registerPlugin("AmbientAudio")`);
 `MainActivity.java` registers the plugin by hand since it isn't an
 npm-published Capacitor plugin `cap sync` would pick up on its own.
@@ -165,6 +170,23 @@ app keeps itself in sync with the version deployed at
 Play Store release, and the updated version works offline just like the
 bundled one. No third-party update service is involved: the deployed site
 itself is the update server.
+
+**Where updates come from: `/native`, not the web site itself.** The
+web site can carry apps that must never reach the Android app (apps whose
+manifest says `"webOnly": true`, and files an app lists in
+`"webOnlyFiles"`, such as SPELARE V2's astral body; see
+`scripts/vite-plugin-web-only-apps.ts`). So the site also serves a second
+build of the same commit made the way the APK's bundle is: `bun run
+build:native-update` runs `build:capacitor` (`EXCLUDE_WEB_ONLY_APPS=1`,
+static `index.html`) and keeps its `.output/public` as `native-bundle/`.
+The Docker image builds it before the web build, and `serve.mjs` serves it
+under `/native`. Every flavor's `R.string.live_update_url` (and
+`updateUrl` in `src/core/apps/edition.ts`) points at `<site>/native`. APKs
+from before that still ask the site root; `serve.mjs` recognises their
+updater by its `Dalvik/` user agent (Android's HttpURLConnection; the
+WebView never sends that) and answers it from `native-bundle/` too. Inside
+the app, web-only apps also stay switched off at runtime, whatever bundle
+it runs.
 
 **How a bundle gets published.** Every build (the Lovable/Cloudflare
 deploy included) writes `/capacitor-live-update.json` next to the built
@@ -357,9 +379,14 @@ and `bundle/<flavor>Release/app-<flavor>-release.aab`. In Android Studio,
 pick the flavor under Build Variants.
 
 The **Capacitor Android build** workflow builds debug APKs of every flavor on
-every run; a manual run's `flavor` input (soarfulness, aquafulness, roamnium,
-both = Soarfulness and Aquafulness, or all) picks which release AABs are built
-and submitted. The same first-upload-by-hand step applies to `se.roamnium.app`. Before the first
+every run. Every merge to `main` that touches the app also builds the signed
+release AAB and submits it to Play Console automatically (when the signing and
+Play secrets are set). A manual run's `flavor` input (soarfulness, aquafulness,
+roamnium, both = Soarfulness and Aquafulness, or all) picks which release AABs
+are built and submitted; for merges, the repository variable
+`ANDROID_AUTO_PUBLISH_FLAVOR` does (default soarfulness), with
+`ANDROID_AUTO_PUBLISH_TRACK` for the track (default internal) and
+`ANDROID_AUTO_PUBLISH=false` to turn automatic publishing off. The same first-upload-by-hand step applies to `se.roamnium.app`. Before the first
 Aquafulness submit, create the app `se.aquafulness.app.gen09` in Play Console
 and upload one AAB by hand (the Play API can't create an app). Both flavors
 are signed with the same upload key. Put the Aquafulness Play App Signing
@@ -410,7 +437,8 @@ permanently blocks every future upload at that number.
 `*.jks`/`*.keystore`.
 
 Automated Play Console submission (`r0adkll/upload-google-play`, gated on
-`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` and only run on manual `workflow_dispatch`)
+`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`; runs on every merge to `main` and on manual
+`workflow_dispatch`)
 has the same hard prerequisite `native/NATIVE_APP.md` documents: **you must
 upload one release through the Play Console web UI by hand first** — the
 Play Developer API rejects uploads for a `packageName` it's never seen a

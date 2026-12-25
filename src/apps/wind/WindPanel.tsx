@@ -10,7 +10,12 @@ import {
   windFromBearing,
   type WindSource,
 } from "@/apps/wind/wind";
-import { WIND_SYNTH_SOURCE, windSoundOptions, type WindSettings } from "@/apps/wind/settings";
+import {
+  resolveWindTrack,
+  WIND_SYNTH_SOURCE,
+  windSoundOptions,
+  type WindSettings,
+} from "@/apps/wind/settings";
 import type { AppSoundEntry } from "@/lib/appCatalog";
 
 // VIND settings: the list of winds (each with its own direction, speed and
@@ -93,37 +98,27 @@ function useViewBearing(get: () => number) {
   return b;
 }
 
-// VINDLJUD's source picker: "" (the synthesized wind) first, then the
-// recorded wind sounds installed apps offer. A persisted id that isn't
-// offered anymore stays selectable — shown as currently silent — rather
-// than silently jumping to another sound.
+// VINDLJUD's source picker: the recorded wind sounds installed apps offer.
+// "" or an id that isn't offered anymore plays the stock recording, so it
+// shows as that one.
 function WindSoundSourceRow({ c }: { c: WindControls }) {
   const { t } = useTranslation();
   const opts = windSoundOptions(c.windSounds);
-  const known: { id: string; name: string }[] = [
-    { id: WIND_SYNTH_SOURCE, name: t("wind.soundSynth") },
-    ...opts.map((o) => ({ id: o.id, name: o.name })),
-  ];
-  if (c.windSoundSource !== WIND_SYNTH_SOURCE && !known.some((k) => k.id === c.windSoundSource)) {
-    known.push({ id: c.windSoundSource, name: t("wind.soundMissing") });
-  }
+  const current = resolveWindTrack(c.windSounds, c.windSoundSource);
   const idx = Math.max(
     0,
-    known.findIndex((k) => k.id === c.windSoundSource),
+    opts.findIndex((o) => o.id === current?.id),
   );
+  if (opts.length === 0) return null;
   return (
     <SettingRow
       label={t("wind.soundSource")}
-      value={known[idx]?.name ?? t("wind.soundSynth")}
-      options={known.map((k) => k.name)}
+      value={opts[idx]?.name ?? ""}
+      options={opts.map((o) => o.name)}
       selectedIndex={idx}
-      onSelectIndex={(i) => c.setWindSoundSource(known[i]?.id ?? WIND_SYNTH_SOURCE)}
-      onDec={() =>
-        c.setWindSoundSource(
-          known[(idx - 1 + known.length) % known.length]?.id ?? WIND_SYNTH_SOURCE,
-        )
-      }
-      onInc={() => c.setWindSoundSource(known[(idx + 1) % known.length]?.id ?? WIND_SYNTH_SOURCE)}
+      onSelectIndex={(i) => c.setWindSoundSource(opts[i]?.id ?? WIND_SYNTH_SOURCE)}
+      onDec={() => c.setWindSoundSource(opts[(idx - 1 + opts.length) % opts.length].id)}
+      onInc={() => c.setWindSoundSource(opts[(idx + 1) % opts.length].id)}
     />
   );
 }
@@ -359,18 +354,6 @@ export function WindSettings({ c }: { c: WindControls }) {
             step={0.05}
             onDec={() => c.setWindSoundSpeed((v) => Math.max(0.25, +(v - 0.05).toFixed(2)))}
             onInc={() => c.setWindSoundSpeed((v) => Math.min(3, +(v + 0.05).toFixed(2)))}
-          />
-          <SettingRow
-            label={t("wind.soundPitch")}
-            mode="number"
-            value={`${c.windSoundPitch.toFixed(2)}×`}
-            rawValue={c.windSoundPitch}
-            onSet={(v) => c.setWindSoundPitch(Math.max(0.5, Math.min(2, v)))}
-            min={0.5}
-            max={2}
-            step={0.05}
-            onDec={() => c.setWindSoundPitch((v) => Math.max(0.5, +(v - 0.05).toFixed(2)))}
-            onInc={() => c.setWindSoundPitch((v) => Math.min(2, +(v + 0.05).toFixed(2)))}
           />
           <SettingRow
             label={t("wind.underwater")}

@@ -4,7 +4,7 @@
      edition; it has every app for now (src/core/apps/edition.ts maps it to the "full" SKU). -->
 <resources>
     <string name="app_edition" translatable="false">roamnium</string>
-    <string name="live_update_url" translatable="false">https://roamnium.app.spacify.se</string>
+    <string name="live_update_url" translatable="false">https://roamnium.app.spacify.se/native</string>
     <string name="app_name">Roamnium</string>
     <string name="title_activity_main">Roamnium</string>
     <string name="package_name">se.roamnium.app</string>

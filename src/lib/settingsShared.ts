@@ -26,14 +26,19 @@ import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
 import type { CollisionSettings } from "@/apps/collision/settings";
 import { COLLISION_SETTING_KEYS } from "@/apps/collision/settings";
+import type { WhirlpoolClearSettings } from "@/apps/whirlpool-clear/settings";
+import { WHIRLPOOL_CLEAR_SETTING_KEYS } from "@/apps/whirlpool-clear/settings";
 import type { RoamingSettings } from "@/apps/roaming/settings";
 import type { GamepadSettings } from "@/apps/gamepad/settings";
 import type { PipSettings } from "@/apps/pip/settings";
 import type { VoiceSettings } from "@/apps/voice/settings";
 import type { WindSettings } from "@/apps/wind/settings";
 import type { AirResistanceSettings } from "@/apps/air-resistance/settings";
+import type { PlayerV2Settings } from "@/apps/player-v2/settings";
+import type { CameraViewsSettings } from "@/apps/camera-views/settings";
 import type { Backdrop3dSettings } from "@/apps/backdrop-3d/settings";
 import type { DecorationsSettings } from "@/apps/decorations/settings";
+import type { SceneTransformSettings } from "@/apps/scene-transform/settings";
 import type { CustomWaterType } from "@/lib/waterTypes";
 import { OPEN_DRIFT_SETTING_KEYS } from "@/apps/open-drift/settings";
 import { STREAMIFY_SETTING_KEYS } from "@/apps/streamify/settings";
@@ -44,6 +49,8 @@ import { RETRO_SETTING_KEYS } from "@/apps/retro/settings";
 import { ANALOG_TV_SETTING_KEYS } from "@/apps/analog-tv/settings";
 import { WIND_SETTING_KEYS } from "@/apps/wind/settings";
 import { AIR_RESISTANCE_SETTING_KEYS } from "@/apps/air-resistance/settings";
+import { PLAYER_V2_SETTING_KEYS } from "@/apps/player-v2/settings";
+import { CAMERA_VIEWS_SETTING_KEYS } from "@/apps/camera-views/settings";
 import { BACKDROP_3D_SETTING_KEYS } from "@/apps/backdrop-3d/settings";
 import { DAY_NIGHT_SETTING_KEYS } from "@/apps/day-night/settings";
 import { SNOW_SETTING_KEYS } from "@/apps/snow/settings";
@@ -56,6 +63,7 @@ import { CONFETTI_SETTING_KEYS } from "@/apps/confetti/settings";
 import { NEON_SETTING_KEYS } from "@/apps/neon/settings";
 import { AURORA_SETTING_KEYS } from "@/apps/aurora/settings";
 import { DECORATIONS_SETTING_KEYS } from "@/apps/decorations/settings";
+import { SCENE_TRANSFORM_SETTING_KEYS } from "@/apps/scene-transform/settings";
 import { UNDERWATER_FOG_SETTING_KEYS } from "@/apps/underwater-fog/settings";
 import { WAVE_SHAPE_SETTING_KEYS } from "@/apps/wave-shape/settings";
 
@@ -681,12 +689,15 @@ export type Persisted = {
   OpenDriftSettings &
   StreamifySettings &
   CollisionSettings &
+  WhirlpoolClearSettings &
   RoamingSettings &
   GamepadSettings &
   PipSettings &
   VoiceSettings &
   WindSettings &
   AirResistanceSettings &
+  PlayerV2Settings &
+  CameraViewsSettings &
   Backdrop3dSettings &
   SwimmerSettings &
   FlySettings &
@@ -694,7 +705,8 @@ export type Persisted = {
   SwingSettings &
   TornadoSettings &
   RideSettings &
-  DecorationsSettings;
+  DecorationsSettings &
+  SceneTransformSettings;
 
 // Which Persisted fields belong to each settings tab — drives the per-tab
 // save/load/export/import preset controls (SettingsPanel.tsx's
@@ -835,6 +847,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "tornadoSequenceExitSpeed",
     "tornadoSequenceLiftHeight",
     "tornadoSequencePauseDuration",
+    ...WHIRLPOOL_CLEAR_SETTING_KEYS,
     "intervalSessionOn",
     "intervalDuration",
     "intervalSessionType",
@@ -856,6 +869,8 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "gogglesIntensity",
     "gogglesFpsCap",
     ...HOOD_SETTING_KEYS,
+    ...PLAYER_V2_SETTING_KEYS,
+    ...CAMERA_VIEWS_SETTING_KEYS,
     "targetFps",
     "resolutionScale",
     "lowGraphicsMode",
@@ -962,6 +977,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     ...NEON_SETTING_KEYS,
     ...AURORA_SETTING_KEYS,
     ...DECORATIONS_SETTING_KEYS,
+    ...SCENE_TRANSFORM_SETTING_KEYS,
     ...UNDERWATER_FOG_SETTING_KEYS,
   ],
   ljud: ["audioOn", "audioVol", "audioSyncSpeed", "audioSpatial", "waterSoundIdx"],

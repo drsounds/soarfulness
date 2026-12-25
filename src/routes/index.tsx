@@ -7,7 +7,9 @@ import {
   SKYBOX_SURFACE_ID,
 } from "@/lib/waterReflection";
 import {
+  clearStoredViewAspect,
   getViewAspectStyle,
+  isViewAspectResetShortcut,
   loadViewAspect,
   loadViewUiMode,
   VIEW_ASPECT_STORAGE_KEY,
@@ -108,6 +110,8 @@ import { sanitizeWaveShapePoints, WAVE_SHAPE_LUT_SIZE } from "@/apps/wave-shape/
 import {
   DEFAULT_WAVE_HEIGHT_CURVE,
   DEFAULT_WAVE_SPEED_CURVE,
+  DEFAULT_WAVE_HEIGHT_SLOW_CURVE,
+  DEFAULT_WAVE_SPEED_SLOW_CURVE,
   sanitizeMoveCurve,
 } from "@/apps/roaming/moveCurve";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
@@ -115,10 +119,23 @@ import { STREAMIFY_DEFAULTS } from "@/apps/streamify/settings";
 import { AIR_RESISTANCE_DEFAULTS } from "@/apps/air-resistance/settings";
 import { sanitizeAirLayers } from "@/apps/air-resistance/airResistance";
 import airResistanceApp from "@/apps/air-resistance/app";
+import { PLAYER_V2_DEFAULTS, PLAYER_V2_NORMALIZERS } from "@/apps/player-v2/settings";
+import playerV2App from "@/apps/player-v2/app";
+import cameraViewsApp from "@/apps/camera-views/app";
+import { CAMERA_VIEWS_DEFAULTS, CAMERA_VIEWS_NORMALIZERS } from "@/apps/camera-views/settings";
+import { ViewWindows } from "@/apps/camera-views/ViewWindows";
+import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
+import {
+  playerV2Active,
+  playerV2BeltLift,
+  playerV2BuoyancyStep,
+  playerV2NaturalBuoyancy,
+} from "@/apps/player-v2/hostBridge";
 import { BACKDROP_3D_DEFAULTS } from "@/apps/backdrop-3d/settings";
 import backdrop3dApp from "@/apps/backdrop-3d/app";
 import { ENV_PANO_SHADE_GLSL, ENV_PANO_UNIFORMS_GLSL } from "@/lib/envPanoShade";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
+import { WHIRLPOOL_CLEAR_DEFAULTS } from "@/apps/whirlpool-clear/settings";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
@@ -126,14 +143,15 @@ import { PIP_DEFAULTS } from "@/apps/pip/settings";
 import { usePictureInPicture } from "@/apps/pip/usePictureInPicture";
 import { cancelSceneFrame, requestSceneFrame, sceneFpsCap } from "@/apps/pip/pipFrames";
 import { VOICE_DEFAULTS } from "@/apps/voice/settings";
-import {
-  WIND_DEFAULTS,
-  WIND_SYNTH_SOURCE,
-  windOff,
-  windSoundOptions,
-  type WindSettings,
-} from "@/apps/wind/settings";
+import { WIND_DEFAULTS, resolveWindTrack, windOff, type WindSettings } from "@/apps/wind/settings";
 import { DECORATIONS_DEFAULTS } from "@/apps/decorations/settings";
+import { SCENE_TRANSFORM_DEFAULTS } from "@/apps/scene-transform/settings";
+import {
+  overridesForScene,
+  sanitizeSceneTransformOverrides,
+  withTransformOverride,
+  type ManifestTransform,
+} from "@/apps/scene-transform/sceneTransform";
 import { altitudeMix, sanitizeWinds, type WindSource } from "@/apps/wind/wind";
 import windApp from "@/apps/wind/app";
 import { WindHudPanel, type WindControls } from "@/apps/wind/WindPanel";
@@ -1801,8 +1819,12 @@ const DEFAULTS: Persisted = {
   ...OPEN_DRIFT_DEFAULTS,
   ...STREAMIFY_DEFAULTS,
   ...AIR_RESISTANCE_DEFAULTS,
+  ...PLAYER_V2_DEFAULTS,
+  ...CAMERA_VIEWS_DEFAULTS,
   ...BACKDROP_3D_DEFAULTS,
+  ...SCENE_TRANSFORM_DEFAULTS,
   ...COLLISION_DEFAULTS,
+  ...WHIRLPOOL_CLEAR_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
   ...VOICE_DEFAULTS,
@@ -2053,6 +2075,16 @@ function SplashScreen() {
   // Editions without FARKOST (e.g. Aquafulness, core/apps/skus.ts) skip the
   // watercraft quick start.
   const watercraftOn = useAppEnabled(appFlags, "watercraft");
+  // Aspect reset on the splash: shown while a view aspect / overlay layout
+  // other than the defaults is saved, so a ratio that pushed the settings
+  // button out of reach can be undone before entering the bath. Read in an
+  // effect since the splash is server-rendered.
+  const [aspectResetState, setAspectResetState] = useState<"hidden" | "offer" | "done">("hidden");
+  useEffect(() => {
+    if (loadViewAspect() !== "screen" || loadViewUiMode() !== "follow") {
+      setAspectResetState("offer");
+    }
+  }, []);
 
   useEffect(() => {
     const interval = window.setInterval(() => setBuildNow(Date.now()), 60_000);
@@ -2120,6 +2152,22 @@ function SplashScreen() {
           >
             {t("about.navLabel")}
           </Link>
+
+          {aspectResetState !== "hidden" && (
+            <button
+              type="button"
+              data-splash-aspect-reset=""
+              onClick={() => {
+                clearStoredViewAspect();
+                setAspectResetState("done");
+              }}
+              disabled={aspectResetState === "done"}
+              title={t("theme.aspectResetHint")}
+              className="min-w-[220px] cursor-pointer rounded-full border border-[#0b3d5c]/25 bg-white/40 px-8 py-3 text-sm font-medium tracking-[0.08em] text-[#0b3d5c] backdrop-blur-sm transition-colors hover:bg-white/60 disabled:cursor-default disabled:opacity-70"
+            >
+              {aspectResetState === "done" ? t("theme.aspectResetDone") : t("theme.aspectReset")}
+            </button>
+          )}
         </div>
       </div>
 
@@ -2268,6 +2316,23 @@ export function Aquafulness() {
       // The preference remains active for this session when storage is unavailable.
     }
   }, [viewUiMode]);
+  // Resets only the view aspect + overlay layout (nothing else), reachable
+  // from settings, the floating button shown while a ratio is set, the
+  // Ctrl/Cmd+Shift+0 shortcut, and `?resetAspect` on the URL.
+  const resetViewAspect = useCallback(() => {
+    clearStoredViewAspect();
+    setViewAspect("screen");
+    setViewUiMode("follow");
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!isViewAspectResetShortcut(e)) return;
+      e.preventDefault();
+      resetViewAspect();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [resetViewAspect]);
   // HIMMELSLJUS lives in its own store (lib/skyLook.ts) so its settings UI
   // and the render loop stay self-contained; it is seeded from the saved
   // settings here (bath links and state files land there too) and saved
@@ -2611,6 +2676,9 @@ export function Aquafulness() {
   const collisionSettingsRef = useRef(collision.values);
   collisionSettingsRef.current = collision.values;
   const collisionRef = useRef<SceneCollision | null>(null);
+  const whirlpoolClear = useAppSettings(WHIRLPOOL_CLEAR_DEFAULTS, initial);
+  const whirlpoolClearSettingsRef = useRef(whirlpoolClear.values);
+  whirlpoolClearSettingsRef.current = whirlpoolClear.values;
   const {
     openDriftOn,
     openDriftCurve,
@@ -2636,14 +2704,33 @@ export function Aquafulness() {
   });
   const airResistanceSettingsRef = useRef(airResistance.values);
   airResistanceSettingsRef.current = airResistance.values;
+  // SPELARE V2 (apps/player-v2): astral body + bathing suit + float belt +
+  // swing harness, with the camera in the body's head.
+  const playerV2 = useAppSettings(PLAYER_V2_DEFAULTS, initial, PLAYER_V2_NORMALIZERS);
+  const playerV2SettingsRef = useRef(playerV2.values);
+  playerV2SettingsRef.current = playerV2.values;
+  // KAMERAVYER (apps/camera-views): views round the bather, zoom-out,
+  // aperture (depth of field) and extra view windows on the main screen.
+  const cameraViews = useAppSettings(CAMERA_VIEWS_DEFAULTS, initial, CAMERA_VIEWS_NORMALIZERS);
+  const cameraViewsSettingsRef = useRef(cameraViews.values);
+  cameraViewsSettingsRef.current = cameraViews.values;
   // 3D-BAKGRUND (apps/backdrop-3d): skybox objects stood up as 3D shapes.
   const backdrop3d = useAppSettings(BACKDROP_3D_DEFAULTS, initial);
   const backdrop3dSettingsRef = useRef(backdrop3d.values);
   backdrop3dSettingsRef.current = backdrop3d.values;
+  // SCENPLACERING (apps/scene-transform): per-scene position/rotation/scale
+  // overrides of the scene model, read by the scene loader below.
+  const sceneTransform = useAppSettings(SCENE_TRANSFORM_DEFAULTS, initial, {
+    sceneTransformOverrides: sanitizeSceneTransformOverrides,
+  });
+  const sceneTransformOverridesRef = useRef(sceneTransform.values.sceneTransformOverrides);
+  sceneTransformOverridesRef.current = sceneTransform.values.sceneTransformOverrides;
   // ROAMING (apps/roaming): move with the Roaming app's motion broadcasts.
   const roaming = useAppSettings(ROAMING_DEFAULTS, initial, {
     roamingWaveHeightCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_HEIGHT_CURVE),
     roamingWaveSpeedCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_SPEED_CURVE),
+    roamingWaveHeightSlowCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_HEIGHT_SLOW_CURVE),
+    roamingWaveSpeedSlowCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_SPEED_SLOW_CURVE),
   });
   // GAMEPAD (apps/gamepad): game controller → HUD sticks + a few buttons.
   const gamepad = useAppSettings(GAMEPAD_DEFAULTS, initial);
@@ -2690,6 +2777,8 @@ export function Aquafulness() {
     extraKeptSrcs: () =>
       JSON.stringify([savedPresets, savedStates]).match(/local:deco:[\w-]+/g) ?? [],
   });
+  const decoPlacingRef = useRef(deco.controls.placing);
+  decoPlacingRef.current = deco.controls.placing;
   // Named respawn points for the current scene, from its manifest's
   // "locations"/"places" list (see resolveSpawnLocations) — always at least
   // one entry (the {0,0,0} fallback when the manifest defines none).
@@ -2937,6 +3026,7 @@ export function Aquafulness() {
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const pipActive = usePictureInPicture(pip.values, pipAppOn, {
     message: t("pip.placeholder"),
     back: t("pip.back"),
@@ -3497,6 +3587,12 @@ export function Aquafulness() {
   // Non-null only when the current scene opts into bobbing; drives the model's
   // vertical motion from inside the animation loop.
   const modelBobRef = useRef<{ base: THREE.Vector3; bob: BobConfig } | null>(null);
+  // SCENPLACERING: the loaded scene's own manifest (before any override), for
+  // re-placing the model when an override changes, and for the settings rows.
+  const sceneManifestRef = useRef<SceneManifest | null>(null);
+  const [sceneManifestBase, setSceneManifestBase] = useState<ManifestTransform | null>(null);
+  // Bumped whenever the model is re-placed, so cached fits (shadows) refit.
+  const sceneTransformRevRef = useRef(0);
   // "Watercraft" camera mode's raft — block-building + brush-sculpting on a
   // raft that bobs on the real ocean; see WatercraftRig and the
   // cameraMode==="watercraft" wiring throughout this component. Built once
@@ -3684,15 +3780,12 @@ export function Aquafulness() {
   };
   const windSettingsRef = useRef(windSettings);
   windSettingsRef.current = windSettings;
-  // The wind sound the settings pick: "" (synthesized) or the selected
-  // recorded track's url. An id that isn't offered anymore resolves to ""
-  // too — the same "nothing to play but the synth's HÖJDLJUD layers" state
-  // as before any track was ever chosen.
-  const windSoundUrl = useMemo(() => {
-    if (windSoundSource === WIND_SYNTH_SOURCE) return "";
-    const track = windSoundOptions(appSounds).find((s) => s.id === windSoundSource);
-    return track?.url ?? "";
-  }, [appSounds, windSoundSource]);
+  // The recorded wind the settings pick: the selected track's url, or the
+  // stock recording for "" or an id that isn't offered anymore.
+  const windSoundUrl = useMemo(
+    () => resolveWindTrack(appSounds, windSoundSource)?.url ?? "",
+    [appSounds, windSoundSource],
+  );
   const windSoundUrlRef = useRef(windSoundUrl);
   windSoundUrlRef.current = windSoundUrl;
   const openDriftSettingsRef = useRef(openDrift.values);
@@ -3929,8 +4022,12 @@ export function Aquafulness() {
     openDriftDirection,
     ...streamify.values,
     ...airResistance.values,
+    ...playerV2.values,
+    ...cameraViews.values,
     ...backdrop3d.values,
+    ...sceneTransform.values,
     ...collision.values,
+    ...whirlpoolClear.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -4386,8 +4483,12 @@ export function Aquafulness() {
     openDriftDirection,
     streamify.values,
     airResistance.values,
+    playerV2.values,
+    cameraViews.values,
     backdrop3d.values,
+    sceneTransform.values,
     collision.values,
+    whirlpoolClear.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -6303,8 +6404,11 @@ export function Aquafulness() {
     resetOpendrift();
     streamify.reset();
     airResistance.reset();
+    playerV2.reset();
+    cameraViews.reset();
     backdrop3d.reset();
     collision.reset();
+    whirlpoolClear.reset();
     roaming.reset();
     gamepad.reset();
     voice.reset();
@@ -6609,8 +6713,12 @@ export function Aquafulness() {
     patchOpendrift(patch);
     streamify.patch(patch);
     airResistance.patch(patch);
+    playerV2.patch(patch);
+    cameraViews.patch(patch);
     backdrop3d.patch(patch);
+    sceneTransform.patch(patch);
     collision.patch(patch);
+    whirlpoolClear.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
     voice.patch(patch);
@@ -7112,6 +7220,11 @@ export function Aquafulness() {
         // DEKORATIONER: only this scene's embedded models — a model stored
         // on this device ("local:") can't open anywhere else.
         decorations: decorationsForLink(deco.decorations, deco.sceneKey).decorations,
+        // SCENPLACERING: only this scene's placement override.
+        sceneTransformOverrides: overridesForScene(
+          sceneTransform.values.sceneTransformOverrides,
+          sceneId,
+        ),
       },
       c: {
         x: posRef.current.x,
@@ -7967,6 +8080,11 @@ export function Aquafulness() {
     // resolutionScale sync below for what keeps it matching afterwards).
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
+    // KAMERAVYER aperture: depth of field focused on the bather. Only on
+    // (and only costing its extra depth render) while BLÄNDARE is set.
+    const bokehPass = new BokehPass(scene, camera, { focus: 10, aperture: 0, maxblur: 0.02 });
+    bokehPass.enabled = false;
+    composer.addPass(bokehPass);
     const chromaticAberrationPass = new ShaderPass(CHROMATIC_ABERRATION_SHADER);
     chromaticAberrationPass.renderToScreen = true;
     composer.addPass(chromaticAberrationPass);
@@ -9931,6 +10049,9 @@ export function Aquafulness() {
     const aurora = apps.runtime(auroraApp);
     const wind = apps.runtime(windApp);
     const airResistanceRt = apps.runtime(airResistanceApp);
+    // SPELARE V2 ships everywhere; native builds only lack its astral body.
+    const playerV2Rt = apps.runtime(playerV2App);
+    const cameraViewsRt = apps.runtime(cameraViewsApp);
     const backdrop3dRt = apps.runtime(backdrop3dApp);
     const openDrift = apps.runtime(openDriftApp);
     const streamifyRt = apps.runtime(streamifyApp);
@@ -9992,9 +10113,12 @@ export function Aquafulness() {
       fireworks: fireworksSettingsRef,
       confetti: confettiSettingsRef,
       hood: hoodSettingsRef,
+      "player-v2": playerV2SettingsRef,
+      "camera-views": cameraViewsSettingsRef,
       voice: voiceSettingsRef,
       streamify: streamifySettingsRef,
       "backdrop-3d": backdrop3dSettingsRef,
+      "whirlpool-clear": whirlpoolClearSettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -10013,6 +10137,7 @@ export function Aquafulness() {
 
     // SKUGGOR shadow-camera fit, cached per loaded model (see animate()).
     let shadowFitModel: THREE.Object3D | null = null;
+    let shadowFitRev = -1;
     const shadowSphere = new THREE.Sphere();
 
     // SNÖTÄCKE (apps/snow) also whitens the backdrop dome.
@@ -10472,9 +10597,10 @@ export function Aquafulness() {
         renderer.shadowMap.enabled = shadowsActive;
         sunLight.castShadow = shadowsActive;
         if (shadowsActive) {
-          if (shadowFitModel !== model) {
+          if (shadowFitModel !== model || shadowFitRev !== sceneTransformRevRef.current) {
             new THREE.Box3().setFromObject(model).getBoundingSphere(shadowSphere);
             shadowFitModel = model;
+            shadowFitRev = sceneTransformRevRef.current;
           }
           const fitsModel = shadowSphere.radius * 1.1 <= SHADOW_MAX_HALF_SIZE;
           const half = fitsModel ? shadowSphere.radius * 1.1 : SHADOW_MAX_HALF_SIZE;
@@ -12260,8 +12386,19 @@ export function Aquafulness() {
         const liftOffset = Math.max(-cap, Math.min(cap, rawLift));
         // HUVA's KLÄDER PÅVERKAR FLYTFÖRMÅGA: the float suit and the clothes
         // worn over it move the float line (0 while HUVA is off).
+        // SPELARE V2: with the float belt on, the waves lift the belt and
+        // the belt holds the body (eyes = camera) up by the waist; with it
+        // off, natural buoyancy below replaces this spring altogether.
+        const pv2 = playerV2SettingsRef.current;
+        const pv2On = apps.isOn("player-v2");
+        const pv2BeltLift = pv2On ? playerV2BeltLift(pv2) : 0;
         const targetY =
-          anticipSurf + heightRef.current - diveOffset + liftOffset + clothingBuoyancyOffset();
+          anticipSurf +
+          heightRef.current -
+          diveOffset +
+          liftOffset +
+          clothingBuoyancyOffset() +
+          pv2BeltLift;
 
         if (camYRef.current === null) camYRef.current = targetY;
         // Cutting stiffness in the previous pass fixed the hard bounce but
@@ -12287,9 +12424,32 @@ export function Aquafulness() {
         const zeta = rising ? 0.6 : 0.85 + peakK * 0.1;
         const c = 2 * zeta * Math.sqrt(k);
         const gravity = (1.2 + 3 * amp) * b * sub - (1.0 + 2 * amp) * b * lift;
-        const ay = k * (targetY - camYRef.current) - c * camVYRef.current - gravity;
-        camVYRef.current += ay * physDt;
-        camYRef.current += camVYRef.current * physDt;
+        if (pv2On && playerV2NaturalBuoyancy(pv2)) {
+          // SPELARE V2, belt off: the body's own buoyancy against gravity
+          // and water drag; NAV forward swims where you look (up/down),
+          // HÖJD swims straight up/down. The sea bed (DJUP) stops it.
+          const pitchNow = pitchRef.current;
+          const swim = Math.max(
+            -1,
+            Math.min(1, stickRef.current.y * Math.sin(pitchNow) + vertStickRef.current.y),
+          );
+          const next = playerV2BuoyancyStep(
+            pv2,
+            { y: camYRef.current, vy: camVYRef.current },
+            {
+              surfaceY: surfaceY,
+              floorY: -Math.max(0.5, floorDepthRef.current) - levelY,
+              swim,
+            },
+            physDt,
+          );
+          camYRef.current = next.y;
+          camVYRef.current = next.vy;
+        } else {
+          const ay = k * (targetY - camYRef.current) - c * camVYRef.current - gravity;
+          camVYRef.current += ay * physDt;
+          camYRef.current += camVYRef.current * physDt;
+        }
 
         // "Sway" drift — phase-locked to the vertical wave heave so the body
         // swings in rhythm with the up/down bob instead of on an unrelated
@@ -13066,6 +13226,8 @@ export function Aquafulness() {
         apps.isOn("air-resistance")
           ? airResistanceRt.input(dt, -depth, airResistanceSettingsRef.current)
           : null,
+        // GUNGA: no rushing blow from the swing's own motion.
+        camMode === "swing",
       );
 
       // Underwater tone-down factor: fades color/contrast as camera dips below surface.
@@ -13246,6 +13408,15 @@ export function Aquafulness() {
         model: modelRef.current,
         sceneId: stringLightsSceneRef.current,
         extraRoots: decorationRoot ? [decorationRoot] : [],
+        placingContent: decoPlacingRef.current,
+        // VIRVELFRIZON: the whirlpool's area, centered where the water
+        // vortex opens (uVortexCenter) and as wide as its orbit or throat.
+        whirlpool: {
+          active: tornadoTarget === 1,
+          x: posRef.current.x,
+          z: posRef.current.z,
+          radius: Math.max(tornadoRadiusRef.current, tornadoOpeningRef.current),
+        },
         lowEnd,
         pixelRatio: renderer.getPixelRatio(),
         pixelHeight: renderer.domElement.height,
@@ -13330,7 +13501,25 @@ export function Aquafulness() {
       // aurora, neon, string lights, snow, rain, fireworks, confetti, hood,
       // and the underwater fog overlay.
       underwaterFog.setElement(underwaterFogElRef.current);
+      // SPELARE V2: which way the body faces and how it hangs while swinging
+      // (the pendulum's last tilt and arm, from the swing branch above).
+      if (playerV2Rt && playerV2Active(playerV2SettingsRef.current)) {
+        const swingingNow = camMode === "swing";
+        playerV2Rt.setPose({
+          yaw: yawRef.current,
+          swinging: swingingNow,
+          hang: swingingNow ? _swingQuat : null,
+          ropeLength: swingingNow ? Math.max(0.5, _swingArm.length()) : 40,
+        });
+      }
       apps.frame(appFrame, appSettings);
+      // KAMERAVYER: the main camera moves to its view (round the bather, or
+      // a zoom-out) once every app has seen the eyes; the sky domes follow.
+      if (apps.isOn("camera-views")) {
+        cameraViewsRt.place(camera);
+        sky.position.copy(camera.position);
+        envDome.position.copy(camera.position);
+      }
       // NORRSKEN is reflected in the water.
       uniforms.uAuroraGlow.value.copy(aurora.glow);
       uniforms.uAuroraElev.value = aurora.glowElevation;
@@ -13389,7 +13578,15 @@ export function Aquafulness() {
         const chromaticOn = chromaticAberrationOnRef.current && !lowEnd;
         const retroOn = retroOnRef.current && apps.isOn("retro");
         const analogTvOn = analogTvSettingsRef.current.analogTvOn && apps.isOn("analog-tv");
-        if (chromaticOn || retroOn || analogTvOn) {
+        const dof = apps.isOn("camera-views") ? cameraViewsRt.depthOfField() : null;
+        if (chromaticOn || retroOn || analogTvOn || dof) {
+          bokehPass.enabled = !!dof;
+          if (dof) {
+            const bu = bokehPass.uniforms as Record<string, { value: number }>;
+            bu.focus.value = dof.focus;
+            bu.aperture.value = dof.aperture;
+            bu.maxblur.value = dof.maxblur;
+          }
           chromaticAberrationPass.enabled = chromaticOn;
           retroPass.enabled = retroOn;
           analogTvPass.enabled = analogTvOn;
@@ -13429,6 +13626,14 @@ export function Aquafulness() {
         } else {
           renderer.render(scene, camera);
         }
+        // SPELARE V2: the body parts closer than the near plane, on top.
+        if (playerV2Rt && playerV2Active(playerV2SettingsRef.current) && apps.isOn("player-v2")) {
+          playerV2Rt.renderNear(renderer, camera);
+        }
+        // KAMERAVYER windows: extra views drawn onto their screen rectangles.
+        if (apps.isOn("camera-views") && cameraViewsRt.hasWindows()) {
+          cameraViewsRt.renderWindows(renderer, scene, camera);
+        }
       }
       // From the window the scene shows in (a Document PiP window has its own frames).
       raf = requestSceneFrame(animate);
@@ -13444,6 +13649,7 @@ export function Aquafulness() {
       saveCameraPoseNow();
       renderer.dispose();
       chromaticAberrationPass.dispose();
+      bokehPass.dispose();
       retroPass.dispose();
       analogTvPass.dispose();
       composer.dispose();
@@ -13574,6 +13780,8 @@ export function Aquafulness() {
     }
     indoorAreasRef.current = [];
     modelBobRef.current = null;
+    sceneManifestRef.current = null;
+    setSceneManifestBase(null);
     setSceneHooks([]);
 
     // The owning app is looked up from the merged catalog (see the
@@ -13615,8 +13823,16 @@ export function Aquafulness() {
       loadScene = () => loadModel("glb").catch(() => loadModel("gltf"));
     }
 
-    manifestPromise.then((manifest: SceneManifest) => {
+    manifestPromise.then((ownManifest: SceneManifest) => {
       if (cancelled) return;
+      sceneManifestRef.current = ownManifest;
+      setSceneManifestBase(ownManifest);
+      // SCENPLACERING: the player's override for this scene replaces the
+      // manifest's position/rotation/scale (spawn points follow it too).
+      const manifest = withTransformOverride(
+        ownManifest,
+        sceneTransformOverridesRef.current[sceneId],
+      );
       setSpawnLocations(resolveSpawnLocations(manifest));
       loadScene()
         .then((gltf) => {
@@ -13672,6 +13888,34 @@ export function Aquafulness() {
     // or removing another scene doesn't reload the one on screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneId, sceneAppId]);
+
+  // SCENPLACERING: re-place the loaded model when this scene's override
+  // changes, without reloading it. Declared after the loader so a scene
+  // switch clears sceneManifestRef first (the loader then applies the new
+  // scene's override itself).
+  const sceneOverrideKey = JSON.stringify(
+    (sceneId && sceneTransform.values.sceneTransformOverrides[sceneId]) || null,
+  );
+  const sceneOverrideKeySeenRef = useRef(sceneOverrideKey);
+  useEffect(() => {
+    if (sceneOverrideKeySeenRef.current === sceneOverrideKey) return;
+    sceneOverrideKeySeenRef.current = sceneOverrideKey;
+    const own = sceneManifestRef.current;
+    if (!own || !sceneId) return;
+    const manifest = withTransformOverride(own, sceneTransformOverridesRef.current[sceneId]);
+    setSpawnLocations(resolveSpawnLocations(manifest));
+    const model = modelRef.current;
+    if (!model) return;
+    applyManifest(model, manifest);
+    model.updateMatrixWorld(true);
+    indoorAreasRef.current = collectIndoorAreas(model);
+    const bob = resolveBob(manifest.bob);
+    modelBobRef.current = bob ? { base: model.position.clone(), bob } : null;
+    // Collision is built from the model's world geometry: rebuild it lazily.
+    collisionRef.current?.dispose();
+    collisionRef.current = null;
+    sceneTransformRevRef.current += 1;
+  }, [sceneOverrideKey, sceneId]);
 
   // Drop a persisted spawn-location selection that no longer exists once the
   // current scene's location list resolves (e.g. after switching scenes, or
@@ -13925,6 +14169,7 @@ export function Aquafulness() {
   const settingsPanelProps: SettingsPanelProps = {
     viewAspect,
     setViewAspect,
+    resetViewAspect,
     viewUiMode,
     setViewUiMode,
     wind: windControls,
@@ -13989,8 +14234,13 @@ export function Aquafulness() {
     openDrift,
     streamify,
     airResistance,
+    playerV2,
+    cameraViews,
     backdrop3d,
+    sceneTransform,
+    sceneManifestBase,
     collision,
+    whirlpoolClear,
     roaming,
     gamepad,
     voice,
@@ -14870,97 +15120,105 @@ export function Aquafulness() {
 
   const viewAspectStyle = getViewAspectStyle(viewAspect);
   return (
-    <main
-      data-pip-root=""
-      data-pip={pipActive ?? undefined}
-      data-view-aspect={viewAspect}
-      className={`overflow-hidden bg-black ${
-        viewAspect === "screen"
-          ? "relative h-dvh w-screen"
-          : "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-      }`}
-      style={viewAspectStyle}
-    >
-      {!envId && BACKDROPS[backdropIdx]?.url && (
-        <img
-          src={BACKDROPS[backdropIdx].url!}
-          alt=""
-          aria-hidden="true"
-          data-pip-scene=""
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
-      )}
-      {!envId && BACKDROPS[backdropIdx]?.url && (
-        // SOLTONING over the flat backdrop: a sun-colored gradient multiplied
-        // in, faded by the render loop as the sun rises/sets.
+    <>
+      <main
+        data-pip-root=""
+        data-pip={pipActive ?? undefined}
+        data-view-aspect={viewAspect}
+        className={`overflow-hidden bg-black ${
+          viewAspect === "screen"
+            ? "relative h-dvh w-screen"
+            : "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        }`}
+        style={viewAspectStyle}
+      >
+        {!envId && BACKDROPS[backdropIdx]?.url && (
+          <img
+            src={BACKDROPS[backdropIdx].url!}
+            alt=""
+            aria-hidden="true"
+            data-pip-scene=""
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        {!envId && BACKDROPS[backdropIdx]?.url && (
+          // SOLTONING over the flat backdrop: a sun-colored gradient multiplied
+          // in, faded by the render loop as the sun rises/sets.
+          <div
+            ref={backdropSunTintRef}
+            aria-hidden="true"
+            data-pip-scene=""
+            className="pointer-events-none absolute inset-0 mix-blend-multiply"
+            style={{ opacity: 0 }}
+          />
+        )}
         <div
-          ref={backdropSunTintRef}
-          aria-hidden="true"
+          ref={mountRef}
           data-pip-scene=""
-          className="pointer-events-none absolute inset-0 mix-blend-multiply"
-          style={{ opacity: 0 }}
+          data-pip-canvas=""
+          className="absolute inset-0 touch-none"
         />
-      )}
-      <div
-        ref={mountRef}
-        data-pip-scene=""
-        data-pip-canvas=""
-        className="absolute inset-0 touch-none"
-      />
+        {/* KAMERAVYER view windows: frames over the pictures drawn in the canvas. */}
+        {cameraViewsAppOn && (
+          <ViewWindows
+            windows={cameraViews.values.camViewWindows}
+            setWindows={cameraViews.setters.camViewWindows}
+          />
+        )}
 
-      {/* Boot overlay — covers the gap between mounting the WebGL canvas and
+        {/* Boot overlay — covers the gap between mounting the WebGL canvas and
           the initial scene/skybox/surface (picked up from saved settings)
           actually having loaded, so the player sees a deliberate loading
           state instead of the model/skybox/reflection popping in piecemeal
           against a bare black canvas. Fades out once, permanently — see
           bootReady/bootOverlayMounted above. */}
-      {bootOverlayMounted && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={`absolute inset-0 z-40 flex items-center justify-center bg-black transition-opacity duration-[400ms] ${
-            bootReady ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
-        >
-          <div className="flex flex-col items-center gap-3">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/70" />
-            <p className="ui-ink-muted text-[10px] font-light tracking-[0.2em]">
-              {t("hud.loading")}
-            </p>
+        {bootOverlayMounted && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`absolute inset-0 z-40 flex items-center justify-center bg-black transition-opacity duration-[400ms] ${
+              bootReady ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
+          >
+            <div className="flex flex-col items-center gap-3">
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white/70" />
+              <p className="ui-ink-muted text-[10px] font-light tracking-[0.2em]">
+                {t("hud.loading")}
+              </p>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* UNDERVATTENDIS: underwater fog gradient (MILJÖ settings), styled
+        {/* UNDERVATTENDIS: underwater fog gradient (MILJÖ settings), styled
           from the render loop. Above the 3D canvas, below the goggles
           droplets and every HUD control. */}
-      {underwaterFogOn && underwaterFogAppOn && (
-        <div
-          ref={underwaterFogElRef}
-          aria-hidden="true"
-          data-pip-scene=""
-          className="pointer-events-none absolute inset-0"
-        />
-      )}
+        {underwaterFogOn && underwaterFogAppOn && (
+          <div
+            ref={underwaterFogElRef}
+            aria-hidden="true"
+            data-pip-scene=""
+            className="pointer-events-none absolute inset-0"
+          />
+        )}
 
-      {/* Optional "swimming goggles" effect — water droplets on the lens,
+        {/* Optional "swimming goggles" effect — water droplets on the lens,
           plus optional blur (see KAMERA settings tab). Sits directly above
           the 3D canvas and below every HUD element, so it reads as being on
           the camera rather than smearing the on-screen controls. */}
-      {gogglesOn && (
-        <GogglesOverlay
-          blur={gogglesBlur}
-          loop={gogglesLoop}
-          intensity={gogglesIntensity}
-          fpsCap={gogglesFpsCap}
-          pitchRef={pitchRef}
-          camFovRef={camFovRef}
-          underwaterRef={waterUniformsRef}
-        />
-      )}
+        {gogglesOn && (
+          <GogglesOverlay
+            blur={gogglesBlur}
+            loop={gogglesLoop}
+            intensity={gogglesIntensity}
+            fpsCap={gogglesFpsCap}
+            pitchRef={pitchRef}
+            camFovRef={camFovRef}
+            underwaterRef={waterUniformsRef}
+          />
+        )}
 
-      {/* prettier-ignore */}
-      <ViewUiLayer mode={viewUiMode}>
+        {/* prettier-ignore */}
+        <ViewUiLayer mode={viewUiMode}>
       {/* GAMEPAD → DEBUG WINDOW: the pads' raw buttons/sticks and what they drive. */}
       {gamepad.values.gamepadDebug && gamepadAppOn && (
         <GamepadDebugWindow
@@ -17464,7 +17722,26 @@ export function Aquafulness() {
         }}
       />
       </ViewUiLayer>
-    </main>
+      </main>
+      {viewAspect !== "screen" && (
+        // Escape hatch outside the letterboxed view: a ratio can push the
+        // settings button off-screen, so this stays at the real screen corner.
+        <button
+          type="button"
+          data-view-aspect-reset=""
+          onClick={resetViewAspect}
+          title={t("theme.aspectResetHint")}
+          aria-label={t("theme.aspectReset")}
+          className="fixed bottom-2 left-2 z-[2147483000] rounded-full border border-white/30 bg-black/60 px-2 py-1 text-[9px] tracking-wider text-white/90 opacity-80 backdrop-blur transition hover:opacity-100 active:scale-95"
+          style={{
+            marginBottom: "env(safe-area-inset-bottom)",
+            marginLeft: "env(safe-area-inset-left)",
+          }}
+        >
+          {t("theme.aspectReset")}
+        </button>
+      )}
+    </>
   );
 }
 

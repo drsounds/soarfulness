@@ -62,6 +62,24 @@ export type AppManifest = {
    */
   order?: number;
   /**
+   * Only on the web site: native builds leave the app out
+   * (scripts/vite-plugin-web-only-apps.ts) and the native app keeps it off.
+   */
+  webOnly?: boolean;
+  /** Top-level key of the app's texts in src/locales/*.json. */
+  i18nNamespace?: string;
+  /** Prefix of the app's settings keys. */
+  settingsPrefix?: string;
+  /**
+   * File names in the app's folder that native builds leave out while the
+   * rest of the app ships (src/native-stubs/<id>/ stands in for them).
+   */
+  webOnlyFiles?: string[];
+  /** Keys inside i18nNamespace that native builds drop. */
+  webOnlyI18nKeys?: string[];
+  /** Settings keys whose VOICE entries native builds drop. */
+  webOnlySettings?: string[];
+  /**
    * False for apps the user can't switch off from APPS because other core
    * code depends on them (default true).
    */
@@ -125,6 +143,13 @@ export type FrameContext = {
   sceneId: string | null;
   /** Additional imported content roots that scene effects may follow. */
   extraRoots: THREE.Object3D[];
+  /** True while the player is placing decorations (DEKORATIONER's gizmo is live). */
+  placingContent?: boolean;
+  /**
+   * The whirlpool (VIRVEL/TORNADO): whether it is on in the current mode,
+   * its center in world xz and its radius (m).
+   */
+  whirlpool?: { active: boolean; x: number; z: number; radius: number };
   /** LOW GRAPHICS MODE: apps should halve particle counts and skip extras. */
   lowEnd: boolean;
   /** Renderer pixel ratio and drawing-buffer height (px). */

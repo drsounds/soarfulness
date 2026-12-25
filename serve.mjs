@@ -6,6 +6,10 @@ import { join, normalize } from "node:path";
 import handler from "./.output/server/index.mjs";
 
 const clientDir = join(import.meta.dir, ".output/public");
+// The Android app's live-update bundle (`bun run build:native-update`): the web app built the
+// way the APK's bundle is, without web-only apps. Served under /native, where new APKs look
+// (R.string.live_update_url). See CAPACITOR_APP.md's "Live updates".
+const nativeDir = join(import.meta.dir, "native-bundle");
 const port = Number(process.env.PORT ?? 3000);
 const hostname = process.env.HOST ?? "0.0.0.0";
 
@@ -91,7 +95,7 @@ const MAX_STATIC_PATH = 1024;
 
 // Returns the built file for this URL path, or null when there is none or the lookup fails,
 // so a bad path (bots, scanners, malformed escapes) falls through instead of throwing.
-async function staticFile(pathname) {
+async function staticFile(pathname, rootDir = clientDir) {
   if (pathname === "/" || pathname.endsWith("/")) return null;
   let decoded;
   try {
@@ -101,14 +105,31 @@ async function staticFile(pathname) {
   }
   if (decoded.length > MAX_STATIC_PATH || decoded.includes("\0")) return null;
   if (decoded.split("/").some((segment) => Buffer.byteLength(segment) > MAX_STATIC_SEGMENT)) return null;
-  const filePath = join(clientDir, normalize(decoded));
-  if (!filePath.startsWith(clientDir + "/")) return null;
+  const filePath = join(rootDir, normalize(decoded));
+  if (!filePath.startsWith(rootDir + "/")) return null;
   try {
     const file = Bun.file(filePath);
     return (await file.exists()) ? file : null;
   } catch {
     return null;
   }
+}
+
+// The live-update bundle's file for this path ("/" = its index.html), or null.
+async function nativeFile(pathname) {
+  return staticFile(pathname === "/" ? "/index.html" : pathname, nativeDir);
+}
+
+// APKs built before /native existed pull live updates from the site root. Their updater is
+// Android's plain HttpURLConnection, whose user agent starts with "Dalvik/" (the WebView's
+// never does), so it gets the live-update bundle there too and never the web-only apps.
+const LIVE_UPDATER_UA = /^Dalvik\//;
+
+function nativeResponse(file, pathname) {
+  const headers = pathname.startsWith("/assets/")
+    ? { "Cache-Control": "public, max-age=31536000, immutable" }
+    : { "Cache-Control": "no-cache" };
+  return new Response(file, { headers });
 }
 
 const server = Bun.serve({
@@ -123,6 +144,15 @@ const server = Bun.serve({
     const publicSite = await isPublicSiteHost(host);
     if (publicSite && url.pathname === "/robots.txt") {
       return new Response(publicRobotsTxt(host), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    }
+    if (url.pathname === "/native" || url.pathname.startsWith("/native/")) {
+      const rest = url.pathname.slice("/native".length) || "/";
+      const file = await nativeFile(rest);
+      return withRobotsHeader(file ? nativeResponse(file, rest) : new Response("Not found", { status: 404 }));
+    }
+    if (LIVE_UPDATER_UA.test(request.headers.get("user-agent") ?? "")) {
+      const file = await nativeFile(url.pathname);
+      if (file) return withRobotsHeader(nativeResponse(file, url.pathname));
     }
     const file = await staticFile(url.pathname);
     if (file) {
