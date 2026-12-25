@@ -3,7 +3,7 @@
      foreground) with the swimsuit in the Romanian flag (blue, yellow, red). Background, monochrome
      and notification glyph come from src/main/res; this flavor only overrides the foreground and
      the legacy PNGs. Monochrome = white silhouette of the foreground, for themed icons.
-     Sources: resources/roamnium/icon_fg.png and resources/soarfulness/icon_bg.svg. -->
+     Sources: resources/roamnium/icon_fg.png and resources/soarfulness/icon_bg.png. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background" />
     <foreground android:drawable="@mipmap/ic_launcher_foreground" />
