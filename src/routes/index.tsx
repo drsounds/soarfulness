@@ -110,6 +110,8 @@ import { sanitizeWaveShapePoints, WAVE_SHAPE_LUT_SIZE } from "@/apps/wave-shape/
 import {
   DEFAULT_WAVE_HEIGHT_CURVE,
   DEFAULT_WAVE_SPEED_CURVE,
+  DEFAULT_WAVE_HEIGHT_SLOW_CURVE,
+  DEFAULT_WAVE_SPEED_SLOW_CURVE,
   sanitizeMoveCurve,
 } from "@/apps/roaming/moveCurve";
 import { OPEN_DRIFT_DEFAULTS } from "@/apps/open-drift/settings";
@@ -2727,6 +2729,8 @@ export function Aquafulness() {
   const roaming = useAppSettings(ROAMING_DEFAULTS, initial, {
     roamingWaveHeightCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_HEIGHT_CURVE),
     roamingWaveSpeedCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_SPEED_CURVE),
+    roamingWaveHeightSlowCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_HEIGHT_SLOW_CURVE),
+    roamingWaveSpeedSlowCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_SPEED_SLOW_CURVE),
   });
   // GAMEPAD (apps/gamepad): game controller → HUD sticks + a few buttons.
   const gamepad = useAppSettings(GAMEPAD_DEFAULTS, initial);
