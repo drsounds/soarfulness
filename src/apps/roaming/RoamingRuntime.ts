@@ -3,8 +3,9 @@ import { decodeGestureMap, type RoamingGestureMap, type RoamingPressAction } fro
 import { onRoamingMotion } from "./roamingBridge";
 import { RoamingGestures, routeEvent, type RoamingRoute } from "./RoamingGestures";
 import { RoamingMotion, type RoamingMotionEvent, type RoamingSpeeds } from "./RoamingMotion";
-import { evaluateMoveCurve } from "./moveCurve";
+import { evaluateMoveCurve, type MoveCurvePoint } from "./moveCurve";
 import type { RoamingSettings } from "./settings";
+import { WaveEase } from "./WaveEase";
 
 /** Seconds to fade MOVEMENT WAVES in or out when it is switched. */
 const WAVES_FADE = 1.5;
@@ -71,6 +72,11 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
   readonly waveMul = { amp: 1, speed: 1 };
   /** 0..1, how far MOVEMENT WAVES is faded in. */
   private wavesMix = 0;
+  /**
+   * The curves' x (wave level) and the speed-up / slowdown blend; with
+   * SLOWDOWN CURVES off the level is the movement level.
+   */
+  readonly waveEase = new WaveEase();
 
   constructor() {
     live.add(this);
@@ -174,14 +180,22 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
           : Math.max(want, this.wavesMix - k);
     }
     if (this.wavesMix <= 0) {
+      this.waveEase.reset();
       this.waveMul.amp = this.waveMul.speed = 1;
       return;
     }
     // Smoothstep the fade so the waves ease in and out of the change.
     const m = this.wavesMix * this.wavesMix * (3 - 2 * this.wavesMix);
-    const level = this.motion.level;
-    this.waveMul.amp = 1 + (evaluateMoveCurve(s.roamingWaveHeightCurve, level) - 1) * m;
-    this.waveMul.speed = 1 + (evaluateMoveCurve(s.roamingWaveSpeedCurve, level) - 1) * m;
+    const ease = this.waveEase;
+    ease.step(dt, this.motion.level, s.roamingWavesSlowOn === true, s.roamingWaveSlowTime);
+    const level = ease.level;
+    const w = ease.slowWeight;
+    const curve = (up: MoveCurvePoint[], down: MoveCurvePoint[] | undefined) => {
+      const a = evaluateMoveCurve(up, level);
+      return w > 0 && down ? a + (evaluateMoveCurve(down, level) - a) * w : a;
+    };
+    this.waveMul.amp = 1 + (curve(s.roamingWaveHeightCurve, s.roamingWaveHeightSlowCurve) - 1) * m;
+    this.waveMul.speed = 1 + (curve(s.roamingWaveSpeedCurve, s.roamingWaveSpeedSlowCurve) - 1) * m;
   }
 
   shutdown() {
@@ -193,6 +207,7 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
     this.motion.reset();
     this.gestures.reset();
     this.wavesMix = 0;
+    this.waveEase.reset();
     this.waveMul.amp = this.waveMul.speed = 1;
     live.delete(this);
   }

@@ -36,6 +36,7 @@ export function MoveCurveEditor({
   level,
   color,
   ariaLabel,
+  mirrored = false,
 }: {
   points: MoveCurvePoint[];
   /** The default curve (sanitize fallback). */
@@ -45,8 +46,16 @@ export function MoveCurveEditor({
   level: number | null;
   color: string;
   ariaLabel: string;
+  /**
+   * Draw movement from right to left (full speed → standing still), for the
+   * SLOWDOWN curves: reading left to right then follows a slowdown as it
+   * happens. Only the drawing is mirrored; the points keep x = movement.
+   */
+  mirrored?: boolean;
 }) {
   const { t } = useTranslation();
+  const sx = (x: number) => toSx(mirrored ? 1 - x : x);
+  const fx = (s: number) => (mirrored ? 1 - fromSx(s) : fromSx(s));
   const svgRef = useRef<SVGSVGElement | null>(null);
   const dragRef = useRef<number | null>(null);
   const lastTapRef = useRef<{ at: number; x: number; y: number } | null>(null);
@@ -58,7 +67,7 @@ export function MoveCurveEditor({
     let d = "";
     for (let i = 0; i <= steps; i++) {
       const x = i / steps;
-      d += `${i === 0 ? "M" : "L"}${toSx(x).toFixed(1)},${toSy(evaluateMoveCurve(pts, x)).toFixed(1)}`;
+      d += `${i === 0 ? "M" : "L"}${sx(x).toFixed(1)},${toSy(evaluateMoveCurve(pts, x)).toFixed(1)}`;
     }
     return d;
   }, [pts]);
@@ -68,7 +77,7 @@ export function MoveCurveEditor({
     if (!svg) return { x: 0, y: 0 };
     const r = svg.getBoundingClientRect();
     return {
-      x: fromSx(((e.clientX - r.left) / r.width) * W),
+      x: fx(((e.clientX - r.left) / r.width) * W),
       y: fromSy(((e.clientY - r.top) / r.height) * H),
     };
   };
@@ -82,7 +91,7 @@ export function MoveCurveEditor({
     let best = -1;
     let bestD = Infinity;
     pts.forEach((p, i) => {
-      const d = Math.hypot(toSx(p.x) - toSx(x), toSy(p.y) - toSy(y));
+      const d = Math.hypot(sx(p.x) - sx(x), toSy(p.y) - toSy(y));
       if (d < radius && d < bestD) {
         best = i;
         bestD = d;
@@ -160,8 +169,8 @@ export function MoveCurveEditor({
       {[0.25, 0.5, 0.75].map((gx) => (
         <line
           key={`v${gx}`}
-          x1={toSx(gx)}
-          x2={toSx(gx)}
+          x1={sx(gx)}
+          x2={sx(gx)}
           y1={PAD_Y}
           y2={H - PAD_Y}
           stroke="currentColor"
@@ -211,7 +220,7 @@ export function MoveCurveEditor({
         ×1
       </text>
       <path
-        d={`${path}L${toSx(1)},${toSy(0)}L${toSx(0)},${toSy(0)}Z`}
+        d={`${path}L${sx(1)},${toSy(0)}L${sx(0)},${toSy(0)}Z`}
         fill={color}
         fillOpacity={0.14}
       />
@@ -219,21 +228,21 @@ export function MoveCurveEditor({
       {lv !== null && (
         <>
           <line
-            x1={toSx(lv)}
-            x2={toSx(lv)}
+            x1={sx(lv)}
+            x2={sx(lv)}
             y1={PAD_Y}
             y2={H - PAD_Y}
             stroke="#fde68a"
             strokeOpacity={0.7}
             strokeWidth={1}
           />
-          <circle cx={toSx(lv)} cy={toSy(lvY)} r={3.5} fill="#fde68a" />
+          <circle cx={sx(lv)} cy={toSy(lvY)} r={3.5} fill="#fde68a" />
         </>
       )}
       {pts.map((p, i) => (
         <circle
           key={`p${i}`}
-          cx={toSx(p.x)}
+          cx={sx(p.x)}
           cy={toSy(p.y)}
           r={active === i ? 6.5 : 5}
           fill={active === i ? "#fde68a" : "#f8fafc"}
@@ -241,10 +250,24 @@ export function MoveCurveEditor({
           strokeWidth={1.4}
         />
       ))}
-      <text x={toSx(0)} y={H - 2} fontSize={8} fill="currentColor" opacity={0.55}>
+      <text
+        x={sx(0)}
+        y={H - 2}
+        fontSize={8}
+        fill="currentColor"
+        opacity={0.55}
+        textAnchor={mirrored ? "end" : "start"}
+      >
         {t("dial.roaming.curveStill")}
       </text>
-      <text x={toSx(1)} y={H - 2} fontSize={8} fill="currentColor" opacity={0.55} textAnchor="end">
+      <text
+        x={sx(1)}
+        y={H - 2}
+        fontSize={8}
+        fill="currentColor"
+        opacity={0.55}
+        textAnchor={mirrored ? "start" : "end"}
+      >
         {t("dial.roaming.curveFull")}
       </text>
     </svg>

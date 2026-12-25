@@ -27,6 +27,25 @@ export const DEFAULT_WAVE_SPEED_CURVE: MoveCurvePoint[] = [
   { x: 1, y: 1.5 },
 ];
 
+/**
+ * SLOWDOWN (retardation) curves, used while movement is falling: the same
+ * ends as the curves above, but bowed up, so the waves keep most of their
+ * height and pace through the first part of a slowdown and settle at the end,
+ * like the water around you after you stop swimming or treading water.
+ */
+export const DEFAULT_WAVE_HEIGHT_SLOW_CURVE: MoveCurvePoint[] = [
+  { x: 0, y: 1 },
+  { x: 0.25, y: 1.45 },
+  { x: 0.6, y: 1.85 },
+  { x: 1, y: 2 },
+];
+
+export const DEFAULT_WAVE_SPEED_SLOW_CURVE: MoveCurvePoint[] = [
+  { x: 0, y: 1 },
+  { x: 0.3, y: 1.25 },
+  { x: 1, y: 1.5 },
+];
+
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const round3 = (v: number) => Math.round(v * 1000) / 1000;
 
