@@ -27,3 +27,25 @@ export function dragTowardCenter(radius: number, speed: number, dt: number): num
 export function dragFinished(radius: number, elapsed: number, minimumDuration: number): boolean {
   return radius === 0 && elapsed >= minimumDuration;
 }
+
+/**
+ * TORNADO FOLLOW CENTER: the extra yaw (rad) that keeps the whirlpool's
+ * center ahead while the orbit carries the camera round it. The heading to
+ * the center follows the orbit angle (PI/2 - angle, flipped when the signed
+ * radius has carried the camera through the middle); the turn is its change
+ * since the whirlpool started (yawBase), wrapped to [-PI, PI) and eased in
+ * with blend (0..1). The camera turns by yaw + this, and so must anything
+ * that faces where the camera looks, such as the SPELARE V2 body.
+ */
+export function tornadoFollowYaw(
+  angle: number,
+  liveRadius: number,
+  yawBase: number,
+  blend: number,
+): number {
+  if (!(blend > 0)) return 0;
+  const headingToCenter = Math.PI / 2 - angle + (liveRadius < 0 ? Math.PI : 0);
+  let d = headingToCenter - yawBase;
+  d = ((((d + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+  return d * blend;
+}
