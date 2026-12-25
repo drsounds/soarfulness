@@ -69,7 +69,9 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
    * host to apply (1 = unchanged), from the movement level through the two
    * curves, faded in and out over WAVES_FADE seconds.
    */
-  readonly waveMul = { amp: 1, speed: 1 };
+  // speed is the WAVE SPEED curve's value; tempo and travel are what it
+  // multiplies TEMPO and FÄRDFART by, per roamingWaveSpeedTarget.
+  readonly waveMul = { amp: 1, speed: 1, tempo: 1, travel: 1 };
   /** 0..1, how far MOVEMENT WAVES is faded in. */
   private wavesMix = 0;
   /**
@@ -181,7 +183,7 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
     }
     if (this.wavesMix <= 0) {
       this.waveEase.reset();
-      this.waveMul.amp = this.waveMul.speed = 1;
+      this.waveMul.amp = this.waveMul.speed = this.waveMul.tempo = this.waveMul.travel = 1;
       return;
     }
     // Smoothstep the fade so the waves ease in and out of the change.
@@ -196,6 +198,9 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
     };
     this.waveMul.amp = 1 + (curve(s.roamingWaveHeightCurve, s.roamingWaveHeightSlowCurve) - 1) * m;
     this.waveMul.speed = 1 + (curve(s.roamingWaveSpeedCurve, s.roamingWaveSpeedSlowCurve) - 1) * m;
+    const target = s.roamingWaveSpeedTarget ?? "tempo";
+    this.waveMul.tempo = target === "travel" ? 1 : this.waveMul.speed;
+    this.waveMul.travel = target === "tempo" ? 1 : this.waveMul.speed;
   }
 
   shutdown() {
@@ -208,7 +213,7 @@ export class RoamingRuntime implements AppRuntime<RoamingSettings> {
     this.gestures.reset();
     this.wavesMix = 0;
     this.waveEase.reset();
-    this.waveMul.amp = this.waveMul.speed = 1;
+    this.waveMul.amp = this.waveMul.speed = this.waveMul.tempo = this.waveMul.travel = 1;
     live.delete(this);
   }
 }

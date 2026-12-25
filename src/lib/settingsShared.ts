@@ -370,6 +370,23 @@ export const WAVE_PRESET_NAMES: WavePresetName[] = ["standard", "legacy"];
 export const WAVE_FREQ_MIN = 0.25;
 export const WAVE_FREQ_MAX = 4;
 
+// FÄRDFART (waveTravel): how fast the crests travel along the wave direction,
+// as a multiplier, independent of TEMPO (waveSpeed), which keeps setting how
+// fast the water rises and sinks at any one spot. A travelling wave's crest
+// speed is its wavelength times its tempo, so with the tempo held the
+// wavelength has to follow: ×2 travel gives crests twice as long that pass
+// twice as fast with the same rise-and-sink rhythm (like a long ocean swell);
+// ×0.5 gives shorter, slower-moving chop. It is applied as a divisor on
+// FREKVENS, which every waveform's wavenumbers already go through, so it
+// reaches SPRIDD, REGELBUNDEN, FFT-HAV, DÖENDE VÅG and the buoyancy alike.
+// The result is held under WAVE_FREQ_MAX, the mesh's resolution ceiling.
+export const WAVE_TRAVEL_MIN = 0.25;
+export const WAVE_TRAVEL_MAX = 4;
+export function effectiveWaveFreq(freq: number, travel: number): number {
+  const t = Number.isFinite(travel) && travel > 0 ? travel : 1;
+  return Math.min(WAVE_FREQ_MAX, freq / Math.max(WAVE_TRAVEL_MIN, t));
+}
+
 // Formats a duration in seconds as "m:ss" for the interval-session controls
 // and HUD readout (e.g. 90 -> "1:30").
 export function formatClock(totalSeconds: number): string {
@@ -388,6 +405,8 @@ export type Persisted = {
   timeOfDay: number;
   waveSpeed: number;
   waveFreq: number;
+  // FÄRDFART, see effectiveWaveFreq(). 1 = the old behaviour.
+  waveTravel: number;
   bobSpeed: number;
   buoyAmp: number;
   heightOffset: number;
@@ -719,6 +738,7 @@ export const PRESET_TAB_FIELDS: Record<SettingsTab, (keyof Persisted)[]> = {
     "waveAmp",
     "waveSpeed",
     "waveFreq",
+    "waveTravel",
     "heightOffset",
     "submergeAmp",
     "floatLift",

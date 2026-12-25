@@ -699,6 +699,7 @@
       "dyingWaveSpeed": "DYING WAVE TEMPO",
       "floatLift": "FLOAT",
       "freq": "FREQUENCY",
+      "travel": "TRAVEL SPEED",
       "heaveSkew": "HEAVE SKEW",
       "height": "HEIGHT",
       "peak": "PEAK",
@@ -760,6 +761,12 @@
       "modesHint": "Use one or both: MOVE swims you along as you walk or run, MOVEMENT WAVES makes the sea higher and faster the more you move.",
       "heightCurve": "WAVE HEIGHT CURVE",
       "speedCurve": "WAVE SPEED CURVE",
+      "speedTarget": "WAVE SPEED CURVE DRIVES",
+      "speedTargetValue": {
+        "tempo": "TEMPO",
+        "travel": "TRAVEL SPEED",
+        "both": "BOTH"
+      },
       "resetCurve": "RESET",
       "curveHint": "Movement goes left to right (standing still → full speed), the WAVE or WAVE SPEED dial is multiplied by the curve's height. Drag points, double-tap to add or remove one. Moving now: {{level}} %.",
       "slowOn": "SLOWDOWN CURVES",

@@ -124,6 +124,8 @@ import {
   DEPTH_SINE_WAVEFORMS,
   INTERVAL_SESSION_TYPES,
   WAVE_FREQ_MIN,
+  WAVE_TRAVEL_MIN,
+  WAVE_TRAVEL_MAX,
   WAVE_FREQ_MAX,
   worldXZBearing,
   formatClock,
@@ -727,6 +729,10 @@ export type SettingsPanelProps = {
   // of VÅGPERIOD, which only ever applied to REGELBUNDEN/VIRVEL.
   waveFreq: number;
   setWaveFreq: Dispatch<SetStateAction<number>>;
+  // FÄRDFART: crest travel speed along the wave direction, independent of
+  // TEMPO's rise and sink (see effectiveWaveFreq in lib/settingsShared.ts).
+  waveTravel: number;
+  setWaveTravel: Dispatch<SetStateAction<number>>;
   heightOffset: number;
   setHeightOffset: Dispatch<SetStateAction<number>>;
   submergeAmp: number;
@@ -1907,6 +1913,8 @@ export function SettingsPanel(props: SettingsPanelProps) {
     setWaveSpeed,
     waveFreq,
     setWaveFreq,
+    waveTravel,
+    setWaveTravel,
     heightOffset,
     setHeightOffset,
     submergeAmp,
@@ -2764,6 +2772,18 @@ export function SettingsPanel(props: SettingsPanelProps) {
           step={0.1}
           onDec={() => setWaveSpeed((v) => Math.max(0, +(v - 0.1).toFixed(2)))}
           onInc={() => setWaveSpeed((v) => Math.min(10, +(v + 0.1).toFixed(2)))}
+        />
+        <SettingRow
+          label={t("dial.wave.travel")}
+          mode="number"
+          value={`${waveTravel.toFixed(2)}×`}
+          rawValue={waveTravel}
+          onSet={(v) => setWaveTravel(v)}
+          min={WAVE_TRAVEL_MIN}
+          max={WAVE_TRAVEL_MAX}
+          step={0.05}
+          onDec={() => setWaveTravel((v) => Math.max(WAVE_TRAVEL_MIN, +(v - 0.05).toFixed(2)))}
+          onInc={() => setWaveTravel((v) => Math.min(WAVE_TRAVEL_MAX, +(v + 0.05).toFixed(2)))}
         />
         <SettingRow
           label={t("dial.wave.freq")}

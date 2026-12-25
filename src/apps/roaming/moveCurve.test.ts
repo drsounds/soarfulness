@@ -82,7 +82,7 @@ describe("RoamingRuntime MOVEMENT WAVES", () => {
       expect(d).toEqual({ dx: 0, dz: 0 });
       rt.motion.sinceEvent = 0;
     }
-    expect(rt.waveMul).toEqual({ amp: 1, speed: 1 });
+    expect(rt.waveMul).toEqual({ amp: 1, speed: 1, tempo: 1, travel: 1 });
     const on = { ...s, roamingWavesOn: true };
     for (let i = 0; i < 300; i++) {
       rt.step(1 / 60, true, 5, 0, on);

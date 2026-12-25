@@ -137,7 +137,7 @@ import { ENV_PANO_SHADE_GLSL, ENV_PANO_UNIFORMS_GLSL } from "@/lib/envPanoShade"
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
 import { WHIRLPOOL_CLEAR_DEFAULTS } from "@/apps/whirlpool-clear/settings";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
-import { ROAMING_DEFAULTS } from "@/apps/roaming/settings";
+import { ROAMING_DEFAULTS, sanitizeRoamingWaveSpeedTarget } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
 import { PIP_DEFAULTS } from "@/apps/pip/settings";
 import { usePictureInPicture } from "@/apps/pip/usePictureInPicture";
@@ -275,6 +275,7 @@ import {
   INTERVAL_SESSION_TYPES,
   WAVE_FREQ_MIN,
   WAVE_FREQ_MAX,
+  effectiveWaveFreq,
   formatClock,
   PRESET_TAB_FIELDS,
   PRESET_ALL_FIELDS,
@@ -1630,6 +1631,7 @@ const WAVE_PRESETS: Record<
     | "waveAmp"
     | "waveSpeed"
     | "waveFreq"
+    | "waveTravel"
     | "regularWaves"
     | "realisticWaves"
     | "dyingWave"
@@ -1648,6 +1650,7 @@ const WAVE_PRESETS: Record<
     waveAmp: 0.5,
     waveSpeed: 2.8,
     waveFreq: 1,
+    waveTravel: 1,
     regularWaves: true,
     realisticWaves: false,
     dyingWave: false,
@@ -1665,6 +1668,7 @@ const WAVE_PRESETS: Record<
     waveAmp: 2.0,
     waveSpeed: 5,
     waveFreq: 1,
+    waveTravel: 1,
     regularWaves: true,
     realisticWaves: false,
     dyingWave: false,
@@ -2349,6 +2353,7 @@ export function Aquafulness() {
   const [timeOfDay, setTimeOfDay] = useState(initial.timeOfDay);
   const [waveSpeed, setWaveSpeed] = useState(initial.waveSpeed);
   const [waveFreq, setWaveFreq] = useState(initial.waveFreq);
+  const [waveTravel, setWaveTravel] = useState(initial.waveTravel);
   const [bobSpeed, setBobSpeed] = useState(initial.bobSpeed);
   const [buoyAmp, setBuoyAmp] = useState(initial.buoyAmp);
   const [heightOffset, setHeightOffset] = useState(initial.heightOffset);
@@ -2731,6 +2736,7 @@ export function Aquafulness() {
     roamingWaveSpeedCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_SPEED_CURVE),
     roamingWaveHeightSlowCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_HEIGHT_SLOW_CURVE),
     roamingWaveSpeedSlowCurve: (v) => sanitizeMoveCurve(v, DEFAULT_WAVE_SPEED_SLOW_CURVE),
+    roamingWaveSpeedTarget: sanitizeRoamingWaveSpeedTarget,
   });
   // GAMEPAD (apps/gamepad): game controller → HUD sticks + a few buttons.
   const gamepad = useAppSettings(GAMEPAD_DEFAULTS, initial);
@@ -3834,6 +3840,7 @@ export function Aquafulness() {
     timeOfDay,
     waveSpeed,
     waveFreq,
+    waveTravel,
     bobSpeed,
     buoyAmp,
     heightOffset,
@@ -4296,6 +4303,7 @@ export function Aquafulness() {
     timeOfDay,
     waveSpeed,
     waveFreq,
+    waveTravel,
     bobSpeed,
     buoyAmp,
     heightOffset,
@@ -4741,7 +4749,11 @@ export function Aquafulness() {
   const ampRef = useRef(waveAmp);
   const todRef = useRef(timeOfDay);
   const speedRef = useRef(waveSpeed);
-  const freqRef = useRef(waveFreq);
+  // FREKVENS with FÄRDFART folded in (effectiveWaveFreq), and ROAMING's
+  // travel multiplier on top; recomputed at the top of every frame.
+  const waveFreqBaseRef = useRef(waveFreq);
+  const waveTravelBaseRef = useRef(waveTravel);
+  const freqRef = useRef(effectiveWaveFreq(waveFreq, waveTravel));
   const bobSpeedRef = useRef(bobSpeed);
   const buoyRef = useRef(buoyAmp);
   const heightRef = useRef(heightOffset);
@@ -5208,9 +5220,15 @@ export function Aquafulness() {
     waveSpeedBaseRef.current = waveSpeed;
     speedRef.current = waveSpeed;
   }, [waveSpeed]);
+  // FÄRDFART (waveTravel) rides on FREKVENS: crests travel waveTravel× as
+  // fast while TEMPO's rise-and-sink rhythm stays, which for a travelling
+  // wave means each crest is waveTravel× as long (speed = wavelength ×
+  // tempo). See effectiveWaveFreq() in lib/settingsShared.ts.
   useEffect(() => {
-    freqRef.current = waveFreq;
-  }, [waveFreq]);
+    waveFreqBaseRef.current = waveFreq;
+    waveTravelBaseRef.current = waveTravel;
+    freqRef.current = effectiveWaveFreq(waveFreq, waveTravel);
+  }, [waveFreq, waveTravel]);
   useEffect(() => {
     bobSpeedRef.current = bobSpeed;
   }, [bobSpeed]);
@@ -6281,6 +6299,7 @@ export function Aquafulness() {
     setWaveAmp(DEFAULTS.waveAmp);
     setWaveSpeed(DEFAULTS.waveSpeed);
     setWaveFreq(DEFAULTS.waveFreq);
+    setWaveTravel(DEFAULTS.waveTravel);
     setBobSpeed(DEFAULTS.bobSpeed);
     setBuoyAmp(DEFAULTS.buoyAmp);
     setHeightOffset(DEFAULTS.heightOffset);
@@ -6570,6 +6589,7 @@ export function Aquafulness() {
     if (patch.timeOfDay !== undefined) setTimeOfDay(patch.timeOfDay);
     if (patch.waveSpeed !== undefined) setWaveSpeed(patch.waveSpeed);
     if (patch.waveFreq !== undefined) setWaveFreq(patch.waveFreq);
+    if (patch.waveTravel !== undefined) setWaveTravel(patch.waveTravel);
     if (patch.bobSpeed !== undefined) setBobSpeed(patch.bobSpeed);
     if (patch.buoyAmp !== undefined) setBuoyAmp(patch.buoyAmp);
     if (patch.heightOffset !== undefined) setHeightOffset(patch.heightOffset);
@@ -7255,6 +7275,7 @@ export function Aquafulness() {
     setWaveAmp(p.waveAmp);
     setWaveSpeed(p.waveSpeed);
     setWaveFreq(p.waveFreq);
+    setWaveTravel(p.waveTravel);
     setRegularWaves(p.regularWaves);
     setRealisticWaves(p.realisticWaves);
     setDyingWave(p.dyingWave);
@@ -8233,7 +8254,7 @@ export function Aquafulness() {
       // FREKVENS — multiplies the spatial wavenumbers of every waveform
       // (analytic, FFT and vortex alike); see waveHeight() in the JS above,
       // which this shader is kept in sync with.
-      uFreq: { value: waveFreq },
+      uFreq: { value: effectiveWaveFreq(waveFreq, waveTravel) },
       uPeak: { value: 1 },
       // VÅGKURVA (apps/wave-shape): the drawn wave shape, 128 samples of
       // one period packed 4 per vec4, and how much of it replaces SPETS's
@@ -9398,7 +9419,7 @@ export function Aquafulness() {
       uFftWave: { value: fftWaveData },
       uFftPhase: { value: fftPhaseData },
       uCausticAmp: { value: waveAmp },
-      uCausticFreq: { value: waveFreq },
+      uCausticFreq: { value: effectiveWaveFreq(waveFreq, waveTravel) },
       uCausticDepth: { value: 14 },
       uOpacity: { value: 1 },
       ...raytracedWater.uniforms,
@@ -10393,7 +10414,11 @@ export function Aquafulness() {
       // (1 and 1 while it is off). The phase is accumulated, so changing
       // the speed never jumps the waves.
       ampRef.current = waveAmpBaseRef.current * roamingRt.waveMul.amp;
-      speedRef.current = waveSpeedBaseRef.current * roamingRt.waveMul.speed;
+      speedRef.current = waveSpeedBaseRef.current * roamingRt.waveMul.tempo;
+      freqRef.current = effectiveWaveFreq(
+        waveFreqBaseRef.current,
+        waveTravelBaseRef.current * roamingRt.waveMul.travel,
+      );
       waveT += physDt * speedRef.current;
       const t = waveT;
       dyingWaveT += physDt * dyingSpeedRef.current;
@@ -14200,6 +14225,8 @@ export function Aquafulness() {
     setWaveSpeed,
     waveFreq,
     setWaveFreq,
+    waveTravel,
+    setWaveTravel,
     heightOffset,
     setHeightOffset,
     submergeAmp,
