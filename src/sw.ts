@@ -72,6 +72,15 @@ registerRoute(
   }),
 );
 
+// Basic Pitch's model (NYNNA) is fetched by its worker, so it has none either.
+registerRoute(
+  ({ sameOrigin, url }) => sameOrigin && /^\/assets\/.+\.(bin|json)$/.test(url.pathname),
+  new CacheFirst({
+    cacheName: "aquafulness-assets",
+    plugins: [new ExpirationPlugin({ maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 })],
+  }),
+);
+
 // THEREMIN's hand and background models and their WebAssembly are fetched by
 // MediaPipe, so they have no `request.destination` either. Their names are
 // hashed; they are kept from the first time the theremin is played.

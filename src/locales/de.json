@@ -1289,6 +1289,61 @@
         "silent": "stumm"
       }
     },
+    "hum": {
+      "on": "SUMMEN",
+      "role": "SUMMEN SPIELT",
+      "snap": "SUMMEN FOLGT",
+      "interval": "ZWEITE STIMME",
+      "octave": "OKTAVEN HÖHER",
+      "level": "SUMMPEGEL",
+      "key": "GESUMMTE PHRASE",
+      "sensitivity": "MIKROFONEMPFINDLICHKEIT",
+      "headphones": "KOPFHÖRER",
+      "hint": "Summe, und deine Stimme spielt mit: Ihre Tonhöhe wählt Akkorde, die den Ton enthalten, und erklingt als Melodie. Beides hält sich an den Takt und die Tonart unter Akkorde. Der Klang verlässt dieses Gerät nie.",
+      "phraseHint": "Drücke den roten Punkt, summe eine ganze Phrase und drücke noch einmal. Basic Pitch schreibt sie auf diesem Gerät auf, und sie kommt als Lied mit Akkorden zurück, im Takt und in der Tonart, zu dem du Theremin spielen kannst.",
+      "headphonesHint": "Mit Kopfhörern wird die Stimme am besten verfolgt. Ohne sie lässt das Mikrofon weg, was die Lautsprecher spielen.",
+      "listening": "Summe…",
+      "recording": "Aufnahme, {{seconds}} s",
+      "thinking": "Wird aufgeschrieben, {{percent}} %",
+      "empty": "Keine Töne gehört. Versuche es noch einmal, etwas lauter.",
+      "failed": "Das hat nicht geklappt. Versuche es noch einmal.",
+      "record": "Eine Phrase summen",
+      "stop": "Phrase beenden",
+      "play": "Lied spielen",
+      "pause": "Lied anhalten",
+      "clear": "Lied löschen",
+      "mic": {
+        "starting": "Mikrofon startet…",
+        "denied": "Das Mikrofon ist nicht erlaubt. Erlaube es in den Einstellungen des Browsers oder Telefons.",
+        "missing": "Kein Mikrofon gefunden",
+        "busy": "Etwas anderes benutzt das Mikrofon. Schalte das Summen aus und wieder ein.",
+        "insecure": "Das Mikrofon braucht eine sichere Seite (https)",
+        "failed": "Das Mikrofon konnte nicht starten"
+      },
+      "roleValue": {
+        "both": "Akkorde und Melodie",
+        "chords": "Akkorde",
+        "melody": "Melodie"
+      },
+      "snapValue": {
+        "chord": "dem Akkord",
+        "scale": "der Skala",
+        "off": "dem nächsten Ton"
+      },
+      "intervalValue": {
+        "0": "keine",
+        "2": "eine Terz darüber",
+        "4": "eine Quinte darüber",
+        "5": "eine Sexte darüber",
+        "7": "eine Oktave darüber",
+        "-2": "eine Terz darunter",
+        "-5": "eine Sexte darunter"
+      },
+      "keyValue": {
+        "move": "in die Tonart verschoben",
+        "stay": "bleibt, wo sie ist"
+      }
+    },
     "pip": {
       "on": "BILD-IM-BILD",
       "auto": "BEIM VERLASSEN DER APP",
@@ -2068,6 +2123,10 @@
       "chords": {
         "label": "Akkorde",
         "desc": "Akkordfolgen für das Theremin und Melodien mit den Fingern"
+      },
+      "hum": {
+        "label": "Summen",
+        "desc": "Akkorde, Melodien und ganze Lieder summen"
       },
       "pip": {
         "label": "Bild-im-Bild",

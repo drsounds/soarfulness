@@ -69,6 +69,8 @@ import { LiveUpdatePanel } from "@/apps/live-update/LiveUpdatePanel";
 import type { PipSettings } from "@/apps/pip/settings";
 import { ChordsPanel } from "@/apps/chords/ChordsPanel";
 import type { ChordsSettings } from "@/apps/chords/settings";
+import { HumPanel } from "@/apps/hum/HumPanel";
+import type { HumSettings } from "@/apps/hum/settings";
 import type { SynthSettings } from "@/apps/synth/settings";
 import { SynthPanel } from "@/apps/synth/SynthPanel";
 import { ThereminPanel } from "@/apps/theremin/ThereminPanel";
@@ -678,6 +680,7 @@ export type SettingsPanelProps = {
   theremin: AppSettingsHandle<ThereminSettings>;
   synth: AppSettingsHandle<SynthSettings>;
   chords: AppSettingsHandle<ChordsSettings>;
+  hum: AppSettingsHandle<HumSettings>;
   voice: AppSettingsHandle<VoiceSettings>;
   neon: AppSettingsHandle<NeonSettings>;
   fireworks: AppSettingsHandle<FireworksSettings>;
@@ -1886,6 +1889,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const thereminAppOn = useAppEnabled(appFlags, "theremin");
   const synthAppOn = useAppEnabled(appFlags, "synth");
   const chordsAppOn = useAppEnabled(appFlags, "chords");
+  const humAppOn = useAppEnabled(appFlags, "hum");
   const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
   const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
@@ -6151,6 +6155,13 @@ export function SettingsPanel(props: SettingsPanelProps) {
       <G id="chords">
         <ChordsPanel chords={props.chords} thereminOn={props.theremin.values.thereminOn} />
       </G>
+      <G id="hum">
+        <HumPanel
+          hum={props.hum}
+          chords={props.chords}
+          thereminOn={props.theremin.values.thereminOn}
+        />
+      </G>
       <G id="pip">
         <PipPanel pip={props.pip} />
       </G>
@@ -6184,6 +6195,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
       (g.id !== "theremin" || thereminAppOn) &&
       (g.id !== "synth" || synthAppOn) &&
       (g.id !== "chords" || chordsAppOn) &&
+      (g.id !== "hum" || humAppOn) &&
       (g.id !== "shortcuts" || shortcutsAppOn),
   );
   // GENVÄGAR: rendered off screen so main view shortcuts get their rows.

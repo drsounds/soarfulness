@@ -1289,6 +1289,61 @@
         "silent": "tavs"
       }
     },
+    "hum": {
+      "on": "NYN",
+      "role": "NYNNEN SPILLER",
+      "snap": "NYNNEN FØLGER",
+      "interval": "ANDEN STEMME",
+      "octave": "OKTAVER OP",
+      "level": "NYNNENS NIVEAU",
+      "key": "NYNNET FRASE",
+      "sensitivity": "MIKROFONENS FØLSOMHED",
+      "headphones": "HOVEDTELEFONER",
+      "hint": "Nyn, så spiller din stemme med: tonehøjden vælger akkorder, der indeholder tonen, og spilles som en melodi. Begge holder takten og den toneart, du har valgt under Akkorder. Lyden forlader aldrig enheden.",
+      "phraseHint": "Tryk på den røde prik, nyn en hel frase, og tryk igen. Basic Pitch skriver den ned på enheden, og den kommer tilbage som en sang med akkorder, i takt og i toneart, som du kan spille theremin til.",
+      "headphonesHint": "Hovedtelefoner følger stemmen bedst. Uden dem udelader mikrofonen det, højttalerne spiller.",
+      "listening": "Nyn…",
+      "recording": "Optager, {{seconds}} s",
+      "thinking": "Skriver ned, {{percent}} %",
+      "empty": "Ingen toner hørt. Prøv igen, lidt højere.",
+      "failed": "Det lykkedes ikke. Prøv igen.",
+      "record": "Nyn en frase",
+      "stop": "Afslut frasen",
+      "play": "Afspil sangen",
+      "pause": "Stop sangen",
+      "clear": "Slet sangen",
+      "mic": {
+        "starting": "Starter mikrofonen…",
+        "denied": "Mikrofonen er ikke tilladt. Tillad den i browserens eller telefonens indstillinger.",
+        "missing": "Ingen mikrofon fundet",
+        "busy": "Noget andet bruger mikrofonen. Slå nynnen fra og til igen.",
+        "insecure": "Mikrofonen kræver en sikker side (https)",
+        "failed": "Mikrofonen kunne ikke starte"
+      },
+      "roleValue": {
+        "both": "akkorder og melodi",
+        "chords": "akkorder",
+        "melody": "melodi"
+      },
+      "snapValue": {
+        "chord": "akkorden",
+        "scale": "skalaen",
+        "off": "nærmeste tone"
+      },
+      "intervalValue": {
+        "0": "ingen",
+        "2": "en terts over",
+        "4": "en kvint over",
+        "5": "en sekst over",
+        "7": "en oktav over",
+        "-2": "en terts under",
+        "-5": "en sekst under"
+      },
+      "keyValue": {
+        "move": "flyttes til tonearten",
+        "stay": "bliver, hvor den er"
+      }
+    },
     "pip": {
       "on": "BILLEDE-I-BILLEDE",
       "auto": "NÅR DU FORLADER APPEN",
@@ -2068,6 +2123,10 @@
       "chords": {
         "label": "Akkorder",
         "desc": "Akkordforløb til thereminen, og melodier med fingrene"
+      },
+      "hum": {
+        "label": "Nynnen",
+        "desc": "Nyn akkorder, melodier og hele sange"
       },
       "pip": {
         "label": "Billede-i-billede",

@@ -21,6 +21,7 @@ description: Every localStorage key, IndexedDB database, Cache API name and file
 | `aquafulness:extremeLimits:v1` | `lib/extremeLimits.ts` | EXTREME on/off |
 | `aquafulness:experimentalModes:v1` | `lib/experimentalModes.ts` (aqua only) | EXPERIMENTELLT LÄGE |
 | `aquafulness:settingsLayout:v1` | `components/settingsNav.tsx` | `list` or `tabs` |
+| `aquafulness:hum-song:v1` | `src/apps/hum/songStore.ts` | The latest hummed song |
 | `aquafulness:lang:v1` | `lib/i18n.ts` | UI language |
 | `aquafulness:phone:v1` | `VirtualPhone.tsx` | Virtual phone state |
 | `aquafulness:tvs:v1` | `lib/tv/CSS3DTVManager.ts` | Placed TV panels |

@@ -1289,6 +1289,61 @@
         "silent": "silent"
       }
     },
+    "hum": {
+      "on": "HUMMING",
+      "role": "HUMMING PLAYS",
+      "snap": "HUMMING FOLLOWS",
+      "interval": "SECOND VOICE",
+      "octave": "OCTAVES UP",
+      "level": "HUMMING LEVEL",
+      "key": "HUMMED PHRASE IS",
+      "sensitivity": "MICROPHONE SENSITIVITY",
+      "headphones": "HEADPHONES",
+      "hint": "Hum, and your voice joins in: its pitch picks chords that hold the note, and plays along as a melody. Both keep to the beat and the key set under Chords. The sound never leaves this device.",
+      "phraseHint": "Press the red dot, hum a whole phrase and press again. Basic Pitch writes it down on this device, and it comes back as a song with chords, in time and in key, that you can play the theremin over.",
+      "headphonesHint": "Headphones follow a voice best. Without them the microphone leaves out what the speakers play.",
+      "listening": "Hum…",
+      "recording": "Recording, {{seconds}} s",
+      "thinking": "Writing it down, {{percent}} %",
+      "empty": "No notes heard. Try again, a little louder.",
+      "failed": "That didn't work. Try again.",
+      "record": "Hum a phrase",
+      "stop": "Finish the phrase",
+      "play": "Play the song",
+      "pause": "Stop the song",
+      "clear": "Delete the song",
+      "mic": {
+        "starting": "Starting the microphone…",
+        "denied": "The microphone isn't allowed. Allow it in the browser's or the phone's settings.",
+        "missing": "No microphone found",
+        "busy": "Something else is using the microphone. Turn humming off and on again.",
+        "insecure": "The microphone needs a secure (https) page",
+        "failed": "The microphone could not start"
+      },
+      "roleValue": {
+        "both": "chords and melody",
+        "chords": "chords",
+        "melody": "melody"
+      },
+      "snapValue": {
+        "chord": "the chord",
+        "scale": "the scale",
+        "off": "the nearest note"
+      },
+      "intervalValue": {
+        "0": "none",
+        "2": "a third above",
+        "4": "a fifth above",
+        "5": "a sixth above",
+        "7": "an octave above",
+        "-2": "a third below",
+        "-5": "a sixth below"
+      },
+      "keyValue": {
+        "move": "moved to the key",
+        "stay": "kept where it is"
+      }
+    },
     "pip": {
       "on": "PICTURE-IN-PICTURE",
       "auto": "WHEN LEAVING THE APP",
@@ -2068,6 +2123,10 @@
       "chords": {
         "label": "Chords",
         "desc": "Chord progressions for the theremin, and melodies with the fingers"
+      },
+      "hum": {
+        "label": "Humming",
+        "desc": "Hum chords, melodies and whole songs"
       },
       "pip": {
         "label": "Picture-in-Picture",

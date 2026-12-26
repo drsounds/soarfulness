@@ -1289,6 +1289,61 @@
         "silent": "hiljaa"
       }
     },
+    "hum": {
+      "on": "HYRÄILY",
+      "role": "HYRÄILY SOITTAA",
+      "snap": "HYRÄILY SEURAA",
+      "interval": "TOINEN ÄÄNI",
+      "octave": "OKTAAVEJA YLÖS",
+      "level": "HYRÄILYN TASO",
+      "key": "HYRÄILTY FRAASI",
+      "sensitivity": "MIKROFONIN HERKKYYS",
+      "headphones": "KUULOKKEET",
+      "hint": "Hyräile, niin äänesi soittaa mukana: sen korkeus valitsee sointuja, joissa sävel on, ja soi melodiana. Molemmat pysyvät tahdissa ja sävellajissa, jotka on valittu Soinnut-kohdassa. Ääni ei koskaan lähde laitteesta.",
+      "phraseHint": "Paina punaista pistettä, hyräile kokonainen fraasi ja paina uudelleen. Basic Pitch kirjoittaa sen muistiin tällä laitteella, ja se palaa sointujen kera lauluna, tahdissa ja sävellajissa, ja voit soittaa thereminiä sen päälle.",
+      "headphonesHint": "Kuulokkeilla ääntä seurataan parhaiten. Ilman niitä mikrofoni jättää pois sen, mitä kaiuttimet soittavat.",
+      "listening": "Hyräile…",
+      "recording": "Nauhoitetaan, {{seconds}} s",
+      "thinking": "Kirjoitetaan muistiin, {{percent}} %",
+      "empty": "Säveliä ei kuulunut. Yritä uudelleen vähän kovempaa.",
+      "failed": "Se ei onnistunut. Yritä uudelleen.",
+      "record": "Hyräile fraasi",
+      "stop": "Päätä fraasi",
+      "play": "Soita laulu",
+      "pause": "Pysäytä laulu",
+      "clear": "Poista laulu",
+      "mic": {
+        "starting": "Käynnistetään mikrofonia…",
+        "denied": "Mikrofonia ei ole sallittu. Salli se selaimen tai puhelimen asetuksissa.",
+        "missing": "Mikrofonia ei löytynyt",
+        "busy": "Jokin muu käyttää mikrofonia. Kytke hyräily pois ja takaisin päälle.",
+        "insecure": "Mikrofoni vaatii suojatun sivun (https)",
+        "failed": "Mikrofoni ei käynnistynyt"
+      },
+      "roleValue": {
+        "both": "sointuja ja melodiaa",
+        "chords": "sointuja",
+        "melody": "melodiaa"
+      },
+      "snapValue": {
+        "chord": "sointua",
+        "scale": "asteikkoa",
+        "off": "lähintä säveltä"
+      },
+      "intervalValue": {
+        "0": "ei ole",
+        "2": "terssin ylempänä",
+        "4": "kvintin ylempänä",
+        "5": "sekstin ylempänä",
+        "7": "oktaavin ylempänä",
+        "-2": "terssin alempana",
+        "-5": "sekstin alempana"
+      },
+      "keyValue": {
+        "move": "siirretään sävellajiin",
+        "stay": "pysyy paikallaan"
+      }
+    },
     "pip": {
       "on": "KUVA KUVASSA",
       "auto": "KUN POISTUT SOVELLUKSESTA",
@@ -2068,6 +2123,10 @@
       "chords": {
         "label": "Soinnut",
         "desc": "Sointukulkuja thereminille ja melodioita sormilla"
+      },
+      "hum": {
+        "label": "Hyräily",
+        "desc": "Hyräile sointuja, melodioita ja kokonaisia lauluja"
       },
       "pip": {
         "label": "Kuva kuvassa",

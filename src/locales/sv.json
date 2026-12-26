@@ -1289,6 +1289,61 @@
         "silent": "tyst"
       }
     },
+    "hum": {
+      "on": "NYNNA",
+      "role": "NYNNANDET SPELAR",
+      "snap": "NYNNANDET FÖLJER",
+      "interval": "ANDRA STÄMMA",
+      "octave": "OKTAVER UPP",
+      "level": "NYNNANDETS NIVÅ",
+      "key": "NYNNAD FRAS",
+      "sensitivity": "MIKROFONENS KÄNSLIGHET",
+      "headphones": "HÖRLURAR",
+      "hint": "Nynna, så spelar din röst med: tonhöjden väljer ackord som innehåller tonen, och spelas som en melodi. Båda håller takten och tonarten du ställt in under Ackord. Ljudet lämnar aldrig enheten.",
+      "phraseHint": "Tryck på den röda pricken, nynna en hel fras och tryck igen. Basic Pitch skriver ner den på enheten, och den kommer tillbaka som en låt med ackord, i takt och i tonart, som du kan spela theremin till.",
+      "headphonesHint": "Hörlurar följer rösten bäst. Utan dem sorterar mikrofonen bort det högtalarna spelar.",
+      "listening": "Nynna…",
+      "recording": "Spelar in, {{seconds}} s",
+      "thinking": "Skriver ner, {{percent}} %",
+      "empty": "Inga toner hördes. Försök igen, lite starkare.",
+      "failed": "Det gick inte. Försök igen.",
+      "record": "Nynna en fras",
+      "stop": "Avsluta frasen",
+      "play": "Spela låten",
+      "pause": "Stoppa låten",
+      "clear": "Ta bort låten",
+      "mic": {
+        "starting": "Startar mikrofonen…",
+        "denied": "Mikrofonen är inte tillåten. Tillåt den i webbläsarens eller telefonens inställningar.",
+        "missing": "Ingen mikrofon hittades",
+        "busy": "Något annat använder mikrofonen. Slå av och på nynnandet igen.",
+        "insecure": "Mikrofonen kräver en säker sida (https)",
+        "failed": "Mikrofonen kunde inte starta"
+      },
+      "roleValue": {
+        "both": "ackord och melodi",
+        "chords": "ackord",
+        "melody": "melodi"
+      },
+      "snapValue": {
+        "chord": "ackordet",
+        "scale": "skalan",
+        "off": "närmaste ton"
+      },
+      "intervalValue": {
+        "0": "ingen",
+        "2": "en ters över",
+        "4": "en kvint över",
+        "5": "en sext över",
+        "7": "en oktav över",
+        "-2": "en ters under",
+        "-5": "en sext under"
+      },
+      "keyValue": {
+        "move": "flyttas till tonarten",
+        "stay": "ligger kvar"
+      }
+    },
     "pip": {
       "on": "BILD I BILD",
       "auto": "NÄR DU LÄMNAR APPEN",
@@ -2068,6 +2123,10 @@
       "chords": {
         "label": "Ackord",
         "desc": "Ackordföljder till thereminen, och melodier med fingrarna"
+      },
+      "hum": {
+        "label": "Nynna",
+        "desc": "Nynna ackord, melodier och hela låtar"
       },
       "pip": {
         "label": "Bild i bild",

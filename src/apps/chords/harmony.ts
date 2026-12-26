@@ -80,7 +80,7 @@ export function chordName(degree: number, key: Key, format: ChordFormatId): stri
 }
 
 /** Where each chord likes to go, the strongest move first. */
-const MOVES: readonly (readonly number[])[] = [
+export const MOVES: readonly (readonly number[])[] = [
   [3, 4, 5, 1, 2],
   [4, 6, 3],
   [5, 3, 1],
@@ -115,6 +115,27 @@ export function nextFitting(
     }
   });
   return best;
+}
+
+/** Whether the chord has this note, 0 = C .. 11 = B. */
+export const holdsPitch = (degree: number, key: Key, format: ChordFormatId, pitch: number) =>
+  chordSteps(degree, key, format).some((s) => mod(chordRoot(degree, key) + s - pitch, 12) === 0);
+
+/** The most natural chord to go to among all that have this note of the scale. */
+export function chordWith(
+  pitch: number,
+  degree: number,
+  key: Key,
+  format: ChordFormatId,
+  recent: readonly number[],
+): number {
+  const effort = (to: number) => {
+    const rank = MOVES[degree].indexOf(to);
+    return (rank < 0 ? 6 : rank) + (recent.includes(to) ? 1.5 : 0);
+  };
+  return [0, 1, 2, 3, 4, 5, 6]
+    .filter((d) => holdsPitch(d, key, format, pitch))
+    .reduce((best, d) => (effort(d) < effort(best) ? d : best));
 }
 
 /** The bass takes the root in this octave, and the chord lies above it. */
