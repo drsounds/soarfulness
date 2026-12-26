@@ -48,6 +48,7 @@ const sidebars: SidebarsConfig = {
         "features/theremin",
         "features/synth",
         "features/chords",
+        "features/bodymin",
         "features/wind",
         "features/snow",
         "features/rain",

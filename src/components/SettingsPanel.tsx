@@ -67,6 +67,8 @@ import type { GamepadSettings } from "@/apps/gamepad/settings";
 import { PipPanel } from "@/apps/pip/PipPanel";
 import { LiveUpdatePanel } from "@/apps/live-update/LiveUpdatePanel";
 import type { PipSettings } from "@/apps/pip/settings";
+import { BodyminPanel } from "@/apps/bodymin/BodyminPanel";
+import type { BodyminSettings } from "@/apps/bodymin/settings";
 import { ChordsPanel } from "@/apps/chords/ChordsPanel";
 import type { ChordsSettings } from "@/apps/chords/settings";
 import type { SynthSettings } from "@/apps/synth/settings";
@@ -678,6 +680,7 @@ export type SettingsPanelProps = {
   theremin: AppSettingsHandle<ThereminSettings>;
   synth: AppSettingsHandle<SynthSettings>;
   chords: AppSettingsHandle<ChordsSettings>;
+  bodymin: AppSettingsHandle<BodyminSettings>;
   voice: AppSettingsHandle<VoiceSettings>;
   neon: AppSettingsHandle<NeonSettings>;
   fireworks: AppSettingsHandle<FireworksSettings>;
@@ -1886,6 +1889,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const thereminAppOn = useAppEnabled(appFlags, "theremin");
   const synthAppOn = useAppEnabled(appFlags, "synth");
   const chordsAppOn = useAppEnabled(appFlags, "chords");
+  const bodyminAppOn = useAppEnabled(appFlags, "bodymin");
   const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
   const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
@@ -6151,6 +6155,13 @@ export function SettingsPanel(props: SettingsPanelProps) {
       <G id="chords">
         <ChordsPanel chords={props.chords} thereminOn={props.theremin.values.thereminOn} />
       </G>
+      <G id="bodymin">
+        <BodyminPanel
+          bodymin={props.bodymin}
+          theremin={props.theremin.values}
+          chordsOn={props.chords.values.chordsOn}
+        />
+      </G>
       <G id="pip">
         <PipPanel pip={props.pip} />
       </G>
@@ -6174,7 +6185,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
     </>
   );
 
-  // ROAMING's, GAMEPAD's, VOICE's, THEREMIN's, SYNT's, ACKORD's and PIP's pages only show while the app is switched on under APPS.
+  // ROAMING's, GAMEPAD's, VOICE's, THEREMIN's, SYNT's, ACKORD's, BODYMIN's and PIP's pages only show while the app is switched on under APPS.
   const groups = SETTINGS_GROUPS.filter(
     (g) =>
       (g.id !== "roaming" || roamingAppOn) &&
@@ -6184,6 +6195,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
       (g.id !== "theremin" || thereminAppOn) &&
       (g.id !== "synth" || synthAppOn) &&
       (g.id !== "chords" || chordsAppOn) &&
+      (g.id !== "bodymin" || bodyminAppOn) &&
       (g.id !== "shortcuts" || shortcutsAppOn),
   );
   // GENVÄGAR: rendered off screen so main view shortcuts get their rows.

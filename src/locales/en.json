@@ -1289,6 +1289,39 @@
         "silent": "silent"
       }
     },
+    "bodymin": {
+      "on": "PLAY WITH THE WHOLE BODY",
+      "offHint": "Switch on the theremin to play with your whole body.",
+      "cameraHint": "Choose a front or back camera for the theremin: the body can't be played by touch.",
+      "hint": "Your whole body plays instead of your hands. Prop the device up and step back until all of you is in the picture.",
+      "how": "Raise a hand for higher notes, reach down for lower ones. The more you move, the louder it gets, so clean, dance or walk around. Sitting or lying down plays an octave lower, and turning your back makes the sound darker.",
+      "sensitivity": "MOVEMENT SENSITIVITY",
+      "still": "VOLUME WHEN STILL",
+      "steps": "STEPS PLAY",
+      "chordHint": "Switch on the chords too. Until then your steps play notes.",
+      "stepLevel": "STEP LEVEL",
+      "posture": "SITTING PLAYS LOWER",
+      "turn": "TURNING AWAY SOFTENS",
+      "figure": "GLOWING BODY",
+      "stepsValue": {
+        "note": "a note",
+        "chord": "the next chord",
+        "off": "nothing"
+      },
+      "status": {
+        "loading": "Loading body tracking…",
+        "failed": "Body tracking could not load. Your hands play instead.",
+        "nobody": "Nobody in the picture. Step in front of the camera.",
+        "legs": "Playing. Step back to get your legs in the picture too.",
+        "still": "Still",
+        "moving": "Moving",
+        "walking": "Walking",
+        "turned": "Turned away",
+        "bending": "Bending down",
+        "sitting": "Sitting",
+        "lying": "Lying down"
+      }
+    },
     "pip": {
       "on": "PICTURE-IN-PICTURE",
       "auto": "WHEN LEAVING THE APP",
@@ -2068,6 +2101,10 @@
       "chords": {
         "label": "Chords",
         "desc": "Chord progressions for the theremin, and melodies with the fingers"
+      },
+      "bodymin": {
+        "desc": "Play the theremin with your whole body: clean, walk, sit or turn",
+        "label": "Bodymin"
       },
       "pip": {
         "label": "Picture-in-Picture",

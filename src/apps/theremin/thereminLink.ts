@@ -47,12 +47,14 @@ export function thereminStatusKey(
   status: ThereminStatus,
   s: Pick<ThereminSettings, "thereminCamera" | "thereminBgRemoval" | "thereminVideoOpacity">,
   audioOn: boolean,
+  /** False while something else than the hands plays. */
+  withHands = true,
 ): string {
   if (s.thereminCamera !== "off") {
     if (status.camera === "off") return "starting";
     if (status.camera !== "on") return status.camera;
-    if (status.hands === "failed") return "handsFailed";
-    if (status.hands !== "ready") return "loadingHands";
+    if (withHands && status.hands === "failed") return "handsFailed";
+    if (withHands && status.hands !== "ready") return "loadingHands";
     if (s.thereminBgRemoval && s.thereminVideoOpacity > 0) {
       if (status.background === "failed") return "backgroundFailed";
       if (status.background !== "ready") return "loadingBackground";

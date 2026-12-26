@@ -1289,6 +1289,39 @@
         "silent": "stumm"
       }
     },
+    "bodymin": {
+      "on": "MIT DEM GANZEN KÖRPER SPIELEN",
+      "offHint": "Schalte das Theremin ein, um mit dem ganzen Körper zu spielen.",
+      "cameraHint": "Wähle für das Theremin die vordere oder hintere Kamera: Der Körper lässt sich nicht per Berührung spielen.",
+      "hint": "Dein ganzer Körper spielt statt der Hände. Stelle das Gerät auf und geh zurück, bis du ganz im Bild bist.",
+      "how": "Hebe eine Hand für höhere Töne und greife nach unten für tiefere. Je mehr du dich bewegst, desto lauter wird es, also putze, tanze oder geh umher. Im Sitzen oder Liegen klingt es eine Oktave tiefer, und mit dem Rücken zur Kamera wird der Klang dunkler.",
+      "sensitivity": "BEWEGUNGSEMPFINDLICHKEIT",
+      "still": "LAUTSTÄRKE IN RUHE",
+      "steps": "SCHRITTE SPIELEN",
+      "chordHint": "Schalte auch die Akkorde ein. Bis dahin spielen die Schritte Töne.",
+      "stepLevel": "PEGEL DER SCHRITTE",
+      "posture": "SITZEN SPIELT TIEFER",
+      "turn": "ABWENDEN DÄMPFT",
+      "figure": "LEUCHTENDER KÖRPER",
+      "stepsValue": {
+        "note": "einen Ton",
+        "chord": "den nächsten Akkord",
+        "off": "nichts"
+      },
+      "status": {
+        "loading": "Körpererkennung wird geladen …",
+        "failed": "Die Körpererkennung konnte nicht geladen werden. Stattdessen spielen die Hände.",
+        "nobody": "Niemand im Bild. Stell dich vor die Kamera.",
+        "legs": "Spielt. Geh zurück, damit auch die Beine im Bild sind.",
+        "still": "Ruhig",
+        "moving": "In Bewegung",
+        "walking": "Gehen",
+        "turned": "Abgewandt",
+        "bending": "Gebückt",
+        "sitting": "Sitzen",
+        "lying": "Liegen"
+      }
+    },
     "pip": {
       "on": "BILD-IM-BILD",
       "auto": "BEIM VERLASSEN DER APP",
@@ -2068,6 +2101,10 @@
       "chords": {
         "label": "Akkorde",
         "desc": "Akkordfolgen für das Theremin und Melodien mit den Fingern"
+      },
+      "bodymin": {
+        "desc": "Theremin mit dem ganzen Körper spielen: putzen, gehen, sitzen oder drehen",
+        "label": "Bodymin"
       },
       "pip": {
         "label": "Bild-im-Bild",
