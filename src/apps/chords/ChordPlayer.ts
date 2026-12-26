@@ -1,5 +1,7 @@
+import { NOTE_NAMES } from "@/apps/theremin/music";
 import { BeatClock } from "./BeatClock";
 import {
+  bendNotes,
   chordName,
   chordRoot,
   chordSteps,
@@ -40,6 +42,10 @@ export type ChordInput = {
   noteShift: number;
   /** The same for the notes of the chord. */
   chordShift: number;
+  /** Bent fingers of the pitch hand: each moves its own note of the chord (see bendNotes). */
+  bends: readonly number[];
+  /** How far, and which way. */
+  bendBy: number;
   /** Whether the pitch hand makes the gesture; null without a hand. */
   gesture: boolean | null;
   /** The pitch hand is a finger on the screen: every new touch is a new chord. */
@@ -94,6 +100,10 @@ export class ChordPlayer {
   private voicing: number[] = [];
   private voiced = "";
   private chordShift = 0;
+  private bends: readonly number[] = [];
+  private bendBy = 1;
+  /** Notes the fingers have moved: from, to. */
+  private moved: [number, number][] = [];
   /** Whether the pitch hand plays now, whether it began since the last line, and what is heard. */
   private live = false;
   private struck = false;
@@ -127,15 +137,17 @@ export class ChordPlayer {
     this.keepClock(input);
 
     if (this.clock.opens(o.chordGrid)) this.changeChord(input, o);
-    this.playChord(o);
     if (this.clock.opens(o.melodyGrid)) this.changeMelody(input, o);
+    this.playChord(o);
     if (!this.live) this.lead = null;
     this.playMelody(o);
   }
 
   /** The chord as root and steps in semitones, for others to play along with. */
   harmony(o: Readonly<ChordOptions>): { root: number; steps: number[] } {
-    return { root: chordRoot(this.degree, o), steps: chordSteps(this.degree, o, o.format) };
+    const root = chordRoot(this.degree, o);
+    if (this.moved.length === 0) return { root, steps: chordSteps(this.degree, o, o.format) };
+    return { root, steps: [...new Set(this.chord.map((n) => (n - root + 120) % 12))] };
   }
 
   /** Name of the chord, and of the one the gesture would bring. */
@@ -144,6 +156,11 @@ export class ChordPlayer {
       now: chordName(this.degree, o, o.format),
       next: chordName(this.following(o), o, o.format),
     };
+  }
+
+  /** What the fingers have changed in the chord, as "E→F". */
+  changes(): string {
+    return this.moved.map((pair) => pair.map((n) => NOTE_NAMES[n % 12]).join("→")).join(" ");
   }
 
   /** The beat of the bar, from 0; null before the first note. */
@@ -160,6 +177,8 @@ export class ChordPlayer {
   silence() {
     for (const n of this.chord) this.notes.off(n, "chord");
     this.chord = [];
+    this.moved = [];
+    this.bends = [];
     this.voiced = "";
     this.sing(null, 0);
     this.live = this.struck = this.sounding = false;
@@ -237,21 +256,28 @@ export class ChordPlayer {
   private playChord(o: Readonly<ChordOptions>) {
     const fixed = PROGRESSIONS[o.progression];
     if (fixed) this.degree = fixed[this.at % fixed.length];
-    const { root, steps } = this.harmony(o);
-    const wanted =
-      this.sounding && o.chordLevel > 0 ? `${root}:${steps.join()}:${this.chordShift}` : "";
+    const root = chordRoot(this.degree, o);
+    const steps = chordSteps(this.degree, o, o.format);
+    const shape = [root, steps, o.root, o.scale, this.chordShift, this.bends, this.bendBy];
+    const wanted = this.sounding && o.chordLevel > 0 ? JSON.stringify(shape) : "";
     if (wanted === this.voiced) return;
     this.voiced = wanted;
     if (wanted) this.voicing = voiceChord(root, steps, this.voicing);
-    const next = wanted ? moveNotes(this.voicing, this.chordShift) : [];
+    const plain = wanted ? moveNotes(this.voicing, this.chordShift) : [];
+    const next = bendNotes(plain, this.bends, this.bendBy, o);
+    this.moved = plain.flatMap((n, i): [number, number][] => (n === next[i] ? [] : [[n, next[i]]]));
     // Notes the chords share keep sounding.
     for (const n of this.chord) if (!next.includes(n)) this.notes.off(n, "chord");
     for (const n of next) if (!this.chord.includes(n)) this.notes.on(n, o.chordLevel, "chord");
     this.chord = next;
   }
 
-  private changeMelody({ note, noteShift }: ChordInput, o: Readonly<ChordOptions>) {
-    if (this.live) this.lead = { note, shift: noteShift };
+  private changeMelody(input: ChordInput, o: Readonly<ChordOptions>) {
+    if (this.live) {
+      this.lead = { note: input.note, shift: input.noteShift };
+      this.bends = [...input.bends].sort();
+      this.bendBy = input.bendBy;
+    }
     const finger = this.shownFinger ?? this.bent;
     if (finger !== this.finger || this.bent !== null) {
       this.finger = finger;
@@ -269,7 +295,10 @@ export class ChordPlayer {
     const riff = RIFFS[this.finger];
     const beats = (this.clock.beat ?? 0) - this.riffFrom;
     const step = o.riffs ? Math.max(0, Math.floor(beats / RIFF_NOTE)) : 0;
-    this.sing(melodyNote(this.degree, riff[step % riff.length], o), o.melodyLevel);
+    const note = melodyNote(this.degree, riff[step % riff.length], o);
+    // Where a finger has moved this note of the chord, the melody goes along.
+    const moved = this.moved.find(([from]) => (note - from) % 12 === 0);
+    this.sing(moved ? note + moved[1] - moved[0] : note, o.melodyLevel);
   }
 
   private sing(note: number | null, level: number) {

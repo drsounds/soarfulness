@@ -160,6 +160,43 @@ export function moveNotes(chord: readonly number[], by: number): number[] {
   return [bass, ...notes];
 }
 
+/** A finger moves its note this many semitones at most; further away is another chord. */
+const BEND_LIMIT = 5;
+
+/**
+ * Lets fingers change single notes of the chord: the first finger has the lowest note over the
+ * bass, the next one the note above it, and so on. Each moves `by` places up (or down) to the
+ * nearest note of the scale that fits the rest, or stays when none does.
+ */
+export function bendNotes(
+  chord: readonly number[],
+  fingers: readonly number[],
+  by: number,
+  key: Key,
+): number[] {
+  const out = [...chord];
+  // With fewer notes than fingers, the last fingers share the top note.
+  const places = new Set(fingers.map((f) => Math.min(1 + f, chord.length - 1)));
+  for (const i of [...places].sort()) {
+    const others = out.filter((_, j) => j !== i);
+    for (let n = 0; n < Math.abs(by); n++) out[i] = nearestFit(out[i], others, Math.sign(by), key);
+  }
+  return out;
+}
+
+function nearestFit(note: number, others: readonly number[], way: number, key: Key): number {
+  const inScale = (n: number) => stepsOf(key.scale).includes(mod(n - key.root, 12));
+  for (let d = 1; d <= BEND_LIMIT; d++) {
+    const n = note + way * d;
+    // The same note twice is no change, and a semitone (or a ninth of one) under another rubs.
+    const fits = others.every((o) => ![0, 1].includes(mod(Math.max(n, o) - Math.min(n, o), 12)));
+    if (n > others[0] && inScale(n) && fits) return n;
+  }
+  return note;
+}
+
+const stepsOf = (scale: ChordScaleId): readonly number[] => CHORD_SCALES[scale];
+
 /** Lowest root of a melody: right above the chords. */
 const MELODY_LOW = CHORD_TOP + 1;
 

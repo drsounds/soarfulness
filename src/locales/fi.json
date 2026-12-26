@@ -1233,6 +1233,8 @@
       "gesture": "SEURAAVAN SOINNUN ELE",
       "level": "SOINTUJEN TASO",
       "lead": "THEREMININ ÄÄNI",
+      "bends": "SORMET MUUTTAVAT SOINTUA",
+      "bendsHint": "Kameran edessä: taivuta yhtä tangon lähellä olevan käden sormea, niin sen oma sävel soinnussa siirtyy lähimpään sopivaan, ylös tai, kun käsi on tangon alaosassa, alas. Etusormella on matalin sävel. Suorista sormi, ja sävel palaa.",
       "fingers": "SORMIMELODIAT",
       "fingersHint": "Toinen käsi soittaa melodioita voimakkuuden sijaan: taivuta yhtä sormea kerrallaan. Jokaisella sormella on oma sävelensä soinnussa, ja riffien ollessa päällä taivutettuna pidetty sormi jatkaa riffillä. Nyrkki on tauko.",
       "riffs": "RIFFIT",

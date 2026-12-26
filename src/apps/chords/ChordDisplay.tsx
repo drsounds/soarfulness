@@ -19,6 +19,7 @@ export function ChordDisplay() {
         className="ui-surface ui-line-2 ui-ink ui-press pointer-events-auto flex items-center gap-3 rounded-full border px-5 py-2 backdrop-blur-md transition active:scale-95"
       >
         <span className="text-xl font-medium leading-none">{view.now}</span>
+        {view.changes && <span className="text-xs">{view.changes}</span>}
         <span className={`text-xs ${view.waiting ? "animate-pulse" : "ui-ink-muted"}`}>
           → {view.next}
         </span>

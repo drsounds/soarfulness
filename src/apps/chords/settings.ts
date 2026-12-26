@@ -30,6 +30,8 @@ export type ChordsSettings = {
   chordsHeight: ChordHeight;
   /** "chord" pulls it to the chord's notes, "scale" to the scale, "free" leaves the tuning. */
   chordsLead: ChordLead;
+  /** The pitch hand's fingers change single notes of the chord. */
+  chordsBends: boolean;
   /** The volume hand's fingers play melodies, and the volume stays full. */
   chordsFingers: boolean;
   /** A held finger goes on with a riff instead of one long note. */
@@ -53,6 +55,7 @@ export const CHORDS_DEFAULTS: ChordsSettings = {
   chordsMelodyTiming: "half",
   chordsHeight: "note",
   chordsLead: "chord",
+  chordsBends: true,
   chordsFingers: true,
   chordsRiffs: true,
   chordsLevel: 0.5,

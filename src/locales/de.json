@@ -1233,6 +1233,8 @@
       "gesture": "GESTE FÜR DEN NÄCHSTEN AKKORD",
       "level": "AKKORDPEGEL",
       "lead": "STIMME DES THEREMINS",
+      "bends": "FINGER ÄNDERN DEN AKKORD",
+      "bendsHint": "Vor der Kamera: Beuge einen Finger der Hand am Stab, um seinen eigenen Ton im Akkord zum nächsten passenden zu bewegen, nach oben oder, wenn die Hand tief am Stab ist, nach unten. Der Zeigefinger hat den tiefsten Ton. Strecke ihn, und der Ton geht zurück.",
       "fingers": "FINGERMELODIEN",
       "fingersHint": "Die andere Hand spielt Melodien statt der Lautstärke: Beuge einen Finger nach dem anderen. Jeder hat seinen eigenen Ton im Akkord, und mit Riffs spielt ein gehaltener Finger ein Riff weiter. Eine Faust ist Pause.",
       "riffs": "RIFFS",

@@ -6,6 +6,7 @@ import { CHORDS_SETTING_KEYS } from "./settings";
 import { ChordPlayer, type ChordInput, type ChordOptions } from "./ChordPlayer";
 import { FingerReader } from "./fingers";
 import {
+  bendNotes,
   CHORD_FORMAT_IDS,
   CHORD_SCALE_IDS,
   CHORD_SCALES,
@@ -71,6 +72,43 @@ test("one note of the chord moves at a time, up over the others or down under th
   expect(moveNotes([48, 55, 60, 64], -2)).toEqual([48, 52, 55, 60]);
 });
 
+test("a finger moves its own note of the chord to the nearest one that fits", () => {
+  const c = [48, 60, 64, 67];
+  // E to F (sus4), G to A (sixth), C to D (add9).
+  expect(bendNotes(c, [1], 1, C)).toEqual([48, 60, 65, 67]);
+  expect(bendNotes(c, [2], 1, C)).toEqual([48, 60, 64, 69]);
+  expect(bendNotes(c, [0], 1, C)).toEqual([48, 62, 64, 67]);
+  expect(bendNotes(c, [1], -1, C)).toEqual([48, 60, 62, 67]);
+  expect(bendNotes(c, [1, 2], 1, C)).toEqual([48, 60, 65, 69]);
+  expect(bendNotes(c, [], 1, C)).toEqual(c);
+});
+
+test("whatever the fingers do, the chord stays in the scale and nothing rubs that didn't", () => {
+  const rubs = (chord: number[]) => {
+    const low = [...chord].sort((a, b) => a - b);
+    return low.flatMap((a, i) => low.slice(i + 1).filter((b) => (b - a) % 12 === 1)).length;
+  };
+  for (const scale of CHORD_SCALE_IDS)
+    for (const format of CHORD_FORMAT_IDS)
+      for (let degree = 0; degree < 7; degree++)
+        for (const by of [-2, -1, 1, 2])
+          for (let mask = 0; mask < 16; mask++) {
+            const key = { root: 9, scale };
+            const chord = voiceChord(chordRoot(degree, key), chordSteps(degree, key, format), []);
+            const bent = bendNotes(
+              chord,
+              [0, 1, 2, 3].filter((f) => mask & (1 << f)),
+              by,
+              key,
+            );
+            for (const n of bent)
+              expect((CHORD_SCALES[scale] as readonly number[]).includes((n + 3) % 12)).toBe(true);
+            expect(new Set(bent).size).toBe(bent.length);
+            expect(bent[0]).toBe(chord[0]);
+            expect(rubs(bent)).toBeLessThanOrEqual(rubs(chord));
+          }
+});
+
 test("the next chord follows the hand", () => {
   expect(nextFitting(0, C, "triad", null, [])).toBe(3);
   expect(nextFitting(0, C, "triad", 67, [])).toBe(4);
@@ -128,6 +166,8 @@ describe("player", () => {
       note: 60,
       noteShift: 0,
       chordShift: 0,
+      bends: [],
+      bendBy: 1,
       gesture: false,
       touch: false,
       finger: null,
@@ -193,6 +233,21 @@ describe("player", () => {
     expect([...held.melody][0]).toBe(86);
     frame({ finger: null });
     expect(held.melody.size).toBe(0);
+  });
+
+  test("fingers change the chord while it sounds, and the melody goes along", () => {
+    const { player, held, frame } = start();
+    const still = { ...options, riffs: false };
+    frame({ finger: 1 }, 0.02, still);
+    const plain = [...held.chord].sort();
+    const third = plain.findIndex((n, i) => i > 0 && n % 12 === 4) - 1;
+    frame({ bends: [third] }, 0.02, still);
+    expect(player.changes()).toBe("E→F");
+    expect(player.harmony(still).steps.sort()).toEqual([0, 5, 7]);
+    expect([...held.melody]).toEqual([77]);
+    frame({ bends: [] }, 0.02, still);
+    expect([...held.chord].sort()).toEqual(plain);
+    expect([...held.melody]).toEqual([76]);
   });
 
   test("without riffs a finger holds its note", () => {

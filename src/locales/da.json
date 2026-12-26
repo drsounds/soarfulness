@@ -1233,6 +1233,8 @@
       "gesture": "GESTUS TIL NÆSTE AKKORD",
       "level": "AKKORDERNES NIVEAU",
       "lead": "THEREMINENS STEMME",
+      "bends": "FINGRE ÆNDRER AKKORDEN",
+      "bendsHint": "Foran kameraet: bøj en finger på hånden ved staven for at flytte fingerens egen tone i akkorden til den nærmeste, der passer, opad eller, når hånden er lavt ved staven, nedad. Pegefingeren har den laveste tone. Ret fingeren ud, så går tonen tilbage.",
       "fingers": "FINGERMELODIER",
       "fingersHint": "Den anden hånd spiller melodier i stedet for lydstyrke: bøj én finger ad gangen. Hver finger har sin egen tone i akkorden, og med riffs slået til fortsætter en finger, du holder bøjet, med et riff. En knyttet hånd er pause.",
       "riffs": "RIFFS",

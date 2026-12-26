@@ -72,6 +72,7 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "camOffY", label: "dial.camera.posY", min: -10, max: 10, step: 0.1 },
   { key: "camOffZ", label: "dial.camera.posZ", min: -10, max: 10, step: 0.1 },
   { key: "causticsOn", label: "dial.water.caustics", bool: true },
+  { key: "chordsBends", label: "dial.chords.bends", bool: true },
   { key: "chordsFingers", label: "dial.chords.fingers", bool: true },
   { key: "chordsLevel", label: "dial.chords.level", min: 0, max: 1, step: 0.05 },
   { key: "chordsMelodyLevel", label: "dial.chords.melodyLevel", min: 0, max: 1, step: 0.05 },

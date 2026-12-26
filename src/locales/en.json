@@ -1233,6 +1233,8 @@
       "gesture": "NEXT CHORD GESTURE",
       "level": "CHORD LEVEL",
       "lead": "THEREMIN VOICE",
+      "bends": "FINGERS CHANGE THE CHORD",
+      "bendsHint": "In front of the camera, bend one finger of the hand by the rod to move its own note of the chord to the nearest one that fits: up, or down when the hand is low on the rod. The index finger has the lowest note. Straighten it and the note goes back.",
       "fingers": "FINGER MELODIES",
       "fingersHint": "The other hand plays melodies instead of volume: bend one finger at a time. Each has its own note in the chord, and with riffs on, a finger you hold goes on with a riff. A closed fist is a rest.",
       "riffs": "RIFFS",

@@ -143,6 +143,13 @@ export function ChordsPanel({
         {...list(CHORD_LEADS, v.chordsLead, s.chordsLead, (x) => t(`dial.chords.leadValue.${x}`))}
       />
       <SettingRow
+        label={t("dial.chords.bends")}
+        value={onOff(v.chordsBends)}
+        onDec={() => s.chordsBends(false)}
+        onInc={() => s.chordsBends(true)}
+      />
+      <p className={hint}>{t("dial.chords.bendsHint")}</p>
+      <SettingRow
         label={t("dial.chords.fingers")}
         value={onOff(v.chordsFingers)}
         onDec={() => s.chordsFingers(false)}

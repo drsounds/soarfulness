@@ -44,6 +44,18 @@ to two steps each way (`chordsHeight`). Rings on the rod show the steps. _The th
 default) moves through the notes of the chord, or of the scale the voice follows. _One note of the
 chord_ moves the lowest note of the chord above the others, or the highest below them.
 
+## Fingers change the chord
+
+In front of the camera, each finger of the hand by the rod has its own note of the chord, the index
+finger the lowest one over the bass (`chordsBends`). Bending a finger moves its note to the nearest
+note of the scale that fits the rest: C E G becomes C F G, C E A or D E G. It goes up, or down when
+the hand is in the lower half of the rod, and two places when the hand is at the outermost rings.
+Notes that would double another one or lie a semitone from it are passed over. The melody and the
+theremin's voice follow the changed chord, and the display shows the change ("E→F").
+
+A closed fist changes nothing, and with the pinch as the gesture the index finger rests while the
+hand pinches.
+
 ## The other hand: melodies
 
 With `chordsFingers` on (the default) this hand no longer steers the volume, which stays full. Each
