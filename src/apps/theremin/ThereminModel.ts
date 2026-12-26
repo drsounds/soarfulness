@@ -2,7 +2,15 @@ import * as THREE from "three";
 import { ROLE_COLORS } from "./HandsMesh";
 import { nearestScaleNote, NOTE_NAMES } from "./music";
 import type { InstrumentPose, Vec3 } from "./types";
-import { distanceOfNote, notesOf, PITCH_ANTENNA, VOLUME_LOOP, type Tuning } from "./mapping";
+import {
+  distanceOfNote,
+  HEIGHT_STEPS,
+  heightOfStep,
+  notesOf,
+  PITCH_ANTENNA,
+  VOLUME_LOOP,
+  type Tuning,
+} from "./mapping";
 
 const GUIDE_OPACITY = 0.8;
 const CABINET = { width: 0.42, height: 0.07, depth: 0.13 };
@@ -18,6 +26,8 @@ export class ThereminModel {
   private readonly rod: THREE.MeshStandardMaterial;
   private readonly loop: THREE.MeshStandardMaterial;
   private readonly lamp: THREE.MeshBasicMaterial;
+  /** Marks on the rod where the height of the hand moves its note. */
+  private readonly steps: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>[] = [];
   private readonly pitchBeam = beam(ROLE_COLORS.pitch);
   private readonly volumeBeam = beam(ROLE_COLORS.volume);
   private readonly wood = woodTexture();
@@ -81,6 +91,17 @@ export class ThereminModel {
     stem.position.set(from + dx / 2, VOLUME_LOOP.y + dy / 2, 0);
     stem.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
     this.group.add(rod, ring, stem, this.guide);
+    for (let n = -HEIGHT_STEPS; n <= HEIGHT_STEPS; n++) {
+      const mark = new THREE.Mesh(
+        new THREE.TorusGeometry(n === 0 ? 0.013 : 0.009, 0.0016, 8, 32),
+        new THREE.MeshBasicMaterial({ toneMapped: false }),
+      );
+      mark.rotation.x = Math.PI / 2 - 0.35;
+      mark.position.set(PITCH_ANTENNA.x, heightOfStep(n), 0);
+      mark.visible = false;
+      this.steps.push(mark);
+      this.group.add(mark);
+    }
     this.beams.add(this.pitchBeam, this.volumeBeam);
   }
 
@@ -102,6 +123,14 @@ export class ThereminModel {
     // Left-handed is a mirror image. three.js flips the winding for a negative scale, and
     // sprites (the note names) ignore its sign, so they stay readable.
     this.group.scale.set(pose.flipped ? -pose.scale : pose.scale, pose.scale, pose.scale);
+  }
+
+  /** Shows the steps on the rod with the hand's own lit; null hides them. */
+  setHeight(step: number | null) {
+    this.steps.forEach((mark, i) => {
+      mark.visible = step !== null;
+      mark.material.color.setHex(i - HEIGHT_STEPS === step ? 0xffd9a0 : 0x6f6a80);
+    });
   }
 
   /** Lights up with the sound and draws the lines from hands to antennas. */

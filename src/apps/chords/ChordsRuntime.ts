@@ -1,6 +1,9 @@
+import { pitchPoint } from "@/apps/theremin/handSpace";
+import { stepAtHeight } from "@/apps/theremin/mapping";
 import { synthKeys } from "@/apps/synth/synthKeys";
 import { thereminStage } from "@/apps/theremin/thereminStage";
 import type { AppRuntime, FrameContext } from "@/core/apps/types";
+import { gridOf } from "./BeatClock";
 import { ChordPlayer, type ChordOptions } from "./ChordPlayer";
 import { chordsLink } from "./chordsLink";
 import { FingerReader } from "./fingers";
@@ -16,6 +19,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
   private readonly player = new ChordPlayer(synthKeys);
   private readonly fingers = new FingerReader();
   private gesture = false;
+  private height = 0;
 
   constructor() {
     document.addEventListener("visibilitychange", this.onVisibility);
@@ -31,15 +35,21 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
       progression: s.chordsProgression,
       riffs: s.chordsRiffs,
       tempo: s.chordsTempo,
+      chordGrid: gridOf(s.chordsTiming, s.chordsMeter),
+      melodyGrid: gridOf(s.chordsMelodyTiming, s.chordsMeter),
       chordLevel: s.chordsLevel,
       melodyLevel: s.chordsMelodyLevel,
     };
-    if (chordsLink.tapped) this.player.advance(options);
+    if (chordsLink.tapped) this.player.advance();
     chordsLink.tapped = false;
 
     const pitch = stage.hands.find((h) => h.role === "pitch");
     const other = s.chordsFingers ? stage.hands.find((h) => h.role === "volume") : undefined;
     this.gesture = !!pitch && makesGesture(pitch, s.chordsGesture, this.gesture);
+    this.height =
+      pitch && s.chordsHeight !== "off"
+        ? stepAtHeight(pitchPoint(pitch), stage.pose, this.height)
+        : 0;
     let finger: number | null = null;
     if (other?.touch) finger = touchedFinger(other, stage.pose);
     else if (other) finger = this.fingers.read(other.points);
@@ -49,6 +59,8 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
         time,
         reach: stage.reach,
         note: stage.handNote,
+        noteShift: s.chordsHeight === "note" ? this.height : 0,
+        chordShift: s.chordsHeight === "chord" ? this.height : 0,
         gesture: pitch ? this.gesture : null,
         touch: !!pitch?.touch,
         finger,
@@ -56,6 +68,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
       options,
     );
 
+    const inTime = s.chordsMelodyTiming !== "off";
     stage.harmony = {
       notes: {
         chord: this.player.harmony(options),
@@ -63,19 +76,29 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
         free: null,
         silent: null,
       }[s.chordsLead],
-      leadSilent: s.chordsLead === "silent",
+      // In time, the hand is where it was on the beat, and is first heard on one.
+      handNote: (inTime && this.player.lead?.note) || null,
+      shift: this.player.lead?.shift ?? 0,
+      height: s.chordsHeight === "off" ? null : this.height,
+      leadSilent: s.chordsLead === "silent" || (inTime && !this.player.lead),
       fullVolume: s.chordsFingers,
     };
-    chordsLink.setNames(this.player.names(options));
+    chordsLink.setView({
+      ...this.player.names(options),
+      waiting: this.player.waiting,
+      beat: options.chordGrid || options.melodyGrid ? this.player.beatOf(s.chordsMeter) : null,
+      meter: s.chordsMeter,
+    });
   }
 
   shutdown() {
     this.player.silence();
     this.fingers.reset();
     this.gesture = false;
+    this.height = 0;
     thereminStage.harmony = null;
     chordsLink.tapped = false;
-    chordsLink.setNames(null);
+    chordsLink.setView(null);
   }
 
   dispose() {

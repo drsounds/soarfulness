@@ -1237,6 +1237,23 @@
       "fingersHint": "Den andre hånden spiller melodier i stedet for volum: bøy én finger om gangen. Hver finger har sin egen tone i akkorden, og med riff på fortsetter en finger du holder bøyd med et riff. En knyttet neve er pause.",
       "riffs": "RIFF",
       "tempo": "AKKORDENES TEMPO",
+      "meter": "SLAG PER TAKT",
+      "timing": "AKKORDER SKIFTER PÅ",
+      "melodyTiming": "MELODIER SKIFTER PÅ",
+      "timingHint": "Holder takten for deg: en ny akkord, eller en ny plass for hånden, slår inn på neste slag eller takt, og det er hvor hånden er akkurat da som avgjør. Den første tonen er første slag.",
+      "timingValue": {
+        "off": "med en gang",
+        "half": "det halve slaget",
+        "beat": "slaget",
+        "bar": "takten"
+      },
+      "height": "HÅNDENS HØYDE FLYTTER",
+      "heightHint": "Løft eller senk hånden ved staven for å flytte tonen til nærmeste harmoniske tone opp eller ned. Ringene på staven viser trinnene, og den midterste lar tonen være.",
+      "heightValue": {
+        "off": "ingenting",
+        "note": "thereminens tone",
+        "chord": "én tone i akkorden"
+      },
       "melodyLevel": "MELODIENS NIVÅ",
       "nextAria": "Akkord {{now}}. Gå videre til {{next}}",
       "scaleValue": {

@@ -1237,6 +1237,23 @@
       "fingersHint": "Toinen käsi soittaa melodioita voimakkuuden sijaan: taivuta yhtä sormea kerrallaan. Jokaisella sormella on oma sävelensä soinnussa, ja riffien ollessa päällä taivutettuna pidetty sormi jatkaa riffillä. Nyrkki on tauko.",
       "riffs": "RIFFIT",
       "tempo": "SOINTUJEN TEMPO",
+      "meter": "ISKUJA TAHDISSA",
+      "timing": "SOINNUT VAIHTUVAT",
+      "melodyTiming": "MELODIAT VAIHTUVAT",
+      "timingHint": "Pitää tahdin puolestasi: uusi sointu tai käden uusi paikka tulee voimaan seuraavalla iskulla tai tahdilla, ja käden paikka juuri silloin ratkaisee. Ensimmäinen sävel on ensimmäinen isku.",
+      "timingValue": {
+        "off": "heti",
+        "half": "puolella iskulla",
+        "beat": "iskulla",
+        "bar": "tahdin alussa"
+      },
+      "height": "KÄDEN KORKEUS SIIRTÄÄ",
+      "heightHint": "Nosta tai laske tangon lähellä olevaa kättä, niin sävel siirtyy lähimpään harmoniseen säveleen ylös tai alas. Tangon renkaat näyttävät askeleet, ja keskimmäinen jättää sävelen ennalleen.",
+      "heightValue": {
+        "off": "ei mitään",
+        "note": "thereminin säveltä",
+        "chord": "yhtä soinnun säveltä"
+      },
       "melodyLevel": "MELODIAN TASO",
       "nextAria": "Sointu {{now}}. Siirry sointuun {{next}}",
       "scaleValue": {

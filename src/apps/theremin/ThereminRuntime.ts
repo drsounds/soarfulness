@@ -119,6 +119,7 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
       notes: thereminStage.harmony?.notes,
     });
     this.model.setOpacity(s.thereminInstrumentOpacity);
+    this.model.setHeight(thereminStage.harmony?.height ?? null);
     this.model.update(
       this.pose,
       pitch ? pitchPoint(pitch) : null,

@@ -3,9 +3,10 @@ import { useTranslation } from "react-i18next";
 import { NOTE_NAMES } from "@/apps/theremin/music";
 import { SettingRow } from "@/components/SettingRow";
 import type { AppSettingsHandle } from "@/core/apps/useAppSettings";
+import { METERS, TIMINGS } from "./BeatClock";
 import { CHORD_GESTURES } from "./handGesture";
 import { CHORD_FORMAT_IDS, CHORD_SCALE_IDS, PROGRESSION_IDS } from "./harmony";
-import { CHORD_LEADS, type ChordsSettings } from "./settings";
+import { CHORD_HEIGHTS, CHORD_LEADS, type ChordsSettings } from "./settings";
 
 // Chord dials. Reads and writes the app's settings handle
 // (`useAppSettings(CHORDS_DEFAULTS, ...)` in routes/index.tsx).
@@ -94,6 +95,39 @@ export function ChordsPanel({
         )}
       />
       <SettingRow
+        label={t("dial.chords.tempo")}
+        mode="number"
+        value={`${v.chordsTempo} BPM`}
+        rawValue={v.chordsTempo}
+        onSet={(v) => s.chordsTempo(Math.round(Math.min(200, Math.max(30, v))))}
+        min={30}
+        max={200}
+        step={1}
+        {...number(s.chordsTempo, 30, 200, 1)}
+      />
+      <SettingRow
+        label={t("dial.chords.meter")}
+        {...list(METERS, v.chordsMeter, s.chordsMeter, String)}
+      />
+      <SettingRow
+        label={t("dial.chords.timing")}
+        {...list(TIMINGS, v.chordsTiming, s.chordsTiming, (x) => t(`dial.chords.timingValue.${x}`))}
+      />
+      <SettingRow
+        label={t("dial.chords.melodyTiming")}
+        {...list(TIMINGS, v.chordsMelodyTiming, s.chordsMelodyTiming, (x) =>
+          t(`dial.chords.timingValue.${x}`),
+        )}
+      />
+      <p className={hint}>{t("dial.chords.timingHint")}</p>
+      <SettingRow
+        label={t("dial.chords.height")}
+        {...list(CHORD_HEIGHTS, v.chordsHeight, s.chordsHeight, (x) =>
+          t(`dial.chords.heightValue.${x}`),
+        )}
+      />
+      <p className={hint}>{t("dial.chords.heightHint")}</p>
+      <SettingRow
         label={t("dial.chords.level")}
         mode="number"
         value={percent(v.chordsLevel)}
@@ -120,17 +154,6 @@ export function ChordsPanel({
         value={onOff(v.chordsRiffs)}
         onDec={() => s.chordsRiffs(false)}
         onInc={() => s.chordsRiffs(true)}
-      />
-      <SettingRow
-        label={t("dial.chords.tempo")}
-        mode="number"
-        value={`${v.chordsTempo} BPM`}
-        rawValue={v.chordsTempo}
-        onSet={(v) => s.chordsTempo(Math.round(Math.min(200, Math.max(30, v))))}
-        min={30}
-        max={200}
-        step={1}
-        {...number(s.chordsTempo, 30, 200, 1)}
       />
       <SettingRow
         label={t("dial.chords.melodyLevel")}

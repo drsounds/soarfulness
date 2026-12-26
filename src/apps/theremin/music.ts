@@ -54,3 +54,17 @@ export function correctPitch(
   const target = nearestScaleNote(note, scale, root);
   return target + (note - target) * (1 - Math.min(1, strength));
 }
+
+/** The note `by` notes of the scale above (or below) `note`, which is one of them. */
+export function stepInScale(
+  note: number,
+  scale: readonly number[],
+  root: number,
+  by: number,
+): number {
+  const way = Math.sign(by);
+  for (let left = Math.abs(by); left > 0; left--)
+    do note += way;
+    while (!scale.includes((((note - root) % 12) + 12) % 12));
+  return note;
+}

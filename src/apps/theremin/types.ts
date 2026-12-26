@@ -30,6 +30,12 @@ export type NoteSet = { root: number; steps: readonly number[] };
 export type Harmony = {
   /** Null leaves the theremin's own scale alone. */
   notes: NoteSet | null;
+  /** The note (MIDI) the hand is taken to be at, instead of where it is; null leaves it. */
+  handNote: number | null;
+  /** The note is moved this many notes of the scale up or down. */
+  shift: number;
+  /** The step the hand is level with, for the marks on the rod; null hides them. */
+  height: number | null;
   leadSilent: boolean;
   /** The volume hand is busy with something else. */
   fullVolume: boolean;

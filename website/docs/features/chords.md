@@ -23,6 +23,27 @@ new touch near the rod. After six seconds without that hand the progression star
 - **Theremin voice** (`chordsLead`): the theremin's own tone follows the chord, the scale or its own
   scale, or is silent.
 
+## In time
+
+A clock keeps the beat, counted from the first note (`chordsTempo`, `chordsMeter`). What the hands do
+between two beats waits for the next one, and where they are right then decides. The dots beside the
+chord's name show the beat, and the next chord's name pulses while it waits.
+
+- `chordsTiming`: a new chord comes on the half beat, the beat (the default) or the bar, or right
+  away.
+- `chordsMelodyTiming`: the same for the theremin's own note and for the finger melodies. The half
+  beat by default.
+
+A touch too short to reach the next beat is still heard on it. After six seconds of silence the next
+note is a new first beat.
+
+## The height of the hand
+
+Raising or lowering the hand by the rod moves a note to the nearest harmonic note above or below, up
+to two steps each way (`chordsHeight`). Rings on the rod show the steps. _The theremin's note_ (the
+default) moves through the notes of the chord, or of the scale the voice follows. _One note of the
+chord_ moves the lowest note of the chord above the others, or the highest below them.
+
 ## The other hand: melodies
 
 With `chordsFingers` on (the default) this hand no longer steers the volume, which stays full. Each
@@ -37,5 +58,5 @@ The keys belong to the device: presets and share links never carry them.
 `ChordsRuntime` runs after the theremin and the synthesizer. It reads the hands and the reach from
 `thereminStage`, sets `thereminStage.harmony` so that the theremin's voice follows the chord, and
 plays its notes through the synthesizer's `KeyBus`. The logic is in plain files without any sound or
-screen, tested in `chords.test.ts`: `harmony.ts` (chords and progressions), `fingers.ts` (which
+screen, tested in `chords.test.ts`: `harmony.ts` (chords and progressions), `BeatClock.ts` (the beat), `fingers.ts` (which
 finger is bent), `handGesture.ts` and `ChordPlayer.ts` (when to change chord and note).

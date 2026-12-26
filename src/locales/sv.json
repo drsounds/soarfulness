@@ -1237,6 +1237,23 @@
       "fingersHint": "Den andra handen spelar melodier i stället för volym: böj ett finger i taget. Varje finger har sin egen ton i ackordet, och med riff på fortsätter ett finger du håller böjt med ett riff. En knuten näve är paus.",
       "riffs": "RIFF",
       "tempo": "ACKORDENS TEMPO",
+      "meter": "SLAG PER TAKT",
+      "timing": "ACKORD BYTS PÅ",
+      "melodyTiming": "MELODIER BYTS PÅ",
+      "timingHint": "Håller takten åt dig: ett nytt ackord, eller en ny plats för handen, slår igenom på nästa slag eller takt, och det är var handen är just då som avgör. Den första tonen är första slaget.",
+      "timingValue": {
+        "off": "direkt",
+        "half": "halva slaget",
+        "beat": "slaget",
+        "bar": "takten"
+      },
+      "height": "HANDENS HÖJD FLYTTAR",
+      "heightHint": "Höj eller sänk handen vid staven för att flytta tonen till närmaste harmoniska ton uppåt eller nedåt. Ringarna på staven visar stegen, och den mittersta lämnar tonen som den är.",
+      "heightValue": {
+        "off": "ingenting",
+        "note": "thereminens ton",
+        "chord": "en ton i ackordet"
+      },
       "melodyLevel": "MELODINS NIVÅ",
       "nextAria": "Ackord {{now}}. Gå vidare till {{next}}",
       "scaleValue": {
