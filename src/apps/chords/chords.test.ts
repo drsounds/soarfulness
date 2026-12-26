@@ -14,6 +14,7 @@ import {
   chordRoot,
   chordSteps,
   melodyNote,
+  moveNotes,
   nextFitting,
   voiceChord,
 } from "./harmony";
@@ -62,6 +63,14 @@ test("chords flow: C to F keeps the C and moves the rest by a step", () => {
     expect(Math.min(...c.slice(1).map((m) => Math.abs(m - n)))).toBeLessThanOrEqual(2);
 });
 
+test("one note of the chord moves at a time, up over the others or down under them", () => {
+  expect(moveNotes([48, 55, 60, 64], 1)).toEqual([48, 60, 64, 67]);
+  expect(moveNotes([48, 55, 60, 64], 2)).toEqual([48, 64, 67, 72]);
+  expect(moveNotes([48, 55, 60, 64], -1)).toEqual([48, 52, 55, 60]);
+  // Nothing goes under the bass.
+  expect(moveNotes([48, 55, 60, 64], -2)).toEqual([48, 52, 55, 60]);
+});
+
 test("the next chord follows the hand", () => {
   expect(nextFitting(0, C, "triad", null, [])).toBe(3);
   expect(nextFitting(0, C, "triad", 67, [])).toBe(4);
@@ -96,6 +105,8 @@ describe("player", () => {
     progression: "I V VI IV",
     riffs: true,
     tempo: 60,
+    chordGrid: 0,
+    melodyGrid: 0,
     chordLevel: 0.5,
     melodyLevel: 0.8,
   };
@@ -115,6 +126,8 @@ describe("player", () => {
       time,
       reach: 1,
       note: 60,
+      noteShift: 0,
+      chordShift: 0,
       gesture: false,
       touch: false,
       finger: null,
@@ -195,6 +208,84 @@ describe("player", () => {
     expect(held.chord.size + held.melody.size).toBe(0);
     frame();
     expect(held.chord.size).toBe(4);
+  });
+
+  describe("in time", () => {
+    // One beat is a second, or 20 frames.
+    const timed = { ...options, chordGrid: 1, melodyGrid: 0.5 };
+    const play = () => {
+      const p = start();
+      const frames = (n: number, patch: Partial<ChordInput> = {}, o = timed) => {
+        for (let i = 0; i < n; i++) p.frame(patch, 0.05, o);
+      };
+      return { ...p, frames };
+    };
+
+    test("the first note is the first beat, and a gesture waits for the next one", () => {
+      const { player, held, frames } = play();
+      frames(1);
+      expect(held.chord.size).toBe(4);
+      expect(player.beatOf(4)).toBe(0);
+      frames(9);
+      // Pinched and let go again between two beats.
+      frames(4, { gesture: true });
+      frames(5, { gesture: false });
+      expect(player.waiting).toBe(true);
+      expect(player.names(timed).now).toBe("C");
+      frames(3);
+      expect(player.waiting).toBe(false);
+      expect(player.names(timed).now).toBe("G");
+      expect(player.beatOf(4)).toBe(1);
+    });
+
+    test("on the bar it waits for the whole bar", () => {
+      const { player, frames } = play();
+      const bar = { ...timed, chordGrid: 3 };
+      frames(5, {}, bar);
+      frames(4, { gesture: true }, bar);
+      frames(49, { gesture: false }, bar);
+      expect(player.names(bar).now).toBe("C");
+      frames(4, {}, bar);
+      expect(player.names(bar).now).toBe("G");
+    });
+
+    test("where the hand is on the beat decides its note", () => {
+      const { player, frames } = play();
+      frames(1, { note: 60 });
+      frames(5, { note: 64, noteShift: 1 });
+      expect(player.lead).toEqual({ note: 60, shift: 0 });
+      frames(7, { note: 67, noteShift: -1 });
+      expect(player.lead).toEqual({ note: 67, shift: -1 });
+      frames(1, { gesture: null, reach: 0 });
+      expect(player.lead).toBeNull();
+    });
+
+    test("a short touch is heard on the next beat, and a lifted hand rings until it", () => {
+      const { held, frames } = play();
+      frames(12);
+      frames(3, { gesture: null, reach: 0 });
+      expect(held.chord.size).toBe(4);
+      frames(8);
+      expect(held.chord.size).toBe(0);
+      frames(3, { touch: true, gesture: false, reach: 1 });
+      frames(2, { gesture: null, reach: 0 });
+      expect(held.chord.size).toBe(0);
+      frames(14);
+      expect(held.chord.size).toBe(4);
+      frames(20);
+      expect(held.chord.size).toBe(0);
+    });
+
+    test("a finger waits for the half beat, and its riff keeps to the beat", () => {
+      const { log, frames } = play();
+      frames(4);
+      frames(3, { finger: 0 });
+      expect(log).toEqual([]);
+      frames(5);
+      expect(log).toEqual([72]);
+      frames(10);
+      expect(log).toEqual([72, 76]);
+    });
   });
 });
 

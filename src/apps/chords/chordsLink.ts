@@ -2,20 +2,31 @@ import { useSyncExternalStore } from "react";
 
 // What ChordsRuntime tells the chord display, and the display's tap back.
 
-export type ChordNames = { now: string; next: string };
+export type ChordView = {
+  now: string;
+  next: string;
+  /** The next chord is asked for and comes on its beat. */
+  waiting: boolean;
+  /** The beat of the bar, from 0; null while the beat isn't shown. */
+  beat: number | null;
+  meter: number;
+};
 
-let names: ChordNames | null = null;
+let view: ChordView | null = null;
 const listeners = new Set<() => void>();
 
 export const chordsLink = {
   /** Set by a tap on the display; the runtime takes it on its next frame. */
   tapped: false,
-  setNames(next: ChordNames | null) {
-    if (next?.now === names?.now && next?.next === names?.next) return;
-    names = next;
+  setView(next: ChordView | null) {
+    if (next === view || (next && view && same(next, view))) return;
+    view = next;
     for (const l of [...listeners]) l();
   },
 };
+
+const same = (a: ChordView, b: ChordView) =>
+  (Object.keys(a) as (keyof ChordView)[]).every((k) => a[k] === b[k]);
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
@@ -25,9 +36,9 @@ const subscribe = (listener: () => void) => {
 };
 
 /** The chord playing and the one to come; null while there are no chords. */
-export const useChordNames = () =>
+export const useChordView = () =>
   useSyncExternalStore(
     subscribe,
-    () => names,
+    () => view,
     () => null,
   );

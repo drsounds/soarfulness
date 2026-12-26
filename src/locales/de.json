@@ -1237,6 +1237,23 @@
       "fingersHint": "Die andere Hand spielt Melodien statt der Lautstärke: Beuge einen Finger nach dem anderen. Jeder hat seinen eigenen Ton im Akkord, und mit Riffs spielt ein gehaltener Finger ein Riff weiter. Eine Faust ist Pause.",
       "riffs": "RIFFS",
       "tempo": "AKKORDTEMPO",
+      "meter": "SCHLÄGE PRO TAKT",
+      "timing": "AKKORDE WECHSELN AUF",
+      "melodyTiming": "MELODIEN WECHSELN AUF",
+      "timingHint": "Hält den Takt für dich: Ein neuer Akkord oder ein neuer Platz der Hand wirkt erst auf dem nächsten Schlag oder Takt, und wo die Hand dann ist, entscheidet. Der erste Ton ist der erste Schlag.",
+      "timingValue": {
+        "off": "sofort",
+        "half": "den halben Schlag",
+        "beat": "den Schlag",
+        "bar": "den Takt"
+      },
+      "height": "HÖHE DER HAND BEWEGT",
+      "heightHint": "Hebe oder senke die Hand am Stab, um den Ton zum nächsten harmonischen Ton nach oben oder unten zu bewegen. Die Ringe am Stab zeigen die Stufen, und der mittlere lässt den Ton, wie er ist.",
+      "heightValue": {
+        "off": "nichts",
+        "note": "den Ton des Theremins",
+        "chord": "einen Ton des Akkords"
+      },
       "melodyLevel": "MELODIEPEGEL",
       "nextAria": "Akkord {{now}}. Weiter zu {{next}}",
       "scaleValue": {

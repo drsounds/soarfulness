@@ -1,4 +1,4 @@
-import { correctPitch, SCALES } from "./music";
+import { correctPitch, nearestScaleNote, SCALES, stepInScale } from "./music";
 import type { InstrumentPose, NoteSet, Vec3 } from "./types";
 import type { ThereminTuning } from "./settings";
 
@@ -49,6 +49,22 @@ export function pitchDistance(p: Vec3, pose: InstrumentPose, depthInfluence: num
   return Math.hypot(l.x - PITCH_ANTENNA.x, l.z, above);
 }
 
+/** The height of the pitch hand moves its note this many steps at most, up and down. */
+export const HEIGHT_STEPS = 2;
+const STEP_HEIGHT = 0.05;
+
+/** Where on the rod step `n` is; 0 is the middle. */
+export const heightOfStep = (n: number) =>
+  (PITCH_ANTENNA.bottom + PITCH_ANTENNA.top) / 2 + n * STEP_HEIGHT;
+
+/** The step a hand is level with. `before`, the one it was at, is left a little late. */
+export function stepAtHeight(p: Vec3, pose: InstrumentPose, before: number): number {
+  const height = (p.y - pose.y) / pose.scale;
+  if (Math.abs(height - heightOfStep(before)) < STEP_HEIGHT * 0.65) return before;
+  const step = Math.round((height - heightOfStep(0)) / STEP_HEIGHT);
+  return Math.max(-HEIGHT_STEPS, Math.min(HEIGHT_STEPS, step));
+}
+
 /** Distance from a point to the flat volume loop. */
 export function volumeDistance(p: Vec3, pose: InstrumentPose, depthInfluence: number): number {
   const l = toLocal(p, pose, depthInfluence);
@@ -71,14 +87,22 @@ export function readPitch(distance: number, reach: number, tuning: Tuning): Pitc
   const high = Math.max(tuning.thereminLow, tuning.thereminHigh);
   const far = Math.max(PITCH_NEAR + 0.02, reach);
   const u = clamp01((distance - PITCH_NEAR) / (far - PITCH_NEAR));
-  const { root, steps } = notesOf(tuning);
-  const pull = Math.max(tuning.thereminCorrection, tuning.notes ? CHORD_PULL : 0);
   const raw = high - u * (high - low);
   return {
-    note: correctPitch(raw, steps, root, pull),
+    note: tuneNote(raw, tuning),
     raw,
     presence: 1 - clamp01((distance - far) / (far * 0.3)),
   };
+}
+
+/** Pulls a hand's note to the scale, and moves it `shift` notes of the scale up or down. */
+export function tuneNote(raw: number, tuning: Tuning, shift = 0): number {
+  const { root, steps } = notesOf(tuning);
+  const pull = Math.max(tuning.thereminCorrection, tuning.notes ? CHORD_PULL : 0);
+  const note = correctPitch(raw, steps, root, pull);
+  if (shift === 0) return note;
+  const from = nearestScaleNote(raw, steps, root);
+  return note - from + stepInScale(from, steps, root, shift);
 }
 
 /** The distance at which `note` is played (for the note guide). */

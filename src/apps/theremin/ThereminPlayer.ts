@@ -1,5 +1,5 @@
 import { palmPoint, pitchPoint } from "./handSpace";
-import { pitchDistance, readPitch, readVolume, volumeDistance } from "./mapping";
+import { pitchDistance, readPitch, readVolume, tuneNote, volumeDistance } from "./mapping";
 import { hzToMidi, midiToHz } from "./music";
 import type { ThereminSettings } from "./settings";
 import type { Hand, Harmony, InstrumentPose } from "./types";
@@ -44,10 +44,8 @@ export class ThereminPlayer {
     let target = 0;
     if (pitchHand) {
       const d = pitchDistance(pitchPoint(pitchHand), pose, DEPTH_INFLUENCE);
-      const reading = readPitch(d, s.thereminReach / 100, {
-        ...s,
-        notes: harmony?.notes,
-      });
+      const tuning = { ...s, notes: harmony?.notes };
+      const reading = readPitch(d, s.thereminReach / 100, tuning);
       this.handNote = reading.raw;
       const sounding = !s.thereminPinch || pitchHand.pinch > 0.75;
       target = sounding ? volume * reading.presence : 0;
@@ -55,7 +53,8 @@ export class ThereminPlayer {
       const tau = s.thereminGlide / 1000;
       const follow = this.gain < 0.01 || tau <= 0 ? 1 : 1 - Math.exp(-dt / tau);
       const from = hzToMidi(this.hz);
-      this.hz = midiToHz(from + (reading.note - from) * follow);
+      const to = tuneNote(harmony?.handNote ?? reading.raw, tuning, harmony?.shift);
+      this.hz = midiToHz(from + (to - from) * follow);
     }
     this.reach = target;
     if (harmony?.leadSilent) target = 0;

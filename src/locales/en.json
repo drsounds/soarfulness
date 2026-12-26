@@ -1237,6 +1237,23 @@
       "fingersHint": "The other hand plays melodies instead of volume: bend one finger at a time. Each has its own note in the chord, and with riffs on, a finger you hold goes on with a riff. A closed fist is a rest.",
       "riffs": "RIFFS",
       "tempo": "CHORD TEMPO",
+      "meter": "BEATS PER BAR",
+      "timing": "CHORDS CHANGE ON",
+      "melodyTiming": "MELODIES CHANGE ON",
+      "timingHint": "Keeps you in time: a new chord, or a new place of the hand, takes effect on the next beat or bar, and where the hand is right then decides. The first note is the first beat.",
+      "timingValue": {
+        "off": "right away",
+        "half": "the half beat",
+        "beat": "the beat",
+        "bar": "the bar"
+      },
+      "height": "HAND HEIGHT MOVES",
+      "heightHint": "Lift or lower the hand by the rod to move the note to the nearest harmonic note above or below. The rings on the rod show the steps; the middle one leaves it as it is.",
+      "heightValue": {
+        "off": "nothing",
+        "note": "the theremin's note",
+        "chord": "one note of the chord"
+      },
       "melodyLevel": "MELODY LEVEL",
       "nextAria": "Chord {{now}}. Go on to {{next}}",
       "scaleValue": {

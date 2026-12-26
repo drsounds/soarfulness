@@ -3,10 +3,13 @@ import { THEREMIN_DEFAULTS } from "./settings";
 import type { InstrumentPose } from "./types";
 import {
   distanceOfNote,
+  heightOfStep,
   PITCH_ANTENNA,
   pitchDistance,
   readPitch,
   readVolume,
+  stepAtHeight,
+  tuneNote,
   VOLUME_LOOP,
   volumeDistance,
 } from "./mapping";
@@ -62,4 +65,21 @@ describe("theremin mapping", () => {
     const loop = { x: pose.x + VOLUME_LOOP.x * pose.scale, y: pose.y + 0.09 * pose.scale, z: -0.5 };
     expect(volumeDistance(loop, pose, 1)).toBeCloseTo(0.05);
   });
+});
+
+test("the height of the hand moves its note by whole notes of the harmony", () => {
+  const tuning = { ...TUNING, notes: { root: 0, steps: [0, 4, 7] } };
+  const at = (shift: number) => Math.round(tuneNote(64.2, tuning, shift));
+  expect([-2, -1, 0, 1, 2].map(at)).toEqual([55, 60, 64, 67, 72]);
+});
+
+test("a hand between two steps stays at the one it was on", () => {
+  const pose = { x: 0, y: 1, z: 0, scale: 2, flipped: false };
+  const step = (height: number, before: number) =>
+    stepAtHeight({ x: 0, y: 1 + height * 2, z: 0 }, pose, before);
+  expect([-2, -1, 0, 1, 2].map((n) => step(heightOfStep(n), 0))).toEqual([-2, -1, 0, 1, 2]);
+  const between = (heightOfStep(0) + heightOfStep(1)) / 2;
+  expect(step(between + 0.002, 0)).toBe(0);
+  expect(step(between - 0.002, 1)).toBe(1);
+  expect(step(9, 0)).toBe(2);
 });

@@ -147,6 +147,19 @@ export function voiceChord(root: number, steps: readonly number[], before: reado
   return [BASS_LOW + mod(root - BASS_LOW, 12), ...best];
 }
 
+/**
+ * Moves one note of the chord to the nearest place above (`by` > 0) or below that is free for it:
+ * the lowest one goes over the others, or the highest one under them. The bass stays.
+ */
+export function moveNotes(chord: readonly number[], by: number): number[] {
+  const [bass, ...notes] = chord;
+  for (let i = 0; i < Math.abs(by); i++) {
+    if (by > 0) notes.push(notes.shift()! + 12);
+    else if (notes.at(-1)! - 12 > bass) notes.unshift(notes.pop()! - 12);
+  }
+  return [bass, ...notes];
+}
+
 /** Lowest root of a melody: right above the chords. */
 const MELODY_LOW = CHORD_TOP + 1;
 
