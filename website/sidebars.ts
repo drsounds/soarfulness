@@ -46,6 +46,7 @@ const sidebars: SidebarsConfig = {
         "features/main-view-shortcuts",
         "features/picture-in-picture",
         "features/theremin",
+        "features/synth",
         "features/wind",
         "features/snow",
         "features/rain",

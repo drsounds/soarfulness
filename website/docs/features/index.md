@@ -12,7 +12,7 @@ in Swedish, default), **files**, **how it works**, **status per repo** and
 | Family | Pages |
 | --- | --- |
 | Moving the bather | [Movement modes](movement-modes.md) (SIMMARE, FLYG, GUNGA, FARKOST, BODYFLIGHT, TORNADO, RIDE, level drift), [Open-water drift](open-drift.md), [Streams and whirlpools](streamify.md), [Move with your body (Roaming)](roaming.md), [Gamepad](gamepad.md), [Voice control](voice.md) |
-| Playing | [Theremin](theremin.md) (hands in front of the camera, over the water) |
+| Playing | [Theremin](theremin.md) (hands in front of the camera, over the water), [Synthesizer](synth.md) (its grains, effects and keys) |
 | The sea | [Waves and water](waves-and-water.md) (presets, realistic/raytraced water, foam, glow, water plane, cloud surface) |
 | Weather | [Wind](wind.md), [Snow](snow.md), [Rain](rain.md), [Northern lights](aurora.md), [Underwater fog](underwater-fog.md) |
 | Events | [Confetti](confetti.md), [Fireworks](fireworks.md) |

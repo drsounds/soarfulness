@@ -1118,6 +1118,109 @@
         "playTouch": "Kosketa tangon läheltä sävelkorkeutta ja toisella sormella silmukan yltä voimakkuutta."
       }
     },
+    "synth": {
+      "offHint": "Kytke theremini päälle kuullaksesi syntetisaattorin.",
+      "toneHint": "Aaltomuoto, kirkkaus ja vibraton määrä ovat Theremini-kohdassa.",
+      "section": {
+        "tone": "SÄVEL",
+        "grains": "JYVÄT",
+        "samples": "ÄÄNITIEDOSTOT",
+        "equalizer": "TAAJUUSKORJAIN",
+        "impulse": "IMPULSSIVASTE",
+        "room": "HUONE",
+        "gestures": "ELEET",
+        "keys": "KOSKETTIMET"
+      },
+      "toneLevel": "SÄVELEN TASO",
+      "resonance": "RESONANSSI",
+      "drive": "SÄRÖ",
+      "detune": "EPÄVIRE",
+      "sub": "ALAOKTAAVI",
+      "vibratoRate": "VIBRATON NOPEUS",
+      "grainLevel": "JYVIEN TASO",
+      "grainSample": "JYVIEN ÄÄNITIEDOSTO",
+      "grainSize": "JYVIEN KOKO",
+      "grainDensity": "JYVIEN TIHEYS",
+      "grainPosition": "JYVIEN SIJAINTI",
+      "grainDrift": "JYVIEN LIUKU",
+      "grainSpray": "JYVIEN HAJONTA",
+      "grainScatter": "JYVIEN SÄVELHAJONTA",
+      "grainSpread": "JYVIEN STEREOLEVEYS",
+      "grainReverse": "TAKAPERIN SOIVAT JYVÄT",
+      "grainFollow": "JYVÄT SEURAAVAT SÄVELTÄ",
+      "builtin": {
+        "choir": "Kuoro (sisäinen)",
+        "glass": "Lasi (sisäinen)"
+      },
+      "samplesHint": "Lyhyet äänet toimivat parhaiten. Ne säilytetään tällä laitteella eikä niitä lähetetä minnekään. Perussävel on arvio; säädä sitä, jos jyvät soivat epävireisesti.",
+      "upload": "LATAA ÄÄNI",
+      "reading": "Luetaan tiedostoa…",
+      "uploadStatus": {
+        "trimmed": "Lisätty. Vain ensimmäiset 30 sekuntia säilytettiin.",
+        "failed": "Tiedostoa ei voitu lukea äänenä.",
+        "tooLarge": "Tiedosto on liian suuri. Raja on 60 Mt."
+      },
+      "useAsGrains": "JYVÄT",
+      "useAsImpulse": "IMPULSSI",
+      "rootNote": "Perussävel",
+      "delete": "POISTA",
+      "deleteTitle": "Poistetaanko {{name}}?",
+      "deleteMessage": "Sisäinen kuoro soi sen tilalla.",
+      "eqCurve": "Taajuuskäyrä",
+      "eqLowCut": "BASSOLEIKKAUS",
+      "eqLow": "EQ 100 HZ",
+      "eqLowMid": "EQ 350 HZ",
+      "eqMid": "EQ 1 KHZ",
+      "eqHighMid": "EQ 3.5 KHZ",
+      "eqHigh": "EQ 9 KHZ",
+      "eqFlat": "NOLLAA",
+      "irHint": "Ääni soitetaan impulssin läpi kuin se olisi huone. Rakenna impulssi kohinasta tai käytä mitä tahansa äänitiedostoa.",
+      "irMix": "IMPULSSIN OSUUS",
+      "irSource": "IMPULSSIN LÄHDE",
+      "irSourceValue": {
+        "noise": "kohina",
+        "sample": "äänitiedosto"
+      },
+      "irNoise": "IMPULSSIN KOHINA",
+      "irNoiseValue": {
+        "white": "valkoinen",
+        "pink": "vaaleanpunainen",
+        "brown": "ruskea"
+      },
+      "irSample": "IMPULSSIN ÄÄNITIEDOSTO",
+      "irLength": "IMPULSSIN PITUUS",
+      "irDecay": "IMPULSSIN VAIMENEMINEN",
+      "irDamping": "IMPULSSIN DISKANTTIVAIMENNUS",
+      "irPreDelay": "IMPULSSIN VIIVE",
+      "irReverse": "IMPULSSI TAKAPERIN",
+      "roomHint": "Kaiun määrä on Theremini-kohdassa.",
+      "roomTime": "HUONEEN KAIKUAIKA",
+      "roomSize": "HUONEEN KOKO",
+      "roomDamping": "HUONEEN VAIMENNUS",
+      "roomPreDelay": "HUONEEN VIIVE",
+      "gesturesHint": "Valitse, mitä kumpikin käsi ohjaa soittaessasi.",
+      "pinchVolume": "NIPISTYS, VOIMAKKUUSKÄSI",
+      "pinchPitch": "NIPISTYS, SÄVELKÄSI",
+      "tiltPitch": "KALLISTUS, SÄVELKÄSI",
+      "target": {
+        "none": "ei mitään",
+        "brightness": "kirkkaus",
+        "vibrato": "vibrato",
+        "grainPosition": "jyvien sijainti",
+        "grainSize": "jyvien koko",
+        "grainLevel": "jyvien taso",
+        "impulse": "impulssin osuus",
+        "reverb": "kaiku"
+      },
+      "gestureAmount": "ELEIDEN VOIMAKKUUS",
+      "keysOn": "PIANON KOSKETTIMET",
+      "keysHint": "Kaksi oktaavia näytön alareunassa, kun theremini on päällä. Tietokoneen näppäimistöllä A–Ö ovat valkoiset koskettimet ja ylemmällä rivillä ovat mustat.",
+      "keysLevel": "KOSKETTIMIEN TASO",
+      "keysBase": "ALIN KOSKETIN",
+      "keysAttack": "KOSKETTIMIEN ALUKE",
+      "keysRelease": "KOSKETTIMIEN SAMMUMINEN",
+      "keysAria": "Pianon koskettimet"
+    },
     "pip": {
       "on": "KUVA KUVASSA",
       "auto": "KUN POISTUT SOVELLUKSESTA",
@@ -1889,6 +1992,10 @@
       "theremin": {
         "label": "Theremini",
         "desc": "Soita käsilläsi veden yllä: kamerakuva, tausta, ääni ja asteikko"
+      },
+      "synth": {
+        "label": "Syntetisaattori",
+        "desc": "Jyvät, äänitiedostot, efektit, eleet ja pianon koskettimet thereminille"
       },
       "pip": {
         "label": "Kuva kuvassa",

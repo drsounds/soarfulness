@@ -1118,6 +1118,109 @@
         "playTouch": "Berühre die Nähe des Stabs für die Tonhöhe und mit einem zweiten Finger die Schlaufe für die Lautstärke."
       }
     },
+    "synth": {
+      "offHint": "Schalte das Theremin ein, um den Synthesizer zu hören.",
+      "toneHint": "Wellenform, Helligkeit und Stärke des Vibratos stehen unter Theremin.",
+      "section": {
+        "tone": "TON",
+        "grains": "GRAINS",
+        "samples": "SAMPLES",
+        "equalizer": "EQUALIZER",
+        "impulse": "IMPULSANTWORT",
+        "room": "RAUM",
+        "gestures": "GESTEN",
+        "keys": "TASTEN"
+      },
+      "toneLevel": "TONPEGEL",
+      "resonance": "RESONANZ",
+      "drive": "VERZERRUNG",
+      "detune": "VERSTIMMUNG",
+      "sub": "SUBOKTAVE",
+      "vibratoRate": "VIBRATO-TEMPO",
+      "grainLevel": "GRAIN-PEGEL",
+      "grainSample": "GRAIN-SAMPLE",
+      "grainSize": "GRAIN-GRÖSSE",
+      "grainDensity": "GRAIN-DICHTE",
+      "grainPosition": "GRAIN-POSITION",
+      "grainDrift": "GRAIN-DRIFT",
+      "grainSpray": "GRAIN-STREUUNG",
+      "grainScatter": "GRAIN-TONHÖHENSTREUUNG",
+      "grainSpread": "GRAIN-STEREOBREITE",
+      "grainReverse": "RÜCKWÄRTS-GRAINS",
+      "grainFollow": "GRAINS FOLGEN DER TONHÖHE",
+      "builtin": {
+        "choir": "Chor (eingebaut)",
+        "glass": "Glas (eingebaut)"
+      },
+      "samplesHint": "Kurze Klänge funktionieren am besten. Sie bleiben auf diesem Gerät und werden nirgendwohin gesendet. Der Grundton wird geschätzt; passe ihn an, wenn die Grains verstimmt klingen.",
+      "upload": "KLANG HOCHLADEN",
+      "reading": "Datei wird gelesen…",
+      "uploadStatus": {
+        "trimmed": "Hinzugefügt. Nur die ersten 30 Sekunden wurden behalten.",
+        "failed": "Die Datei konnte nicht als Klang gelesen werden.",
+        "tooLarge": "Die Datei ist zu groß. Die Grenze liegt bei 60 MB."
+      },
+      "useAsGrains": "GRAINS",
+      "useAsImpulse": "IMPULS",
+      "rootNote": "Grundton",
+      "delete": "LÖSCHEN",
+      "deleteTitle": "{{name}} löschen?",
+      "deleteMessage": "Wo der Klang verwendet wurde, erklingt stattdessen der eingebaute Chor.",
+      "eqCurve": "Frequenzkurve",
+      "eqLowCut": "TIEFENSPERRE",
+      "eqLow": "EQ 100 HZ",
+      "eqLowMid": "EQ 350 HZ",
+      "eqMid": "EQ 1 KHZ",
+      "eqHighMid": "EQ 3.5 KHZ",
+      "eqHigh": "EQ 9 KHZ",
+      "eqFlat": "NEUTRAL",
+      "irHint": "Der Klang läuft durch einen Impuls, als wäre er ein Raum. Baue einen aus Rauschen oder nimm ein beliebiges Sample.",
+      "irMix": "IMPULS-ANTEIL",
+      "irSource": "IMPULS-QUELLE",
+      "irSourceValue": {
+        "noise": "Rauschen",
+        "sample": "Sample"
+      },
+      "irNoise": "IMPULS-RAUSCHEN",
+      "irNoiseValue": {
+        "white": "weiß",
+        "pink": "rosa",
+        "brown": "braun"
+      },
+      "irSample": "IMPULS-SAMPLE",
+      "irLength": "IMPULS-LÄNGE",
+      "irDecay": "IMPULS-ABKLINGEN",
+      "irDamping": "IMPULS-DÄMPFUNG",
+      "irPreDelay": "IMPULS-VERZÖGERUNG",
+      "irReverse": "IMPULS RÜCKWÄRTS",
+      "roomHint": "Die Stärke des Halls steht unter Theremin.",
+      "roomTime": "NACHHALLZEIT",
+      "roomSize": "RAUMGRÖSSE",
+      "roomDamping": "RAUMDÄMPFUNG",
+      "roomPreDelay": "RAUMVERZÖGERUNG",
+      "gesturesHint": "Wähle, was jede Hand beim Spielen steuert.",
+      "pinchVolume": "FINGER SCHLIESSEN, LAUTSTÄRKEHAND",
+      "pinchPitch": "FINGER SCHLIESSEN, TONHAND",
+      "tiltPitch": "NEIGEN, TONHAND",
+      "target": {
+        "none": "nichts",
+        "brightness": "Helligkeit",
+        "vibrato": "Vibrato",
+        "grainPosition": "Grain-Position",
+        "grainSize": "Grain-Größe",
+        "grainLevel": "Grain-Pegel",
+        "impulse": "Impuls-Anteil",
+        "reverb": "Hall"
+      },
+      "gestureAmount": "STÄRKE DER GESTEN",
+      "keysOn": "KLAVIERTASTEN",
+      "keysHint": "Zwei Oktaven am unteren Bildschirmrand, solange das Theremin an ist. Auf einer Computertastatur sind A bis Ö die weißen Tasten, die Reihe darüber hat die schwarzen.",
+      "keysLevel": "TASTENPEGEL",
+      "keysBase": "TIEFSTE TASTE",
+      "keysAttack": "TASTEN-ANSCHLAG",
+      "keysRelease": "TASTEN-AUSKLANG",
+      "keysAria": "Klaviertasten"
+    },
     "pip": {
       "on": "BILD-IM-BILD",
       "auto": "BEIM VERLASSEN DER APP",
@@ -1889,6 +1992,10 @@
       "theremin": {
         "label": "Theremin",
         "desc": "Mit den Händen über dem Wasser spielen: Kamerabild, Hintergrund, Klang und Tonleiter"
+      },
+      "synth": {
+        "label": "Synthesizer",
+        "desc": "Grains, Samples, Effekte, Gesten und Klaviertasten für das Theremin"
       },
       "pip": {
         "label": "Bild-im-Bild",

@@ -1118,6 +1118,109 @@
         "playTouch": "Touch near the rod for the pitch, and a second finger over the loop for the volume."
       }
     },
+    "synth": {
+      "offHint": "Switch on the theremin to hear the synthesizer.",
+      "toneHint": "The waveform, brightness and amount of vibrato are under Theremin.",
+      "section": {
+        "tone": "TONE",
+        "grains": "GRAINS",
+        "samples": "SAMPLES",
+        "equalizer": "EQUALIZER",
+        "impulse": "IMPULSE RESPONSE",
+        "room": "ROOM",
+        "gestures": "GESTURES",
+        "keys": "KEYS"
+      },
+      "toneLevel": "TONE LEVEL",
+      "resonance": "RESONANCE",
+      "drive": "DRIVE",
+      "detune": "DETUNE",
+      "sub": "SUB OCTAVE",
+      "vibratoRate": "VIBRATO RATE",
+      "grainLevel": "GRAIN LEVEL",
+      "grainSample": "GRAIN SAMPLE",
+      "grainSize": "GRAIN SIZE",
+      "grainDensity": "GRAIN DENSITY",
+      "grainPosition": "GRAIN POSITION",
+      "grainDrift": "GRAIN DRIFT",
+      "grainSpray": "GRAIN SPRAY",
+      "grainScatter": "GRAIN PITCH SCATTER",
+      "grainSpread": "GRAIN STEREO WIDTH",
+      "grainReverse": "REVERSED GRAINS",
+      "grainFollow": "GRAINS FOLLOW THE PITCH",
+      "builtin": {
+        "choir": "Choir (built in)",
+        "glass": "Glass (built in)"
+      },
+      "samplesHint": "Short sounds work best. They are kept on this device and never sent anywhere. The root note is guessed; adjust it if the grains play out of tune.",
+      "upload": "UPLOAD A SOUND",
+      "reading": "Reading the file…",
+      "uploadStatus": {
+        "trimmed": "Added. Only the first 30 seconds were kept.",
+        "failed": "The file couldn't be read as sound.",
+        "tooLarge": "The file is too big. The limit is 60 MB."
+      },
+      "useAsGrains": "GRAINS",
+      "useAsImpulse": "IMPULSE",
+      "rootNote": "Root note",
+      "delete": "DELETE",
+      "deleteTitle": "Delete {{name}}?",
+      "deleteMessage": "The built-in choir plays instead where it was used.",
+      "eqCurve": "Frequency curve",
+      "eqLowCut": "LOW CUT",
+      "eqLow": "EQ 100 HZ",
+      "eqLowMid": "EQ 350 HZ",
+      "eqMid": "EQ 1 KHZ",
+      "eqHighMid": "EQ 3.5 KHZ",
+      "eqHigh": "EQ 9 KHZ",
+      "eqFlat": "FLAT",
+      "irHint": "The sound is played through an impulse, as if it were a room. Build one from noise or use any sample.",
+      "irMix": "IMPULSE MIX",
+      "irSource": "IMPULSE SOURCE",
+      "irSourceValue": {
+        "noise": "noise",
+        "sample": "sample"
+      },
+      "irNoise": "IMPULSE NOISE",
+      "irNoiseValue": {
+        "white": "white",
+        "pink": "pink",
+        "brown": "brown"
+      },
+      "irSample": "IMPULSE SAMPLE",
+      "irLength": "IMPULSE LENGTH",
+      "irDecay": "IMPULSE DECAY",
+      "irDamping": "IMPULSE DAMPING",
+      "irPreDelay": "IMPULSE DELAY",
+      "irReverse": "REVERSED IMPULSE",
+      "roomHint": "The amount of reverb is under Theremin.",
+      "roomTime": "ROOM TIME",
+      "roomSize": "ROOM SIZE",
+      "roomDamping": "ROOM DAMPING",
+      "roomPreDelay": "ROOM DELAY",
+      "gesturesHint": "Choose what each hand steers while you play.",
+      "pinchVolume": "PINCH, VOLUME HAND",
+      "pinchPitch": "PINCH, PITCH HAND",
+      "tiltPitch": "TILT, PITCH HAND",
+      "target": {
+        "none": "nothing",
+        "brightness": "brightness",
+        "vibrato": "vibrato",
+        "grainPosition": "grain position",
+        "grainSize": "grain size",
+        "grainLevel": "grain level",
+        "impulse": "impulse mix",
+        "reverb": "reverb"
+      },
+      "gestureAmount": "GESTURE AMOUNT",
+      "keysOn": "PIANO KEYS",
+      "keysHint": "Two octaves along the bottom of the screen while the theremin is on. On a computer keyboard, A to ; are the white keys and the row above has the black ones.",
+      "keysLevel": "KEYS LEVEL",
+      "keysBase": "LOWEST KEY",
+      "keysAttack": "KEYS ATTACK",
+      "keysRelease": "KEYS RELEASE",
+      "keysAria": "Piano keys"
+    },
     "pip": {
       "on": "PICTURE-IN-PICTURE",
       "auto": "WHEN LEAVING THE APP",
@@ -1889,6 +1992,10 @@
       "theremin": {
         "label": "Theremin",
         "desc": "Play with your hands over the water: camera picture, background, sound and scale"
+      },
+      "synth": {
+        "label": "Synthesizer",
+        "desc": "Grains, samples, effects, gestures and piano keys for the theremin"
       },
       "pip": {
         "label": "Picture-in-Picture",

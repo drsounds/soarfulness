@@ -1,0 +1,14 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "synth",
+  "name": "SYNT",
+  "title": "Synthesizer",
+  "version": "1.0.0",
+  "description": "Turns the theremin into a full synthesizer: a grain engine that plays built-in or uploaded samples as clouds of tiny pieces, more tone controls, an equalizer, impulse responses, a room to shape, hand gestures that steer the sound, and piano keys. Uploaded sounds stay on the device.",
+  "kind": "feature",
+  "archetype": "aspect",
+  "settingsGroup": "synth",
+  "settingsPrefix": "synth",
+  "defaultEnabled": true,
+  "dependencies": { "theremin": "^1.0.0" }
+}

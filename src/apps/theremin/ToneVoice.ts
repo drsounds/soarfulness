@@ -19,11 +19,16 @@ function setWave(osc: OscillatorNode, wave: Wave) {
   osc.setPeriodicWave(w);
 }
 
-export type ToneShape = { wave: Wave; brightness: number };
-
-/** The second oscillator's detune, cents, and the level of the one an octave down. */
-const DETUNE = 5;
-const SUB = 0.12;
+export type ToneShape = {
+  wave: Wave;
+  /** 0..1, like the rest unless noted. */
+  brightness: number;
+  resonance: number;
+  /** The second oscillator's, cents. */
+  detune: number;
+  /** Level of the oscillator an octave down. */
+  sub: number;
+};
 
 /** One note: two oscillators and a sub, through a low-pass that follows the pitch. */
 export class ToneVoice {
@@ -31,6 +36,7 @@ export class ToneVoice {
   private readonly a: OscillatorNode;
   private readonly b: OscillatorNode;
   private readonly sub: OscillatorNode;
+  private readonly subGain: GainNode;
   private readonly filter: BiquadFilterNode;
   private wave: Wave | null = null;
 
@@ -43,8 +49,8 @@ export class ToneVoice {
     this.a = ctx.createOscillator();
     this.b = ctx.createOscillator();
     this.sub = ctx.createOscillator();
-    const subGain = ctx.createGain();
-    subGain.gain.value = SUB;
+    this.subGain = ctx.createGain();
+    this.subGain.gain.value = 0;
     const mix = ctx.createGain();
     mix.gain.value = 0.4;
     this.filter = ctx.createBiquadFilter();
@@ -52,7 +58,7 @@ export class ToneVoice {
     this.amp.gain.value = 0;
     this.a.connect(mix);
     this.b.connect(mix);
-    this.sub.connect(subGain).connect(mix);
+    this.sub.connect(this.subGain).connect(mix);
     mix.connect(this.filter).connect(this.amp).connect(out);
     for (const o of [this.a, this.b, this.sub]) {
       vibrato.connect(o.detune);
@@ -60,7 +66,7 @@ export class ToneVoice {
     }
   }
 
-  update(hz: number, shape: ToneShape) {
+  update(hz: number, shape: Readonly<ToneShape>) {
     if (this.wave !== shape.wave) {
       this.wave = shape.wave;
       setWave(this.a, shape.wave);
@@ -68,13 +74,15 @@ export class ToneVoice {
     }
     const nyquist = this.ctx.sampleRate / 2;
     const f = clamp(hz, 8, nyquist * 0.9);
-    const spread = 2 ** (DETUNE / 1200);
+    const spread = 2 ** (shape.detune / 1200);
     glide(this.a.frequency, f, this.ctx, 0.006);
     glide(this.b.frequency, Math.min(f * spread, nyquist), this.ctx, 0.006);
     glide(this.sub.frequency, f / 2, this.ctx, 0.006);
+    glide(this.subGain.gain, shape.sub, this.ctx, 0.03);
     // 0 % lets only the fundamental through, 100 % everything.
     const cutoff = clamp(f * 2 ** (clamp(shape.brightness, 0, 1) * 6), 40, nyquist * 0.95);
     glide(this.filter.frequency, cutoff, this.ctx, 0.02);
+    glide(this.filter.Q, 0.5 + clamp(shape.resonance, 0, 1) * 17, this.ctx, 0.03);
   }
 
   /** Stops for good, `seconds` from now. */

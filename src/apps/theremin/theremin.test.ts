@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { PRESET_TAB_FIELDS } from "@/lib/settingsShared";
 import { correctPitch, hzToMidi, midiToHz, nearestScaleNote, noteName, SCALES } from "./music";
 import { playsByTouch, THEREMIN_DEFAULTS, THEREMIN_SETTING_KEYS } from "./settings";
+import { combFeedback } from "./RoomReverb";
 import { thereminStatusKey } from "./thereminLink";
 
 test("notes and scales", () => {
@@ -27,6 +28,11 @@ test("touch plays when asked, or when there is no camera", () => {
   expect(playsByTouch({ ...s, thereminTouch: true })).toBe(true);
   expect(playsByTouch({ ...s, thereminCamera: "off" })).toBe(true);
   expect(playsByTouch({ ...s, thereminCamera: "off", thereminOn: false })).toBe(false);
+});
+
+test("the room decays 60 dB in the time asked for, and never feeds back forever", () => {
+  expect(combFeedback(0.05, 2) ** (2 / 0.05)).toBeCloseTo(0.001);
+  expect(combFeedback(0.05, 1000)).toBeLessThan(1);
 });
 
 describe("status line", () => {
