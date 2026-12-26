@@ -1,6 +1,6 @@
 ---
 title: Voice control (VOICE)
-description: Control the app by talking to it: modes, moves and every setting by name, with fuzzy matching, a transcript and a debug window.
+description: "Control the app by talking to it: modes, moves and every setting by name, with fuzzy matching, a transcript and a debug window."
 ---
 
 # Voice control (VOICE)
