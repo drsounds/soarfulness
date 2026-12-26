@@ -138,7 +138,8 @@ export class SynthRuntime implements AppRuntime<SynthSettings> {
   }
 
   private onKey(e: KeyEvent) {
-    if (!this.parts || !this.playing) return;
+    // A key let go after the theremin stopped must still end its note.
+    if (!this.parts || (!this.playing && e.type === "on")) return;
     this.parts.keys.key(e, this.settings);
     this.parts.grains.key(e, this.settings);
   }

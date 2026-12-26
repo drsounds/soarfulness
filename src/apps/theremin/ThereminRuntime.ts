@@ -103,15 +103,21 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
 
     const pitch = this.hands.find((h) => h.role === "pitch");
     const volume = this.hands.find((h) => h.role === "volume");
-    this.player.play(pitch, volume, this.pose, s, frame.dt);
+    this.player.play(pitch, volume, this.pose, s, frame.dt, thereminStage.harmony);
     this.audio.update(this.player.hz, this.player.gain, frame.audioOn, s);
     thereminStage.rig = this.audio.rig;
     thereminStage.hz = this.player.hz;
     thereminStage.gain = this.player.gain;
+    thereminStage.reach = this.player.reach;
+    thereminStage.handNote = this.player.handNote;
     thereminStage.hands = this.hands;
+    thereminStage.pose = this.pose;
 
     this.model.setPose(this.pose);
-    this.model.setGuide(s.thereminGuideOn, s.thereminReach / 100, s);
+    this.model.setGuide(s.thereminGuideOn, s.thereminReach / 100, {
+      ...s,
+      notes: thereminStage.harmony?.notes,
+    });
     this.model.setOpacity(s.thereminInstrumentOpacity);
     this.model.update(
       this.pose,
@@ -139,7 +145,7 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     this.player.silence();
     this.audio.stop();
     thereminStage.rig = null;
-    thereminStage.gain = 0;
+    thereminStage.gain = thereminStage.reach = 0;
     thereminStage.hands = [];
     thereminLink.pointers.clear();
   }
@@ -325,7 +331,7 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     const touching = playsByTouch(s) && thereminLink.pointers.size > 0;
     if (touching) {
       this.pointersWereDown = true;
-      return this.setHands(this.pointerHands(), time, 0);
+      return this.setHands(this.pointerHands(), time, 0, true);
     }
     if (this.pointersWereDown) {
       this.pointersWereDown = false;
@@ -361,13 +367,13 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     }
   }
 
-  private setHands(placed: Vec3[][], time: number, smoothing: number) {
+  private setHands(placed: Vec3[][], time: number, smoothing: number, touch = false) {
     const roles = assignRoles(placed, this.pose, this.single);
     this.single = roles.length === 1 ? roles[0] : null;
     this.hands = placed.slice(0, 2).map((raw, i) => {
       const role = roles[i];
       const points = this.smoothers[role].apply(raw, smoothing, time);
-      return { role, points, pinch: pinchOf(points) };
+      return { role, points, pinch: pinchOf(points), touch };
     });
     this.handsMesh.update(this.hands);
   }

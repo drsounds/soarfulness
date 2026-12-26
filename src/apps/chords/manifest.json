@@ -1,0 +1,14 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "chords",
+  "name": "ACKORD",
+  "title": "Chords",
+  "version": "1.0.0",
+  "description": "Chord progressions for the theremin: a gesture brings the next fitting chord of the scale, and the volume hand's fingers play melodies and riffs that follow it.",
+  "kind": "feature",
+  "archetype": "aspect",
+  "settingsGroup": "chords",
+  "settingsPrefix": "chords",
+  "defaultEnabled": true,
+  "dependencies": { "synth": "^1.0.0", "theremin": "^1.0.0" }
+}

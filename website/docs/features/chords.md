@@ -1,0 +1,41 @@
+---
+title: Chords
+description: Chord progressions for the theremin, and melodies with the fingers.
+---
+
+# Chords
+
+Settings group **Chords** (bather), app `chords`. Off by default. With it on, one hand by the
+[theremin](theremin.md) plays a whole chord progression and the other hand plays melodies over it.
+The notes sound through the [synthesizer](synth.md), which must be switched on under APPS.
+
+## The hand by the rod: chords
+
+A chord sounds while the hand is in the rod's field. The gesture (a pinch, a closed hand or a tilted
+hand) goes on to the next chord. So does a tap on the chord's name over the water, and by touch each
+new touch near the rod. After six seconds without that hand the progression starts over.
+
+- **Key, scale and type** (`chordsRoot`, `chordsScale`, `chordsFormat`): eight scales, and triads,
+  sevenths, ninths, sixths, suspended chords or open fifths. Every chord is built from the scale.
+- **Progression** (`chordsProgression`): _fits the hand_ picks the next chord by the usual moves of
+  harmony, prefers one that holds the note under the hand, and avoids the latest ones. The others are
+  fixed lists, among them I V vi IV, the circle of fifths and the full scale.
+- **Theremin voice** (`chordsLead`): the theremin's own tone follows the chord, the scale or its own
+  scale, or is silent.
+
+## The other hand: melodies
+
+With `chordsFingers` on (the default) this hand no longer steers the volume, which stays full. Each
+bent finger has its own note in the chord. Held bent, it goes on with a riff in the set tempo
+(`chordsRiffs`, `chordsTempo`). A closed fist is a rest. By touch, the height of the second finger
+picks the note. The melody follows along when the chord changes.
+
+The keys belong to the device: presets and share links never carry them.
+
+## How it hooks in
+
+`ChordsRuntime` runs after the theremin and the synthesizer. It reads the hands and the reach from
+`thereminStage`, sets `thereminStage.harmony` so that the theremin's voice follows the chord, and
+plays its notes through the synthesizer's `KeyBus`. The logic is in plain files without any sound or
+screen, tested in `chords.test.ts`: `harmony.ts` (chords and progressions), `fingers.ts` (which
+finger is bent), `handGesture.ts` and `ChordPlayer.ts` (when to change chord and note).

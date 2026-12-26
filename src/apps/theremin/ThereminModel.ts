@@ -1,9 +1,8 @@
 import * as THREE from "three";
 import { ROLE_COLORS } from "./HandsMesh";
-import { nearestScaleNote, NOTE_NAMES, SCALES } from "./music";
+import { nearestScaleNote, NOTE_NAMES } from "./music";
 import type { InstrumentPose, Vec3 } from "./types";
-import type { ThereminTuning } from "./settings";
-import { distanceOfNote, PITCH_ANTENNA, VOLUME_LOOP } from "./mapping";
+import { distanceOfNote, notesOf, PITCH_ANTENNA, VOLUME_LOOP, type Tuning } from "./mapping";
 
 const GUIDE_OPACITY = 0.8;
 const CABINET = { width: 0.42, height: 0.07, depth: 0.13 };
@@ -132,29 +131,23 @@ export class ThereminModel {
   }
 
   /** Lines where the scale's notes are, with the root notes named. */
-  setGuide(visible: boolean, reach: number, tuning: ThereminTuning) {
+  setGuide(visible: boolean, reach: number, tuning: Tuning) {
     this.guide.visible = visible;
     if (!visible) return;
-    const key = [
-      reach,
-      tuning.thereminLow,
-      tuning.thereminHigh,
-      tuning.thereminScale,
-      tuning.thereminRoot,
-    ].join();
+    const { root: home, steps } = notesOf(tuning);
+    const key = [reach, tuning.thereminLow, tuning.thereminHigh, home, ...steps].join();
     if (key === this.guideKey) return;
     this.guideKey = key;
     this.clearGuide();
     // New lines and names: give them the opacity again.
     this.opacity = -1;
-    const scale = SCALES[tuning.thereminScale] ?? SCALES.chromatic;
     const low = Math.min(tuning.thereminLow, tuning.thereminHigh);
     const high = Math.max(tuning.thereminLow, tuning.thereminHigh);
     const base = PITCH_ANTENNA.bottom + 0.004;
     const points: number[] = [];
     for (let note = Math.ceil(low); note <= high; note++) {
-      if (nearestScaleNote(note, scale, tuning.thereminRoot) !== note) continue;
-      const root = (((note - tuning.thereminRoot) % 12) + 12) % 12 === 0;
+      if (nearestScaleNote(note, steps, home) !== note) continue;
+      const root = (((note - home) % 12) + 12) % 12 === 0;
       const x = PITCH_ANTENNA.x - distanceOfNote(note, reach, tuning);
       points.push(x, base, 0, x, base + (root ? 0.05 : 0.022), 0);
       if (!root) continue;

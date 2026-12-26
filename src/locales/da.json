@@ -1221,6 +1221,55 @@
       "keysRelease": "TANGENTERNES UDKLING",
       "keysAria": "Klavertangenter"
     },
+    "chords": {
+      "on": "SPIL AKKORDER",
+      "hint": "Hånden ved staven spiller akkorder. Dens gestus går videre til næste akkord, og det gør et tryk på akkordens navn eller hver ny berøring af vandet også. Efter seks sekunder uden den hånd begynder forløbet forfra.",
+      "offHint": "Slå thereminen til for at spille akkorder.",
+      "root": "AKKORDERNES TONEART",
+      "scale": "AKKORDSKALA",
+      "format": "AKKORDTYPE",
+      "progression": "AKKORDFORLØB",
+      "fitting": "passer til hånden",
+      "gesture": "GESTUS TIL NÆSTE AKKORD",
+      "level": "AKKORDERNES NIVEAU",
+      "lead": "THEREMINENS STEMME",
+      "fingers": "FINGERMELODIER",
+      "fingersHint": "Den anden hånd spiller melodier i stedet for lydstyrke: bøj én finger ad gangen. Hver finger har sin egen tone i akkorden, og med riffs slået til fortsætter en finger, du holder bøjet, med et riff. En knyttet hånd er pause.",
+      "riffs": "RIFFS",
+      "tempo": "AKKORDERNES TEMPO",
+      "melodyLevel": "MELODIENS NIVEAU",
+      "nextAria": "Akkord {{now}}. Gå videre til {{next}}",
+      "scaleValue": {
+        "major": "dur",
+        "minor": "mol",
+        "harmonicMinor": "harmonisk mol",
+        "melodicMinor": "melodisk mol",
+        "dorian": "dorisk",
+        "phrygian": "frygisk",
+        "lydian": "lydisk",
+        "mixolydian": "mixolydisk"
+      },
+      "formatValue": {
+        "triad": "treklang",
+        "seventh": "septim",
+        "ninth": "none",
+        "sixth": "sekst",
+        "sus2": "sus2",
+        "sus4": "sus4",
+        "fifth": "åben kvint"
+      },
+      "gestureValue": {
+        "pinch": "knib",
+        "fist": "luk hånden",
+        "tilt": "vip hånden"
+      },
+      "leadValue": {
+        "chord": "følger akkorden",
+        "scale": "følger skalaen",
+        "free": "thereminens egen skala",
+        "silent": "tavs"
+      }
+    },
     "pip": {
       "on": "BILLEDE-I-BILLEDE",
       "auto": "NÅR DU FORLADER APPEN",
@@ -1996,6 +2045,10 @@
       "synth": {
         "label": "Synthesizer",
         "desc": "Korn, lydfiler, effekter, gester og klavertangenter til thereminen"
+      },
+      "chords": {
+        "label": "Akkorder",
+        "desc": "Akkordforløb til thereminen, og melodier med fingrene"
       },
       "pip": {
         "label": "Billede-i-billede",
