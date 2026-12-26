@@ -13,6 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   AudioWaveform,
+  ListMusic,
   Blocks,
   Camera,
   Clock,
@@ -86,6 +87,7 @@ export type SettingsGroupId =
   | "voice"
   | "theremin"
   | "synth"
+  | "chords"
   | "graphics"
   | "sound"
   | "pip"
@@ -124,6 +126,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   { id: "voice", category: "bather", icon: Mic },
   { id: "theremin", category: "bather", icon: Music },
   { id: "synth", category: "bather", icon: AudioWaveform },
+  { id: "chords", category: "bather", icon: ListMusic },
   { id: "graphics", category: "system", icon: Monitor },
   { id: "sound", category: "system", icon: Volume2 },
   { id: "pip", category: "system", icon: PictureInPicture2 },

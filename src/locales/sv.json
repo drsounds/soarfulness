@@ -1221,6 +1221,55 @@
       "keysRelease": "TANGENTERNAS UTKLINGNING",
       "keysAria": "Pianotangenter"
     },
+    "chords": {
+      "on": "SPELA ACKORD",
+      "hint": "Handen vid staven spelar ackord. Dess gest går vidare till nästa ackord, och det gör också ett tryck på ackordets namn eller varje ny beröring på vattnet. Efter sex sekunder utan den handen börjar följden om.",
+      "offHint": "Slå på thereminen för att spela ackord.",
+      "root": "ACKORDENS TONART",
+      "scale": "ACKORDSKALA",
+      "format": "ACKORDTYP",
+      "progression": "ACKORDFÖLJD",
+      "fitting": "passar handen",
+      "gesture": "GEST FÖR NÄSTA ACKORD",
+      "level": "ACKORDENS NIVÅ",
+      "lead": "THEREMINENS RÖST",
+      "fingers": "FINGERMELODIER",
+      "fingersHint": "Den andra handen spelar melodier i stället för volym: böj ett finger i taget. Varje finger har sin egen ton i ackordet, och med riff på fortsätter ett finger du håller böjt med ett riff. En knuten näve är paus.",
+      "riffs": "RIFF",
+      "tempo": "ACKORDENS TEMPO",
+      "melodyLevel": "MELODINS NIVÅ",
+      "nextAria": "Ackord {{now}}. Gå vidare till {{next}}",
+      "scaleValue": {
+        "major": "dur",
+        "minor": "moll",
+        "harmonicMinor": "harmonisk moll",
+        "melodicMinor": "melodisk moll",
+        "dorian": "dorisk",
+        "phrygian": "frygisk",
+        "lydian": "lydisk",
+        "mixolydian": "mixolydisk"
+      },
+      "formatValue": {
+        "triad": "treklang",
+        "seventh": "septima",
+        "ninth": "nona",
+        "sixth": "sext",
+        "sus2": "sus2",
+        "sus4": "sus4",
+        "fifth": "öppen kvint"
+      },
+      "gestureValue": {
+        "pinch": "nyp",
+        "fist": "knyt handen",
+        "tilt": "luta handen"
+      },
+      "leadValue": {
+        "chord": "följer ackordet",
+        "scale": "följer skalan",
+        "free": "thereminens egen skala",
+        "silent": "tyst"
+      }
+    },
     "pip": {
       "on": "BILD I BILD",
       "auto": "NÄR DU LÄMNAR APPEN",
@@ -1996,6 +2045,10 @@
       "synth": {
         "label": "Synt",
         "desc": "Korn, ljudfiler, effekter, gester och pianotangenter till thereminen"
+      },
+      "chords": {
+        "label": "Ackord",
+        "desc": "Ackordföljder till thereminen, och melodier med fingrarna"
       },
       "pip": {
         "label": "Bild i bild",

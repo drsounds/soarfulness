@@ -36,4 +36,4 @@ IndexedDB (`aquafulness-synth-samples`) and never sent anywhere.
 - it adds the equalizer and the impulse response with `rig.addEffect()`,
 - `GrainCloud` plays into `rig.sources`, and `KeyVoices` into `rig.toneBus`.
 
-Key presses go through `KeyBus`, whether they come from `ScreenKeys.tsx` or `ComputerKeys.ts`.
+Key presses go through `KeyBus`, whether they come from `ScreenKeys.tsx`, `ComputerKeys.ts` or the [chords](chords.md).

@@ -1221,6 +1221,55 @@
       "keysRelease": "KOSKETTIMIEN SAMMUMINEN",
       "keysAria": "Pianon koskettimet"
     },
+    "chords": {
+      "on": "SOITA SOINTUJA",
+      "hint": "Tangon lähellä oleva käsi soittaa sointuja. Sen ele siirtyy seuraavaan sointuun, samoin napautus soinnun nimeen tai jokainen uusi kosketus veteen. Kun käsi on ollut poissa kuusi sekuntia, sointukulku alkaa alusta.",
+      "offHint": "Kytke theremini päälle soittaaksesi sointuja.",
+      "root": "SOINTUJEN SÄVELLAJI",
+      "scale": "SOINTUASTEIKKO",
+      "format": "SOINTUTYYPPI",
+      "progression": "SOINTUKULKU",
+      "fitting": "sopii käteen",
+      "gesture": "SEURAAVAN SOINNUN ELE",
+      "level": "SOINTUJEN TASO",
+      "lead": "THEREMININ ÄÄNI",
+      "fingers": "SORMIMELODIAT",
+      "fingersHint": "Toinen käsi soittaa melodioita voimakkuuden sijaan: taivuta yhtä sormea kerrallaan. Jokaisella sormella on oma sävelensä soinnussa, ja riffien ollessa päällä taivutettuna pidetty sormi jatkaa riffillä. Nyrkki on tauko.",
+      "riffs": "RIFFIT",
+      "tempo": "SOINTUJEN TEMPO",
+      "melodyLevel": "MELODIAN TASO",
+      "nextAria": "Sointu {{now}}. Siirry sointuun {{next}}",
+      "scaleValue": {
+        "major": "duuri",
+        "minor": "molli",
+        "harmonicMinor": "harmoninen molli",
+        "melodicMinor": "melodinen molli",
+        "dorian": "doorinen",
+        "phrygian": "fryyginen",
+        "lydian": "lyydinen",
+        "mixolydian": "miksolyydinen"
+      },
+      "formatValue": {
+        "triad": "kolmisointu",
+        "seventh": "septimisointu",
+        "ninth": "noonisointu",
+        "sixth": "sekstisointu",
+        "sus2": "sus2",
+        "sus4": "sus4",
+        "fifth": "avoin kvintti"
+      },
+      "gestureValue": {
+        "pinch": "nipistys",
+        "fist": "sulje käsi",
+        "tilt": "kallista kättä"
+      },
+      "leadValue": {
+        "chord": "seuraa sointua",
+        "scale": "seuraa asteikkoa",
+        "free": "thereminin oma asteikko",
+        "silent": "hiljaa"
+      }
+    },
     "pip": {
       "on": "KUVA KUVASSA",
       "auto": "KUN POISTUT SOVELLUKSESTA",
@@ -1996,6 +2045,10 @@
       "synth": {
         "label": "Syntetisaattori",
         "desc": "Jyvät, äänitiedostot, efektit, eleet ja pianon koskettimet thereminille"
+      },
+      "chords": {
+        "label": "Soinnut",
+        "desc": "Sointukulkuja thereminille ja melodioita sormilla"
       },
       "pip": {
         "label": "Kuva kuvassa",

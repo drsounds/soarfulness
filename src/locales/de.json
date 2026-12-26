@@ -1221,6 +1221,55 @@
       "keysRelease": "TASTEN-AUSKLANG",
       "keysAria": "Klaviertasten"
     },
+    "chords": {
+      "on": "AKKORDE SPIELEN",
+      "hint": "Die Hand am Stab spielt Akkorde. Ihre Geste geht zum nächsten Akkord weiter, ebenso ein Tippen auf den Akkordnamen oder jede neue Berührung des Wassers. Nach sechs Sekunden ohne diese Hand beginnt die Folge von vorn.",
+      "offHint": "Schalte das Theremin ein, um Akkorde zu spielen.",
+      "root": "TONART DER AKKORDE",
+      "scale": "AKKORDSKALA",
+      "format": "AKKORDTYP",
+      "progression": "AKKORDFOLGE",
+      "fitting": "passend zur Hand",
+      "gesture": "GESTE FÜR DEN NÄCHSTEN AKKORD",
+      "level": "AKKORDPEGEL",
+      "lead": "STIMME DES THEREMINS",
+      "fingers": "FINGERMELODIEN",
+      "fingersHint": "Die andere Hand spielt Melodien statt der Lautstärke: Beuge einen Finger nach dem anderen. Jeder hat seinen eigenen Ton im Akkord, und mit Riffs spielt ein gehaltener Finger ein Riff weiter. Eine Faust ist Pause.",
+      "riffs": "RIFFS",
+      "tempo": "AKKORDTEMPO",
+      "melodyLevel": "MELODIEPEGEL",
+      "nextAria": "Akkord {{now}}. Weiter zu {{next}}",
+      "scaleValue": {
+        "major": "Dur",
+        "minor": "Moll",
+        "harmonicMinor": "harmonisches Moll",
+        "melodicMinor": "melodisches Moll",
+        "dorian": "dorisch",
+        "phrygian": "phrygisch",
+        "lydian": "lydisch",
+        "mixolydian": "mixolydisch"
+      },
+      "formatValue": {
+        "triad": "Dreiklang",
+        "seventh": "Septakkord",
+        "ninth": "Nonenakkord",
+        "sixth": "Sextakkord",
+        "sus2": "sus2",
+        "sus4": "sus4",
+        "fifth": "leere Quinte"
+      },
+      "gestureValue": {
+        "pinch": "Finger schließen",
+        "fist": "Hand schließen",
+        "tilt": "Hand neigen"
+      },
+      "leadValue": {
+        "chord": "folgt dem Akkord",
+        "scale": "folgt der Skala",
+        "free": "eigene Skala des Theremins",
+        "silent": "stumm"
+      }
+    },
     "pip": {
       "on": "BILD-IM-BILD",
       "auto": "BEIM VERLASSEN DER APP",
@@ -1996,6 +2045,10 @@
       "synth": {
         "label": "Synthesizer",
         "desc": "Grains, Samples, Effekte, Gesten und Klaviertasten für das Theremin"
+      },
+      "chords": {
+        "label": "Akkorde",
+        "desc": "Akkordfolgen für das Theremin und Melodien mit den Fingern"
       },
       "pip": {
         "label": "Bild-im-Bild",

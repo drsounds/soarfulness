@@ -2,7 +2,7 @@ import { palmPoint, pitchPoint } from "./handSpace";
 import { pitchDistance, readPitch, readVolume, volumeDistance } from "./mapping";
 import { hzToMidi, midiToHz } from "./music";
 import type { ThereminSettings } from "./settings";
-import type { Hand, InstrumentPose } from "./types";
+import type { Hand, Harmony, InstrumentPose } from "./types";
 
 /** How much moving towards and away from the camera counts. Depth is what the camera knows least. */
 const DEPTH_INFLUENCE = 0.35;
@@ -17,6 +17,10 @@ export class ThereminPlayer {
   hz = 220;
   /** 0..1 */
   gain = 0;
+  /** What `gain` would head for if the voice was never silenced, 0..1. */
+  reach = 0;
+  /** The note (MIDI) the pitch hand is at, before it is pulled to a scale. */
+  handNote = 60;
   private heldVolume = 1;
 
   play(
@@ -25,9 +29,12 @@ export class ThereminPlayer {
     pose: InstrumentPose,
     s: Readonly<ThereminSettings>,
     dt: number,
+    harmony: Harmony | null = null,
   ) {
     let volume: number;
-    if (volumeHand) {
+    if (harmony?.fullVolume) {
+      volume = 1;
+    } else if (volumeHand) {
       const d = volumeDistance(palmPoint(volumeHand), pose, DEPTH_INFLUENCE);
       volume = this.heldVolume = readVolume(d, VOLUME_REACH);
     } else {
@@ -37,7 +44,11 @@ export class ThereminPlayer {
     let target = 0;
     if (pitchHand) {
       const d = pitchDistance(pitchPoint(pitchHand), pose, DEPTH_INFLUENCE);
-      const reading = readPitch(d, s.thereminReach / 100, s);
+      const reading = readPitch(d, s.thereminReach / 100, {
+        ...s,
+        notes: harmony?.notes,
+      });
+      this.handNote = reading.raw;
       const sounding = !s.thereminPinch || pitchHand.pinch > 0.75;
       target = sounding ? volume * reading.presence : 0;
       // Out of silence a note starts where the hand is, instead of sliding there.
@@ -46,12 +57,14 @@ export class ThereminPlayer {
       const from = hzToMidi(this.hz);
       this.hz = midiToHz(from + (reading.note - from) * follow);
     }
+    this.reach = target;
+    if (harmony?.leadSilent) target = 0;
     this.gain += (target - this.gain) * (1 - Math.exp(-dt / SWELL));
     if (this.gain < 1e-4) this.gain = 0;
   }
 
   silence() {
-    this.gain = 0;
+    this.gain = this.reach = 0;
     this.heldVolume = 1;
   }
 }

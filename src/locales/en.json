@@ -1221,6 +1221,55 @@
       "keysRelease": "KEYS RELEASE",
       "keysAria": "Piano keys"
     },
+    "chords": {
+      "on": "PLAY CHORDS",
+      "hint": "The hand by the rod plays chords. Its gesture goes on to the next chord, and so does a tap on the chord's name or each new touch on the water. After six seconds without that hand the progression starts over.",
+      "offHint": "Switch on the theremin to play chords.",
+      "root": "CHORD KEY",
+      "scale": "CHORD SCALE",
+      "format": "CHORD TYPE",
+      "progression": "CHORD PROGRESSION",
+      "fitting": "fits the hand",
+      "gesture": "NEXT CHORD GESTURE",
+      "level": "CHORD LEVEL",
+      "lead": "THEREMIN VOICE",
+      "fingers": "FINGER MELODIES",
+      "fingersHint": "The other hand plays melodies instead of volume: bend one finger at a time. Each has its own note in the chord, and with riffs on, a finger you hold goes on with a riff. A closed fist is a rest.",
+      "riffs": "RIFFS",
+      "tempo": "CHORD TEMPO",
+      "melodyLevel": "MELODY LEVEL",
+      "nextAria": "Chord {{now}}. Go on to {{next}}",
+      "scaleValue": {
+        "major": "major",
+        "minor": "minor",
+        "harmonicMinor": "harmonic minor",
+        "melodicMinor": "melodic minor",
+        "dorian": "Dorian",
+        "phrygian": "Phrygian",
+        "lydian": "Lydian",
+        "mixolydian": "Mixolydian"
+      },
+      "formatValue": {
+        "triad": "triad",
+        "seventh": "seventh",
+        "ninth": "ninth",
+        "sixth": "sixth",
+        "sus2": "sus2",
+        "sus4": "sus4",
+        "fifth": "open fifth"
+      },
+      "gestureValue": {
+        "pinch": "pinch",
+        "fist": "close the hand",
+        "tilt": "tilt the hand"
+      },
+      "leadValue": {
+        "chord": "follows the chord",
+        "scale": "follows the scale",
+        "free": "the theremin's own scale",
+        "silent": "silent"
+      }
+    },
     "pip": {
       "on": "PICTURE-IN-PICTURE",
       "auto": "WHEN LEAVING THE APP",
@@ -1996,6 +2045,10 @@
       "synth": {
         "label": "Synthesizer",
         "desc": "Grains, samples, effects, gestures and piano keys for the theremin"
+      },
+      "chords": {
+        "label": "Chords",
+        "desc": "Chord progressions for the theremin, and melodies with the fingers"
       },
       "pip": {
         "label": "Picture-in-Picture",
