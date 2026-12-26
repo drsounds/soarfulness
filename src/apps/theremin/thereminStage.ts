@@ -1,9 +1,18 @@
+import type { Group } from "three";
 import type { SoundRig } from "./SoundRig";
-import type { Hand, Harmony, InstrumentPose } from "./types";
+import type {
+  BodyLead,
+  CameraView,
+  Hand,
+  Harmony,
+  InstrumentPose,
+  NoteSet,
+  PictureBox,
+} from "./types";
 
 /**
- * What the theremin is playing right now, for apps that build on it (apps/synth, apps/chords). Written by
- * ThereminRuntime every frame; those apps run after it, so they always see this frame.
+ * What the theremin is playing right now, for apps that build on it (apps/synth, apps/chords,
+ * apps/bodymin). Written by ThereminRuntime every frame; those apps run after it, so they always see this frame.
  */
 export const thereminStage: {
   /** Null while the theremin is off (or has no sound to give). */
@@ -17,8 +26,18 @@ export const thereminStage: {
   handNote: number;
   hands: readonly Hand[];
   pose: InstrumentPose;
+  /** The notes the pitch is pulled to, the chord's while chords play. */
+  notes: NoteSet;
+  /** The camera picture; null while there is none. */
+  view: CameraView | null;
+  /** Drawn with the hands, in metres in front of the camera. */
+  overlay: Group | null;
   /** Set by the chords while they are on; the theremin reads it on its next frame. */
   harmony: Harmony | null;
+  /** Set while a whole body plays instead of the hands; read on the next frame too. */
+  body: BodyLead | null;
+  /** Where that body is in the picture. */
+  bodyBox: PictureBox | null;
 } = {
   rig: null,
   hz: 220,
@@ -27,5 +46,10 @@ export const thereminStage: {
   handNote: 60,
   hands: [],
   pose: { x: 0, y: 0, z: -0.5, scale: 1, flipped: false },
+  notes: { root: 0, steps: [0] },
+  view: null,
+  overlay: null,
   harmony: null,
+  body: null,
+  bodyBox: null,
 };

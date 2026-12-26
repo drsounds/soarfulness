@@ -31,6 +31,7 @@ import { WHIRLPOOL_CLEAR_SETTING_KEYS } from "@/apps/whirlpool-clear/settings";
 import type { RoamingSettings } from "@/apps/roaming/settings";
 import type { GamepadSettings } from "@/apps/gamepad/settings";
 import type { PipSettings } from "@/apps/pip/settings";
+import type { BodyminSettings } from "@/apps/bodymin/settings";
 import type { ChordsSettings } from "@/apps/chords/settings";
 import type { HumSettings } from "@/apps/hum/settings";
 import type { SynthSettings } from "@/apps/synth/settings";
@@ -720,6 +721,7 @@ export type Persisted = {
   SynthSettings &
   ChordsSettings &
   HumSettings &
+  BodyminSettings &
   VoiceSettings &
   WindSettings &
   AirResistanceSettings &

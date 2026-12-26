@@ -40,3 +40,29 @@ export type Harmony = {
   /** The volume hand is busy with something else. */
   fullVolume: boolean;
 };
+
+/** What a whole body in the picture plays, in place of the hands (apps/bodymin). */
+export type BodyLead = {
+  /** 0 the lowest note .. 1 the highest. */
+  height: number;
+  /** 0..1 */
+  volume: number;
+  /** Semitones added to the note. */
+  shift: number;
+  /** 0 as bright as the dial says .. 1 dark. */
+  muffled: number;
+};
+
+/** A part of the camera picture, 0..1 from its top left corner. It may reach outside. */
+export type PictureBox = { x: number; y: number; width: number; height: number };
+
+/** The camera picture, for apps that look at it too. */
+export type CameraView = {
+  video: HTMLVideoElement;
+  width: number;
+  height: number;
+  /** Shown like a mirror. */
+  mirrored: boolean;
+  /** Field of view along the picture's long side, degrees. */
+  fov: number;
+};

@@ -1344,6 +1344,39 @@
         "stay": "ligger kvar"
       }
     },
+    "bodymin": {
+      "on": "SPELA MED HELA KROPPEN",
+      "offHint": "Slå på thereminen för att spela med hela kroppen.",
+      "cameraHint": "Välj kameran fram eller bak för thereminen: kroppen kan inte spelas på pekskärmen.",
+      "hint": "Hela kroppen spelar i stället för händerna. Ställ upp enheten och backa tills hela du syns i bilden.",
+      "how": "Lyft en hand för högre toner och sträck dig nedåt för lägre. Ju mer du rör dig, desto starkare låter det, så städa, dansa eller gå omkring. Sitter eller ligger du spelar det en oktav lägre, och med ryggen mot kameran blir klangen mörkare.",
+      "sensitivity": "RÖRELSEKÄNSLIGHET",
+      "still": "VOLYM NÄR DU ÄR STILLA",
+      "steps": "STEG SPELAR",
+      "chordHint": "Slå på ackorden också. Tills dess spelar stegen toner.",
+      "stepLevel": "STEGENS NIVÅ",
+      "posture": "SITTANDE SPELAR LÄGRE",
+      "turn": "BORTVÄND DÄMPAR",
+      "figure": "LYSANDE KROPP",
+      "stepsValue": {
+        "note": "en ton",
+        "chord": "nästa ackord",
+        "off": "ingenting"
+      },
+      "status": {
+        "loading": "Laddar kroppsspårningen…",
+        "failed": "Kroppsspårningen kunde inte laddas. Händerna spelar i stället.",
+        "nobody": "Ingen i bilden. Ställ dig framför kameran.",
+        "legs": "Spelar. Backa så att benen också syns i bilden.",
+        "still": "Stilla",
+        "moving": "Rör sig",
+        "walking": "Går",
+        "turned": "Bortvänd",
+        "bending": "Böjer sig",
+        "sitting": "Sitter",
+        "lying": "Ligger"
+      }
+    },
     "pip": {
       "on": "BILD I BILD",
       "auto": "NÄR DU LÄMNAR APPEN",
@@ -2127,6 +2160,10 @@
       "hum": {
         "label": "Nynna",
         "desc": "Nynna ackord, melodier och hela låtar"
+      },
+      "bodymin": {
+        "desc": "Spela theremin med hela kroppen: städa, gå, sitt eller vänd dig",
+        "label": "Bodymin"
       },
       "pip": {
         "label": "Bild i bild",

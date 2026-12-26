@@ -44,13 +44,16 @@ export function ThereminTouchSurface({ values }: { values: ThereminSettings }) {
 export function ThereminBadge({
   theremin,
   audioOn,
+  body,
 }: {
   theremin: AppSettingsHandle<ThereminSettings>;
   audioOn: boolean;
+  /** What to say while a whole body plays instead of the hands. */
+  body?: string;
 }) {
   const { t } = useTranslation();
   const status = useThereminStatus();
-  const key = thereminStatusKey(status, theremin.values, audioOn);
+  const key = thereminStatusKey(status, theremin.values, audioOn, !body);
   return (
     <div className="pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top,0px)+5rem)] z-20 flex justify-center px-6">
       <div className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border ui-line-2 ui-surface py-1 pl-4 pr-1 backdrop-blur-md">
@@ -58,7 +61,7 @@ export function ThereminBadge({
           role="status"
           className={`text-[11px] font-light leading-snug ui-ink ${LOADING.has(key) ? "animate-pulse" : ""}`}
         >
-          {t(`dial.theremin.status.${key}`)}
+          {body && key === "play" ? body : t(`dial.theremin.status.${key}`)}
         </span>
         <button
           type="button"
