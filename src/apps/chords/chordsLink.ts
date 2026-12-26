@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import type { RiffId } from "./riffs";
 
 // What ChordsRuntime tells the chord display, and the display's tap back.
 
@@ -7,6 +8,8 @@ export type ChordView = {
   next: string;
   /** Notes the fingers have changed, or "". */
   changes: string;
+  /** The type of riff the fingers play. */
+  riff: RiffId | null;
   /** The next chord is asked for and comes on its beat. */
   waiting: boolean;
   /** The beat of the bar, from 0; null while the beat isn't shown. */

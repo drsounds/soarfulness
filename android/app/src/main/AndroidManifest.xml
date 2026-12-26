@@ -89,6 +89,9 @@
          voice commands. Asked for at runtime the first time voice control
          starts listening. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- NYNNA (src/apps/hum) takes the same microphone through getUserMedia, for which Capacitor
+         asks for this one too. The sound never leaves the device. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- THEREMIN (src/apps/theremin): the camera sees the hands that play. Asked for at
          runtime by Capacitor's BridgeWebChromeClient when the web app calls getUserMedia. The
          picture never leaves the device. Not required: it can also be played by touch. -->

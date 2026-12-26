@@ -1238,6 +1238,15 @@
       "fingers": "FINGERMELODIER",
       "fingersHint": "Den anden hånd spiller melodier i stedet for lydstyrke: bøj én finger ad gangen. Hver finger har sin egen tone i akkorden, og med riffs slået til fortsætter en finger, du holder bøjet, med et riff. En knyttet hånd er pause.",
       "riffs": "RIFFS",
+      "riffsHint": "Hver finger er en type riff: pegefingeren klatrer op og ned, langfingeren springer, ringfingeren svinger mellem oktaver, og lillefingeren falder nedad. Skift finger, så skifter riffet undervejs. De spiller den aktuelle akkords toner i oktaverne lige over den.",
+      "riffValue": {
+        "arpeggio": "arpeggio",
+        "leaps": "spring",
+        "octaves": "oktaver",
+        "cascade": "kaskade"
+      },
+      "gap": "TRINAFSTAND",
+      "gapHint": "Hvor langt toner mindst flytter sig: fra én tone til den næste i et riff, når en finger ændrer akkorden, og øverst i hver ny akkord. 1 er et hvilket som helst skalatrin, 2 en terts, 3 en kvart og 4 en kvint.",
       "tempo": "AKKORDERNES TEMPO",
       "meter": "SLAG PR. TAKT",
       "timing": "AKKORDER SKIFTER PÅ",
@@ -1287,6 +1296,61 @@
         "scale": "følger skalaen",
         "free": "thereminens egen skala",
         "silent": "tavs"
+      }
+    },
+    "hum": {
+      "on": "NYN",
+      "role": "NYNNEN SPILLER",
+      "snap": "NYNNEN FØLGER",
+      "interval": "ANDEN STEMME",
+      "octave": "OKTAVER OP",
+      "level": "NYNNENS NIVEAU",
+      "key": "NYNNET FRASE",
+      "sensitivity": "MIKROFONENS FØLSOMHED",
+      "headphones": "HOVEDTELEFONER",
+      "hint": "Nyn, så spiller din stemme med: tonehøjden vælger akkorder, der indeholder tonen, og spilles som en melodi. Begge holder takten og den toneart, du har valgt under Akkorder. Lyden forlader aldrig enheden.",
+      "phraseHint": "Tryk på den røde prik, nyn en hel frase, og tryk igen. Basic Pitch skriver den ned på enheden, og den kommer tilbage som en sang med akkorder, i takt og i toneart, som du kan spille theremin til.",
+      "headphonesHint": "Hovedtelefoner følger stemmen bedst. Uden dem udelader mikrofonen det, højttalerne spiller.",
+      "listening": "Nyn…",
+      "recording": "Optager, {{seconds}} s",
+      "thinking": "Skriver ned, {{percent}} %",
+      "empty": "Ingen toner hørt. Prøv igen, lidt højere.",
+      "failed": "Det lykkedes ikke. Prøv igen.",
+      "record": "Nyn en frase",
+      "stop": "Afslut frasen",
+      "play": "Afspil sangen",
+      "pause": "Stop sangen",
+      "clear": "Slet sangen",
+      "mic": {
+        "starting": "Starter mikrofonen…",
+        "denied": "Mikrofonen er ikke tilladt. Tillad den i browserens eller telefonens indstillinger.",
+        "missing": "Ingen mikrofon fundet",
+        "busy": "Noget andet bruger mikrofonen. Slå nynnen fra og til igen.",
+        "insecure": "Mikrofonen kræver en sikker side (https)",
+        "failed": "Mikrofonen kunne ikke starte"
+      },
+      "roleValue": {
+        "both": "akkorder og melodi",
+        "chords": "akkorder",
+        "melody": "melodi"
+      },
+      "snapValue": {
+        "chord": "akkorden",
+        "scale": "skalaen",
+        "off": "nærmeste tone"
+      },
+      "intervalValue": {
+        "0": "ingen",
+        "2": "en terts over",
+        "4": "en kvint over",
+        "5": "en sekst over",
+        "7": "en oktav over",
+        "-2": "en terts under",
+        "-5": "en sekst under"
+      },
+      "keyValue": {
+        "move": "flyttes til tonearten",
+        "stay": "bliver, hvor den er"
       }
     },
     "bodymin": {
@@ -2101,6 +2165,10 @@
       "chords": {
         "label": "Akkorder",
         "desc": "Akkordforløb til thereminen, og melodier med fingrene"
+      },
+      "hum": {
+        "label": "Nynnen",
+        "desc": "Nyn akkorder, melodier og hele sange"
       },
       "bodymin": {
         "desc": "Spil theremin med hele kroppen: gør rent, gå, sid eller vend dig",

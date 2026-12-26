@@ -23,6 +23,7 @@ export function ChordDisplay() {
         <span className={`text-xs ${view.waiting ? "animate-pulse" : "ui-ink-muted"}`}>
           → {view.next}
         </span>
+        {view.riff && <span className="text-xs">{t(`dial.chords.riffValue.${view.riff}`)}</span>}
         {view.beat !== null && (
           <span aria-hidden className="flex items-center gap-1" data-beat={view.beat}>
             {Array.from({ length: view.meter }, (_, i) => (

@@ -11,6 +11,7 @@ import { CHORD_HEIGHTS, CHORD_LEADS, type ChordsSettings } from "./settings";
 // Chord dials. Reads and writes the app's settings handle
 // (`useAppSettings(CHORDS_DEFAULTS, ...)` in routes/index.tsx).
 
+const CHORD_GAPS = [1, 2, 3, 4];
 const ROOTS = NOTE_NAMES.map((_, i) => i);
 const add = (v: number, d: number, min: number, max: number) =>
   Math.min(max, Math.max(min, +(v + d).toFixed(2)));
@@ -162,6 +163,12 @@ export function ChordsPanel({
         onDec={() => s.chordsRiffs(false)}
         onInc={() => s.chordsRiffs(true)}
       />
+      <p className={hint}>{t("dial.chords.riffsHint")}</p>
+      <SettingRow
+        label={t("dial.chords.gap")}
+        {...list(CHORD_GAPS, v.chordsGap, s.chordsGap, String)}
+      />
+      <p className={hint}>{t("dial.chords.gapHint")}</p>
       <SettingRow
         label={t("dial.chords.melodyLevel")}
         mode="number"

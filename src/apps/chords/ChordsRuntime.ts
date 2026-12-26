@@ -5,6 +5,7 @@ import { thereminStage } from "@/apps/theremin/thereminStage";
 import type { AppRuntime, FrameContext } from "@/core/apps/types";
 import { gridOf } from "./BeatClock";
 import { ChordPlayer, type ChordOptions } from "./ChordPlayer";
+import { chordsGuest } from "./chordsGuest";
 import { chordsLink } from "./chordsLink";
 import { FingerReader } from "./fingers";
 import { makesGesture, touchedFinger } from "./handGesture";
@@ -35,7 +36,9 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
       format: s.chordsFormat,
       progression: s.chordsProgression,
       riffs: s.chordsRiffs,
+      gap: s.chordsGap,
       tempo: s.chordsTempo,
+      meter: s.chordsMeter,
       chordGrid: gridOf(s.chordsTiming, s.chordsMeter),
       melodyGrid: gridOf(s.chordsMelodyTiming, s.chordsMeter),
       chordLevel: s.chordsLevel,
@@ -43,6 +46,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
     };
     if (chordsLink.tapped) this.player.advance();
     chordsLink.tapped = false;
+    chordsGuest.options = options;
 
     const pitch = stage.hands.find((h) => h.role === "pitch");
     const other = s.chordsFingers ? stage.hands.find((h) => h.role === "volume") : undefined;
@@ -72,6 +76,8 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
         gesture: pitch ? this.gesture : stage.body ? false : null,
         touch: !!pitch?.touch,
         finger,
+        hum: chordsGuest.hum,
+        song: chordsGuest.song,
       },
       options,
     );
@@ -94,6 +100,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
     chordsLink.setView({
       ...this.player.names(options),
       changes: this.player.changes(),
+      riff: this.player.riff(options),
       waiting: this.player.waiting,
       beat: options.chordGrid || options.melodyGrid ? this.player.beatOf(s.chordsMeter) : null,
       meter: s.chordsMeter,
@@ -107,6 +114,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
     this.gesture = false;
     this.height = 0;
     thereminStage.harmony = null;
+    chordsGuest.options = null;
     chordsLink.tapped = false;
     chordsLink.setView(null);
   }

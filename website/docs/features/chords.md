@@ -48,7 +48,8 @@ chord_ moves the lowest note of the chord above the others, or the highest below
 
 In front of the camera, each finger of the hand by the rod has its own note of the chord, the index
 finger the lowest one over the bass (`chordsBends`). Bending a finger moves its note to the nearest
-note of the scale that fits the rest: C E G becomes C F G, C E A or D E G. It goes up, or down when
+note of the scale that fits the rest and is the step gap away (see below): with a gap of 1, C E G
+becomes C F G, C E A or D E G. It goes up, or down when
 the hand is in the lower half of the rod, and two places when the hand is at the outermost rings.
 Notes that would double another one or lie a semitone from it are passed over. The melody and the
 theremin's voice follow the changed chord, and the display shows the change ("E→F").
@@ -59,9 +60,20 @@ hand pinches.
 ## The other hand: melodies
 
 With `chordsFingers` on (the default) this hand no longer steers the volume, which stays full. Each
-bent finger has its own note in the chord. Held bent, it goes on with a riff in the set tempo
-(`chordsRiffs`, `chordsTempo`). A closed fist is a rest. By touch, the height of the second finger
+bent finger has its own note in the chord. With `chordsRiffs` on it is a type of riff instead, in the
+set tempo: the index finger an arpeggio up and down, the middle finger leaps, the ring finger swings
+between octaves and the little finger tumbles down. Another finger changes the riff on the way, and
+the display names it. Riffs are written as places in the chord (`riffs.ts`), so they use the notes of
+the current chord, with the fingers' changes, in the octaves right above where it sounds. A closed fist is a rest. By touch, the height of the second finger
 picks the note. The melody follows along when the chord changes.
+
+A humming voice can pick the chords and play melodies too, see [Humming](hum.md).
+
+## Step gap
+
+`chordsGap` keeps the music from standing still. It is the least that notes move: from one note of a
+riff to the next, when a finger changes a chord, and for the top note of each new chord, which picks
+its inversion. 1 is any step of the scale, 2 (the default) a third, 3 a fourth and 4 a fifth.
 
 The keys belong to the device: presets and share links never carry them.
 

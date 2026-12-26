@@ -1238,6 +1238,15 @@
       "fingers": "FINGERMELODIER",
       "fingersHint": "Den andra handen spelar melodier i stället för volym: böj ett finger i taget. Varje finger har sin egen ton i ackordet, och med riff på fortsätter ett finger du håller böjt med ett riff. En knuten näve är paus.",
       "riffs": "RIFF",
+      "riffsHint": "Varje finger är en typ av riff: pekfingret klättrar upp och ner, långfingret gör språng, ringfingret pendlar mellan oktaver och lillfingret faller nedåt. Byt finger så byts riffet på vägen. De spelar det aktuella ackordets toner, i oktaverna närmast ovanför det.",
+      "riffValue": {
+        "arpeggio": "arpeggio",
+        "leaps": "språng",
+        "octaves": "oktaver",
+        "cascade": "kaskad"
+      },
+      "gap": "STEGAVSTÅND",
+      "gapHint": "Hur långt toner minst flyttar sig: från en ton till nästa i ett riff, när ett finger ändrar ackordet och överst i varje nytt ackord. 1 är vilket skalsteg som helst, 2 en ters, 3 en kvart och 4 en kvint.",
       "tempo": "ACKORDENS TEMPO",
       "meter": "SLAG PER TAKT",
       "timing": "ACKORD BYTS PÅ",
@@ -1287,6 +1296,61 @@
         "scale": "följer skalan",
         "free": "thereminens egen skala",
         "silent": "tyst"
+      }
+    },
+    "hum": {
+      "on": "NYNNA",
+      "role": "NYNNANDET SPELAR",
+      "snap": "NYNNANDET FÖLJER",
+      "interval": "ANDRA STÄMMA",
+      "octave": "OKTAVER UPP",
+      "level": "NYNNANDETS NIVÅ",
+      "key": "NYNNAD FRAS",
+      "sensitivity": "MIKROFONENS KÄNSLIGHET",
+      "headphones": "HÖRLURAR",
+      "hint": "Nynna, så spelar din röst med: tonhöjden väljer ackord som innehåller tonen, och spelas som en melodi. Båda håller takten och tonarten du ställt in under Ackord. Ljudet lämnar aldrig enheten.",
+      "phraseHint": "Tryck på den röda pricken, nynna en hel fras och tryck igen. Basic Pitch skriver ner den på enheten, och den kommer tillbaka som en låt med ackord, i takt och i tonart, som du kan spela theremin till.",
+      "headphonesHint": "Hörlurar följer rösten bäst. Utan dem sorterar mikrofonen bort det högtalarna spelar.",
+      "listening": "Nynna…",
+      "recording": "Spelar in, {{seconds}} s",
+      "thinking": "Skriver ner, {{percent}} %",
+      "empty": "Inga toner hördes. Försök igen, lite starkare.",
+      "failed": "Det gick inte. Försök igen.",
+      "record": "Nynna en fras",
+      "stop": "Avsluta frasen",
+      "play": "Spela låten",
+      "pause": "Stoppa låten",
+      "clear": "Ta bort låten",
+      "mic": {
+        "starting": "Startar mikrofonen…",
+        "denied": "Mikrofonen är inte tillåten. Tillåt den i webbläsarens eller telefonens inställningar.",
+        "missing": "Ingen mikrofon hittades",
+        "busy": "Något annat använder mikrofonen. Slå av och på nynnandet igen.",
+        "insecure": "Mikrofonen kräver en säker sida (https)",
+        "failed": "Mikrofonen kunde inte starta"
+      },
+      "roleValue": {
+        "both": "ackord och melodi",
+        "chords": "ackord",
+        "melody": "melodi"
+      },
+      "snapValue": {
+        "chord": "ackordet",
+        "scale": "skalan",
+        "off": "närmaste ton"
+      },
+      "intervalValue": {
+        "0": "ingen",
+        "2": "en ters över",
+        "4": "en kvint över",
+        "5": "en sext över",
+        "7": "en oktav över",
+        "-2": "en ters under",
+        "-5": "en sext under"
+      },
+      "keyValue": {
+        "move": "flyttas till tonarten",
+        "stay": "ligger kvar"
       }
     },
     "bodymin": {
@@ -2101,6 +2165,10 @@
       "chords": {
         "label": "Ackord",
         "desc": "Ackordföljder till thereminen, och melodier med fingrarna"
+      },
+      "hum": {
+        "label": "Nynna",
+        "desc": "Nynna ackord, melodier och hela låtar"
       },
       "bodymin": {
         "desc": "Spela theremin med hela kroppen: städa, gå, sitt eller vänd dig",

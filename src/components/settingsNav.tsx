@@ -89,6 +89,7 @@ export type SettingsGroupId =
   | "theremin"
   | "synth"
   | "chords"
+  | "hum"
   | "bodymin"
   | "graphics"
   | "sound"
@@ -129,6 +130,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   { id: "theremin", category: "bather", icon: Music },
   { id: "synth", category: "bather", icon: AudioWaveform },
   { id: "chords", category: "bather", icon: ListMusic },
+  { id: "hum", category: "bather", icon: Mic },
   { id: "bodymin", category: "bather", icon: PersonStanding },
   { id: "graphics", category: "system", icon: Monitor },
   { id: "sound", category: "system", icon: Volume2 },

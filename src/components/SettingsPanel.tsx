@@ -71,6 +71,8 @@ import { BodyminPanel } from "@/apps/bodymin/BodyminPanel";
 import type { BodyminSettings } from "@/apps/bodymin/settings";
 import { ChordsPanel } from "@/apps/chords/ChordsPanel";
 import type { ChordsSettings } from "@/apps/chords/settings";
+import { HumPanel } from "@/apps/hum/HumPanel";
+import type { HumSettings } from "@/apps/hum/settings";
 import type { SynthSettings } from "@/apps/synth/settings";
 import { SynthPanel } from "@/apps/synth/SynthPanel";
 import { ThereminPanel } from "@/apps/theremin/ThereminPanel";
@@ -680,6 +682,7 @@ export type SettingsPanelProps = {
   theremin: AppSettingsHandle<ThereminSettings>;
   synth: AppSettingsHandle<SynthSettings>;
   chords: AppSettingsHandle<ChordsSettings>;
+  hum: AppSettingsHandle<HumSettings>;
   bodymin: AppSettingsHandle<BodyminSettings>;
   voice: AppSettingsHandle<VoiceSettings>;
   neon: AppSettingsHandle<NeonSettings>;
@@ -1889,6 +1892,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const thereminAppOn = useAppEnabled(appFlags, "theremin");
   const synthAppOn = useAppEnabled(appFlags, "synth");
   const chordsAppOn = useAppEnabled(appFlags, "chords");
+  const humAppOn = useAppEnabled(appFlags, "hum");
   const bodyminAppOn = useAppEnabled(appFlags, "bodymin");
   const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
@@ -6155,6 +6159,13 @@ export function SettingsPanel(props: SettingsPanelProps) {
       <G id="chords">
         <ChordsPanel chords={props.chords} thereminOn={props.theremin.values.thereminOn} />
       </G>
+      <G id="hum">
+        <HumPanel
+          hum={props.hum}
+          chords={props.chords}
+          thereminOn={props.theremin.values.thereminOn}
+        />
+      </G>
       <G id="bodymin">
         <BodyminPanel
           bodymin={props.bodymin}
@@ -6195,6 +6206,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
       (g.id !== "theremin" || thereminAppOn) &&
       (g.id !== "synth" || synthAppOn) &&
       (g.id !== "chords" || chordsAppOn) &&
+      (g.id !== "hum" || humAppOn) &&
       (g.id !== "bodymin" || bodyminAppOn) &&
       (g.id !== "shortcuts" || shortcutsAppOn),
   );
