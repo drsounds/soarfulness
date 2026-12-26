@@ -41,7 +41,8 @@ In `src/apps/theremin/`:
   MediaPipe. `CameraLayer.ts` draws the picture through the person mask.
 - `handSpace.ts`, `mapping.ts`, `music.ts`, `ThereminPlayer.ts`: from landmarks to pitch and
   loudness, without drawing or audio, so they have unit tests.
-- `ThereminAudio.ts`, `ToneVoice.ts`, `RoomReverb.ts`: the sound.
+- `ThereminAudio.ts`, `SoundRig.ts`, `ToneVoice.ts`, `RoomReverb.ts`: the sound. The
+  [synthesizer](synth.md) builds on it through `thereminStage.ts`.
 - `ThereminOverlay.tsx`: the status line with the stop button, and the surface touch plays on.
   `thereminLink.ts` connects them to the runtime.
 - `models/`: MediaPipe's hand landmark and selfie segmentation models (Apache-2.0).

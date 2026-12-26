@@ -22,6 +22,7 @@ import { ThereminAudio } from "./ThereminAudio";
 import { thereminLink } from "./thereminLink";
 import { ThereminModel } from "./ThereminModel";
 import { ThereminPlayer } from "./ThereminPlayer";
+import { thereminStage } from "./thereminStage";
 import type { Hand, HandRole, InstrumentPose, Vec3 } from "./types";
 
 /** Field of view along the picture's long side, degrees: about right for phones and webcams. */
@@ -104,6 +105,10 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     const volume = this.hands.find((h) => h.role === "volume");
     this.player.play(pitch, volume, this.pose, s, frame.dt);
     this.audio.update(this.player.hz, this.player.gain, frame.audioOn, s);
+    thereminStage.rig = this.audio.rig;
+    thereminStage.hz = this.player.hz;
+    thereminStage.gain = this.player.gain;
+    thereminStage.hands = this.hands;
 
     this.model.setPose(this.pose);
     this.model.setGuide(s.thereminGuideOn, s.thereminReach / 100, s);
@@ -133,6 +138,9 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     this.closeCamera();
     this.player.silence();
     this.audio.stop();
+    thereminStage.rig = null;
+    thereminStage.gain = 0;
+    thereminStage.hands = [];
     thereminLink.pointers.clear();
   }
 

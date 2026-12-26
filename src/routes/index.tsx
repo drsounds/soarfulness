@@ -141,6 +141,9 @@ import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS, sanitizeRoamingWaveSpeedTarget } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
 import { PIP_DEFAULTS } from "@/apps/pip/settings";
+import synthApp from "@/apps/synth/app";
+import { ScreenKeys } from "@/apps/synth/ScreenKeys";
+import { SYNTH_DEFAULTS } from "@/apps/synth/settings";
 import thereminApp from "@/apps/theremin/app";
 import { THEREMIN_DEFAULTS } from "@/apps/theremin/settings";
 import { ThereminBadge, ThereminTouchSurface } from "@/apps/theremin/ThereminOverlay";
@@ -1838,6 +1841,7 @@ const DEFAULTS: Persisted = {
   ...VOICE_DEFAULTS,
   ...PIP_DEFAULTS,
   ...THEREMIN_DEFAULTS,
+  ...SYNTH_DEFAULTS,
   // On by default, generous enough (20km horizontally, 3km up/down) that
   // normal float-mode swimming near origin never brushes it — mainly meant
   // to be discovered by flying far in NOCLIP. worldBoundaryYExtend on means
@@ -2754,6 +2758,10 @@ export function Aquafulness() {
   const theremin = useAppSettings(THEREMIN_DEFAULTS, { ...initial, thereminOn: false });
   const thereminSettingsRef = useRef(theremin.values);
   thereminSettingsRef.current = theremin.values;
+  // SYNT (apps/synth): grains, effects, gestures and keys for the theremin.
+  const synth = useAppSettings(SYNTH_DEFAULTS, initial);
+  const synthSettingsRef = useRef(synth.values);
+  synthSettingsRef.current = synth.values;
   const [worldBoundaryOn, setWorldBoundaryOn] = useState(initial.worldBoundaryOn);
   const [worldBoundarySize, setWorldBoundarySize] = useState(initial.worldBoundarySize);
   const [worldBoundaryHeight, setWorldBoundaryHeight] = useState(initial.worldBoundaryHeight);
@@ -3043,6 +3051,7 @@ export function Aquafulness() {
   const voiceAppOn = useAppEnabled(appFlags, "voice");
   const pipAppOn = useAppEnabled(appFlags, "pip");
   const thereminAppOn = useAppEnabled(appFlags, "theremin");
+  const synthAppOn = useAppEnabled(appFlags, "synth");
   const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const pipActive = usePictureInPicture(pip.values, pipAppOn, {
     message: t("pip.placeholder"),
@@ -3847,6 +3856,7 @@ export function Aquafulness() {
     ...voice.values,
     ...pip.values,
     ...theremin.values,
+    ...synth.values,
     waveAmp,
     decorations: deco.decorations,
     timeOfDay,
@@ -4311,6 +4321,7 @@ export function Aquafulness() {
     voice.values,
     pip.values,
     theremin.values,
+    synth.values,
     waveAmp,
     deco.decorations,
     timeOfDay,
@@ -6446,6 +6457,7 @@ export function Aquafulness() {
     voice.reset();
     pip.reset();
     theremin.reset();
+    synth.reset();
     setWorldBoundaryOn(DEFAULTS.worldBoundaryOn);
     setWorldBoundarySize(DEFAULTS.worldBoundarySize);
     setWorldBoundaryHeight(DEFAULTS.worldBoundaryHeight);
@@ -6758,6 +6770,7 @@ export function Aquafulness() {
     voice.patch(patch);
     pip.patch(patch);
     theremin.patch(patch);
+    synth.patch(patch);
     if (patch.worldBoundaryOn !== undefined) setWorldBoundaryOn(patch.worldBoundaryOn);
     if (patch.worldBoundarySize !== undefined) setWorldBoundarySize(patch.worldBoundarySize);
     if (patch.worldBoundaryHeight !== undefined) setWorldBoundaryHeight(patch.worldBoundaryHeight);
@@ -10157,6 +10170,7 @@ export function Aquafulness() {
       "backdrop-3d": backdrop3dSettingsRef,
       "whirlpool-clear": whirlpoolClearSettingsRef,
       theremin: thereminSettingsRef,
+      synth: synthSettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -14291,6 +14305,7 @@ export function Aquafulness() {
     voice,
     pip,
     theremin,
+    synth,
     buoyAmp,
     setBuoyAmp,
     bobSpeed,
@@ -15265,6 +15280,10 @@ export function Aquafulness() {
 
         {/* THEREMIN played by touch: fingers on the water play instead of turning the view. */}
         {thereminAppOn && <ThereminTouchSurface values={theremin.values} />}
+        {/* SYNT: piano keys along the bottom, while the theremin plays. */}
+        {synthAppOn && theremin.values.thereminOn && synth.values.synthKeysOn && !settingsOpen && (
+          <ScreenKeys base={synth.values.synthKeysBase} />
+        )}
 
         {/* prettier-ignore */}
         <ViewUiLayer mode={viewUiMode}>

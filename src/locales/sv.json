@@ -1118,6 +1118,109 @@
         "playTouch": "Peka nära staven för tonhöjden och med ett andra finger över öglan för volymen."
       }
     },
+    "synth": {
+      "offHint": "Slå på thereminen för att höra synten.",
+      "toneHint": "Vågform, ljushet och mängden vibrato finns under Theremin.",
+      "section": {
+        "tone": "TON",
+        "grains": "KORN",
+        "samples": "LJUDFILER",
+        "equalizer": "EQUALIZER",
+        "impulse": "IMPULSSVAR",
+        "room": "RUM",
+        "gestures": "GESTER",
+        "keys": "TANGENTER"
+      },
+      "toneLevel": "TONENS NIVÅ",
+      "resonance": "RESONANS",
+      "drive": "DIST",
+      "detune": "OSTÄMDHET",
+      "sub": "SUBOKTAV",
+      "vibratoRate": "VIBRATOTS FART",
+      "grainLevel": "KORNENS NIVÅ",
+      "grainSample": "KORNENS LJUDFIL",
+      "grainSize": "KORNENS STORLEK",
+      "grainDensity": "KORNENS TÄTHET",
+      "grainPosition": "KORNENS POSITION",
+      "grainDrift": "KORNENS DRIFT",
+      "grainSpray": "KORNENS SPRIDNING",
+      "grainScatter": "KORNENS TONSPRIDNING",
+      "grainSpread": "KORNENS STEREOBREDD",
+      "grainReverse": "BAKLÄNGES KORN",
+      "grainFollow": "KORNEN FÖLJER TONEN",
+      "builtin": {
+        "choir": "Kör (inbyggd)",
+        "glass": "Glas (inbyggd)"
+      },
+      "samplesHint": "Korta ljud fungerar bäst. De sparas på den här enheten och skickas aldrig någonstans. Grundtonen gissas; justera den om kornen låter falskt.",
+      "upload": "LADDA UPP ETT LJUD",
+      "reading": "Läser filen…",
+      "uploadStatus": {
+        "trimmed": "Tillagd. Bara de första 30 sekunderna behölls.",
+        "failed": "Filen kunde inte läsas som ljud.",
+        "tooLarge": "Filen är för stor. Gränsen är 60 MB."
+      },
+      "useAsGrains": "KORN",
+      "useAsImpulse": "IMPULS",
+      "rootNote": "Grundton",
+      "delete": "TA BORT",
+      "deleteTitle": "Ta bort {{name}}?",
+      "deleteMessage": "Den inbyggda kören spelas i stället där ljudet användes.",
+      "eqCurve": "Frekvenskurva",
+      "eqLowCut": "LÅGSKÄRNING",
+      "eqLow": "EQ 100 HZ",
+      "eqLowMid": "EQ 350 HZ",
+      "eqMid": "EQ 1 KHZ",
+      "eqHighMid": "EQ 3.5 KHZ",
+      "eqHigh": "EQ 9 KHZ",
+      "eqFlat": "NOLLSTÄLL",
+      "irHint": "Ljudet spelas genom en impuls, som om den vore ett rum. Bygg en av brus eller använd valfri ljudfil.",
+      "irMix": "IMPULSENS MIX",
+      "irSource": "IMPULSENS KÄLLA",
+      "irSourceValue": {
+        "noise": "brus",
+        "sample": "ljudfil"
+      },
+      "irNoise": "IMPULSENS BRUS",
+      "irNoiseValue": {
+        "white": "vitt",
+        "pink": "rosa",
+        "brown": "brunt"
+      },
+      "irSample": "IMPULSENS LJUDFIL",
+      "irLength": "IMPULSENS LÄNGD",
+      "irDecay": "IMPULSENS AVKLINGNING",
+      "irDamping": "IMPULSENS DÄMPNING",
+      "irPreDelay": "IMPULSENS FÖRDRÖJNING",
+      "irReverse": "BAKLÄNGES IMPULS",
+      "roomHint": "Mängden efterklang finns under Theremin.",
+      "roomTime": "RUMMETS EFTERKLANGSTID",
+      "roomSize": "RUMMETS STORLEK",
+      "roomDamping": "RUMMETS DÄMPNING",
+      "roomPreDelay": "RUMMETS FÖRDRÖJNING",
+      "gesturesHint": "Välj vad varje hand styr medan du spelar.",
+      "pinchVolume": "NYP, VOLYMHAND",
+      "pinchPitch": "NYP, TONHAND",
+      "tiltPitch": "LUTA, TONHAND",
+      "target": {
+        "none": "inget",
+        "brightness": "ljushet",
+        "vibrato": "vibrato",
+        "grainPosition": "kornens position",
+        "grainSize": "kornens storlek",
+        "grainLevel": "kornens nivå",
+        "impulse": "impulsens mix",
+        "reverb": "efterklang"
+      },
+      "gestureAmount": "GESTERNAS STYRKA",
+      "keysOn": "PIANOTANGENTER",
+      "keysHint": "Två oktaver längs skärmens nederkant medan thereminen är på. På ett datortangentbord är A till Ö de vita tangenterna och raden ovanför har de svarta.",
+      "keysLevel": "TANGENTERNAS NIVÅ",
+      "keysBase": "LÄGSTA TANGENT",
+      "keysAttack": "TANGENTERNAS ANSLAG",
+      "keysRelease": "TANGENTERNAS UTKLINGNING",
+      "keysAria": "Pianotangenter"
+    },
     "pip": {
       "on": "BILD I BILD",
       "auto": "NÄR DU LÄMNAR APPEN",
@@ -1889,6 +1992,10 @@
       "theremin": {
         "label": "Theremin",
         "desc": "Spela med händerna över vattnet: kamerabild, bakgrund, ljud och skala"
+      },
+      "synth": {
+        "label": "Synt",
+        "desc": "Korn, ljudfiler, effekter, gester och pianotangenter till thereminen"
       },
       "pip": {
         "label": "Bild i bild",

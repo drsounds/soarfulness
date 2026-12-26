@@ -1118,6 +1118,109 @@
         "playTouch": "Tryk nær staven for tonehøjden og med en finger mere over løkken for lydstyrken."
       }
     },
+    "synth": {
+      "offHint": "Slå thereminen til for at høre synthesizeren.",
+      "toneHint": "Bølgeform, lyshed og mængden af vibrato findes under Theremin.",
+      "section": {
+        "tone": "TONE",
+        "grains": "KORN",
+        "samples": "LYDFILER",
+        "equalizer": "EQUALIZER",
+        "impulse": "IMPULSRESPONS",
+        "room": "RUM",
+        "gestures": "GESTER",
+        "keys": "TANGENTER"
+      },
+      "toneLevel": "TONENS NIVEAU",
+      "resonance": "RESONANS",
+      "drive": "FORVRÆNGNING",
+      "detune": "FORSTEMNING",
+      "sub": "SUBOKTAV",
+      "vibratoRate": "VIBRATOENS HASTIGHED",
+      "grainLevel": "KORNENES NIVEAU",
+      "grainSample": "KORNENES LYDFIL",
+      "grainSize": "KORNENES STØRRELSE",
+      "grainDensity": "KORNENES TÆTHED",
+      "grainPosition": "KORNENES POSITION",
+      "grainDrift": "KORNENES DRIFT",
+      "grainSpray": "KORNENES SPREDNING",
+      "grainScatter": "KORNENES TONESPREDNING",
+      "grainSpread": "KORNENES STEREOBREDDE",
+      "grainReverse": "BAGLÆNS KORN",
+      "grainFollow": "KORNENE FØLGER TONEN",
+      "builtin": {
+        "choir": "Kor (indbygget)",
+        "glass": "Glas (indbygget)"
+      },
+      "samplesHint": "Korte lyde fungerer bedst. De gemmes på denne enhed og sendes aldrig nogen steder hen. Grundtonen er et gæt; justér den, hvis kornene lyder falsk.",
+      "upload": "UPLOAD EN LYD",
+      "reading": "Læser filen…",
+      "uploadStatus": {
+        "trimmed": "Tilføjet. Kun de første 30 sekunder blev beholdt.",
+        "failed": "Filen kunne ikke læses som lyd.",
+        "tooLarge": "Filen er for stor. Grænsen er 60 MB."
+      },
+      "useAsGrains": "KORN",
+      "useAsImpulse": "IMPULS",
+      "rootNote": "Grundtone",
+      "delete": "SLET",
+      "deleteTitle": "Slet {{name}}?",
+      "deleteMessage": "Det indbyggede kor spilles i stedet, hvor lyden blev brugt.",
+      "eqCurve": "Frekvenskurve",
+      "eqLowCut": "LAVSKÆRING",
+      "eqLow": "EQ 100 HZ",
+      "eqLowMid": "EQ 350 HZ",
+      "eqMid": "EQ 1 KHZ",
+      "eqHighMid": "EQ 3.5 KHZ",
+      "eqHigh": "EQ 9 KHZ",
+      "eqFlat": "NULSTIL",
+      "irHint": "Lyden spilles gennem en impuls, som om den var et rum. Byg en af støj, eller brug en vilkårlig lydfil.",
+      "irMix": "IMPULSENS MIKS",
+      "irSource": "IMPULSENS KILDE",
+      "irSourceValue": {
+        "noise": "støj",
+        "sample": "lydfil"
+      },
+      "irNoise": "IMPULSENS STØJ",
+      "irNoiseValue": {
+        "white": "hvid",
+        "pink": "lyserød",
+        "brown": "brun"
+      },
+      "irSample": "IMPULSENS LYDFIL",
+      "irLength": "IMPULSENS LÆNGDE",
+      "irDecay": "IMPULSENS HENFALD",
+      "irDamping": "IMPULSENS DÆMPNING",
+      "irPreDelay": "IMPULSENS FORSINKELSE",
+      "irReverse": "BAGLÆNS IMPULS",
+      "roomHint": "Mængden af rumklang findes under Theremin.",
+      "roomTime": "RUMMETS EFTERKLANGSTID",
+      "roomSize": "RUMMETS STØRRELSE",
+      "roomDamping": "RUMMETS DÆMPNING",
+      "roomPreDelay": "RUMMETS FORSINKELSE",
+      "gesturesHint": "Vælg, hvad hver hånd styrer, mens du spiller.",
+      "pinchVolume": "KNIB, LYDSTYRKEHÅND",
+      "pinchPitch": "KNIB, TONEHÅND",
+      "tiltPitch": "VIP, TONEHÅND",
+      "target": {
+        "none": "intet",
+        "brightness": "lyshed",
+        "vibrato": "vibrato",
+        "grainPosition": "kornenes position",
+        "grainSize": "kornenes størrelse",
+        "grainLevel": "kornenes niveau",
+        "impulse": "impulsens miks",
+        "reverb": "rumklang"
+      },
+      "gestureAmount": "GESTERNES STYRKE",
+      "keysOn": "KLAVERTANGENTER",
+      "keysHint": "To oktaver langs skærmens bund, mens thereminen er slået til. På et computertastatur er A til Æ de hvide tangenter, og rækken ovenover har de sorte.",
+      "keysLevel": "TANGENTERNES NIVEAU",
+      "keysBase": "LAVESTE TANGENT",
+      "keysAttack": "TANGENTERNES ANSLAG",
+      "keysRelease": "TANGENTERNES UDKLING",
+      "keysAria": "Klavertangenter"
+    },
     "pip": {
       "on": "BILLEDE-I-BILLEDE",
       "auto": "NÅR DU FORLADER APPEN",
@@ -1889,6 +1992,10 @@
       "theremin": {
         "label": "Theremin",
         "desc": "Spil med hænderne over vandet: kamerabillede, baggrund, lyd og skala"
+      },
+      "synth": {
+        "label": "Synthesizer",
+        "desc": "Korn, lydfiler, effekter, gester og klavertangenter til thereminen"
       },
       "pip": {
         "label": "Billede-i-billede",
