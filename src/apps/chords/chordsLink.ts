@@ -5,6 +5,8 @@ import { useSyncExternalStore } from "react";
 export type ChordView = {
   now: string;
   next: string;
+  /** Notes the fingers have changed, or "". */
+  changes: string;
   /** The next chord is asked for and comes on its beat. */
   waiting: boolean;
   /** The beat of the bar, from 0; null while the beat isn't shown. */

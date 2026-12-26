@@ -1233,6 +1233,8 @@
       "gesture": "GEST FÖR NÄSTA ACKORD",
       "level": "ACKORDENS NIVÅ",
       "lead": "THEREMINENS RÖST",
+      "bends": "FINGRAR ÄNDRAR ACKORDET",
+      "bendsHint": "Framför kameran: böj ett finger på handen vid staven för att flytta fingrets egen ton i ackordet till närmaste ton som passar, uppåt eller, när handen är lågt vid staven, nedåt. Pekfingret har den lägsta tonen. Räta ut fingret så går tonen tillbaka.",
       "fingers": "FINGERMELODIER",
       "fingersHint": "Den andra handen spelar melodier i stället för volym: böj ett finger i taget. Varje finger har sin egen ton i ackordet, och med riff på fortsätter ett finger du håller böjt med ett riff. En knuten näve är paus.",
       "riffs": "RIFF",

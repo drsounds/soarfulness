@@ -51,6 +51,11 @@ export class FingerReader {
     return this.order.length === 0 || this.order.length === FINGERS ? null : this.order.at(-1)!;
   }
 
+  /** Every bent finger, the latest last; none in a closed fist. */
+  get held(): readonly number[] {
+    return this.order.length === FINGERS ? [] : this.order;
+  }
+
   reset() {
     this.bent.fill(false);
     this.order = [];

@@ -1233,6 +1233,8 @@
       "gesture": "GEST FOR NESTE AKKORD",
       "level": "AKKORDENES NIVÅ",
       "lead": "THEREMINENS STEMME",
+      "bends": "FINGRE ENDRER AKKORDEN",
+      "bendsHint": "Foran kameraet: bøy en finger på hånden ved staven for å flytte fingerens egen tone i akkorden til den nærmeste som passer, oppover eller, når hånden er lavt ved staven, nedover. Pekefingeren har den laveste tonen. Rett ut fingeren, så går tonen tilbake.",
       "fingers": "FINGERMELODIER",
       "fingersHint": "Den andre hånden spiller melodier i stedet for volum: bøy én finger om gangen. Hver finger har sin egen tone i akkorden, og med riff på fortsetter en finger du holder bøyd med et riff. En knyttet neve er pause.",
       "riffs": "RIFF",

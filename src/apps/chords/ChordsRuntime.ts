@@ -18,6 +18,7 @@ import type { ChordsSettings } from "./settings";
 export class ChordsRuntime implements AppRuntime<ChordsSettings> {
   private readonly player = new ChordPlayer(synthKeys);
   private readonly fingers = new FingerReader();
+  private readonly chordFingers = new FingerReader();
   private gesture = false;
   private height = 0;
 
@@ -46,10 +47,13 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
     const pitch = stage.hands.find((h) => h.role === "pitch");
     const other = s.chordsFingers ? stage.hands.find((h) => h.role === "volume") : undefined;
     this.gesture = !!pitch && makesGesture(pitch, s.chordsGesture, this.gesture);
-    this.height =
-      pitch && s.chordsHeight !== "off"
-        ? stepAtHeight(pitchPoint(pitch), stage.pose, this.height)
-        : 0;
+    this.height = pitch ? stepAtHeight(pitchPoint(pitch), stage.pose, this.height) : 0;
+    // A finger on the screen has no others to bend.
+    const bending = s.chordsBends && pitch && !pitch.touch;
+    if (bending) this.chordFingers.read(pitch.points);
+    else this.chordFingers.reset();
+    // Pinching bends the index finger too, and that isn't meant for its note.
+    const pinching = s.chordsGesture === "pinch" && !!pitch && pitch.pinch > 0.5;
     let finger: number | null = null;
     if (other?.touch) finger = touchedFinger(other, stage.pose);
     else if (other) finger = this.fingers.read(other.points);
@@ -61,6 +65,9 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
         note: stage.handNote,
         noteShift: s.chordsHeight === "note" ? this.height : 0,
         chordShift: s.chordsHeight === "chord" ? this.height : 0,
+        bends: this.chordFingers.held.filter((f) => !(pinching && f === 0)),
+        // Down in the lower half of the rod, up in the rest.
+        bendBy: this.height || 1,
         gesture: pitch ? this.gesture : null,
         touch: !!pitch?.touch,
         finger,
@@ -79,12 +86,13 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
       // In time, the hand is where it was on the beat, and is first heard on one.
       handNote: (inTime && this.player.lead?.note) || null,
       shift: this.player.lead?.shift ?? 0,
-      height: s.chordsHeight === "off" ? null : this.height,
+      height: s.chordsHeight === "off" && !bending ? null : this.height,
       leadSilent: s.chordsLead === "silent" || (inTime && !this.player.lead),
       fullVolume: s.chordsFingers,
     };
     chordsLink.setView({
       ...this.player.names(options),
+      changes: this.player.changes(),
       waiting: this.player.waiting,
       beat: options.chordGrid || options.melodyGrid ? this.player.beatOf(s.chordsMeter) : null,
       meter: s.chordsMeter,
@@ -94,6 +102,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
   shutdown() {
     this.player.silence();
     this.fingers.reset();
+    this.chordFingers.reset();
     this.gesture = false;
     this.height = 0;
     thereminStage.harmony = null;
