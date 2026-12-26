@@ -1,0 +1,2429 @@
+{
+  "about": {
+    "backToApp": "Назад до застосунку",
+    "lastUpdated": "Останнє оновлення: 28 серпня 2026 р.",
+    "navLabel": "ПРО ЗАСТОСУНОК",
+    "sections": {
+      "aiTransparency": {
+        "body": "Ми відкрито розповідаємо, як ШІ використовується для створення цього застосунку.",
+        "heading": "Прозорість щодо ШІ",
+        "points": [
+          "Код: застосунок створюється за допомогою інструментів ШІ для програмування, зокрема Lovable і Claude Code.",
+          "Звуки води: створені за допомогою ElevenLabs.io і змішані зі звуками під ліцензією Creative Commons з freesound.org.",
+          "Зображення: створені й оброблені за допомогою Gemini, Nano Banana та Adobe Firefly.",
+          "Наша позиція: ШІ — інструмент для вираження й утілення. Ідеї, що лежать в основі, — наші, і ми ніколи не дозволяємо ШІ ухвалювати творчі рішення."
+        ]
+      },
+      "disclaimer": {
+        "heading": "Відмова від відповідальності",
+        "points": [
+          "Застосунок призначений виключно для розваги.",
+          "Він не надає і не повинен сприйматися як джерело будь-якої фінансової, медичної, оздоровчої користі чи порад.",
+          "Ніщо в застосунку не є професійною консультацією; з фінансових, медичних чи пов’язаних зі здоров’ям питань звертайтеся до кваліфікованого фахівця.",
+          "Застосунок надається «як є», без жодних гарантій, і в максимально дозволеній законом мірі Александер Форселіус не несе відповідальності за будь-які збитки, травми чи шкоду, що виникли внаслідок його використання."
+        ]
+      },
+      "documentation": {
+        "body": "Цікавить теорія, що стоїть за Aquafulness, — цифрове купання, теорія синусоїдальних коливань і чому спостереження за хвилями задумане заспокійливим? Прочитайте повне дослідження.",
+        "heading": "Документація",
+        "linkLabel": "Читати документацію"
+      },
+      "intro": {
+        "body": "Aquafulness — заспокійлива візуалізація океанських хвиль у браузері, створена для особистого відпочинку та фонового перегляду. Це незалежний хобі-проєкт, а не комерційний продукт і не медичний виріб.",
+        "heading": "Про цей застосунок"
+      },
+      "openSource": {
+        "body": "Aquafulness став можливим завдяки багатьом чудовим вільним програмам з відкритим кодом. Оскільки деякі з них вимагають зазначити посилання або ліцензію, ми хочемо віддати належне всьому чудовому ПЗ, що зробило цей застосунок можливим.",
+        "heading": "Програми з відкритим кодом",
+        "linkLabel": "Ліцензії сторонніх компонентів"
+      },
+      "product": {
+        "body": "Aquafulness — безкоштовна розважальна програма без реклами: інтерактивна 3D-сцена океану, що працює у вашому браузері за допомогою WebGL. Не потребує встановлення, облікового запису чи оплати й не під’єднується до жодних зовнішніх сервісів, окрім хостинг-платформи, описаної в Політиці конфіденційності нижче.",
+        "heading": "Характер цифрового вмісту"
+      },
+      "trader": {
+        "address": "Floragatan 21D, 531 37 Лідчепінг, Швеція",
+        "addressLabel": "Адреса",
+        "capacity": "Застосунок надається Александером Форселіусом як приватною особою, а не через зареєстровану компанію.",
+        "email": "drsounds@gmail.com",
+        "emailLabel": "Ел. пошта",
+        "heading": "Оператор і контактні дані",
+        "name": "Alexander Forselius",
+        "note": "Відповідно до вимог ЄС щодо захисту прав споживачів і безпеки цифрових продуктів — зокрема Директиви (ЄС) 2019/770 про цифровий вміст і послуги, Директиви про права споживачів 2011/83/ЄС і Директиви про електронну комерцію 2000/31/ЄС — тут зазначено, хто відповідає за цей застосунок і як з ним зв’язатися.",
+        "phone": "+46 (0) 728-87 28 90",
+        "phoneLabel": "Телефон"
+      }
+    },
+    "title": "Про Aquafulness"
+  },
+  "appBanner": {
+    "getOnPlay": "ДОСТУПНО В GOOGLE PLAY",
+    "open": "ВІДКРИТИ В ЗАСТОСУНКУ",
+    "title": "Aquafulness доступний як застосунок"
+  },
+  "bathing": {
+    "bathe": "КУПАТИСЯ",
+    "defaultDescription": "Зайдіть у цей океан саме таким, яким його залишили.",
+    "defaultTitle": "Спільне купання",
+    "goHome": "На головну",
+    "invalidMessage": "Можливо, його обрізано або пошкоджено. Ви все одно можете почати заново.",
+    "invalidTitle": "Не вдалося прочитати посилання на купання",
+    "shareAria": "Поділитися цим купанням"
+  },
+  "camera": {
+    "mode": {
+      "autoSuffix": "(АВТО)",
+      "float": "ПЛАВЕЦЬ",
+      "noclip": "ПОЛІТ",
+      "swing": "ГОЙДАЛКА",
+      "watercraft": "ПЛАВЗАСІБ",
+      "bodyflight": "БОДІФЛАЙ"
+    },
+    "rotationValue": {
+      "fixed": "ФІКСОВАНИЙ",
+      "leanForward": "НАХИЛ УПЕРЕД"
+    },
+    "surgeRotationMode": {
+      "ccw": "ПРОТИ ГОДИННИКОВОЇ",
+      "cw": "ЗА ГОДИННИКОВОЮ",
+      "off": "ФІКСОВАНИЙ",
+      "random": "ВИПАДКОВО"
+    },
+    "tornadoDirection": {
+      "ccw": "ПРОТИ ГОДИННИКОВОЇ",
+      "cw": "ЗА ГОДИННИКОВОЮ"
+    },
+    "tornadoSequenceExitMode": {
+      "lift": "ПІДЙОМ І ПОВЕРНЕННЯ",
+      "outer": "ВИТЯГНУТИ НАЗОВНІ"
+    },
+    "tornadoCameraBehavior": {
+      "down": "ВНИЗ ЗА ЦЕНТРОМ",
+      "lift": "ПІДЙОМ НА ГОЙДАЛКУ",
+      "usual": "ЯК ЗАЗВИЧАЙ"
+    }
+  },
+  "cameraViews": {
+    "title": "ВИДИ КАМЕРИ",
+    "hint": "Звідки головний екран бачить плавця. З ГРАВЦЕМ V2 ви бачите своє тіло, костюм і пояс ззовні.",
+    "view": "ВИД",
+    "mode": {
+      "eye": "ВІД ПЕРШОЇ ОСОБИ",
+      "orbit": "НАВКОЛО ПЛАВЦЯ",
+      "fixedTrack": "НЕРУХОМО + СТЕЖЕННЯ",
+      "zoomFreeze": "ВІДДАЛИТИ + ЗАМОРОЗИТИ",
+      "follow": "ПЛАВНЕ СТЕЖЕННЯ"
+    },
+    "side": {
+      "label": "БІК",
+      "behind": "ЗЗАДУ",
+      "left": "ЗЛІВА",
+      "front": "СПЕРЕДУ",
+      "right": "СПРАВА"
+    },
+    "angle": "КУТ",
+    "distance": "ВІДСТАНЬ",
+    "height": "ВИСОТА",
+    "zoom": "ВІДДАЛИТИ НА",
+    "zoomTime": "ЧАС ЗУМУ",
+    "zoomAgain": "ВІДДАЛИТИ ЗНОВУ",
+    "placeAgain": "РОЗМІСТИТИ ЗНОВУ",
+    "followLag": "ЗАТРИМКА СТЕЖЕННЯ",
+    "followTurnLag": "ЗАТРИМКА ПОВОРОТУ",
+    "followAimLag": "ЗАТРИМКА НАВЕДЕННЯ",
+    "followLookAhead": "ПОГЛЯД УПЕРЕД",
+    "lensHeading": "ОБ’ЄКТИВ",
+    "aperture": "ДІАФРАГМА",
+    "focus": "ФОКУС",
+    "focusAuto": "НА ПЛАВЦІ",
+    "maxBlur": "МАКС. РОЗМИТТЯ",
+    "windowsHeading": "ВІКНА ПЕРЕГЛЯДУ",
+    "addWindow": "ДОДАТИ ВІКНО",
+    "removeWindow": "ВИДАЛИТИ ВІКНО",
+    "windowN": "ВІКНО {{n}}",
+    "windowsHint": "Перетягуйте вікно за кнопку переміщення й змінюйте розмір за кут. Проведіть по зображенню, щоб обертатися навколо плавця; зведіть пальці або прокрутіть, щоб змінити відстань.",
+    "windowFps": "FPS ВІКНА",
+    "everyFrame": "КОЖЕН КАДР",
+    "windowRes": "РОЗДІЛЬНІСТЬ ВІКНА",
+    "fov": "ПОЛЕ ЗОРУ",
+    "window": {
+      "move": "Перемістити вікно",
+      "resize": "Змінити розмір вікна",
+      "close": "Закрити вікно",
+      "turnLeft": "Повернути ліворуч",
+      "turnRight": "Повернути праворуч"
+    }
+  },
+  "common": {
+    "against": "ПРОТИ",
+    "auto": "АВТО",
+    "cancel": "СКАСУВАТИ",
+    "close": "ЗАКРИТИ",
+    "decreaseAria": "{{label}}: зменшити",
+    "typeToOverride": "Натисніть на значення, щоб ввести своє, навіть поза межами повзунка",
+    "max": "МАКС",
+    "overrideMaxAria": "{{label}}: максимум",
+    "overrideMaxHint": "Натисніть, щоб задати максимум цього повзунка (порожньо = типово)",
+    "typedOutOfRange": "Власне значення поза діапазоном повзунка",
+    "high": "ВИСОКО",
+    "increaseAria": "{{label}}: збільшити",
+    "low": "НИЗЬКО",
+    "neutral": "НЕЙТРАЛЬНО",
+    "none": "—",
+    "off": "ВИМК",
+    "on": "УВІМК",
+    "opacity": "НЕПРОЗОРІСТЬ",
+    "resetAria": "{{label}}: скинути",
+    "texture": "ТЕКСТУРА",
+    "with": "ЗА"
+  },
+  "consent": {
+    "accept": "ПРИЙНЯТИ",
+    "body": "Ми хотіли б використовувати Google Analytics, щоб розуміти, як використовується застосунок. Жодні персональні дані не продаються і не передаються. Ви можете відмовитися — нічого не зміниться.",
+    "decline": "ВІДХИЛИТИ",
+    "title": "Cookies та аналітика"
+  },
+  "depthSine": {
+    "waveform": {
+      "sawtooth": "ПИЛКА",
+      "sine": "СИНУС"
+    }
+  },
+  "dial": {
+    "audio": {
+      "off": "ЗВУК ВИМК",
+      "on": "ЗВУК УВІМК",
+      "sound": "ЗВУК ВОДИ",
+      "spatial": "ПРОСТОРОВИЙ",
+      "syncSpeed": "СИНХР. ЗВУКУ"
+    },
+    "camera": {
+      "chromaticAberration": "ХРОМАТИЧНА АБЕРАЦІЯ",
+      "chromaticAberrationAmount": "СИЛА АБЕРАЦІЇ",
+      "far": "ДАЛЬНЯ",
+      "fov": "FOV",
+      "goggles": "ОКУЛЯРИ ДЛЯ ПЛАВАННЯ",
+      "gogglesBlur": "РОЗМИТТЯ ЛІНЗ",
+      "gogglesFpsCap": "ЧАСТОТА КАДРІВ",
+      "gogglesIntensity": "ІНТЕНСИВНІСТЬ",
+      "gogglesLoop": "ЦИКЛ КРАПЕЛЬ",
+      "hood": "КАПТУР",
+      "hoodHeight": "ВИСОТА ЗНИЗУ",
+      "hoodOpening": "ОТВІР",
+      "hoodOpeningWidth": "ШИРИНА ОТВОРУ",
+      "hoodOpeningHeight": "ВИСОТА ОТВОРУ",
+      "hoodOffsetX": "ЗСУВ КАПТУРА ПО ГОРИЗОНТАЛІ",
+      "hoodOffsetY": "ЗСУВ КАПТУРА ПО ВЕРТИКАЛІ",
+      "hoodFur": "ХУТРЯНЕ ОЗДОБЛЕННЯ",
+      "hoodFurColor": "КОЛІР ХУТРА",
+      "hoodFurStyle": "ТИП ХУТРА",
+      "hoodFurStyle_short": "КОРОТКЕ",
+      "hoodFurStyle_long": "ДОВГЕ",
+      "hoodFurStyle_curly": "КУЧЕРЯВЕ",
+      "hoodFurPattern": "ВІЗЕРУНОК ХУТРА",
+      "hoodFurPattern_solid": "ОДНОТОННЕ",
+      "hoodFurPattern_tipped": "З КІНЧИКАМИ",
+      "hoodFurPattern_spotted": "ПЛЯМИСТЕ",
+      "hoodFurPattern_striped": "СМУГАСТЕ",
+      "hoodFurSize": "РОЗМІР ХУТРА",
+      "hoodFurWidth": "ШИРИНА ХУТРА",
+      "hoodColor": "КОЛІР КАПТУРА",
+      "hoodMetallic": "МЕТАЛЕВИЙ БЛИСК",
+      "hoodMotion": "РУХ",
+      "hoodLower": "РОТ І ШИЯ",
+      "hoodLowerHeight": "ВИСОТА ЗАКРИТТЯ",
+      "hoodZipper": "БЛИСКАВКА",
+      "hoodWater": "ВОДА В КАПТУРІ",
+      "hoodWaterLevel": "РІВЕНЬ ВОДИ",
+      "hoodLayer": "ШАР",
+      "hoodApplyAllLayers": "ЗАСТОСУВАТИ ДО ВСІХ ШАРІВ КАПТУРА",
+      "hoodLayerOn": "ШАР ВИДИМИЙ",
+      "hoodReal3d": "СПРАВЖНЯ 3D-ТКАНИНА",
+      "hoodMeshResolution": "ДЕТАЛІЗАЦІЯ 3D-СІТКИ",
+      "hoodSeparate": "КАПТУР ОКРЕМО ВІД ШИЇ",
+      "hoodPullBack": "КАПТУР ВІДКИНУТО",
+      "hoodNeckBack": "КОМІР ОПУЩЕНО",
+      "hoodWaterTint": "КОЛІР ВОДИ",
+      "hoodDripping": "ІНТЕНСИВНІСТЬ КРАПЕЛЬ",
+      "hoodDripAmount": "КІЛЬКІСТЬ КРАПЕЛЬ",
+      "hoodDripGrow": "ШВИДКІСТЬ РОСТУ КРАПЕЛЬ",
+      "hoodLengthOn": "ВЛАСНА ДОВЖИНА",
+      "hoodLength": "ДОВЖИНА",
+      "hoodPuff3d": "3D-ОБ’ЄМ",
+      "hoodLayerMoveIn": "ПЕРЕМІСТИТИ ВСЕРЕДИНУ",
+      "hoodLayerMoveOut": "ПЕРЕМІСТИТИ НАЗОВНІ",
+      "hoodAddLayer": "+ ШАР",
+      "hoodRemoveLayer": "ВИДАЛИТИ ШАР",
+      "hoodLayers": "ШАРИ КАПТУРА",
+      "hoodDrop": "ВИСОТА КАПТУРА",
+      "hoodWeight": "ВАГА",
+      "hoodWrinkles": "МОКРІ СКЛАДКИ",
+      "hoodDarkness": "ТЕМРЯВА",
+      "hoodRoundness": "ОКРУГЛІСТЬ",
+      "hoodStyle": "СТИЛЬ",
+      "hoodStyle_classic": "КЛАСИКА",
+      "hoodStyle_puffy": "ОБ’ЄМНИЙ",
+      "hoodStyle_quilted": "СТЬОБАНИЙ",
+      "hoodZipperOpen": "РОЗСТІБНУТИ БЛИСКАВКУ",
+      "hoodFloating": "ПЛАВУЧИЙ",
+      "hoodSuit": "ГІДРОКОСТЮМ (ЗАВЖДИ ВНУТРІШНІЙ)",
+      "hoodSuitColor": "КОЛІР КОСТЮМА",
+      "hoodSuitLeg": "ДОВЖИНА НОГИ",
+      "hoodSuitLeotard": "ВИРІЗ ЯК У КУПАЛЬНИКА",
+      "hoodSuitTrunks": "ПЛАВКИ",
+      "hoodRotateHead": "ПОВОРОТ ГОЛОВИ",
+      "hoodFloatThreshold": "ПОРІГ СПЛИВАННЯ",
+      "hoodClothesBuoyancy": "ОДЯГ ВПЛИВАЄ НА ПЛАВУЧІСТЬ",
+      "hoodTop": "ЧАСТИНА КАПТУРА",
+      "hoodCollarUp": "КОМІР ПІДНЯТО",
+      "hoodLayerInnermost": "НАЙВНУТРІШНІЙ",
+      "hoodLayerOutermost": "НАЙЗОВНІШНІЙ",
+      "hoodViewShadow": "ТІНЬ НА ОГЛЯДІ",
+      "hoodCuffCustom": "ВЛАСНА МАНЖЕТА",
+      "hoodCuffColor": "КОЛІР МАНЖЕТИ",
+      "hoodCuffMetallic": "БЛИСК МАНЖЕТИ",
+      "hoodCuffMaterial": "МАТЕРІАЛ МАНЖЕТИ",
+      "hoodCuffMaterial_knit": "ТРИКОТАЖ",
+      "hoodCuffMaterial_smooth": "ГЛАДКИЙ СТРЕЙЧ",
+      "hoodCuffMaterial_rubber": "ГУМА",
+      "hoodHanging": "ЗВИСАЄ ЗГОРИ",
+      "hoodWaterCalm": "СПОКІЙ ВОДИ",
+      "hoodCuffTop": "МАНЖЕТА ПО КРАЮ ШИЇ",
+      "hoodZipperFixed": "БЛИСКАВКУ ЗАКРІПЛЕНО НА ТКАНИНІ",
+      "hoodZipperPullOut": "БІГУНОК ЗОВНІ",
+      "hoodStyle_shell": "ВІТРІВКА",
+      "hoodStyle_down": "ПУХОВИК",
+      "hoodPuffThickness": "ТОВЩИНА ОБ’ЄМУ",
+      "hoodPuffInflate": "НАДУВАЄТЬСЯ У ВОДІ",
+      "hoodReflectLight": "ВІДБИВАЄ СВІТЛО",
+      "hoodPuffSize": "РОЗМІР СЕКЦІЙ",
+      "hoodPuffHeight": "ВИСОТА СЕКЦІЙ",
+      "hoodCuff": "МАНЖЕТА",
+      "hoodCuffHeight": "ВИСОТА МАНЖЕТИ",
+      "hoodCuffSize": "РОЗМІР РУБЧИКА",
+      "hoodImportFailed": "У файлі немає шарів каптура.",
+      "intervalCount": "КІЛЬКІСТЬ ІНТЕРВАЛІВ",
+      "intervalDuration": "ІНТЕРВАЛ",
+      "intervalIncludeFloat": "ІНТЕРВАЛ: ЗВИЧАЙНИЙ",
+      "intervalIncludeSwing": "ІНТЕРВАЛ: ГОЙДАЛКА",
+      "intervalSession": "ІНТЕРВАЛЬНИЙ СЕАНС",
+      "lowGraphicsMode": "НИЗЬКА ГРАФІКА",
+      "mode": "РЕЖИМ КАМЕРИ",
+      "near": "БЛИЖНЯ",
+      "noclipAutoAlternate": "АВТОЗМІНА",
+      "noclipAutoAlternateInterval": "ІНТЕРВАЛ ЗМІНИ",
+      "noclipFallRiseSpeed": "ШВИДКІСТЬ ПАДІННЯ/ПІДЙОМУ",
+      "noclipSpeed": "ШВИДКІСТЬ NOCLIP",
+      "noclipVertEaseTime": "ПЛАВНІСТЬ ПАДІННЯ/ПІДЙОМУ",
+      "posX": "ПОЗ. X",
+      "posY": "ПОЗ. Y",
+      "posZ": "ПОЗ. Z",
+      "resolutionScale": "РОЗДІЛЬНІСТЬ",
+      "rotation": "ПОВОРОТ",
+      "sessionType": "ТИП СЕАНСУ",
+      "showStats": "ПОКАЗАТИ ЧАС",
+      "swingHeight": "ВИСОТА ГОЙДАЛКИ",
+      "swingKeepSpeed": "ЗБЕРІГАТИ ШВИДКІСТЬ ГОЙДАЛКИ",
+      "swingIntensity": "ІНТЕНСИВНІСТЬ ГОЙДАЛКИ",
+      "swingSpeed": "ШВИДКІСТЬ ГОЙДАЛКИ",
+      "swingForwardAngle": "КУТ ГОЙДАЛКИ ВПЕРЕД",
+      "swingBackwardAngle": "КУТ ГОЙДАЛКИ НАЗАД",
+      "swingLeftAngle": "КУТ ГОЙДАЛКИ ЛІВОРУЧ",
+      "swingRightAngle": "КУТ ГОЙДАЛКИ ПРАВОРУЧ",
+      "swingForwardPace": "ТЕМП ГОЙДАЛКИ ВПЕРЕД",
+      "swingBackwardPace": "ТЕМП ГОЙДАЛКИ НАЗАД",
+      "swingLeftPace": "ТЕМП ГОЙДАЛКИ ЛІВОРУЧ",
+      "swingRightPace": "ТЕМП ГОЙДАЛКИ ПРАВОРУЧ",
+      "swingMirror": "ДЗЕРКАЛЬНО У ЗВОРОТНИЙ БІК",
+      "swingCameraTilt": "НАХИЛ КАМЕРИ З ГОЙДАЛКОЮ",
+      "swingPositionY": "ПОЛОЖЕННЯ ГОЙДАЛКИ Y",
+      "swingStart": "СТАРТ ГОЙДАЛКИ",
+      "swingXFactor": "ГОЙДАЛКА X",
+      "swingYWaveform": "ФОРМА ХВИЛІ ГОЙДАЛКИ Y",
+      "swingHook": "ГАК ГОЙДАЛКИ",
+      "swingHookNone": "НЕМАЄ",
+      "swingCordColor": "КОЛІР ТРОСА",
+      "swingCordThickness": "ТОВЩИНА ТРОСА",
+      "swingCordSoftness": "М’ЯКІСТЬ ТРОСА",
+      "targetFps": "ОБМЕЖЕННЯ ЧАСТОТИ КАДРІВ",
+      "tornado": "ТОРНАДО",
+      "tornadoCloud": "ХМАРА ТОРНАДО",
+      "tornadoCloudYOffset": "ЗСУВ ХМАРИ ТОРНАДО ПО Y",
+      "tornadoDirection": "НАПРЯМОК ТОРНАДО",
+      "tornadoDistanceToCenter": "ВІДСТАНЬ ДО ЦЕНТРУ",
+      "tornadoFollowCenter": "СТЕЖИТИ ЗА ЦЕНТРОМ",
+      "tornadoOpening": "РОЗКРИТТЯ ТОРНАДО",
+      "tornadoRadius": "РАДІУС ТОРНАДО",
+      "tornadoSequence": "ПОСЛІДОВНІСТЬ ТОРНАДО",
+      "tornadoSequenceDragDuration": "МІН. ТРИВАЛІСТЬ ЗАТЯГУВАННЯ",
+      "tornadoSequenceDragSpeed": "ШВИДКІСТЬ ДО ЦЕНТРУ",
+      "tornadoSequenceExitMode": "ВИХІД З ПОСЛІДОВНОСТІ",
+      "tornadoSequenceExitSpeed": "ШВИДКІСТЬ ВИХОДУ",
+      "tornadoSequenceLiftHeight": "ВИСОТА ПІДЙОМУ",
+      "tornadoSequencePauseDuration": "ТРИВАЛІСТЬ ПАУЗИ",
+      "tornadoSequenceStayDuration": "ТРИВАЛІСТЬ ПЕРЕБУВАННЯ",
+      "tornadoSpeed": "ШВИДКІСТЬ ТОРНАДО",
+      "wakeLock": "НЕ ЗАСИНАТИ",
+      "freakOut": "АТРАКЦІОН",
+      "freakOutSwingAxis": "ВІСЬ ГОЙДАННЯ",
+      "freakOutSwingAngle": "КУТ ГОЙДАННЯ",
+      "freakOutSwingAxis2": "ДРУГА ВІСЬ ГОЙДАННЯ",
+      "freakOutSwingAngle2": "ДРУГИЙ КУТ ГОЙДАННЯ",
+      "freakOutSwingSpeed": "ШВИДКІСТЬ ГОЙДАННЯ",
+      "freakOutSwingLength": "ДОВЖИНА СТРІЛИ",
+      "freakOutRingRadius": "РАДІУС КІЛЬЦЯ",
+      "freakOutRotationAxis": "ВІСЬ ОБЕРТАННЯ",
+      "freakOutRotationSpeed": "ШВИДКІСТЬ ОБЕРТАННЯ",
+      "freakOutRotationPeakSpeed": "ОБЕРТАННЯ У ВЕРХНІЙ ТОЧЦІ",
+      "freakOutRotationRecovery": "ПРИСКОРЕННЯ ПОВЕРНЕННЯ",
+      "freakOutRotationOscillate": "ЗМІНА НАПРЯМКУ",
+      "freakOutRotationOscillateSpeed": "ШВИДКІСТЬ ЗМІНИ",
+      "freakOutRotationOscillateEveryOther": "КОЖЕН ДРУГИЙ РОЗВОРОТ",
+      "freakOutRotationKickOn": "РОЗКРУЧУВАННЯ У ВЕРХНІЙ ТОЧЦІ",
+      "freakOutRotationKick": "СИЛА РОЗКРУЧУВАННЯ",
+      "freakOutFloatYOffset": "ВИСОТА В РЕЖИМІ ПЛАВАННЯ",
+      "freakOutOverlayOn": "НАКЛАДКА АТРАКЦІОНУ",
+      "freakOutOverlaySwingSpeed": "ШВИДКІСТЬ ГОЙДАННЯ",
+      "freakOutOverlaySwingAngle": "КУТ ГОЙДАННЯ",
+      "freakOutOverlaySwingAxis": "ВІСЬ ГОЙДАННЯ",
+      "freakOutOverlaySwingAxis2": "ДРУГА ВІСЬ ГОЙДАННЯ",
+      "freakOutOverlaySwingAngle2": "ДРУГИЙ КУТ ГОЙДАННЯ",
+      "freakOutOverlayRotationSpeed": "ШВИДКІСТЬ ОБЕРТАННЯ",
+      "freakOutOverlayRotationAxis": "ВІСЬ ОБЕРТАННЯ",
+      "freakOutOverlayKick": "РОЗКРУЧУВАННЯ У ВЕРХНІЙ ТОЧЦІ",
+      "freakOutOverlayKickStrength": "РОЗКРУЧУВАННЯ",
+      "freakOutOn": "АТРАКЦІОН",
+      "freakOutRotationOn": "ОБЕРТАННЯ",
+      "freakOutRotationDirection": "НАПРЯМОК ОБЕРТАННЯ",
+      "freakOutViewFixedHeading": "ФІКСОВАНИЙ НАПРЯМОК ПОГЛЯДУ",
+      "freakOutShowArm": "СТРІЛА",
+      "freakOutShowTopRing": "ВЕРХНЄ КІЛЬЦЕ",
+      "freakOutShowHub": "МАТОЧИНА І КІЛЬЦЕ СИДІНЬ",
+      "freakOutRingLevel": "ГОРИЗОНТАЛЬНЕ КІЛЬЦЕ",
+      "freakOutSeatsOn": "СИДІННЯ",
+      "freakOutSeatCount": "КІЛЬКІСТЬ СИДІНЬ",
+      "freakOutCameraSeat": "СИДІННЯ КАМЕРИ",
+      "freakOutSeatPostLength": "ВИСОТА СТІЙКИ СИДІННЯ",
+      "freakOutSeatColor": "КОЛІР СИДІНЬ",
+      "freakOutRingColor": "КОЛІР КІЛЬЦЯ",
+      "freakOutPostColor": "КОЛІР СТІЙОК",
+      "freakOutArmColor": "КОЛІР СТРІЛИ",
+      "freakOutShowFrame": "РАМА",
+      "freakOutFrameColor": "КОЛІР РАМИ",
+      "bodyflightAirflow": "ПОТІК ПОВІТРЯ",
+      "bodyflightGravity": "ГРАВІТАЦІЯ",
+      "bodyflightHoverHeight": "ВИСОТА ЗАВИСАННЯ",
+      "betterLighting": "ПОКРАЩЕНЕ ОСВІТЛЕННЯ",
+      "lightingReflStrength": "СИЛА ВІДБИТТІВ",
+      "shadows": "ТІНІ",
+      "retro": "РЕТРОРЕЖИМ 90-Х",
+      "retroPalette": "РЕТРОПАЛІТРА",
+      "retroPaletteValue": {
+        "rgb332": "256 КОЛЬОРІВ",
+        "websafe": "216 WEB-SAFE",
+        "ega": "16 EGA",
+        "gray": "16 ВІДТІНКІВ СІРОГО"
+      },
+      "retroPixelSize": "РОЗМІР РЕТРОПІКСЕЛЯ",
+      "retroDither": "ДИЗЕРИНГ",
+      "retroScanlines": "РОЗГОРТКА",
+      "analogTv": "АНАЛОГОВЕ ТБ (PAL/NTSC)",
+      "analogTvStandard": "ТБ-СТАНДАРТ",
+      "analogTvStandardValue": {
+        "pal": "PAL (625 рядків, 50 Гц)",
+        "ntsc": "NTSC (525 рядків, 60 Гц)"
+      },
+      "analogTvSaturation": "КОЛІР",
+      "analogTvHue": "ВІДТІНОК (TINT)",
+      "analogTvDetune": "НАЛАШТУВАННЯ (ПОВЗ КАНАЛ)",
+      "analogTvNoise": "СНІГ / ШУМ",
+      "analogTvGhosting": "ПОВТОРИ",
+      "analogTvGhostOffset": "ЗСУВ ПОВТОРУ",
+      "analogTvJitter": "ТРЕМТІННЯ / ХИТАННЯ",
+      "analogTvDotCrawl": "ПОВЗУЧІ ТОЧКИ",
+      "analogTvChromaBleed": "РОЗТІКАННЯ КОЛЬОРУ",
+      "analogTvLumaBlur": "РОЗМИТТЯ ЯСКРАВОСТІ",
+      "analogTvScanlines": "ТБ-РЯДКИ",
+      "analogTvVignette": "ВІНЬЄТКА КІНЕСКОПА",
+      "analogTvCurvature": "ВИГИН КІНЕСКОПА",
+      "analogTvRoll": "ВЕРТИКАЛЬНЕ ПРОКРУЧУВАННЯ",
+      "extremeLimits": "ЕКСТРИМ",
+      "extremeLimitsHint": "Збільшує максимум ХВИЛІ, ХИТАННЯ, ПРИБОЮ, ТЕЧІЇ, НАВ, ТОРНАДО, ГОЙДАЛКИ та АТРАКЦІОНУ вчетверо. Вимк.: значення понад звичайний максимум зменшуються.",
+      "tornadoCenterDepth": "ГЛИБИНА ЦЕНТРУ ВИРУ",
+      "tornadoCameraBehavior": "КАМЕРА ВИРУ",
+      "tornadoCenterLift": "ПІДЙОМ І ГОЙДАЛКА В ЦЕНТРІ",
+      "whirlpoolClear": "ОЧИСТИТИ ЗОНУ ВИРУ",
+      "whirlpoolClearMargin": "ЗАПАС ОЧИЩЕННЯ",
+      "tornadoAutoReset": "АВТОСКИДАННЯ ВИРУ",
+      "tornadoAutoResetDelay": "АВТОСКИДАННЯ ЧЕРЕЗ",
+      "tornadoReset": "СКИНУТИ ВИР"
+    },
+    "env": {
+      "backdrop": "ФОН",
+      "clock": "ГОДИННИК",
+      "cloudFadeSpeed": "ШВИДКІСТЬ ПРОЯВУ ХМАР",
+      "dayTime": "ЧАС ДОБИ",
+      "environment": "ОТОЧЕННЯ",
+      "era": "ЕПОХА",
+      "live": "ЗАРАЗ",
+      "midClouds": "СЕРЕДНІ ХМАРИ",
+      "midCloudsHeight": "ВИСОТА ХМАР",
+      "roomSize": "РОЗМІР КІМНАТИ",
+      "scene": "СЦЕНА",
+      "skyClouds": "НЕБЕСНІ ХМАРИ",
+      "skyCloudsAltitude": "ВИСОТА НЕБЕСНИХ ХМАР",
+      "bottomClouds3d": "НИЖНІ ХМАРИ 3D",
+      "midClouds3d": "СЕРЕДНІ ХМАРИ 3D",
+      "skyClouds3d": "НЕБЕСНІ ХМАРИ 3D",
+      "bottomCloudsScale": "МАСШТАБ НИЖНІХ ХМАР",
+      "skyCloudsScale": "МАСШТАБ НЕБЕСНИХ ХМАР",
+      "skyPuffs": "ХМАРИНКИ",
+      "skyPuffsCount": "КІЛЬКІСТЬ ХМАРИНОК",
+      "skyPuffsFreq": "ЧАСТОТА Y",
+      "skyPuffsOpacity": "НЕПРОЗОРІСТЬ ХМАРИНОК",
+      "skyPuffsSize": "РОЗМІР ХМАРИНОК",
+      "spawnLocation": "ТОЧКА ПОЯВИ",
+      "time": "ЧАС",
+      "torusCellSize": "ПРОМІЖОК XZ",
+      "torusFadeDistance": "ЗГАСАННЯ",
+      "torusOpacity": "НЕПРОЗОРІСТЬ",
+      "torusRadius": "РАДІУС",
+      "torusRings": "КІЛЬЦЯ БАСЕЙНУ",
+      "torusScale": "РОЗМІР",
+      "torusTexture": "ТЕКСТУРА",
+      "torusTube": "ТОВЩИНА",
+      "torusVerticalCount": "КІЛЕЦЬ/СТОВПЕЦЬ",
+      "torusVerticalSpacing": "ПРОМІЖОК Y",
+      "torusViewDistance": "ДАЛЬНІСТЬ ВИДИМОСТІ",
+      "worldBoundary": "МЕЖА СВІТУ",
+      "worldBoundaryHeight": "ВИСОТА МЕЖІ (Y)",
+      "worldBoundarySize": "РОЗМІР МЕЖІ (XZ)",
+      "worldBoundaryYExtend": "НЕСКІНЧЕННІ ШАРИ ХМАР",
+      "waterFullWorld": "ВОДА ПО ВСЬОМУ СВІТУ",
+      "sunTint": "ВІДТІНОК СХОДУ/ЗАХОДУ",
+      "dayNightAuto": "ЗМІНА ДНЯ І НОЧІ",
+      "aurora": "ПІВНІЧНЕ СЯЙВО",
+      "auroraIntensity": "СИЛА СЯЙВА",
+      "auroraAmount": "КІЛЬКІСТЬ СЯЙВА",
+      "auroraSpeed": "РУХ",
+      "auroraHeight": "ВИСОТА НА НЕБІ",
+      "auroraPalette": "КОЛЬОРИ СЯЙВА",
+      "auroraPaletteValue": {
+        "classic": "КЛАСИКА",
+        "green": "ЗЕЛЕНИЙ",
+        "red": "ЧЕРВОНИЙ",
+        "violet": "ФІОЛЕТОВИЙ",
+        "blue": "СИНІЙ",
+        "rainbow": "ВЕСЕЛКА",
+        "custom": "ВЛАСНІ"
+      },
+      "auroraColorMain": "ОСНОВНИЙ КОЛІР",
+      "auroraColorTop": "ВЕРХНІЙ КОЛІР",
+      "auroraDaylight": "ВИДНО ВДЕНЬ",
+      "underwaterFog": "ПІДВОДНИЙ СЕРПАНОК",
+      "underwaterFogColor": "КОЛІР СЕРПАНКУ",
+      "underwaterFogOpacity": "НЕПРОЗОРІСТЬ СЕРПАНКУ",
+      "underwaterFogWaterColorMode": "КОЛІР ВОДИ",
+      "underwaterFogWaterColorValue": {
+        "auto": "ЯК У ВОДИ",
+        "custom": "ВЛАСНИЙ"
+      },
+      "underwaterFogWaterColorPick": "ВЛАСНИЙ КОЛІР ВОДИ",
+      "underwaterFogWaterOpacity": "НЕПРОЗОРІСТЬ ВОДИ",
+      "underwaterFogIntensity": "СИЛА СЕРПАНКУ",
+      "underwaterFogSpread": "ДОВЖИНА ГРАДІЄНТА",
+      "underwaterFogCurve": "КРИВА ГРАДІЄНТА",
+      "underwaterFogFeather": "М’ЯКИЙ КРАЙ",
+      "underwaterFogDistance": "ВІДСТАНЬ ДО ВАТЕРЛІНІЇ",
+      "underwaterFogOffset": "ЗСУВ",
+      "underwaterFogSubmergedOnly": "ЛИШЕ ПІД ВОДОЮ",
+      "underwaterFogBlend": "РЕЖИМ НАКЛАДАННЯ",
+      "underwaterFogBlendValue": {
+        "normal": "ЗВИЧАЙНИЙ",
+        "multiply": "МНОЖЕННЯ",
+        "screen": "ЕКРАН",
+        "overlay": "ПЕРЕКРИТТЯ",
+        "soft-light": "М’ЯКЕ СВІТЛО"
+      },
+      "snow": "СНІГ",
+      "snowAmount": "КІЛЬКІСТЬ СНІГУ",
+      "snowIntensity": "ІНТЕНСИВНІСТЬ СНІГУ",
+      "snowCover": "СНІГОВИЙ ПОКРИВ",
+      "snowCoverStrength": "СИЛА ПОКРИВУ",
+      "rain": "ДОЩ",
+      "rainAmount": "КІЛЬКІСТЬ ДОЩУ",
+      "rainIntensity": "ІНТЕНСИВНІСТЬ ДОЩУ",
+      "rainDropLength": "ДОВЖИНА КРАПЕЛЬ",
+      "rainDropSize": "РОЗМІР КРАПЕЛЬ",
+      "rainOpacity": "НЕПРОЗОРІСТЬ ДОЩУ",
+      "rainColor": "КОЛІР ДОЩУ",
+      "rainColorValue": {
+        "silver": "СРІБЛЯСТИЙ",
+        "white": "БІЛИЙ",
+        "blue": "СИНІЙ",
+        "gray": "СІРИЙ"
+      },
+      "rainSplashes": "БРИЗКИ",
+      "rainSound": "ЗВУК ДОЩУ",
+      "rainVolume": "ГУЧНІСТЬ ДОЩУ",
+      "fireworks": "ФЕЄРВЕРК",
+      "fireworksIntensity": "ІНТЕНСИВНІСТЬ",
+      "fireworksRate": "РАКЕТ/ХВ",
+      "fireworksDistance": "ВІДСТАНЬ",
+      "fireworksLights": "СВІТЛО ФЕЄРВЕРКА",
+      "fireworksLightStrength": "СИЛА СВІТЛА",
+      "fireworksSound": "ЗВУК ФЕЄРВЕРКА",
+      "fireworksVolume": "ГУЧНІСТЬ",
+      "snowGrayBackdrop": "СІРИЙ ФОН",
+      "confetti": "КОНФЕТІ",
+      "confettiAmount": "КІЛЬКІСТЬ КОНФЕТІ",
+      "confettiIntensity": "ІНТЕНСИВНІСТЬ КОНФЕТІ",
+      "confettiPalette": "КОЛЬОРИ КОНФЕТІ",
+      "confettiPaletteValue": {
+        "rainbow": "РІЗНОКОЛЬОРОВІ",
+        "pastel": "ПАСТЕЛЬ",
+        "gold": "ЗОЛОТО І СРІБЛО",
+        "white": "БІЛІ"
+      },
+      "confettiFlutter": "ПУРХАННЯ",
+      "daylightTint": "ВІДТІНОК ЧАСУ ДОБИ",
+      "daylightTintStrength": "СИЛА ВІДТІНКУ",
+      "neon": "НЕОНОВІ КРАЇ",
+      "neonMode": "РЕЖИМ НЕОНУ",
+      "neonModeValue": {
+        "solid": "ПОСТІЙНИЙ",
+        "alternate": "ЧЕРГУВАННЯ",
+        "fade": "ПЕРЕТІКАННЯ",
+        "hue": "ЦИКЛ ВІДТІНКІВ"
+      },
+      "neonPrimary": "ОСНОВНИЙ КОЛІР",
+      "neonSecondary": "ДРУГИЙ КОЛІР",
+      "neonFrequency": "ЧАСТОТА НЕОНУ",
+      "neonStrength": "СИЛА НЕОНУ",
+      "neonWidth": "ШИРИНА НЕОНУ",
+      "neonTint": "ВІДТІНОК НЕОНУ",
+      "neonTintAmount": "СИЛА ВІДТІНКУ",
+      "neonAccent": "НЕОНОВИЙ АКЦЕНТ"
+    },
+    "water": {
+      "bottom": "ДНО",
+      "bottomColor": "КОЛІР ДНА",
+      "brightness": "ЯСКРАВІСТЬ",
+      "caustics": "СПРАВЖНЯ КАУСТИКА",
+      "color": "ВОДА",
+      "customTypes": "ВЛАСНІ ТИПИ ВОДИ",
+      "customName": "НАЗВА",
+      "customColor": "КОЛІР",
+      "customNameDefault": "Власна вода {{number}}",
+      "addCustomType": "+ ДОДАТИ ТИП ВОДИ",
+      "deleteCustomType": "ВИДАЛИТИ ТИП",
+      "colorAlpha": "СИЛА КОЛЬОРУ",
+      "depth": "ГЛИБИНА",
+      "depthSine": "СИНУС ГЛИБИНИ",
+      "driftSpeed": "ДРЕЙФ РІВНЯ",
+      "driftSine": "СИНУС ДРЕЙФУ",
+      "driftSineAmp": "АМПЛІТУДА СИНУСА ДРЕЙФУ",
+      "driftSineSpeed": "ШВИДКІСТЬ СИНУСА ДРЕЙФУ",
+      "driftSinePhase": "ФАЗА СИНУСА ДРЕЙФУ",
+      "floorCloudsAnimate": "АНІМУВАТИ ХМАРИ",
+      "foam": "ПІНА",
+      "foamCoverage": "ПОКРИТТЯ ПІНОЮ",
+      "foamSize": "РОЗМІР ПІНИ",
+      "foamColor": "КОЛІР ПІНИ",
+      "detailWaves": "ДРІБНІ ХВИЛІ",
+      "detailSize": "РОЗМІР ДРІБНИХ ХВИЛЬ",
+      "floorTexture": "ТЕКСТУРА",
+      "floorLighting": "ОСВІТЛЕННЯ ДНА",
+      "hue": "ВІДТІНОК",
+      "pickColor": "ВИБРАТИ КОЛІР",
+      "reflection": "ВІДБИТТЯ",
+      "skyboxReflection": "SKYBOX",
+      "reflStrength": "СИЛА",
+      "saturation": "НАСИЧЕНІСТЬ",
+      "sineAmp": "АМПЛІТУДА СИНУСА",
+      "sineFreq": "ЧАСТОТА СИНУСА",
+      "sineInterval": "ІНТЕРВАЛ СИНУСА",
+      "sinePeak": "ПІК СИНУСА",
+      "sineSpeed": "ТЕМП СИНУСА",
+      "sineWaveform": "ФОРМА СИНУСА",
+      "raytracedStrength": "СИЛА ТРАСУВАННЯ ПРОМЕНІВ",
+      "sphereStrength": "СИЛА СФЕРИ",
+      "surface": "ПОВЕРХНЯ ВОДИ",
+      "surfaceValue": {
+        "hide": "СХОВАТИ",
+        "visible": "ВИДИМА"
+      },
+      "surfBright": "СВІТЛО ПОВЕРХНІ",
+      "surfSat": "НАСИЧЕНІСТЬ ПОВЕРХНІ",
+      "surfaceTint": "ВІДТІНОК МАТЕРІАЛУ ПОВЕРХНІ",
+      "surfaceTintOpacity": "НЕПРОЗОРІСТЬ ВІДТІНКУ",
+      "turbidity": "КАЛАМУТНІСТЬ",
+      "waveBgOpacity": "НЕПРОЗОРІСТЬ ТОВЩІ ВОДИ",
+      "waveBgNatural": "ПРИРОДНА",
+      "waveBgCustomColor": "КОЛІР ТОВЩІ ВОДИ",
+      "cloudSurface": "ХМАРНА ПОВЕРХНЯ",
+      "waveMaterial": "МАТЕРІАЛ ХВИЛЬ",
+      "waveMaterialValue": {
+        "raytraced": "ТРАСУВАННЯ ПРОМЕНІВ",
+        "sphereMap": "СФЕРИЧНА КАРТА",
+        "standard": "СТАНДАРТ"
+      },
+      "glow": "СВІТІННЯ ВОДИ",
+      "glowColor": "КОЛІР СВІТІННЯ",
+      "glowStrength": "СИЛА СВІТІННЯ",
+      "glowEveningOnly": "ЛИШЕ ВВЕЧЕРІ"
+    },
+    "streamify": {
+      "on": "ТЕЧІЇ ТА ВИРИ",
+      "speed": "ШВИДКІСТЬ ТЕЧІЇ",
+      "whirlpoolPull": "ТЯГА ВИРУ",
+      "whirlpoolReach": "ОХОПЛЕННЯ ВИРУ",
+      "reach": "ОХОПЛЕННЯ ТЕЧІЇ",
+      "waveFollow": "ХВИЛІ СТЕЖАТЬ ЗА ТЕЧІЄЮ",
+      "faceFlow": "ДИВИТИСЯ ЗА ТЕЧІЄЮ",
+      "showMarkers": "ПОКАЗАТИ МАРКЕРИ"
+    },
+    "wave": {
+      "amp": "ХВИЛЯ",
+      "anticipation": "ПЕРЕДЧУТТЯ",
+      "bob": "ПОГОЙДУВАННЯ",
+      "bobSpeed": "ТЕМП ПОГОЙДУВАННЯ",
+      "crossWave": "ПЕРЕХРЕСНА ХВИЛЯ",
+      "currentDirection": "НАПРЯМОК ТЕЧІЇ",
+      "dive": "ПІРНАННЯ",
+      "dyingWave": "ЗГАСАЮЧА ХВИЛЯ",
+      "windChop": "ВІТРОВІ БРИЖІ",
+      "swellHeight": "ВИСОТА ЗИБУ",
+      "swellSpeed": "ШВИДКІСТЬ ЗИБУ",
+      "dyingWaveHeight": "ВИСОТА ЗГАСАЮЧОЇ ХВИЛІ",
+      "dyingWaveSpeed": "ТЕМП ЗГАСАЮЧОЇ ХВИЛІ",
+      "floatLift": "ПЛАВУЧІСТЬ",
+      "freq": "ЧАСТОТА",
+      "travel": "ШВИДКІСТЬ ХОДУ",
+      "heaveSkew": "АСИМЕТРІЯ ПІДЙОМУ",
+      "height": "ВИСОТА",
+      "peak": "ПІК",
+      "preset": "ПРЕСЕТ ХВИЛЬ",
+      "quality": "ЯКІСТЬ",
+      "randomize": "ВИПАДКОВІ ХВИЛІ",
+      "realistic": "РЕАЛІСТИЧНІ ХВИЛІ",
+      "realisticValue": {
+        "on": "FFT-ОКЕАН"
+      },
+      "speed": "ТЕМП",
+      "surge": "ПРИБІЙ",
+      "surgeDirection": "НАПРЯМОК ПРИБОЮ",
+      "surgeRotationMode": "ОБЕРТАННЯ ПРИБОЮ",
+      "surgeRotationSpeed": "ШВИДКІСТЬ ОБЕРТАННЯ ПРИБОЮ",
+      "openDrift": "ДРЕЙФ У ВІДКРИТІЙ ВОДІ",
+      "collision": "ЗІТКНЕННЯ ЗІ СЦЕНОЮ",
+      "collisionDebug": "НАЛАГОДЖЕННЯ ЗІТКНЕНЬ",
+      "openDriftCurve": "ШЛЯХ ДРЕЙФУ",
+      "openDriftCurveValue": {
+        "circle": "КОЛО",
+        "wander": "ВИПАДКОВО"
+      },
+      "openDriftRadius": "РАДІУС КОЛА",
+      "openDriftDirection": "НАПРЯМОК",
+      "openDriftDirectionValue": {
+        "cw": "ЗА ГОДИННИКОВОЮ",
+        "ccw": "ПРОТИ ГОДИННИКОВОЇ"
+      },
+      "openDriftCycleSpeed": "ШВИДКІСТЬ ЦИКЛУ",
+      "openDriftMagnitude": "СИЛА ДРЕЙФУ",
+      "surgeSpeed": "ТЕМП ПРИБОЮ",
+      "sway": "ХИТАННЯ",
+      "swayDirection": "НАПРЯМОК ХИТАННЯ",
+      "swayDrift": "ДРЕЙФ ХИТАННЯ",
+      "swaySpeed": "ТЕМП ХИТАННЯ",
+      "trochoid": "ТРОХОЇДА",
+      "trochoidOff": "ВИМК",
+      "waveDirection": "НАПРЯМОК ХВИЛЬ",
+      "waveform": "ФОРМА ХВИЛІ",
+      "waveformValue": {
+        "regular": "РЕГУЛЯРНА",
+        "spread": "РОЗСІЯНА",
+        "standing": "СТОЯЧА",
+        "slosh": "ХЛЮПАЮЧА"
+      },
+      "wavePeriod": "ПЕРІОД ХВИЛІ",
+      "waveShape": "КРИВА ХВИЛІ",
+      "waveShapeInterp": "СТИЛЬ КРИВОЇ",
+      "waveShapeInterpValue": {
+        "smooth": "ПЛАВНА",
+        "curve": "ВІДРІЗКИ"
+      }
+    },
+    "roaming": {
+      "on": "ROAMING (РУХАЙТЕСЯ ТІЛОМ)",
+      "moveOn": "РУХАТИ ПЛАВЦЯ",
+      "wavesOn": "ХВИЛІ ВІД РУХУ",
+      "modesHint": "Використовуйте одне або обидва: РУХАТИ несе вас уперед, поки ви йдете чи біжите, ХВИЛІ ВІД РУХУ роблять море вищим і швидшим, що більше ви рухаєтеся.",
+      "heightCurve": "КРИВА ВИСОТИ ХВИЛЬ",
+      "speedCurve": "КРИВА ШВИДКОСТІ ХВИЛЬ",
+      "speedTarget": "КРИВА ШВИДКОСТІ КЕРУЄ",
+      "speedTargetValue": {
+        "tempo": "ТЕМП",
+        "travel": "ШВИДКІСТЬ ХОДУ",
+        "both": "ОБИДВА"
+      },
+      "resetCurve": "СКИНУТИ",
+      "curveHint": "Рух іде зліва направо (стоїте на місці → повна швидкість), регулятор ХВИЛЯ або ШВИДКІСТЬ ХВИЛЬ множиться на висоту кривої. Перетягуйте точки, подвійне торкання додає або видаляє. Зараз рух: {{level}} %.",
+      "slowOn": "КРИВІ СПОВІЛЬНЕННЯ",
+      "slowTime": "ЧАС СПОВІЛЬНЕННЯ",
+      "heightSlowCurve": "СПОВІЛЬНЕННЯ: ВИСОТА ХВИЛЬ",
+      "speedSlowCurve": "СПОВІЛЬНЕННЯ: ШВИДКІСТЬ ХВИЛЬ",
+      "slowOffHint": "Увімкніть КРИВІ СПОВІЛЬНЕННЯ, щоб хвилі самі заспокоювалися, коли ви сповільнюєтеся чи зупиняєтеся, — як вода навколо вас після плавання чи роботи ногами на місці.",
+      "slowHint": "Поки ви сповільнюєтеся, хвилі стежать за двома дзеркальними кривими нижче (повна швидкість ліворуч → стоїте на місці праворуч) і заспокоюються за ЧАС СПОВІЛЬНЕННЯ. Зараз: {{state}}.",
+      "slowStateSlowing": "сповільнення",
+      "slowStateRising": "криві розгону",
+      "curveStill": "на місці",
+      "curveFull": "повна швидкість",
+      "strength": "ШВИДКІСТЬ ROAMING",
+      "accel": "ЧАС РОЗГОНУ",
+      "glide": "ЧАС КОВЗАННЯ",
+      "sideways": "НАХИЛ ДЛЯ КРОКУ ВБІК",
+      "walkSpeed": "ШВИДКІСТЬ ХОДЬБИ",
+      "runSpeed": "ШВИДКІСТЬ БІГУ",
+      "leanSpeed": "ШВИДКІСТЬ КРОКУ ВБІК",
+      "speedHint": "Частка ШВИДКОСТІ ROAMING за повної інтенсивності, для кожного алюру.",
+      "repeat": "ПОВТОР ЖЕСТУ",
+      "once": "один раз",
+      "waveAmpStep": "КРОК ХВИЛІ НА ЖЕСТ",
+      "waveDirStep": "ПОВОРОТ ХВИЛЬ НА ЖЕСТ",
+      "swayStep": "КРОК ХИТАННЯ НА ЖЕСТ",
+      "swayDirStep": "ПОВОРОТ ХИТАННЯ НА ЖЕСТ",
+      "mapping": "ПРИЗНАЧЕННЯ ЖЕСТІВ",
+      "resetMapping": "СКИНУТИ ДО ТИПОВИХ",
+      "mappingHint": "Виберіть, що робить кожен рух Roaming. Дії з хвилями й хитанням спрацьовують на початку жесту й повторюються, поки ви його утримуєте. Рядок руху, який Roaming бачить зараз, позначено.",
+      "gestureGroup": {
+        "walk": "ХОДЬБА І НАХИЛ",
+        "body": "ТІЛО",
+        "raise": "ЖЕСТИ КАМЕРИ (ПІДНЯТТЯ)"
+      },
+      "gesture": {
+        "step": "Один крок",
+        "walking": "Ходьба",
+        "running": "Біг",
+        "leaning_left": "Нахил ліворуч",
+        "leaning_right": "Нахил праворуч",
+        "jumping": "Стрибок",
+        "squatting": "Присід",
+        "arms_raised": "Обидві руки вгору",
+        "raising_up": "Підняття вгору (одна рука вгору)",
+        "raising_down": "Підняття вниз (руки вниз)",
+        "raising_left": "Підняття ліворуч (ліва рука вбік)",
+        "raising_right": "Підняття праворуч (права рука вбік)"
+      },
+      "actionGroup": {
+        "move": "РУХ",
+        "waves": "ХВИЛІ",
+        "sway": "ХИТАННЯ"
+      },
+      "action": {
+        "none": "Нічого",
+        "move": "Рухатися (за рухом)",
+        "moveForward": "Уперед",
+        "moveBack": "Назад",
+        "moveLeft": "Ліворуч",
+        "moveRight": "Праворуч",
+        "waveHeightUp": "Хвилі вищі",
+        "waveHeightDown": "Хвилі нижчі",
+        "waveDirLeft": "Повернути хвилі ліворуч",
+        "waveDirRight": "Повернути хвилі праворуч",
+        "swayMore": "Більше хитання",
+        "swayLess": "Менше хитання",
+        "swayDirLeft": "Повернути хитання ліворуч",
+        "swayDirRight": "Повернути хитання праворуч"
+      },
+      "unavailable": "Працює в застосунку для Android: установіть Roaming, почніть відстеження та йдіть чи біжіть, щоб пливти.",
+      "waiting": "Очікування руху від Roaming… почніть відстеження в застосунку Roaming.",
+      "last": "Roaming: {{type}} {{intensity}} %",
+      "type": {
+        "idle": "на місці",
+        "step": "крок",
+        "walking": "ходьба",
+        "running": "біг",
+        "jumping": "стрибок",
+        "squatting": "присід",
+        "leaning": "нахил",
+        "arms_raised": "руки вгору",
+        "raising": "жест рукою"
+      },
+      "debugWindow": "ВІКНО НАЛАГОДЖЕННЯ",
+      "debugHint": "Показує кожну подію від Roaming і те, як вона вас рухає.",
+      "debug": {
+        "title": "НАЛАГОДЖЕННЯ ROAMING",
+        "plugin": "плагін",
+        "listening": "приймач",
+        "app": "застосунок",
+        "yes": "так",
+        "no": "ні",
+        "held": "утримується режимом",
+        "top": "верх",
+        "target": "ціль",
+        "velocity": "швидкість",
+        "since": "{{s}} с від останньої події",
+        "noScene": "Сцену ще не запущено",
+        "test": "тест:",
+        "clear": "ОЧИСТИТИ",
+        "empty": "Подій поки немає. Почніть відстеження в Roaming або натисніть тестову кнопку.",
+        "holding": "утримання",
+        "fired": "спрацювало"
+      }
+    },
+    "gamepad": {
+      "on": "ГЕЙМПАД",
+      "unavailable": "Цей браузер не підтримує геймпади.",
+      "waiting": "Під’єднайте контролер і натисніть на ньому будь-яку кнопку.",
+      "nonStandard": "невідома розкладка, перевірте призначення",
+      "deadZone": "МЕРТВА ЗОНА СТІКА",
+      "moveSensitivity": "ЧУТЛИВІСТЬ РУХУ",
+      "lookSensitivity": "ЧУТЛИВІСТЬ ОГЛЯДУ",
+      "invertLookY": "ІНВЕРСІЯ ОГЛЯДУ ВГОРУ/ВНИЗ",
+      "boost": "ШВИДКІСТЬ ПРИСКОРЕННЯ",
+      "mapping": "ПРИЗНАЧЕННЯ КНОПОК",
+      "resetMapping": "СКИНУТИ ДО ТИПОВИХ",
+      "mappingHint": "Натисніть ПРИЗНАЧИТИ, потім натисніть потрібну кнопку або відхиліть потрібний стік. Один ввід може керувати лише однією дією. Esc — скасування.",
+      "bind": "+ ПРИЗНАЧИТИ",
+      "pressNow": "Натисніть кнопку…",
+      "cancel": "СКАСУВАТИ",
+      "unbound": "не призначено",
+      "remove": "Видалити {{input}}",
+      "debugWindow": "ВІКНО НАЛАГОДЖЕННЯ",
+      "debugHint": "Показує необроблені кнопки й стіки контролера та що вони роблять.",
+      "group": {
+        "move": "РУХ",
+        "look": "ОГЛЯД",
+        "height": "ВГОРУ / ВНИЗ",
+        "buttons": "КНОПКИ"
+      },
+      "action": {
+        "moveForward": "Уперед",
+        "moveBack": "Назад",
+        "moveLeft": "Ліворуч",
+        "moveRight": "Праворуч",
+        "lookUp": "Дивитися вгору",
+        "lookDown": "Дивитися вниз",
+        "lookLeft": "Повернути ліворуч",
+        "lookRight": "Повернути праворуч",
+        "rise": "Піднятися",
+        "sink": "Опуститися",
+        "boost": "Прискорення (утримувати)",
+        "nextMode": "Наступний режим камери",
+        "prevMode": "Попередній режим камери",
+        "recenterLook": "Вирівняти погляд",
+        "toggleSettings": "Відкрити / закрити налаштування"
+      },
+      "debug": {
+        "title": "НАЛАГОДЖЕННЯ ГЕЙМПАДА",
+        "app": "застосунок",
+        "scene": "сцена",
+        "pads": "геймпади",
+        "capturing": "призначення…",
+        "yes": "так",
+        "no": "ні"
+      }
+    },
+    "voice": {
+      "on": "ГОЛОСОВЕ КЕРУВАННЯ (СЛУХАТИ)",
+      "offHint": "Не слухає. Увімкніть, щоб керувати застосунком голосом.",
+      "lang": "МОВА МОВЛЕННЯ",
+      "langAuto": "АВТО ({{lang}})",
+      "threshold": "СУВОРІСТЬ ЗБІГУ",
+      "thresholdHint": "Наскільки почуте має збігатися з командою. Зменште, якщо команди пропускаються, збільште, якщо щось відбувається само собою.",
+      "early": "ДІЯТИ РАНІШЕ",
+      "earlyOff": "ВИМК (ЧЕКАТИ)",
+      "earlyHint": "Виконує команду, щойно почуті слова не змінюються стільки часу, замість чекати, поки розпізнавач закінчить фразу (він чекає тиші). Менше — швидше; збільште, якщо команди спрацьовують раніше, ніж ви договорили. ВИМК чекає остаточного результату.",
+      "step": "РОЗМІР КРОКУ",
+      "transcript": "ПОКАЗУВАТИ ПОЧУТЕ",
+      "debug": "ВІКНО НАЛАГОДЖЕННЯ",
+      "debugHint": "Кожна почута фраза, з чим вона збіглася, поле для введення команд і всі назви команд і налаштувань.",
+      "examples": "ЩО МОЖНА СКАЗАТИ",
+      "examplesHint": "Режими та рухи, а також будь-яке налаштування за назвою: «set <setting> to <value>», «increase <setting>», «<setting> on/off», «reset <setting>». Скажіть «stop listening», щоб призупинити, і «wake up», щоб продовжити.",
+      "notUnderstood": "не зрозуміло",
+      "listeningShort": "Слухаю…",
+      "status": {
+        "off": "Не слухає.",
+        "starting": "Запуск мікрофона…",
+        "listening": "Слухаю ({{lang}}).",
+        "asleep": "Пауза. Скажіть «wake up», щоб продовжити.",
+        "unsupported": "Тут немає розпізнавання мовлення на пристрої. Голосове керування ніколи не використовує хмарні сервіси, тому потрібен Chrome із розпізнаванням мовлення на пристрої або застосунок для Android 12+.",
+        "denied": "Доступ до мікрофона заборонено. Дозвольте його в налаштуваннях браузера або застосунку.",
+        "error": "Помилка розпізнавання мовлення: {{error}}",
+        "nolocal": "На цьому пристрої немає локальної мовної моделі для мови {{lang}}. Голосове керування ніколи не надсилає звук у хмару, тому слухати не буде. Спробуйте АНГЛІЙСЬКУ (США).",
+        "download": "Локальну мовну модель для мови {{lang}} потрібно один раз завантажити."
+      },
+      "langs": {
+        "en-US": "АНГЛІЙСЬКА (США)",
+        "en-GB": "АНГЛІЙСЬКА (ВЕЛИКА БРИТАНІЯ)",
+        "sv-SE": "ШВЕДСЬКА",
+        "nb-NO": "НОРВЕЗЬКА",
+        "da-DK": "ДАНСЬКА",
+        "fi-FI": "ФІНСЬКА",
+        "de-DE": "НІМЕЦЬКА",
+        "ru-RU": "РОСІЙСЬКА",
+        "uk-UA": "УКРАЇНСЬКА",
+        "hy-AM": "ВІРМЕНСЬКА"
+      },
+      "debugWindow": {
+        "title": "НАЛАГОДЖЕННЯ ГОЛОСУ",
+        "appOff": "Застосунок ГОЛОС вимкнено.",
+        "typePlaceholder": "Введіть команду, напр. swing higher",
+        "run": "ВИКОНАТИ",
+        "log": "ПОЧУТО",
+        "commands": "КОМАНДИ",
+        "settings": "НАЛАШТУВАННЯ ({{count}})",
+        "clear": "ОЧИСТИТИ",
+        "filter": "Фільтр…",
+        "empty": "Поки нічого не почуто. Скажіть щось або введіть команду вище.",
+        "latency": "Реакція: {{ms}} мс (медіана з {{count}})",
+        "early": "рано",
+        "final": "підсумок",
+        "acted": "виконано через {{ms}} мс після того, як слова усталилися",
+        "finalAfter": "підсумковий результат через {{ms}} мс",
+        "endToFinal": "кінець мовлення → підсумок {{ms}} мс",
+        "match": "збіг {{ms}} мс",
+        "llmPending": "ШІ на пристрої думає…",
+        "llm": "ШІ: {{status}} за {{ms}} мс",
+        "llmCalls": "інструменти: {{calls}}",
+        "llmRefused": "відхилено: {{list}}",
+        "llmFellBack": "використано правила",
+        "llmStatus": {
+          "ok": "готово",
+          "none": "нічого не підійшло",
+          "timeout": "надто повільно",
+          "error": "помилка",
+          "unavailable": "не готовий",
+          "pending": "думає"
+        }
+      },
+      "downloadModel": "ЗАВАНТАЖИТИ МОВНУ МОДЕЛЬ {{lang}}",
+      "privacy": "Конфіденційно: мовлення розпізнається лише на цьому пристрої. Ні звук, ні текст нікуди не надсилаються.",
+      "thinking": "думаю…",
+      "llm": {
+        "interpreter": "ІНТЕРПРЕТАТОР",
+        "interpreters": {
+          "rules": "ПРАВИЛА",
+          "hybrid": "ПРАВИЛА + ШІ НА ПРИСТРОЇ",
+          "llm": "СПОЧАТКУ ШІ НА ПРИСТРОЇ"
+        },
+        "interpreterHints": {
+          "rules": "Фрази зіставляються зі списком команд. Миттєво, нічого завантажувати не треба.",
+          "hybrid": "Відомі фрази виконуються миттєво, як раніше; фрази, яких правила не розуміють, передаються невеликій моделі ШІ на цьому пристрої.",
+          "llm": "Кожна фраза спочатку передається моделі ШІ на пристрої; правила вступають у дію, коли вона не готова, надто повільна або нічого не знаходить. Повільніше за правила."
+        },
+        "model": "МОДЕЛЬ ШІ",
+        "modelOption": "{{name}} (~{{mb}} МБ)",
+        "status": {
+          "voiceOff": "Увімкніть ГОЛОСОВЕ КЕРУВАННЯ, щоб завантажити модель.",
+          "off": "Не завантажено.",
+          "unsupported": "На цьому пристрої немає WebGPU, тому ШІ тут не працює. Використовуються правила.",
+          "checking": "Пошук моделі на цьому пристрої…",
+          "absent": "Моделі ще немає на цьому пристрої. Завантажте її один раз, щоб використовувати ШІ; доти використовуються правила.",
+          "downloading": "Завантаження моделі… {{pct}}%",
+          "loading": "Завантаження моделі в пам’ять… {{pct}}%",
+          "ready": "Готово. ШІ працює на цьому пристрої.",
+          "error": "Не вдалося завантажити модель: {{error}}",
+          "downloadingNative": "Android завантажує Gemini Nano… {{done}}",
+          "native": {
+            "unsupported": "На цьому телефоні немає Gemini Nano (ШІ Android на пристрої). Виберіть модель WebGPU або використовуйте правила.",
+            "absent": "Gemini Nano доступний для цього телефона, але ще не завантажений. Android завантажить його один раз; доти використовуються правила.",
+            "ready": "Готово. Gemini Nano працює на цьому телефоні."
+          }
+        },
+        "download": "ЗАВАНТАЖИТИ МОДЕЛЬ (~{{mb}} МБ, ПОТРІБНО ~{{gpu}} МБ ПАМ’ЯТІ GPU)",
+        "remove": "ВИДАЛИТИ МОДЕЛЬ З ЦЬОГО ПРИСТРОЮ",
+        "timeout": "ЛІМІТ ЧАСУ ШІ",
+        "timeoutHint": "Якщо до цього часу ШІ не має відповіді, використовується відповідь правил.",
+        "privacy": "Конфіденційно: модель ШІ працює на цьому пристрої, всередині самого застосунку. Те, що ви кажете, налаштування та її відповіді ніколи не залишають пристрій; під час роботи її мережу закрито. Завантажується лише файл моделі, один раз.",
+        "modelAuto": "АВТО ({{name}})",
+        "geminiNano": "GEMINI NANO (ANDROID)",
+        "downloadNative": "ЗАВАНТАЖИТИ GEMINI NANO",
+        "privacyNative": "Конфіденційно: Gemini Nano працює на цьому телефоні, у власному AICore Android. Google заявляє, що введення, обробка й виведення залишаються на пристрої, а застосунок нічого нікуди не надсилає. Android сам завантажує й оновлює модель."
+      }
+    },
+    "pip": {
+      "on": "КАРТИНКА В КАРТИНЦІ",
+      "auto": "ПІД ЧАС ВИХОДУ ІЗ ЗАСТОСУНКУ",
+      "aspect": "ФОРМА ВІКНА",
+      "aspectScreen": "як екран",
+      "fps": "ЧАСТОТА КАДРІВ У PIP",
+      "fpsNoCap": "без обмеження",
+      "showNow": "ПОКАЗАТИ В PIP ЗАРАЗ",
+      "close": "ЗАКРИТИ PIP",
+      "failed": "Режим «картинка в картинці» не відкрився. Можливо, його вимкнено для цього застосунку в налаштуваннях системи.",
+      "how": {
+        "native": "Натисніть «Додому» або проведіть угору — купання продовжиться в маленькому плаваючому вікні, як відео.",
+        "nativeOff": "Режим «картинка в картинці» вимкнено для цього застосунку (Налаштування Android › Застосунки › Картинка в картинці) або пристрій його не підтримує.",
+        "document": "Відкриває купання в плаваючому вікні поверх інших вікон. Chrome також може робити це сам, коли ви перемикаєте вкладку під час відтворення звуку.",
+        "video": "Цей браузер може показати 3D-вид лише як плаваюче відео, без фонової фотографії. Використовуйте ПОКАЗАТИ В PIP ЗАРАЗ.",
+        "none": "Цей браузер не може показати купання в режимі «картинка в картинці»."
+      }
+    },
+    "liveUpdate": {
+      "title": "ОНОВЛЕННЯ ЗАСТОСУНКУ",
+      "intro": "Застосунок завантажує свої нові версії з {{host}}, тому більшість оновлень надходить без Play Маркету.",
+      "running": {
+        "label": "ПОТОЧНА ВЕРСІЯ",
+        "installed": "Зі встановлення застосунку, збірка {{built}} ({{version}})",
+        "downloaded": "Завантажена, збірка {{built}} ({{version}})",
+        "trial": "запускається"
+      },
+      "pending": "Нову версію завантажено (збірка {{built}}, {{version}}), вона чекає на перемикання.",
+      "updateNow": "ОНОВИТИ ЗАРАЗ",
+      "switchNow": "ПЕРЕЙТИ НА НОВУ ВЕРСІЮ",
+      "updating": "ОНОВЛЕННЯ…",
+      "restarting": "ПЕРЕЗАПУСК…",
+      "progress": {
+        "checking": "Перевірка нової версії…",
+        "downloadingBytes": "Завантажено {{done}} з {{total}}",
+        "downloadingFiles": "Підготовка файлу {{done}} з {{total}}",
+        "finishing": "Завершення…",
+        "automatic": "(автоматична перевірка)"
+      },
+      "status": {
+        "applying": "Перехід на нову версію…",
+        "upToDate": "У вас найновіша версія.",
+        "busy": "Триває інша перевірка оновлень. Спробуйте трохи згодом.",
+        "needsApk": "Для найновішої версії потрібен новіший застосунок із Play Маркету.",
+        "failedVersion": "Найновіша версія не запустилася на цьому пристрої, тому застосунок лишається на робочій.",
+        "error": "Не вдалося оновити: {{message}}",
+        "lastOk": "Остання перевірка {{time}}: оновлень немає.",
+        "lastError": "Остання перевірка {{time}} не вдалася: {{message}}",
+        "lastSkipped": "Остання перевірка {{time}}: найновішу версію не можна використати з цим встановленням застосунку."
+      },
+      "autoCheck": "ПЕРЕВІРЯТИ АВТОМАТИЧНО",
+      "autoApply": "ПЕРЕХОДИТИ НА НОВУ ВЕРСІЮ",
+      "apply": {
+        "launch": "під час наступного запуску",
+        "background": "під час повернення",
+        "now": "одразу",
+        "launchHint": "Завантажена версія використовується під час наступного повного запуску застосунку.",
+        "backgroundHint": "Завантажена версія використовується, коли ви повертаєтеся до застосунку після хвилини відсутності або одразу після його відкриття. Ніколи посеред купання.",
+        "nowHint": "Завантажена версія використовується, щойно буде готова: застосунок перезавантажується навіть посеред купання."
+      },
+      "oldApk": "Це встановлення застосунку оновиться саме під час наступного запуску. Установіть останню версію з Play Маркету, щоб отримати налаштування автооновлення.",
+      "reset": "ПОВЕРНУТИСЯ ДО ВСТАНОВЛЕНОЇ ВЕРСІЇ"
+    }
+  },
+  "docsPhilosophy": {
+    "background": {
+      "disclaimer": {
+        "bodyAfter": "та особистий досвід і теорію дизайну автора проєкту. Вона не містить медичних тверджень. Там, де описано вплив на настрій чи розслаблення, ідеться про суб’єктивний досвід і задум дизайну, а не про клінічно доведені результати.",
+        "bodyBefore": "ця сторінка коротко викладає",
+        "emphasis": "дослідження Aquafulness",
+        "label": "Відмова від відповідальності:"
+      },
+      "section1": {
+        "availability": {
+          "body": "На відміну від бігу чи їзди на велосипеді, плавання потребує інфраструктури: басейну або природної водойми з відповідними умовами. Басейни дорогі в будівництві та утриманні, зазвичай комунальні й працюють обмежений час. Природна вода в помірному кліматі, як у Швеції, навіть на піку липня в середньому має 13–17 °C — досить холодно, щоб більшу частину року це просто не було варіантом, — а відкрита вода додає течії, цвітіння водоростей і холодовий шок за відсутності нагляду.",
+          "title": "Доступність"
+        },
+        "conclusionBody": "купання — палиця з двома кінцями. Задоволення, спокій і фізичне навантаження справжні; справжні й фінансові, гігієнічні бар’єри, бар’єри безпеки та доступності. Мета Aquafulness — відтворити деякі з найочікуваніших позитивних ефектів купання без занурення — будь-коли, за будь-якої погоди, для кожного, хто має екран.",
+        "conclusionLabel": "Висновок:",
+        "cost": {
+          "body": "Ціни на вхід до шведських громадських басейнів помітно зросли разом з інфляцією та цінами на енергію — зазвичай 70–200 SEK за відвідування дорослого, абонементи на сезон — 1500–3000 SEK. Навіть зі знижками для студентів, пенсіонерів і фізичної активності за призначенням лікаря (FaR) ціни для багатьох непідйомні.",
+          "title": "Вартість"
+        },
+        "dressCodes": {
+          "body": "Правила гігієни та безпеки обмежують одяг у басейні купальними тканинами (лайкра/спандекс), бо звичайний бавовняний одяг виділяє частинки, переносить мікроби й — важчаючи від води — підвищує ризик утоплення. Водночас дедалі більша частка відвідувачів з релігійних, культурних причин або через нейровідмінності віддає перевагу купальникам, що більше закривають тіло. Ця суперечність викликала справжні дискусії; заклади дедалі частіше пропонують закриті купальні костюми (наприклад, буркіні) напрокат, а також окремі тихі години чи години для окремих груп.",
+          "title": "Дрес-код та інклюзивність"
+        },
+        "hygiene": {
+          "body": "Спільна вода та спільні приміщення (роздягальні, підлоги, меблі) несуть ризик інфекцій — від шкірних захворювань до серйозних хвороб, що передаються через воду. Хлор, який використовують для боротьби з мікробами, сам викликає занепокоєння в постійних відвідувачів і персоналу.",
+          "title": "Гігієна"
+        },
+        "overcrowding": {
+          "body": "Оскільки купання таке популярне, басейни й пляжі сильно переповнені поза робочим часом і у свята — це збільшує мікробне навантаження, ризик зіткнень і утоплення, а також шум, що сам по собі відштовхує людей, яким важко в натовпі.",
+          "title": "Переповненість"
+        },
+        "p1": "Купання — рідкісний вид діяльності. Занурення в теплу воду залучає одразу багато чуттів і, на відміну від більшості видів фізичної активності, викликає відчуття спокою, розслаблення, невагомості та м’якого масажу. Для багатьох людей час у воді — наріжний камінь добробуту, а плавання давно належить до найпопулярніших видів дозвілля.",
+        "p2": "Але дослідження, на якому ґрунтується Aquafulness, перелічує не менш довгий список бар’єрів і недоліків реального купання:",
+        "safety": {
+          "body": "Утоплення — найсерйозніша небезпека води, як у басейнах, так і у відкритих водоймах. Надто пізня — або майже надто пізня — допомога може означати смерть або довічну інвалідність. Тому в басейнах працюють рятувальники, дотримуються дрес-коду й обмежують кількість відвідувачів.",
+          "title": "Безпека"
+        },
+        "title": "Навіщо купатися цифрово?",
+        "travel": {
+          "body": "Пошуки теплої води за кордоном — Гран-Канарія, Таїланд, Майорка — коштують шведській родині приблизно 28 000–150 000 SEK за тиждень, дедалі частіше в кредит. Додайте візи, страховку від руйнівних лікарняних рахунків, незнайомі правові системи, пекуче сонце й небезпеки океану — від відбійних течій до жалких морських істот. У дослідженні також зазначено, що геополітичні потрясіння 2020-х — пандемія, війна в Україні, ескалація на Близькому Сході — зробили подорожі за кордон ризикованішими й непевнішими, ніж будь-коли за останні десятиліття.",
+          "title": "Подорожі"
+        }
+      },
+      "section2": {
+        "audiovisual": {
+          "body": "те, що працює найкраще. Звук і зображення підсилюють одне одного, тож жодному каналу не доводиться нести переживання самотужки.",
+          "term": "Аудіовізуальне поєднання"
+        },
+        "auditory": {
+          "body": "історично найпоширеніший метод — від касет 1980-х із записами морських хвиль до сучасних застосунків із генеративними звуковими ландшафтами. Ефективний, але все одно спирається на уяву, щоб домалювати картину, що потребує когнітивних зусиль.",
+          "term": "Слухова стимуляція"
+        },
+        "conclusion": "Aquafulness побудовано на аудіовізуальному поєднанні.",
+        "imagination": {
+          "body": "найпримітивніший метод. Він працює, але потребує відсутності відволікань і когнітивно затратний; найкраще він вдається, коли людина вже розслаблена.",
+          "term": "Уява"
+        },
+        "p1After": ", і в ньому розглянуто основні канали такого «посіву»:",
+        "p1Before": "Щоб викликати психічний ефект купання без води, переживання має активувати ті самі асоціації, які розум пов’язує зі справжнім купанням. Термін дослідження для штучного викликання відчуття купання —",
+        "p1Emphasis": "«посів» (seeding)",
+        "title": "Методологія: «посів» відчуття води",
+        "visual": {
+          "body": "вигляд води сам по собі заспокоює; дослідження посилається на так званий ефект «блакитного розуму» (blue mind) під час погляду на океан.",
+          "term": "Зорова стимуляція"
+        }
+      },
+      "section3": {
+        "p1": "Далі дослідження ставить глибше питання: що насправді заспокоює у воді?",
+        "p2After": ". Відчутні якості спокійної теплої води — невагомість, м’якість, відчуття, що тебе тримають, несуть і про тебе дбають, можливо, з корінням аж у пренатальному досвіді, — мають один спільний фізичний підпис: течія й сила спокійної води — це синусоїдальне коливання. Чи дивитеся ви на рух води, чи чуєте її плескіт, чи відчуваєте, як вона вас несе, — стимул, що досягає органів чуття, плавний, періодичний і передбачуваний. Згідно з теорією, це коливання налаштовує спостерігача на той самий спокій.",
+        "p2Before": "Його відповідь — запропонована як особиста теорія, а не усталена наука, — це",
+        "p2Emphasis": "синусоїда",
+        "p3After": "для заспокоєного стану, який викликає така стимуляція.",
+        "p3Before": "Дослідження вводить термін",
+        "p3Emphasis": "«aquaful»",
+        "title": "Теорія синусоїдальних коливань і стан «aquaful»"
+      },
+      "section4": {
+        "footerAfter": ".",
+        "footerBefore": "Цей застосунок («Aquafulness Core») реалізує той самий алгоритм у браузері за допомогою three.js і WebGL — переробку з нуля оригінального",
+        "footerLinkText": "Aquafulness на Godot",
+        "footerMiddle": "для вебу. Чому ці прийоми мають відчуватися як плавання на воді, розповідає",
+        "footerPageLink": "сторінка про сприйняття",
+        "p1": "Від теорії до дизайну: рішення в дослідженні сформульовано прямо:",
+        "p2": "Конкретно це означає:",
+        "quote": "Створити аудіовізуальне цифрове переживання, що нагадує погляд плавця, зануреного в тепле озеро. Підкреслити кольори — світло-коричневу до синьої природу справжньої води — і зробити це зображення накладкою на картину, де проєкція плавно рухається як хвиля, щоб викликати кінестетичне відчуття занурення у воду, яка тече разом із тобою вперед і назад, — відчуття турботи, погойдування.",
+        "quoteEmphasis": "Це і є основний алгоритм.",
+        "steps": [
+          "Камера від першої особи на висоті плавця в сцені моря чи озера.",
+          "Положенням камери керує плавний періодичний рух, розгойдуючи все відмальоване зображення так, як погойдується тіло на воді.",
+          "Поверхні води, вершини й текстури яких рухаються повільними синусоїдальними хвилями, у природних кольорах води.",
+          "Під усім цим — зациклені звуки океану й вітру."
+        ],
+        "title": "Основний алгоритм"
+      },
+      "title": "Передумови та мета: цифрове купання"
+    },
+    "index": {
+      "card1": {
+        "bodyAfter": ", теорія синусоїдальних коливань і стан «aquaful», який застосунок прагне викликати.",
+        "bodyBefore": "Ідея цифрового купання, дослідження, на якому ґрунтується проєкт, методологія",
+        "bodyEmphasis": "«посіву»",
+        "title": "1. Передумови та мета"
+      },
+      "card2": {
+        "body": "Як візуалізацію побудовано довкола зорового відчуття власного руху: повільний узгоджений оптичний потік, погойдування всього поля зору й мета — відтворити відчуття плавання в теплій воді.",
+        "title": "2. Оптичний потік і кінестетичний рух"
+      },
+      "card3": {
+        "body": "Справжні рецензовані дослідження про оптичний потік, векцію, погойдування/вестибулярну стимуляцію та спостереження за водою, з цитатами в гарвардському стилі й посиланнями на PubMed/DOI.",
+        "title": "3. Наукові джерела"
+      },
+      "disclaimerBody": "усе нижче описує задум дизайну, що ґрунтується на особистому досвіді автора проєкту, разом із загальновідомими поняттями сприйняття, використаними як джерело натхнення. Медичних тверджень не робиться. Aquafulness не є медичним виробом чи терапією, і жодне твердження тут про спокій, розслаблення чи добробут не слід розуміти як клінічно підтверджений результат.",
+      "disclaimerLabel": "Відмова від відповідальності:",
+      "footerAfter": ", звідки походить ця документація.",
+      "footerBefore": "Цей застосунок («Aquafulness Core») поділяє свою теорію з оригінальним",
+      "footerLinkText": "Aquafulness на Godot",
+      "intro": "Це теорія, що лежить в основі Aquafulness: звідки прийшла ідея і на які принципи сприйняття — оптичний потік і кінестетичний рух — спирається дизайн.",
+      "title": "Документація"
+    },
+    "nav": {
+      "backToAbout": "Про застосунок",
+      "backToApp": "Назад до застосунку",
+      "backToDocs": "Документація"
+    },
+    "opticFlow": {
+      "disclaimerBody": "ця сторінка описує міркування дизайну, що ґрунтуються на особистому досвіді автора проєкту та на загальновідомих поняттях сприйняття, використаних тут як натхнення. Вона не містить медичних тверджень. Aquafulness не проходив клінічної оцінки; ніщо нижче не стверджує терапевтичного ефекту, і індивідуальний досвід відрізнятиметься.",
+      "disclaimerLabel": "Відмова від відповідальності:",
+      "furtherReading": {
+        "after": "— там справжні рецензовані дослідження з цитатами в гарвардському стилі й посиланнями на PubMed/DOI.",
+        "before": "Використані вище терміни — оптичний потік, векція та повільна вестибулярна («вертикальна хитавиця») стимуляція — усталені в літературі про сприйняття та сон, хоча на самому Aquafulness не перевірялися. Див.",
+        "link": "Наукові джерела"
+      },
+      "section1": {
+        "p1After": ", — у тому, що зір і слух, якщо все зроблено правильно, можуть пробудити пам’ять про решту. Мозок, який плавав у теплому озері, знає, яким є це повне сенсорне переживання; досить виразний аудіовізуальний фрагмент запрошує його доповнити решту.",
+        "p1Before": "Справжнє купання мультисенсорне: температура шкіри, плавучість, що розвантажує суглоби, гідростатичний тиск, вестибулярний сигнал погойдування, звук води, її вигляд. Екран і динамік можуть звертатися лише до двох із цих каналів. Ставка Aquafulness — дослідження називає це",
+        "p1Emphasis": "«посівом»",
+        "p2": "Питання в тому, що означає «зроблено правильно». Відповідь Aquafulness складається з трьох частин: узгоджений оптичний потік, коливання всього поля зору й синусоїда як спільний підпис спокійної води.",
+        "title": "Завдання дизайну"
+      },
+      "section2": {
+        "layer1": {
+          "body": "Висота камери стежить за плавним періодичним коливанням, тож кожен піксель відмальованого зображення зміщується вгору й униз разом, із плавним профілем прискорення справжнього зибу. Узгоджений рух усього поля зору — саме той клас стимулів, який зорова система вважає свідченням власного руху, а не руху об’єктів.",
+          "term": "Погойдування всього поля зору."
+        },
+        "layer2": {
+          "body": "Текстура й зміщення води повільно й безперервно дрейфують поверхнею. Це класичний ламінарний візерунок води, що пропливає повз спостерігача на воді, — неквапливий, рівномірний, нескінченний. Немає ні мети, ні події; потік лише повідомляє, що вода жива й несе вас.",
+          "term": "Течія поверхні."
+        },
+        "layer3": {
+          "body": "Сама поверхня води піднімається й опускається в інтерференційному візерунку накладених хвиль — у цьому застосунку це сума синусоїд, узятих зі спрямованого хвильового спектра, — тож ближні гребені й дальні западини рухаються в протифазі, як справжній зиб, надаючи полю потоку правдоподібної глибини замість пласкої прокрутки.",
+          "term": "Хвилювання."
+        },
+        "p1Body": "— це картина руху по всьому полю зору, яку спостерігач сприймає, коли він сам — або його оточення — рухається. Це одна з найсильніших зорових підказок, за якими мозок визначає власний рух: поле потоку, що розширюється від точки попереду, читається як рух уперед; уся сцена, що плавно зміщується вгору, — як занурення, а вниз — як підйом.",
+        "p1Term": "Оптичний потік",
+        "p2": "Aquafulness будує свій оптичний потік із трьох шарів:",
+        "p3After": ".",
+        "p3Before": "Разом вони створюють особливу «дієту» оптичного потоку плавця: глобальну, повільну, періодичну, узгоджену. Ніщо в сцені не рухається різко; ніщо не вимагає саккади; ніщо не порушує прогнозу, що склався за останні секунди. У термінах дослідження зоровий канал отримує",
+        "p3Emphasis": "чисте синусоїдальне коливання",
+        "title": "Оптичний потік: зоровий підпис руху крізь воду"
+      },
+      "section3": {
+        "bullet1After": ", а не до об’єктів у сцені, тож викликана інтерпретація — «моє тіло погойдується», а не «той буй погойдується».",
+        "bullet1Before": "Погойдування застосовується до",
+        "bullet1Emphasis": "камери",
+        "bullet2": "Погойдування йде в темпі повільного, комфортного зибу — ритм гамака чи колиски, яку повільно гойдають, а не товкучки чи турбулентності. Повільне погойдування такого роду в повсякденному досвіді широко пов’язують із заспокоєнням; дослідження обґрунтовує його більш особисто — відчуттям, що тебе тримають і про тебе дбають, припускаючи, що воно може сягати корінням пренатального досвіду.",
+        "bullet3": "Висота, швидкість і стиль хвиль налаштовуються в налаштуваннях застосунку, бо пороги комфорту різняться: той самий рух, що для одного — чудове погойдування, для іншого — надто сильний.",
+        "p1After": "— переконливу ілюзію власного руху за повної відсутності фізичного руху (ефект вагона: потяг поруч із вашим рушає, і вам здається, що їдете ви). Векція — міст від спостереження за водою до відчуття, що вона тебе несе.",
+        "p1Before": "Коли велика частина поля зору рухається узгоджено, спостерігачі зазвичай відчувають",
+        "p1Emphasis": "векцію",
+        "p2": "Aquafulness навмисно побудовано так, щоб викликати м’яку коливальну векцію:",
+        "p3After": "тут означає відчуття положення й руху власного тіла: мета не в тому, щоб користувач вважав воду гарною, а в тому, щоб його тіло на якомусь рівні відчуло погойдування.",
+        "p3Before": "Дослідження прямо називає бажаний результат: проєкція, що плавно рухається як хвиля, має «викликати кінестетичне відчуття занурення у воду, яка тече разом із тобою вперед і назад», — погойдування, відчуття турботи.",
+        "p3Term": "Кінестетичне",
+        "p4": "Два рішення дизайну підтримують комфорт під час цього викликаного руху:",
+        "predictability": {
+          "body": "Синусоїдальний рух максимально передбачуваний — мозок уловлює ритм за один-два цикли, тож зорово-вестибулярна неузгодженість (очі повідомляють про погойдування, внутрішнє вухо — про спокій) залишається м’якою й очікуваною. До дискомфорту зазвичай веде безладний чи прискорюваний рух із тією самою неузгодженістю; чиста повільна синусоїда — чи не найм’якша її форма.",
+          "term": "Передбачуваність."
+        },
+        "stableFrame": {
+          "body": "На екрані телефона чи ноутбука рамка пристрою й кімната за нею залишаються видимими й нерухомими, що природно обмежує векцію приємним частковим відчуттям, а не дестабілізувальним. Відповідно, повністю охопливий дисплей — це умови, за яких ілюзія плавання може стати найсильнішою.",
+          "term": "Стійка рамка."
+        },
+        "title": "Векція і кінестетичний рух: бачити рух, відчувати рух"
+      },
+      "section4": {
+        "p1": "Чому щось із цього має заспокоювати? Міркування дослідження, запропоноване як особиста теорія:",
+        "p2After": "— неквапливе погойдування, жива поверхня, світло у воді — для безлічі ситуацій, коли справжнє купання недоступне: не та година, не той сезон, не той бюджет, переповнений басейн, тіло чи розум, яким важко в такому закладі, або просто п’ятихвилинна пауза за робочим столом.",
+        "p2Before": "Отже, мета скромна й конкретна:",
+        "p2Emphasis": "відтворити за допомогою візуалізації заспокоєння від купання",
+        "reason1": {
+          "body": "Вигляд відкритої води — так зване спостереження «блакитного розуму» — заспокоює більшість людей незалежно від будь-якої ілюзії руху. Aquafulness спирається на це своєю природною палітрою: світло-коричневі до синіх кольори справжнього озера чи океану, теплі тони під напівпрозорою синьо-зеленою водою, небо з підвищеною насиченістю.",
+          "term": "Дивитися на воду заспокоює саме по собі."
+        },
+        "reason2": {
+          "body": "Усе, що спокійне купання пропонує органам чуття, — зиб, який відчуваєш, плескіт, який чуєш, потік, який бачиш, — це плавне періодичне коливання. Згідно з теорією, якщо подати той самий підпис через доступні канали (очі й вуха), спостерігач налаштується на стан, який дає повне занурення: стан, який дослідження називає «aquaful».",
+          "term": "Спільний знаменник спокійної води — синусоїда."
+        },
+        "reason3": {
+          "body": "Переживання складено так, щоб відповідати спогаду про конкретне гарне місце — плавання в теплій відкритій воді. Звук підсилює зір: звуки океану й вітру створюють слухову синусоїдальну основу, щоб зображенню не доводилося нести асоціацію самотужки. Це те аудіовізуальне поєднання, яке дослідження називає найефективнішим методом «посіву», — сильніше за самий звук, який усе ще навантажує уяву, і когнітивно набагато дешевше за саму уяву.",
+          "term": "Асоціація доповнює картину."
+        },
+        "title": "Заспокійлива мета: відтворити купання"
+      },
+      "section5": {
+        "p1": "Варто повторити й поза відмовою від відповідальності: Aquafulness не стверджує, що знижує тиск, лікує тривожність, замінює фізичне навантаження чи дає будь-який виміряний клінічний ефект. Це візуалізація, побудована на уважному розмірковуванні однієї людини про те, чому купання відчувається саме так, і на добре відомих ідеях сприйняття — оптичний потік, векція, заспокійлива якість повільного ритму, — використаних як ремесло, як їх використовує кінорежисер, а не як медицина. Якщо вона подарує вам три хвилини океану посеред зими, вона виконала своє завдання.",
+        "title": "Чим це не є"
+      },
+      "seeAlsoBefore": "Див. також:",
+      "seeAlsoLink": "Передумови та мета",
+      "title": "Оптичний потік і кінестетичний рух"
+    },
+    "references": {
+      "groups": [
+        {
+          "citations": [
+            {
+              "text": "Wright, W.G., DiZio, P. and Lackner, J.R. (2005) 'Vertical linear self-motion perception during visual and inertial motion: more than weighted summation of sensory inputs', Journal of Vestibular Research, 15(4), pp. 185–195.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/16286700/"
+            },
+            {
+              "text": "Nakamura, S., Palmisano, S. and Kim, J. (2016) 'Relative visual oscillation can facilitate visually induced self-motion perception', i-Perception, 7(4), pp. 1–18. doi: 10.1177/2041669516661903.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/27698982/"
+            },
+            {
+              "text": "Wang, W., Yang, K. and Zhu, Y. (2021) 'Optimal frequency and amplitude of vertical viewpoint oscillation for improving vection strength and reducing neural constraints on gait', Entropy, 23(5), 541. doi: 10.3390/e23050541.",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8145014/"
+            },
+            {
+              "text": "Nooij, S.A.E., Pretto, P. and Bülthoff, H.H. (2018) 'More vection means more velocity storage activity: a factor in visually induced motion sickness?', Experimental Brain Research, 236(11), pp. 3031–3041. doi: 10.1007/s00221-018-5340-1.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30120498/"
+            }
+          ],
+          "note": "Разом вони показують, що саме лише коливальний зоровий рух — без будь-якого фізичного руху — викликає сприйняття власного руху, що вертикальне коливання точки огляду («погойдування всього поля зору» в застосунку) вимірно посилює цю ілюзію і, як застереження, що сильніша векція також пов’язана з вищим ризиком зорово спричиненої заколисуваності — тому застосунок тримає рух повільним і налаштовуваним, а не максимізує силу векції.",
+          "title": "Оптичний потік, векція та сприйняття власного руху"
+        },
+        {
+          "citations": [
+            {
+              "text": "Yang, A.H.X., Khwaounjoo, P. and Cakmak, Y.O. (2021) 'Directional effects of whole-body spinning and visual flow in virtual reality on vagal neuromodulation', Journal of Vestibular Research, 31(6), pp. 479–494. doi: 10.3233/VES-201574.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/34024797/"
+            },
+            {
+              "text": "Kuldavletova, O., Denise, P., Normand, H., Quarck, G. and Etard, O.M. (2023) 'Both whole-body rotation and visual flow induce cardiovascular autonomic response in human, but visual response is overridden by vestibular stimulation', Scientific Reports, 13, 4191. doi: 10.1038/s41598-023-31431-z.",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10015060/"
+            }
+          ],
+          "note": "Обидва дослідження показують, що сам лише оптичний потік — без фізичного руху — вимірно зміщує вагусну/парасимпатичну активність, фізіологічну основу твердження про «заспокійливий» узгоджений зоровий потік.",
+          "title": "Зоровий потік і вегетативна (вагусна/парасимпатична) реакція"
+        },
+        {
+          "citations": [
+            {
+              "text": "Bayer, L., Constantinescu, I., Perrig, S., Vienne, J., Vidal, P.-P., Mühlethaler, M. and Schwartz, S. (2011) 'Rocking synchronizes brain waves during a short nap', Current Biology, 21(12), pp. R461–R462. doi: 10.1016/j.cub.2011.05.012.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21683897/"
+            },
+            {
+              "text": "Omlin, X., Crivelli, F., Näf, M., Heinicke, L., Skorucak, J., Malafeev, A., Fernandez Guerrero, A., Riener, R. and Achermann, P. (2018) 'The effect of a slowly rocking bed on sleep', Scientific Reports, 8, 2156. doi: 10.1038/s41598-018-19880-3.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29391413/"
+            },
+            {
+              "text": "Perrault, A.A., Khani, A., Quairiaux, C., Kompotis, K., Franken, P., Mühlethaler, M., Schwartz, S. and Bayer, L. (2019) 'Whole-night continuous rocking entrains spontaneous neural oscillations with benefits for sleep and memory', Current Biology, 29(3), pp. 402–411.e3. doi: 10.1016/j.cub.2018.12.028.",
+              "url": "https://doi.org/10.1016/j.cub.2018.12.028"
+            },
+            {
+              "text": "van Sluijs, R.M., Rondei, Q.J., Schluep, D., Jäger, L., Riener, R., Achermann, P. and Wilhelm, E. (2020) 'Effect of rocking movements on afternoon sleep', Frontiers in Neuroscience, 13, 1446. doi: 10.3389/fnins.2019.01446.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/32038144/"
+            },
+            {
+              "text": "Subramaniam, A., Eberhard-Moscicka, A.K., Ertl, M. and Mast, F.W. (2023) 'Rocking devices and the role of vestibular stimulation on sleep — a systematic review', Clinical and Translational Neuroscience, 7(4), 40. doi: 10.3390/ctn7040040.",
+              "url": "https://doi.org/10.3390/ctn7040040"
+            }
+          ],
+          "note": "Ці дослідження — пряма доказова база для центральної аналогії застосунку: повільне (близько 0,25 Гц) пасивне погойдування — той самий низькочастотний вертикальний рух («хитавиця»), який камера застосовує до всього поля зору, — вимірно сприяє розслабленню, швидшому засинанню й глибшому сну в людей і, як вважають, діє через ритмічну вестибулярну стимуляцію.",
+          "title": "Погойдування, вестибулярна («хитавиця») стимуляція, сон і розслаблення"
+        },
+        {
+          "citations": [
+            {
+              "text": "Ulrich, R.S., Simons, R.F., Losito, B.D., Fiorito, E., Miles, M.A. and Zelson, M. (1991) 'Stress recovery during exposure to natural and urban environments', Journal of Environmental Psychology, 11(3), pp. 201–230. doi: 10.1016/S0272-4944(05)80184-7.",
+              "url": "https://doi.org/10.1016/S0272-4944(05)80184-7"
+            },
+            {
+              "text": "White, M.P., Smith, A., Humphryes, K., Pahl, S., Snelling, D. and Depledge, M. (2010) 'Blue space: the importance of water for preference, affect, and restorativeness ratings of natural and built scenes', Journal of Environmental Psychology, 30(4), pp. 482–493. doi: 10.1016/j.jenvp.2010.04.004.",
+              "url": "https://doi.org/10.1016/j.jenvp.2010.04.004"
+            }
+          ],
+          "note": "Основоположне дослідження Ульріха показує, що відео природних сцен забезпечує швидше фізіологічне відновлення після стресу, ніж відео міських; Вайт і співавт. виявили, що сцени з водою отримують вищі оцінки вподобання, позитивного афекту й відновлювального впливу, ніж аналогічні сцени без води, — пряме емпіричне обґрунтування ефекту «блакитного розуму» від спостереження за водою, незалежно від ілюзії руху.",
+          "title": "Спостереження за водою та відновлення після стресу («блакитний розум»)"
+        }
+      ],
+      "intro": "Справжні рецензовані дослідження, пов’язані з поняттями сприйняття, згаданими на попередніх сторінках, — оптичним потоком, векцією та низькочастотною (погойдування/«хитавиця») вестибулярною стимуляцією, — а також зі спостереженням «блакитного розуму» про споглядання води. Цитати оформлено в гарвардському стилі, кожна має посилання на PubMed/PMC або DOI видавця.",
+      "scopeNoteBody": "Жодне з наведених досліджень не проводилося на Aquafulness, і жодне не перевіряє саме візуалізацію плавання в океані. Вони встановлюють окремі перцептивні й фізіологічні ефекти — що узгоджений оптичний потік і векцію можна викликати зорово, що повільне погойдування/вестибулярна стимуляція пов’язані з розслабленням і засинанням і що споглядання води й природи пов’язане з відновленням після стресу, — які дизайн поєднує за аналогією. Як зазначено у відмовах від відповідальності в інших місцях застосунку, це міркування дизайну, що ґрунтуються на наявній літературі й особистому досвіді, а не клінічне твердження про сам Aquafulness.",
+      "scopeNoteLabel": "Примітка щодо охоплення:",
+      "seeAlsoBefore": "Див. також:",
+      "seeAlsoLink": "Оптичний потік і кінестетичний рух",
+      "title": "Наукові джерела"
+    }
+  },
+  "edgeFilter": {
+    "dir": {
+      "x": "РЕБРА ВЗДОВЖ X",
+      "y": "РЕБРА ВЗДОВЖ Y (ВЕРТИКАЛЬНО)",
+      "z": "РЕБРА ВЗДОВЖ Z",
+      "other": "ІНШІ РЕБРА (ДІАГОНАЛЬ)"
+    },
+    "range": "ОБМЕЖИТИ ОБЛАСТЮ",
+    "min": "{{axis}} ВІД",
+    "max": "{{axis}} ДО"
+  },
+  "hud": {
+    "audioMuteAria": "Вимкнути звук",
+    "audioOffTitle": "Звук вимкнено",
+    "audioOnTitle": "Звук увімкнено",
+    "audioUnmuteAria": "Увімкнути звук",
+    "cameraDrawer": {
+      "closeAria": "Закрити налаштування камери",
+      "closeLabel": "ЗАКРИТИ",
+      "openAria": "Відкрити налаштування камери"
+    },
+    "fullscreenEnterAria": "Повноекранний режим",
+    "fullscreenExitAria": "Вийти з повноекранного режиму",
+    "intervalFixedLabel": "Інтервал {{n}}/{{total}}",
+    "intervalInfiniteLabel": "Інтервал {{n}}",
+    "intervalRemaining": "залишилось {{time}}",
+    "joystick": {
+      "swingXZ": "ГОЙДАЛКА XZ",
+      "autoAlternate": "АВТОЗМІНА",
+      "current": "ТЕЧІЯ",
+      "freeFall": "ВІЛЬНЕ ПАДІННЯ",
+      "heave": "ПІДЙОМ",
+      "jump": "СТРИБОК",
+      "levelDrift": "ДРЕЙФ РІВНЯ",
+      "look": "ПОГЛЯД",
+      "lookSpin": "ОБЕРТ. ПОГЛЯДУ",
+      "tornadoCenter": "ДО ЦЕНТРУ",
+      "nav": "НАВ",
+      "noclipDriftXZ": "ДРЕЙФ XZ",
+      "noclipDriftY": "ДРЕЙФ Y",
+      "reverseRise": "ЗВОР. ПІДЙОМ",
+      "sway": "ХИТАННЯ",
+      "waveDirection": "НАПР. ХВИЛЬ",
+      "airflow": "ПОТІК ПОВІТРЯ",
+      "body": "ТІЛО"
+    },
+    "loading": "ЗАВАНТАЖЕННЯ…",
+    "offline": "ОФЛАЙН",
+    "phoneCloseAria": "Закрити телефон",
+    "phoneCloseTitle": "Закрити телефон",
+    "phoneOpenAria": "Відкрити телефон",
+    "phoneOpenTitle": "Відкрити телефон (bathOS, трансляція на екрани)",
+    "respawnAria": "Повернутися на початок",
+    "settingsCloseAria": "Закрити налаштування",
+    "settingsCloseLabel": "ЗАКРИТИ",
+    "settingsOpenAria": "Відкрити налаштування",
+    "settingsOpenLabel": "НАЛАШТУВАННЯ",
+    "shareBathAria": "Поділитися посиланням на купання",
+    "slider": {
+      "frequency": "ЧАСТОТА",
+      "tempo": "ТЕМП",
+      "wave": "ХВИЛЯ"
+    },
+    "timeTravelOpenAria": "Відкрити подорож у часі",
+    "tornadoToggle": {
+      "tornado": "ТОРНАДО",
+      "whirlpool": "ВИР"
+    },
+    "totalLabel": " · Усього ",
+    "driftStop": "ЗУПИНИТИ ДРЕЙФ",
+    "streamify": {
+      "exitWhirlpool": "ВИЙТИ З ВИРУ",
+      "exitCurrent": "ВИЙТИ З ТЕЧІЇ"
+    },
+    "levelReset": "СКИНУТИ РІВЕНЬ",
+    "drawerTab": {
+      "sky": "НЕБО",
+      "level": "РІВЕНЬ"
+    },
+    "torusToggleAria": "Увімк./вимк. кільця басейну"
+  },
+  "interval": {
+    "type": {
+      "fixed": "ФІКСОВАНІ ІНТЕРВАЛИ",
+      "infinite": "НЕСКІНЧЕННО"
+    }
+  },
+  "language": {
+    "da": "Данська",
+    "en": "Англійська",
+    "fi": "Фінська",
+    "label": "МОВА",
+    "no": "Норвезька",
+    "sv": "Шведська",
+    "de": "Німецька",
+    "ru": "Російська",
+    "uk": "Українська",
+    "hy": "Вірменська"
+  },
+  "licenses": {
+    "backToAbout": "Про застосунок",
+    "backToApp": "Назад до застосунку",
+    "columns": {
+      "license": "Ліцензія",
+      "package": "Пакет",
+      "version": "Версія"
+    },
+    "count": "Пакетів з відкритим кодом: {{count}}",
+    "intro": "Aquafulness став можливим завдяки багатьом чудовим вільним програмам з відкритим кодом. Оскільки деякі з них вимагають зазначити посилання або ліцензію, ми хочемо віддати належне всьому чудовому ПЗ, що зробило цей застосунок можливим, — ось повний список.",
+    "tableHeading": "Пакети",
+    "title": "Ліцензії сторонніх компонентів"
+  },
+  "live": {
+    "badge": "НАЖИВО",
+    "cellsUnit": "клітин",
+    "followerFlow": "Потік ці до 28 млрд підписників",
+    "viewerBillion": " млрд",
+    "viewerMillion": " млн",
+    "viewerThousand": " тис."
+  },
+  "offline": {
+    "downloadDismiss": "Сховати",
+    "downloadPercent": "Готово {{percent}}%",
+    "downloadTitle": "Завантаження для роботи офлайн"
+  },
+  "options": {
+    "backdrop": {
+      "off": "ВИМК",
+      "vanern": "Венерн"
+    },
+    "bottom": {
+      "clouds": "Хмари",
+      "coral": "Корали",
+      "custom": "Власне",
+      "darkBottom": "Темне дно",
+      "lightSand": "Світлий пісок",
+      "off": "ВИМК",
+      "sand": "Пісок",
+      "stone": "Камінь"
+    },
+    "torusTexture": {
+      "off": "ВИМК",
+      "sand": "Пісок"
+    },
+    "waterColor": {
+      "archipelago": "Шхери",
+      "caribbean": "Кариби",
+      "deepSea": "Глибоке море",
+      "mediterranean": "Середземне море",
+      "nordic": "Північне море",
+      "tropical": "Тропіки"
+    },
+    "waterSound": {
+      "advanced": "Розширений",
+      "ocean": "Океан",
+      "simple": "Простий"
+    }
+  },
+  "phone": {
+    "addLabel": "Додати",
+    "appRemote": "Пульт",
+    "appScreens": "Екрани",
+    "appSettings": "Налаштування",
+    "backTitle": "Назад",
+    "bathOS": "bathOS",
+    "bookmarkTitle": "Закладка",
+    "castTitle": "Транслювати на екран",
+    "closeTitle": "Закрити",
+    "emptyScreen": "(порожній екран)",
+    "forwardTitle": "Уперед",
+    "homeTitle": "Додому",
+    "lockScreen": "Екран блокування",
+    "lockTitle": "Заблокувати",
+    "menuTitle": "Меню",
+    "mobileLabel": "Телефон",
+    "namePlaceholder": "Назва",
+    "newMobile": "Новий телефон",
+    "newSmartTv": "Новий смарт-ТВ",
+    "removeAllScreens": "Видалити всі екрани",
+    "resizeTitle": "Змінити розмір",
+    "rotateTitle": "Повернути (книжкова/альбомна)",
+    "searchOrEnterUrl": "Пошук або вебадреса",
+    "searchOrEnterUrlShort": "Пошук або адреса",
+    "searchPlaceholder": "Пошук",
+    "signalTitle": "Сигнал",
+    "title": "ТЕЛЕФОН",
+    "tvLabel": "ТБ",
+    "unlockHint": "Натисніть, щоб розблокувати",
+    "urlPlaceholder": "Вебадреса"
+  },
+  "presets": {
+    "auditLoadConfirm": "Це замінить ваші поточні налаштування, положення та погляд. Незбережені зміни буде втрачено.",
+    "auditLoadConfirmTitle": "Відновити цей знімок?",
+    "auditNamePrompt": "Назвати знімок:",
+    "auditReasons": {
+      "automatic": "Автоматично",
+      "export": "Експорт",
+      "resume": "Повернення до застосунку",
+      "session": "Початок сеансу",
+      "share": "Поширено"
+    },
+    "auditTrail": "ІСТОРІЯ",
+    "all": "УСІ НАЛАШТУВАННЯ",
+    "chooseAuditEntry": "ВИБРАТИ ЗНІМОК…",
+    "choosePreset": "ВИБРАТИ ЗБЕРЕЖЕНЕ…",
+    "chooseState": "ВИБРАТИ ЗБЕРЕЖЕНЕ…",
+    "copied": "СКОПІЙОВАНО!",
+    "copyLink": "КОПІЮВАТИ ПОСИЛАННЯ",
+    "delete": "ВИДАЛИТИ",
+    "deleteConfirm": "Видалити цей збережений пресет?",
+    "deleteStateConfirm": "Видалити цей збережений стан?",
+    "export": "ЕКСПОРТ",
+    "exportAll": "ЕКСПОРТУВАТИ ВСЕ",
+    "exportAuditTrail": "ЕКСПОРТ ІСТОРІЇ",
+    "generateLink": "СТВОРИТИ ПОСИЛАННЯ",
+    "generating": "СТВОРЕННЯ…",
+    "import": "ІМПОРТ",
+    "invalidLibraryFile": "Не вдалося прочитати файл — перевірте, що це коректний файл експорту Aquafulness.",
+    "invalidPresetFile": "Не вдалося прочитати файл пресету — переконайтеся, що це коректний JSON-файл.",
+    "invalidStateFile": "Не вдалося прочитати файл стану — переконайтеся, що це коректний JSON-файл.",
+    "exportFailed": "Не вдалося зберегти файл. Нічого не експортовано.",
+    "exportNeedsAppUpdate": "Цей файл завеликий для цієї версії застосунку. Оновіть застосунок і спробуйте знову. Нічого не експортовано.",
+    "library": "УСЕ ЗБЕРЕЖЕНЕ",
+    "libraryImported": "Імпортовано збережених режимів: {{count}}.",
+    "load": "ЗАВАНТАЖИТИ",
+    "loadConfirm": "Це замінить ваші поточні налаштування в цій категорії. Незбережені зміни буде втрачено.",
+    "loadConfirmTitle": "Завантажити цей пресет?",
+    "loadStateConfirm": "Це замінить ваші поточні налаштування, положення, погляд і течію. Незбережені зміни буде втрачено.",
+    "loadStateConfirmTitle": "Завантажити цей стан?",
+    "nameAuditEntry": "НАЗВАТИ",
+    "save": "ЗБЕРЕГТИ",
+    "savePromptTitle": "Зберегти як:",
+    "saveStatePromptTitle": "Зберегти стан як:",
+    "restoreAuditEntry": "ВІДНОВИТИ",
+    "scope": {
+      "kamera": "ПРЕСЕТ КАМЕРИ",
+      "ljud": "ПРЕСЕТ ЗВУКУ",
+      "miljo": "ПРЕСЕТ ОТОЧЕННЯ",
+      "vagor": "ПРЕСЕТ ХВИЛЬ",
+      "vatten": "ПРЕСЕТ ВОДИ"
+    },
+    "shareBathDescriptionPlaceholder": "Опис (необов’язково)",
+    "shareBathError": "Не вдалося створити посилання — спробуйте ще раз.",
+    "shareBathLink": "ПОДІЛИТИСЯ ПОСИЛАННЯМ НА КУПАННЯ",
+    "scanBathLink": "Відскануйте, щоб відкрити це купання",
+    "bathLinkQrTooLong": "Посилання задовге для QR-коду. Скопіюйте посилання.",
+    "shareBathTitlePlaceholder": "Назва (необов’язково)",
+    "shareNative": "ПОДІЛИТИСЯ…",
+    "state": "СТАН (усе + положення, погляд, течія, хитання)"
+  },
+  "privacy": {
+    "backToApp": "Назад до застосунку",
+    "intro": "На цій сторінці простими словами пояснено, що відбувається з вашими даними, коли ви користуєтеся Aquafulness.",
+    "lastUpdated": "Останнє оновлення: 28 серпня 2026 р.",
+    "sections": {
+      "contact": {
+        "body": "З будь-якими питаннями щодо цієї політики конфіденційності звертайтеся до Александера Форселіуса за адресою drsounds@gmail.com.",
+        "heading": "Питання"
+      },
+      "localStorage": {
+        "body": "Aquafulness використовує локальне сховище вашого браузера, щоб запам’ятовувати налаштування й персоналізувати роботу — наприклад, вибрану мову, налаштування хвиль і камери та збережені пресети. Ці дані залишаються на вашому пристрої, ніколи не передаються Александеру Форселіусу чи третім особам і можуть бути видалені будь-коли очищенням даних сайту цього застосунку в браузері.",
+        "heading": "Локальне сховище"
+      },
+      "thirdParty": {
+        "body": "Aquafulness сам не вбудовує сторонню рекламу, пікселі відстеження чи віджети соціальних мереж.",
+        "heading": "Треті сторони"
+      },
+      "tracking": {
+        "heading": "Збирання даних і відстеження",
+        "points": [
+          "Сам Aquafulness не відстежує, не збирає і не продає персональні дані.",
+          "Застосунок розміщено на Lovable, платформа якого веде власне стандартне журналювання хостингу та інфраструктури й може вмикати анонімізовану аналітику використання (наприклад, Google Analytics) у межах свого стандартного сервісу — це налаштовує хостинг-платформа, а не оператор застосунку, і це не використовується для вашої особистої ідентифікації.",
+          "Обліковий запис не потрібен, і сам застосунок ніколи не запитує у вас особисту інформацію."
+        ]
+      }
+    },
+    "title": "Політика конфіденційності"
+  },
+  "remote": {
+    "hojd": "ВИСОТА",
+    "levelDrift": "ДРЕЙФ РІВНЯ",
+    "strom": "ТЕЧІЯ",
+    "svaj": "ХИТАННЯ",
+    "syncButton": "СИНХР. ХВИЛЬ З ХИТАННЯМ: {{state}}",
+    "syncTitle": "НАПРЯМОК ХВИЛЬ автоматично стежить за НАПРЯМКОМ ХИТАННЯ (типово: увімк.)",
+    "title": "ПУЛЬТ",
+    "vagrikt": "НАПР. ХВИЛЬ"
+  },
+  "sceneryPresets": {
+    "buttonAriaLabel": "Вибрати краєвид і зберегти пресети",
+    "buttonTitle": "КРАЄВИД",
+    "choosePreset": "ВИБРАТИ ЗБЕРЕЖЕНЕ…",
+    "delete": "ВИДАЛИТИ",
+    "deleteConfirm": "Видалити цей збережений краєвид?",
+    "load": "ЗАВАНТАЖИТИ",
+    "loadConfirm": "Це замінить поточну сцену, оточення і поверхню води.",
+    "loadConfirmTitle": "Завантажити цей краєвид?",
+    "save": "ЗБЕРЕГТИ",
+    "savePromptTitle": "Зберегти краєвид як:",
+    "title": "КРАЄВИД"
+  },
+  "screens": {
+    "editModeDescription": "Призупиняє хвилі й рух камери, щоб точно переміщати, обертати й масштабувати екрани ТБ/телефонів у 3D-виді.",
+    "editModeOff": "РЕЖИМ РЕДАГУВАННЯ",
+    "editModeOn": "ВИЙТИ З РЕДАГУВАННЯ",
+    "editModeTitleOff": "Режим редагування (зупиняє хвилі й рух)",
+    "editModeTitleOn": "Вийти з режиму редагування",
+    "title": "КЕРУВАННЯ ЕКРАНАМИ"
+  },
+  "settings": {
+    "backAriaLabel": "Назад до розділів налаштувань",
+    "categories": {
+      "bather": "ПЛАВЕЦЬ",
+      "scene": "СЦЕНА",
+      "sea": "МОРЕ",
+      "system": "СИСТЕМА"
+    },
+    "groups": {
+      "app": {
+        "desc": "Мова, тема, екстремальні межі, про застосунок",
+        "label": "Загальні"
+      },
+      "apps": {
+        "desc": "Увімкнення та вимкнення функцій",
+        "label": "Застосунки"
+      },
+      "bather": {
+        "desc": "Окуляри та каптур",
+        "label": "Плавець"
+      },
+      "bottom": {
+        "desc": "Дно, глибина та коливання глибини",
+        "label": "Дно і глибина"
+      },
+      "camera": {
+        "desc": "Положення, поле зору, поворот, блокування екрана",
+        "label": "Камера"
+      },
+      "clouds": {
+        "desc": "Шари хмар, 3D-хмари, хмаринки",
+        "label": "Хмари"
+      },
+      "drift": {
+        "desc": "Напрямок течії, хитання, прибій, дрейф у відкритій воді",
+        "label": "Течія і дрейф"
+      },
+      "effects": {
+        "desc": "Тороїдальні кільця та неон",
+        "label": "Ефекти"
+      },
+      "events": {
+        "desc": "Конфеті та феєрверки",
+        "label": "Події"
+      },
+      "graphics": {
+        "desc": "Продуктивність, роздільність, освітлення, тіні, ретро",
+        "label": "Графіка"
+      },
+      "interval": {
+        "desc": "Сеанси, тривалість, статистика",
+        "label": "Інтервальні сеанси"
+      },
+      "mode": {
+        "desc": "Плавання, гойдалка, політ, торнадо, атракціон",
+        "label": "Режим руху"
+      },
+      "place": {
+        "desc": "Сцена, точка появи, межа світу, розмір кімнати",
+        "label": "Місце і світ"
+      },
+      "sound": {
+        "desc": "Звук води, гучність, просторовий звук",
+        "label": "Звук"
+      },
+      "state": {
+        "desc": "Пресети, повний стан, краєвиди, поширення, скидання",
+        "label": "Збереження, завантаження і краєвиди"
+      },
+      "time": {
+        "desc": "Час доби, годинник, оточення та епоха, фон",
+        "label": "Час"
+      },
+      "water": {
+        "desc": "Колір, відбиття, піна, каустика, світіння",
+        "label": "Вода"
+      },
+      "waves": {
+        "desc": "Висота, швидкість, частота, погойдування, форма хвилі",
+        "label": "Хвилі"
+      },
+      "weather": {
+        "desc": "Північне сяйво, підводний серпанок, вітер і сніг",
+        "label": "Погода"
+      },
+      "roaming": {
+        "desc": "Рухайтеся тілом: рух із застосунку Roaming, швидкості, призначення жестів, вікно налагодження",
+        "label": "Roaming"
+      },
+      "gamepad": {
+        "desc": "Ігровий контролер: призначення кнопок, мертва зона, чутливість, вікно налагодження",
+        "label": "Геймпад"
+      },
+      "voice": {
+        "label": "Голос",
+        "desc": "Керуйте застосунком голосом: режими, рухи та будь-яке налаштування за назвою"
+      },
+      "pip": {
+        "label": "Картинка в картинці",
+        "desc": "Купання триває в маленькому плаваючому вікні, коли ви виходите із застосунку"
+      },
+      "shortcuts": {
+        "label": "Головний екран",
+        "desc": "Ярлики, розташування кнопок, експорт та імпорт"
+      }
+    },
+    "languageTitle": "Мова",
+    "layout": {
+      "toList": "Показати списком",
+      "toTabs": "Показати вкладками"
+    },
+    "presetsPerGroupTitle": "ПРЕСЕТИ ЗА КАТЕГОРІЯМИ",
+    "reset": "СКИНУТИ",
+    "resetAriaLabel": "Скинути елементи керування до типових значень",
+    "resetConfirm": "Усі елементи керування буде скинуто до типових значень (час доби не змінюється).",
+    "resetConfirmTitle": "Скинути до типових?",
+    "resetTitle": "Скинути елементи керування (час доби не змінюється)",
+    "restore": "ВІДНОВИТИ",
+    "restoreAriaLabel": "Повернутися до останнього збереженого положення камери",
+    "restoreTitle": "Повернутися до останнього збереженого положення та напрямку камери",
+    "saveMenuAriaLabel": "Зберегти й завантажити пресети або повний стан",
+    "saveMenuTitle": "ЗБЕРЕГТИ І ЗАВАНТАЖИТИ",
+    "sceneryTitle": "КРАЄВИДИ",
+    "search": {
+      "clear": "Очистити пошук",
+      "noResults": "Немає налаштувань, що відповідають запиту.",
+      "placeholder": "Пошук налаштувань"
+    },
+    "shareAndResetTitle": "ПОДІЛИТИСЯ І СКИНУТИ",
+    "tabs": {
+      "kamera": "КАМЕРА",
+      "ljud": "ЗВУК",
+      "miljo": "ОТОЧЕННЯ",
+      "tema": "ТЕМА",
+      "vagor": "ХВИЛІ",
+      "vatten": "ВОДА"
+    },
+    "tabsAriaLabel": "Вкладки налаштувань",
+    "title": "НАЛАШТУВАННЯ",
+    "apps": {
+      "hint": "Вмикайте й вимикайте функції. Вимкнений застосунок прихований, беззвучний і нічого не робить. Під час увімкнення вмикається й усе, що йому потрібно; під час вимкнення вимикається все, що від нього залежить.",
+      "needs": "Потрібно: {{list}}"
+    }
+  },
+  "spacify": {
+    "hint": "Необов’язково: увійдіть в обліковий запис Spacify, щоб збережені стани, пресети й краєвиди були на всіх ваших пристроях.",
+    "label": "SPACIFY",
+    "signIn": "УВІЙТИ",
+    "signInFailed": "Не вдалося увійти через Spacify.",
+    "signOut": "ВИЙТИ",
+    "signOutConfirm": "Вийти зі Spacify? Усе збережене залишиться на цьому пристрої; просто припиниться синхронізація.",
+    "signedIn": "ВХІД ВИКОНАНО",
+    "signingIn": "Вхід через Spacify…",
+    "syncFailed": "ПОМИЛКА СИНХРОНІЗАЦІЇ",
+    "syncNow": "СИНХРОНІЗУВАТИ",
+    "synced": "СИНХРОНІЗОВАНО",
+    "syncing": "СИНХРОНІЗАЦІЯ…"
+  },
+  "splash": {
+    "copyright": "© {{year}} {{name}}. Усі права захищено.",
+    "logoAlt": "Aquafulness",
+    "startBath": "Почати купання",
+    "starting": "Запуск…"
+  },
+  "stringLights": {
+    "title": "ГІРЛЯНДИ",
+    "string": "ГІРЛЯНДА",
+    "addInFront": "ДОДАТИ ПЕРЕДІ МНОЮ",
+    "duplicate": "ДУБЛЮВАТИ",
+    "moveHere": "ПЕРЕМІСТИТИ СЮДИ",
+    "remove": "ВИДАЛИТИ",
+    "visible": "ВИДИМА",
+    "section": "НАЛАШТУВАННЯ ДЛЯ",
+    "x": "ПОЛОЖЕННЯ X",
+    "z": "ПОЛОЖЕННЯ Z",
+    "yaw": "НАПРЯМОК",
+    "span": "ПРОЛІТ",
+    "heightA": "ПОЧАТКОВА ВИСОТА",
+    "heightB": "КІНЦЕВА ВИСОТА",
+    "curve": "КРИВА ПРОВИСАННЯ",
+    "sag": "ПРОВИС",
+    "drapes": "ДУГИ",
+    "sway": "ГОЙДАННЯ НА ВІТРІ",
+    "wireColor": "КОЛІР ДРОТУ",
+    "bulbCount": "ЛАМПОЧКИ",
+    "bulbStyle": "ФОРМА ЛАМПОЧОК",
+    "bulbSize": "РОЗМІР ЛАМПОЧОК",
+    "bulbDrop": "ДОВЖИНА ПІДВІСУ",
+    "brightness": "ЯСКРАВІСТЬ",
+    "glow": "СВІТІННЯ",
+    "glowSize": "РОЗМІР СВІТІННЯ",
+    "emitLight": "ОСВІТЛЮЄ СЦЕНУ",
+    "palette": "ПАЛІТРА",
+    "color": "КОЛІР",
+    "pattern": "ВІЗЕРУНОК",
+    "blockSize": "ЛАМПОЧОК НА КОЛІР",
+    "anim": "АНІМАЦІЯ",
+    "speed": "ШВИДКІСТЬ",
+    "animDepth": "ГЛИБИНА",
+    "direction": "НАПРЯМОК",
+    "forward": "УПЕРЕД",
+    "backward": "НАЗАД",
+    "emitters": "ДЖЕРЕЛА СВІТЛА (МАКС.)",
+    "dayGlow": "СВІТІННЯ ВДЕНЬ",
+    "here": "Ви перебуваєте в X {{x}}, Z {{z}}",
+    "sections": {
+      "placement": "РОЗМІЩЕННЯ",
+      "curve": "ПІДВІС",
+      "bulbs": "ЛАМПОЧКИ",
+      "colors": "КОЛЬОРИ",
+      "animation": "АНІМАЦІЯ"
+    },
+    "curves": {
+      "catenary": "ЛАНЦЮГОВА ЛІНІЯ",
+      "parabola": "ПАРАБОЛА",
+      "festoon": "ФЕСТОН",
+      "straight": "НАТЯГНУТО"
+    },
+    "bulbs": {
+      "globe": "КУЛЯ",
+      "fairy": "МІНІ",
+      "c9": "C9",
+      "lantern": "ЛІХТАРИК",
+      "star": "ЗІРКА"
+    },
+    "palettes": {
+      "warm": "ТЕПЛИЙ БІЛИЙ",
+      "coolwhite": "ХОЛОДНИЙ БІЛИЙ",
+      "classic": "КЛАСИКА",
+      "christmas": "РІЗДВО",
+      "candy": "ЛЬОДЯНИК",
+      "ocean": "ОКЕАН",
+      "sunset": "ЗАХІД СОНЦЯ",
+      "neon": "НЕОН",
+      "midsummer": "КУПАЛА",
+      "custom": "ВЛАСНА"
+    },
+    "patterns": {
+      "repeat": "ПОВТОР",
+      "mirror": "ДЗЕРКАЛО",
+      "blocks": "БЛОКИ",
+      "gradient": "ГРАДІЄНТ",
+      "random": "ВИПАДКОВО"
+    },
+    "anims": {
+      "steady": "ПОСТІЙНО",
+      "twinkle": "МЕРЕХТІННЯ",
+      "chase": "БІГУЧИЙ ВОГОНЬ",
+      "fade": "ЗГАСАННЯ",
+      "pulse": "ПУЛЬСАЦІЯ",
+      "alternate": "ЧЕРГУВАННЯ",
+      "colorshift": "ЗМІНА КОЛЬОРУ"
+    },
+    "edge": {
+      "title": "ПО РЕБРАХ",
+      "includeImported": "ТАКОЖ ІМПОРТОВАНІ GLB",
+      "spacing": "КРОК ЛАМПОЧОК",
+      "maxBulbs": "МАКС. ЛАМПОЧОК",
+      "radius": "РАДІУС НАВКОЛО ВАС (0 = УСЯ СЦЕНА)"
+    }
+  },
+  "swing": {
+    "preset": {
+      "clouds": "ХМАРИ",
+      "custom": "ВЛАСНЕ",
+      "water": "ВОДА"
+    },
+    "waveform": {
+      "pendulum": "МАЯТНИК",
+      "sine": "СИНУС",
+      "square": "МЕАНДР",
+      "triangle": "ТРИКУТНИК"
+    }
+  },
+  "terms": {
+    "backToApp": "Назад до застосунку",
+    "intro": "На цій сторінці викладено умови, на яких ви можете використовувати Aquafulness.",
+    "lastUpdated": "Останнє оновлення: 19 вересня 2026 р.",
+    "sections": {
+      "authorizedUse": {
+        "academicResearch": {
+          "body": "Використання цього програмного забезпечення, зокрема його візуальних, акустичних чи імітованих механік руху, як втручання, стимулу чи інструменту вимірювання в будь-яких клінічних випробуваннях, спостережних дослідженнях чи академічних дослідженнях.",
+          "term": "Академічні та наукові дослідження"
+        },
+        "clinicalDeployment": {
+          "body": "Впровадження цього застосунку в закладах охорони здоров’я, програмах психологічного лікування чи формальних сеансах терапії.",
+          "term": "Клінічне або терапевтичне застосування"
+        },
+        "contact": "З питань академічної співпраці, дослідницького ліцензування чи інституційних випробувань звертайтеся: drsounds@gmail.com.",
+        "dataCollection": {
+          "body": "Будь-яке автоматизоване чи структуроване вилучення, збирання чи журналювання показників роботи застосунку, сенсорних реакцій або взаємодії користувачів для досліджень чи порівняльних звітів.",
+          "term": "Систематичне збирання даних"
+        },
+        "heading": "Дозволене використання та обмеження для досліджень",
+        "intro": "Цей застосунок надається виключно для особистого некомерційного відпочинку та доброго самопочуття. Він не є медичним виробом і не призначений для діагностичного, терапевтичного чи медичного використання.",
+        "prohibitedIntro": "Наведені нижче види використання суворо заборонені без попередньої явної письмової згоди та офіційної угоди з правовласником:"
+      }
+    },
+    "title": "Умови використання"
+  },
+  "theme": {
+    "title": "ТЕМА",
+    "aqua": "AQUA",
+    "aquaDescription": "Класичний вигляд темного скла — без змін.",
+    "scifi": "SCI-FI",
+    "scifiDescription": "Сяйне скло з лініями, схожими на діоди, — виберіть свій акцентний колір нижче.",
+    "spa": "SPA",
+    "spaDescription": "Мінімалістичні пласкі білі або чорні поверхні — кнопки отримують м’який бірюзовий градієнт.",
+    "aspectRatio": "СПІВВІДНОШЕННЯ СТОРІН",
+    "aspectScreen": "ЗА ЕКРАНОМ",
+    "overlayLayout": "ЕЛЕМЕНТИ КЕРУВАННЯ ТА НАКЛАДКИ",
+    "overlayLayout_follow": "ЗА ВИДОМ",
+    "overlayLayout_independent": "УВЕСЬ ЕКРАН",
+    "aspectReset": "СКИНУТИ СПІВВІДНОШЕННЯ СТОРІН",
+    "aspectResetHint": "Скидає лише співвідношення сторін і розташування накладок, більше нічого. Також працює через Ctrl/Cmd+Shift+0 або якщо відкрити застосунок з ?resetAspect в адресі.",
+    "aspectResetDone": "СПІВВІДНОШЕННЯ СТОРІН СКИНУТО ✓",
+    "accentHue": "АКЦЕНТНИЙ КОЛІР",
+    "colorScheme": "РЕЖИМ",
+    "light": "СВІТЛИЙ",
+    "dark": "ТЕМНИЙ",
+    "blur": "РОЗМИТТЯ СКЛА",
+    "blurHint": "Ефект розмиття за панелями. Типово вимкнено для кращої продуктивності.",
+    "logo": "ЛОГОТИП УГОРІ ПРАВОРУЧ",
+    "logoHint": "Логотип у правому верхньому куті головного екрана. Сховайте його для чистого вигляду.",
+    "glass": "LIQUID GLASS",
+    "glassDescription": "Плинне заломлювальне скло з підсвіченими краями — налаштуйте розмиття, заломлення, відтінок, непрозорість і кути нижче. Навантажує GPU більше за інші теми.",
+    "glass_tintHue": "КОЛІР ВІДТІНКУ",
+    "glass_blur": "РОЗМИТТЯ",
+    "glass_refraction": "ЗАЛОМЛЕННЯ",
+    "glass_saturation": "НАСИЧЕНІСТЬ",
+    "glass_tintStrength": "СИЛА ВІДТІНКУ",
+    "glass_opacity": "НЕПРОЗОРІСТЬ",
+    "glass_highlight": "ВІДБЛИСК КРАЮ",
+    "glass_radius": "РАДІУС КУТІВ",
+    "glass_reset": "СКИНУТИ СКЛО",
+    "glass_hint": "Liquid Glass завжди має власне розмиття (вимкніть РОЗМИТТЯ, щоб заощадити енергію). Заломлення видно в Chrome, Edge і застосунку для Android."
+  },
+  "timeTravel": {
+    "applyButton": "Подорож у часі",
+    "closeButton": "Закрити",
+    "dateLabel": "Дата і час",
+    "description": "Задайте місцеву дату й час (РРРР-ММ-ДДTГГ:ХХ, роки 0000–9999) і швидкість плину часу.",
+    "futuristicNote": "Після 2100 року оточення мають футуристичний вигляд.",
+    "liveButton": "Повернутися в теперішнє",
+    "liveStatus": "Наживо",
+    "liveTag": "ЗАРАЗ",
+    "seekLabel": "Перейти до часу доби",
+    "speedLabel": "Швидкість часу (0–1000×)",
+    "recordedColor": "Колір записаної шкали часу",
+    "liveColor": "Колір шкали реального часу",
+    "seasonalLabel": "Синхронізувати з реальним сходом/заходом сонця (за сезоном)",
+    "title": "Подорож у часі",
+    "travelingStatus": "Подорож у часі"
+  },
+  "tod": {
+    "afternoon": "Пообідній час",
+    "dawn": "Світанок",
+    "dusk": "Сутінки",
+    "midday": "Полудень",
+    "morning": "Ранок",
+    "night": "Ніч"
+  },
+  "userScenes": {
+    "appName": "ВЛАСНІ",
+    "title": "ВЛАСНІ СЦЕНИ",
+    "import": "ІМПОРТ GLB",
+    "importing": "ІМПОРТ…",
+    "importHint": "Завантажте свій файл .glb як сцену. Він зберігається на цьому пристрої й залишається у списку сцен.",
+    "remove": "ВИДАЛИТИ",
+    "removeConfirm": "Видалити імпортовану сцену «{{name}}» з цього пристрою?",
+    "errors": {
+      "empty": "Файл порожній.",
+      "tooLarge": "Файл завеликий — максимум {{max}} МБ.",
+      "notGlb": "Це не файл .glb. Експортуйте сцену як двійковий glTF (.glb).",
+      "unsupportedVersion": "Підтримується лише glTF 2.0. Експортуйте файл знову як glTF 2.0 (.glb).",
+      "corrupt": "Не вдалося прочитати файл — схоже, він пошкоджений або неповний.",
+      "storageFull": "На цьому пристрої недостатньо місця, щоб зберегти сцену.",
+      "storageUnavailable": "На цьому пристрої не можна зберігати сцени (сховище вимкнено, наприклад, у приватному режимі).",
+      "loadFailed": "Не вдалося показати імпортовану сцену — файл може використовувати непідтримуване розширення glTF."
+    }
+  },
+  "wave": {
+    "preset": {
+      "legacy": "СТАРИЙ",
+      "standard": "СТАНДАРТ"
+    }
+  },
+  "wind": {
+    "title": "ВІТЕР",
+    "openAria": "Відкрити панель вітру",
+    "add": "+ ДОДАТИ ВІТЕР",
+    "empty": "Вітрів поки немає. Натисніть ДОДАТИ ВІТЕР — новий вітер дутиме прямо на вас, потім його можна повернути.",
+    "total": "РАЗОМ",
+    "windN": "ВІТЕР {{n}}",
+    "direction": "НАПРЯМОК",
+    "speed": "ШВИДКІСТЬ ВІТРУ",
+    "gust": "ПОРИВЧАСТІСТЬ",
+    "headwind": "НА МЕНЕ",
+    "tailwind": "ЗА МНОЮ",
+    "remove": "ВИДАЛИТИ",
+    "waves": "ВІТЕР → НАПРЯМОК ХВИЛЬ",
+    "wavesStrength": "ВПЛИВ НА ХВИЛІ",
+    "sway": "ВІТЕР → ХИТАННЯ",
+    "swayStrength": "СИЛА ХИТАННЯ",
+    "current": "ВІТЕР → ТЕЧІЯ",
+    "currentStrength": "СИЛА ТЕЧІЇ",
+    "sound": "ЗВУК ВІТРУ",
+    "altitudeAudio": "ЗВУК ВИСОТИ",
+    "underwater": "ВІТЕР ПІД ВОДОЮ",
+    "underwaterLevel": "РІВЕНЬ ПІД ВОДОЮ",
+    "soundSpeed": "ШВИДКІСТЬ ЗВУКУ ВІТРУ",
+    "soundPitch": "ВИСОТА ЗВУКУ ВІТРУ",
+    "keepWaterSound": "ЗВУК ВОДИ ЗАВЖДИ",
+    "soundSource": "ДЖЕРЕЛО ЗВУКУ ВІТРУ",
+    "soundSynth": "СИНТЕЗОВАНИЙ",
+    "soundMissing": "(зараз тихо)",
+    "soundVolume": "ГУЧНІСТЬ ВІТРУ",
+    "soundHint": "Звук вітру стежить за швидкістю й напрямком вітру та за тим, як швидко ви рухаєтеся проти нього. ЗВУК ВИСОТИ: над водою звук води переходить у шум, який стихає вище, де вітер дме сильніше. Потрібен ЗВУК.",
+    "compass": {
+      "n": "Пн",
+      "ne": "ПнСх",
+      "e": "Сх",
+      "se": "ПдСх",
+      "s": "Пд",
+      "sw": "ПдЗх",
+      "w": "Зх",
+      "nw": "ПнЗх"
+    },
+    "from": "З"
+  },
+  "decorations": {
+    "title": "ДЕКОРАЦІЇ",
+    "import": "ІМПОРТ GLB",
+    "importing": "ІМПОРТ…",
+    "importHint": "Додайте свою модель .glb як декорацію в цю сцену. Моделі до {{max}} вбудовуються й передаються з посиланнями, станами та налаштуваннями; більші зберігаються лише на цьому пристрої.",
+    "empty": "У сцені «{{scene}}» поки немає декорацій.",
+    "perScene": "{{count}} у «{{scene}}» — зберігається для кожної сцени.",
+    "noScene": "МОРЕ",
+    "place": "РОЗМІСТИТИ",
+    "moveToView": "ПЕРЕМІСТИТИ СЮДИ",
+    "duplicate": "ДУБЛЮВАТИ",
+    "remove": "ВИДАЛИТИ",
+    "removeConfirm": "Видалити декорацію «{{name}}»?",
+    "visible": "ВИДИМА",
+    "transform": "ПОЛОЖЕННЯ · ПОВОРОТ · РОЗМІР",
+    "position": "ПОЛОЖЕННЯ",
+    "rotation": "ПОВОРОТ °",
+    "scaleXyz": "МАСШТАБ",
+    "size": "РОЗМІР",
+    "turn": "ПОВОРОТ",
+    "repeat": "ПОВТОР",
+    "copies": "КОПІЙ: {{count}}",
+    "repeatCount": "КІЛЬКІСТЬ",
+    "repeatSpacing": "ІНТЕРВАЛ",
+    "repeatTurn": "ПОВОРОТ НА КОПІЮ",
+    "repeatScale": "МАСШТАБ НА КОПІЮ",
+    "storage": "ЗБЕРІГАННЯ",
+    "embeddedInfo": "Вбудовано в налаштування ({{size}}) — передається з посиланнями, станами та файлами налаштувань.",
+    "localInfo": "Зберігається на цьому пристрої ({{size}}) — видаляється зі спільних посилань.",
+    "tooLargeToEmbed": "Завелике для вбудовування (макс. {{max}}).",
+    "makeLocal": "ЗБЕРІГАТИ ЛОКАЛЬНО",
+    "embed": "ВБУДУВАТИ",
+    "localNotInLinks": "Декорацій лише на цьому пристрої: {{count}}; їх видаляють із посилань.",
+    "importedLocal": "Модель завелика для вбудовування, тому зберігається на цьому пристрої й не передається у спільних посиланнях.",
+    "prev": "Попередня",
+    "next": "Наступна",
+    "tapToPick": "НАТИСНІТЬ НА ДЕКОРАЦІЮ",
+    "done": "ГОТОВО",
+    "gizmo": {
+      "move": "ПЕРЕМІЩЕННЯ",
+      "rotate": "ПОВОРОТ",
+      "scale": "МАСШТАБ",
+      "local": "ЛОКАЛЬНО",
+      "world": "СВІТ"
+    }
+  },
+  "skyLook": {
+    "tintStrength": "СИЛА ВІДТІНКУ",
+    "tintWidth": "ТРИВАЛІСТЬ ЗОЛОТОЇ ГОДИНИ",
+    "tintSpread": "ПОШИРЕННЯ ВІДТІНКУ",
+    "tintColorMode": "КОЛІР ВІДТІНКУ",
+    "tintColorModeValue": {
+      "sun": "СОНЦЕ",
+      "sky": "ВІД НЕБА",
+      "custom": "ВЛАСНИЙ"
+    },
+    "tintColor": "КОЛІР",
+    "rotation": "ПОВОРОТ SKYBOX",
+    "sunDisc": "СОНЦЕ НА НЕБІ",
+    "sunDiscSize": "РОЗМІР СОНЦЯ",
+    "sunDiscGlow": "СЯЙВО СОНЦЯ",
+    "sceneSunLight": "СОНЯЧНЕ СВІТЛО НА СЦЕНІ",
+    "sceneSkyLight": "СВІТЛО НЕБА НА СЦЕНІ"
+  },
+  "pip": {
+    "placeholder": "ПОКАЗУЄТЬСЯ В РЕЖИМІ «КАРТИНКА В КАРТИНЦІ»",
+    "back": "ПОВЕРНУТИ СЮДИ"
+  },
+  "waveShape": {
+    "editorAria": "Редактор форми хвилі: один період хвилі",
+    "crest": "ГРЕБІНЬ",
+    "trough": "ЗАПАДИНА",
+    "onePeriod": "ОДИН ПЕРІОД ХВИЛІ →",
+    "hint": "Перетягуйте точки · подвійне торкання додає або видаляє · ромби згинають відрізки",
+    "hintDraw": "Намалюйте форму по всьому періоду",
+    "draw": "МАЛЮВАТИ",
+    "preset": {
+      "sine": "СИНУС",
+      "swell": "БРИЖІ",
+      "saw": "ПИЛКА",
+      "triangle": "ТРИКУТНИК",
+      "square": "МЕАНДР",
+      "double": "ПОДВІЙНИЙ ГРЕБІНЬ"
+    }
+  },
+  "shortcuts": {
+    "menu": {
+      "add": "Додати на головний екран",
+      "remove": "Прибрати з головного екрана",
+      "edit": "Редагувати головний екран",
+      "hide": "Сховати з головного екрана",
+      "unavailable": "Цей елемент не можна розмістити на головному екрані"
+    },
+    "toast": {
+      "added": "Елемент додано на головний екран",
+      "removed": "Елемент видалено",
+      "hidden": "Сховано. Олівець поверне його.",
+      "exported": "Розкладку головного екрана експортовано",
+      "imported": "Розкладку головного екрана імпортовано",
+      "importFailed": "Цей файл не є розкладкою головного екрана"
+    },
+    "pencilAria": "Редагувати головний екран",
+    "doneAria": "Завершити редагування головного екрана",
+    "on": "УВІМК",
+    "off": "ВИМК",
+    "hiddenWhen": "З’являється, коли ввімкнено: {{what}}",
+    "hiddenMode": "З’являється в режимі: {{what}}",
+    "hiddenApp": "Його застосунок вимкнено",
+    "hiddenRow": "Це налаштування зараз недоступне",
+    "edit": {
+      "title": "РЕДАГУВАННЯ ГОЛОВНОГО ЕКРАНА",
+      "hint": "УТРИМУЙТЕ БУДЬ-ЯКЕ НАЛАШТУВАННЯ, ЩОБ ДОДАТИ ЙОГО СЮДИ",
+      "howTo": "Перетягуйте що завгодно, щоб перемістити. Око ховає елемент, стрілка повертає його на місце.",
+      "moveBar": "Перемістити цю панель до іншого краю",
+      "add": "ДОДАТИ",
+      "export": "ЕКСПОРТ",
+      "reset": "СКИНУТИ РОЗКЛАДКУ",
+      "resetTitle": "Повернути всі елементи на місця й показати сховані (елементи керування зберігаються)",
+      "done": "ГОТОВО",
+      "import": "ІМПОРТ"
+    },
+    "item": {
+      "edit": "Налаштування елемента",
+      "remove": "Видалити елемент",
+      "hide": "Сховати",
+      "show": "Показати",
+      "drag": "Перетягніть, щоб перемістити: {{what}}",
+      "resetPosition": "Повернути на місце",
+      "divider": "Роздільник"
+    },
+    "element": {
+      "brand": "Логотип",
+      "clock": "Годинник",
+      "timeline": "Шкала часу",
+      "altitude": "Кнопки вгору / вниз",
+      "level": "Рівень води",
+      "streamify": "Вийти з течії",
+      "tornadoCenter": "Вир усередину / назовні",
+      "levers": "Пульт із важелями",
+      "rideOverlay": "Регулятори атракціону",
+      "cameraDrawer": "Панель камери"
+    },
+    "sheet": {
+      "title": "Елемент",
+      "name": "НАЗВА",
+      "always": "Показувати завжди",
+      "alwaysDesc": "Показувати, навіть коли його режим або функцію вимкнено.",
+      "remove": "ВИДАЛИТИ",
+      "done": "ГОТОВО"
+    },
+    "panel": {
+      "title": "ГОЛОВНИЙ ЕКРАН",
+      "desc": "Утримуйте (або клацніть правою кнопкою) будь-яке налаштування й виберіть «Додати на головний екран». Воно з’явиться тим самим повзунком, перемикачем чи списком, що й у налаштуваннях, і лише поки його режим або функцію ввімкнено. Олівець у верхньому куті відкриває режим редагування, де будь-який елемент головного екрана можна перетягнути куди завгодно чи сховати, а розкладку — експортувати.",
+      "edit": "РЕДАГУВАТИ ГОЛОВНИЙ ЕКРАН",
+      "empty": "Елементів поки немає. Утримуйте налаштування, щоб додати його.",
+      "showAll": "ПОКАЗАТИ СХОВАНІ ЕЛЕМЕНТИ ({{count}})"
+    }
+  },
+  "sceneTransform": {
+    "title": "РОЗМІЩЕННЯ СЦЕНИ",
+    "reset": "СКИНУТИ",
+    "fromManifest": "«{{scene}}» розташовано там, де його розміщує файл сцени. Змініть значення, щоб перевизначити його лише для цієї сцени.",
+    "overridden": "Ваше власне розміщення «{{scene}}», збережене лише для цієї сцени.",
+    "position": "ПОЛОЖЕННЯ",
+    "rotation": "ПОВОРОТ",
+    "scale": "МАСШТАБ",
+    "scaleUniform": "МАСШТАБ (УСІ)",
+    "mixed": "РІЗНІ",
+    "reset_position": "СКИНУТИ ПОЛОЖЕННЯ",
+    "reset_rotation": "СКИНУТИ ПОВОРОТ",
+    "reset_scale": "СКИНУТИ МАСШТАБ"
+  },
+  "airResistance": {
+    "title": "ОПІР ПОВІТРЯ",
+    "on": "ОПІР ПОВІТРЯ",
+    "hint": "Лише над водою. Під час руху швидше за поріг звук вітру шумить гучніше — залежно від того, наскільки сильно й з якого боку вас зустрічає повітря. Вище шар за шаром додаються висотні вітри. Потрібен ЗВУК.",
+    "strength": "СИЛА ОПОРУ ПОВІТРЯ",
+    "threshold": "ПОРІГ ШВИДКОСТІ",
+    "vertical": "ТАКОЖ ПІДЙОМ І ПАДІННЯ",
+    "layers": "ВИСОТНІ ВІТРИ",
+    "layersStrength": "СИЛА ВИСОТНИХ ВІТРІВ",
+    "addLayer": "+ ДОДАТИ ШАР",
+    "layerN": "ШАР {{n}}",
+    "layerHeight": "ПОЧИНАЄТЬСЯ НА ВИСОТІ",
+    "layerRamp": "НАРОСТАЄ ЗА",
+    "layerSpeed": "ШВИДКІСТЬ ВІТРУ ШАРУ",
+    "resetLayers": "ТИПОВІ ШАРИ"
+  },
+  "backdrop3d": {
+    "title": "3D-ФОН",
+    "on": "3D-ОБ’ЄКТИ ФОНУ",
+    "hint": "Знаходить будівлі, острови й дерева на лінії горизонту skybox і ставить їх як справжні 3D-форми з фотографією як текстурою, тож вони зміщуються під час руху, а не намальовані на сфері. Небо за ними домальовується, а їхні кінці й боки м’яко розчиняються, щоб з жодного боку не було видно шва. Потрібен skybox оточення.",
+    "distance": "ВІДСТАНЬ ДО ОБ’ЄКТІВ",
+    "parallax": "ЗАЛИШАТИСЯ НА МІСЦІ",
+    "depth": "ГЛИБИНА ОБ’ЄКТІВ",
+    "depthVariation": "ВИСОКІ БЛИЖЧЕ",
+    "minHeight": "МІН. ВИСОТА ОБ’ЄКТА",
+    "edgeFade": "РОЗЧИНЕННЯ КІНЦІВ",
+    "sideFade": "РОЗЧИНЕННЯ БІЧНОЇ ТЕКСТУРИ",
+    "debug": "ПОКАЗАТИ ГРАНІ ОБ’ЄКТІВ"
+  },
+  "clouds3d": {
+    "title": "3D-ХМАРИ",
+    "extend": "НЕСКІНЧЕННІ ШАРИ 3D",
+    "layers": "ШАРИ ХМАР",
+    "ownN": "ШАР {{n}}",
+    "addLayer": "+ ДОДАТИ ШАР",
+    "removeLayer": "ВИДАЛИТИ ШАР",
+    "standalone": "БЕЗ ПЛАСКОГО ШАРУ",
+    "standaloneHint": "Показує ці 3D-хмари, навіть коли плаский шар хмар вимкнено, — можна залишити лише 3D-хмари.",
+    "standaloneHintExtend": "Показує 3D-хмари в кожному нескінченному шарі хмар, навіть коли НЕБЕСНІ ХМАРИ вимкнено. Потрібна МЕЖА СВІТУ з увімкненими НЕСКІНЧЕННИМИ ШАРАМИ ХМАР.",
+    "altitude": "ВИСОТА",
+    "altitudeHint": "Метри над водою. Нижче 0 шар розташований під поверхнею в масштабі води.",
+    "flat": "ПЛАСКИЙ ШАР",
+    "puffs": "3D-ХМАРИ",
+    "size": "РОЗМІР",
+    "count": "КІЛЬКІСТЬ",
+    "smallerMore": "МЕНШІ, БІЛЬШЕ",
+    "largerFewer": "БІЛЬШІ, МЕНШЕ",
+    "thickness": "ВИСОТА",
+    "color": "КОЛІР",
+    "shadeColor": "КОЛІР ТІНІ",
+    "shading": "ЗАТІНЕННЯ",
+    "brightness": "СВІТЛО",
+    "opacity": "НЕПРОЗОРІСТЬ",
+    "structure": "СТРУКТУРА",
+    "structureNone": "СКРІЗЬ",
+    "structureHint": "Намалюйте, де хмари, вид згори, північ угорі. Карта повторюється по всьому шару. Стирайте, щоб вирізати просвіти, або ОЧИСТИТИ й намалюйте хмари.",
+    "paint": "МАЛЮВАТИ",
+    "erase": "СТЕРТИ",
+    "brush": "ПЕНЗЕЛЬ",
+    "random": "ВИПАДКОВО",
+    "clear": "ОЧИСТИТИ",
+    "invert": "ІНВЕРТУВАТИ",
+    "everywhere": "СКРІЗЬ",
+    "resetLook": "СКИНУТИ ВИГЛЯД"
+  },
+  "playerV2": {
+    "title": "ГРАВЕЦЬ V2",
+    "on": "ГРАВЕЦЬ V2",
+    "hint": "На вас 3D-купальник із поясом для плавання. У воді вас тримає пояс; на гойдалці — страхувальна система на плечових лямках купальника. Зніміть пояс, щоб зануритися й плавати з власною плавучістю.",
+    "viewDistance": "ВИД ЗЗАДУ",
+    "firstPerson": "ВІД ПЕРШОЇ ОСОБИ",
+    "bodyHeading": "АСТРАЛЬНЕ ТІЛО",
+    "height": "ЗРІСТ",
+    "bodyColor": "КОЛІР СВІТІННЯ",
+    "bodyOpacity": "ВИДИМІСТЬ",
+    "glow": "СВІТІННЯ",
+    "suitHeading": "КУПАЛЬНИК",
+    "suitColor": "КОЛІР КУПАЛЬНИКА",
+    "suitPattern": "ВІЗЕРУНОК",
+    "suitPatternColor": "КОЛІР ВІЗЕРУНКА",
+    "suitPatternScale": "РОЗМІР ВІЗЕРУНКА",
+    "beltHeading": "ПОЯС ДЛЯ ПЛАВАННЯ",
+    "beltOn": "ПОЯС ДЛЯ ПЛАВАННЯ",
+    "beltDepth": "ГЛИБИНА ПОЯСА",
+    "beltColor": "КОЛІР ПОЯСА",
+    "beltOffHint": "Без пояса тіло має лише власну плавучість. НАВ уперед пливе туди, куди ви дивитеся, вгору чи вниз; ВИСОТА пливе прямо вгору або вниз.",
+    "buoyancy": "ПРИРОДНА ПЛАВУЧІСТЬ",
+    "sinks": "тоне",
+    "hovers": "зависає",
+    "floats": "тримається на воді",
+    "swimSpeed": "ШВИДКІСТЬ ПЛАВАННЯ",
+    "waterDrag": "ОПІР ВОДИ",
+    "harnessHeading": "СТРАХОВКА ДЛЯ ГОЙДАЛКИ",
+    "harnessOn": "СТРАХОВКА",
+    "harnessColor": "КОЛІР СТРАХОВКИ",
+    "swingJogOn": "АКВАБІГ НА ГОЙДАЛЦІ",
+    "swingJogSpeed": "ТЕМП БІГУ",
+    "swingJogIntensity": "ІНТЕНСИВНІСТЬ БІГУ",
+    "swingJogSlowBottom": "ПОВІЛЬНО ВНИЗУ",
+    "swingJogSlowTop": "ПОВІЛЬНО ВГОРІ",
+    "pattern": {
+      "plain": "ОДНОТОННИЙ",
+      "stripes": "СМУЖКИ",
+      "dots": "ГОРОШОК",
+      "checks": "КЛІТИНКА",
+      "waves": "ХВИЛІ",
+      "scales": "ЛУСКА"
+    },
+    "hintBody": "На сайті їх носить астральне тіло з камерою в голові."
+  }
+}
