@@ -1,0 +1,2429 @@
+{
+  "about": {
+    "backToApp": "Zurück zur App",
+    "lastUpdated": "Zuletzt aktualisiert: 28. August 2026",
+    "navLabel": "ÜBER",
+    "sections": {
+      "aiTransparency": {
+        "body": "Wir legen offen, wie KI beim Entwickeln und Gestalten dieses Erlebnisses eingesetzt wird.",
+        "heading": "KI-Transparenz",
+        "points": [
+          "Programmierung: Diese App wird mit KI-Programmierwerkzeugen gebaut, darunter Lovable und Claude Code.",
+          "Wassergeräusche: erzeugt mit ElevenLabs.io und kombiniert mit gemischten Creative-Commons-Klängen von freesound.org.",
+          "Bilder: erzeugt und bearbeitet mit Gemini, Nano Banana und Adobe Firefly.",
+          "Unsere Haltung: KI ist ein Werkzeug für Ausdruck und Umsetzung. Die zugrunde liegenden Ideen sind unsere eigenen, und wir lassen niemals die KI die kreativen Entscheidungen treffen."
+        ]
+      },
+      "disclaimer": {
+        "heading": "Haftungsausschluss",
+        "points": [
+          "Diese App dient ausschließlich der Unterhaltung.",
+          "Sie bietet keinen finanziellen, medizinischen, gesundheitlichen oder das Wohlbefinden betreffenden Nutzen oder Rat, und man darf sich nicht darauf verlassen.",
+          "Nichts in der App stellt eine fachliche Beratung dar; wende dich bei finanziellen, medizinischen oder gesundheitlichen Fragen an eine qualifizierte Fachperson.",
+          "Die App wird „wie besehen“ ohne jegliche Gewährleistung bereitgestellt, und soweit gesetzlich zulässig übernimmt Alexander Forselius keine Haftung für Verluste, Verletzungen oder Schäden, die aus ihrer Nutzung entstehen."
+        ]
+      },
+      "documentation": {
+        "body": "Neugierig auf die Theorie hinter Aquafulness – digitales Baden, die Sinusschwingungstheorie und warum das Beobachten von Wellen beruhigend wirken soll? Lies die vollständige Fallstudie.",
+        "heading": "Dokumentation",
+        "linkLabel": "Dokumentation lesen"
+      },
+      "intro": {
+        "body": "Aquafulness ist eine beruhigende, browserbasierte Visualisierung von Meereswellen zur persönlichen Entspannung und als Ambiente. Es ist ein unabhängiges Hobbyprojekt, kein kommerzielles Produkt und kein Medizinprodukt.",
+        "heading": "Über diese App"
+      },
+      "openSource": {
+        "body": "Viele großartige freie Open-Source-Programme haben Aquafulness möglich gemacht. Da einige davon verlangen, dass ein Link oder eine Lizenz beigefügt wird, möchten wir all die großartige Software würdigen, die diese App möglich gemacht hat.",
+        "heading": "Open-Source-Software",
+        "linkLabel": "Lizenzen von Drittanbietern ansehen"
+      },
+      "product": {
+        "body": "Aquafulness ist kostenlose, werbefreie Unterhaltungssoftware: eine interaktive 3D-Meeresszene, die mit WebGL in deinem Browser läuft. Sie erfordert keine Installation, kein Konto und keine Zahlung und verbindet sich mit keinem externen Dienst außer der in der Datenschutzerklärung unten beschriebenen Hosting-Plattform.",
+        "heading": "Art der digitalen Inhalte"
+      },
+      "trader": {
+        "address": "Floragatan 21D, 531 37 Lidköping, Schweden",
+        "addressLabel": "Adresse",
+        "capacity": "Diese App wird von Alexander Forselius als Privatperson bereitgestellt, nicht über ein eingetragenes Unternehmen.",
+        "email": "drsounds@gmail.com",
+        "emailLabel": "E-Mail",
+        "heading": "Betreiber und Kontaktdaten",
+        "name": "Alexander Forselius",
+        "note": "Gemäß den EU-Vorgaben zu Verbraucherschutz und Produktsicherheit für digitale Produkte – darunter die Richtlinie (EU) 2019/770 über digitale Inhalte und Dienstleistungen, die Verbraucherrechte-Richtlinie 2011/83/EU und die E-Commerce-Richtlinie 2000/31/EG – steht hier, wer für diese App verantwortlich ist und wie man ihn erreicht.",
+        "phone": "+46 (0) 728-87 28 90",
+        "phoneLabel": "Telefon"
+      }
+    },
+    "title": "Über Aquafulness"
+  },
+  "appBanner": {
+    "getOnPlay": "JETZT BEI GOOGLE PLAY",
+    "open": "IN DER APP ÖFFNEN",
+    "title": "Aquafulness gibt es als App"
+  },
+  "bathing": {
+    "bathe": "BADEN",
+    "defaultDescription": "Steig in dieses Meer, genau so, wie es verlassen wurde.",
+    "defaultTitle": "Ein geteiltes Bad",
+    "goHome": "Zur Startseite",
+    "invalidMessage": "Er ist möglicherweise abgeschnitten oder beschädigt. Du kannst trotzdem neu beginnen.",
+    "invalidTitle": "Dieser Bade-Link konnte nicht gelesen werden",
+    "shareAria": "Dieses Bad teilen"
+  },
+  "camera": {
+    "mode": {
+      "autoSuffix": "(AUTO)",
+      "float": "SCHWIMMER",
+      "noclip": "FLIEGEN",
+      "swing": "SCHAUKEL",
+      "watercraft": "WASSERFAHRZEUG",
+      "bodyflight": "BODYFLIGHT"
+    },
+    "rotationValue": {
+      "fixed": "FEST",
+      "leanForward": "NACH VORN NEIGEN"
+    },
+    "surgeRotationMode": {
+      "ccw": "GEGEN DEN UHRZEIGERSINN",
+      "cw": "IM UHRZEIGERSINN",
+      "off": "FEST",
+      "random": "ZUFÄLLIG"
+    },
+    "tornadoDirection": {
+      "ccw": "GEGEN DEN UHRZEIGERSINN",
+      "cw": "IM UHRZEIGERSINN"
+    },
+    "tornadoSequenceExitMode": {
+      "lift": "ANHEBEN & ZURÜCK",
+      "outer": "NACH AUSSEN ZIEHEN"
+    },
+    "tornadoCameraBehavior": {
+      "down": "DER MITTE NACH UNTEN FOLGEN",
+      "lift": "ZUR SCHAUKEL ANHEBEN",
+      "usual": "WIE ÜBLICH"
+    }
+  },
+  "cameraViews": {
+    "title": "KAMERAANSICHTEN",
+    "hint": "Von wo der Hauptbildschirm den Badenden sieht. Mit SPIELER V2 siehst du deinen Körper, Anzug und Gürtel von außen.",
+    "view": "ANSICHT",
+    "mode": {
+      "eye": "ICH-PERSPEKTIVE",
+      "orbit": "UM DEN BADENDEN",
+      "fixedTrack": "FEST + VERFOLGEN",
+      "zoomFreeze": "HERAUSZOOMEN + EINFRIEREN",
+      "follow": "SANFT FOLGEN"
+    },
+    "side": {
+      "label": "SEITE",
+      "behind": "HINTEN",
+      "left": "LINKS",
+      "front": "VORN",
+      "right": "RECHTS"
+    },
+    "angle": "WINKEL",
+    "distance": "ABSTAND",
+    "height": "HÖHE",
+    "zoom": "HERAUSZOOMEN UM",
+    "zoomTime": "ZOOMDAUER",
+    "zoomAgain": "ERNEUT HERAUSZOOMEN",
+    "placeAgain": "NEU PLATZIEREN",
+    "followLag": "FOLGEVERZÖGERUNG",
+    "followTurnLag": "DREHVERZÖGERUNG",
+    "followAimLag": "ZIELVERZÖGERUNG",
+    "followLookAhead": "VORAUSSCHAUEN",
+    "lensHeading": "OBJEKTIV",
+    "aperture": "BLENDE",
+    "focus": "FOKUS",
+    "focusAuto": "AUF DEN BADENDEN",
+    "maxBlur": "MAXIMALE UNSCHÄRFE",
+    "windowsHeading": "ANSICHTSFENSTER",
+    "addWindow": "ANSICHTSFENSTER HINZUFÜGEN",
+    "removeWindow": "FENSTER ENTFERNEN",
+    "windowN": "FENSTER {{n}}",
+    "windowsHint": "Zieh ein Fenster an seiner Verschiebetaste und ändere die Größe an der Ecke. Zieh im Bild, um dich um den Badenden zu drehen; zieh mit zwei Fingern zusammen oder scrolle, um den Abstand zu ändern.",
+    "windowFps": "FENSTER-FPS",
+    "everyFrame": "JEDES BILD",
+    "windowRes": "FENSTERAUFLÖSUNG",
+    "fov": "SICHTFELD",
+    "window": {
+      "move": "Fenster verschieben",
+      "resize": "Fenstergröße ändern",
+      "close": "Fenster schließen",
+      "turnLeft": "Nach links drehen",
+      "turnRight": "Nach rechts drehen"
+    }
+  },
+  "common": {
+    "against": "GEGEN",
+    "auto": "AUTO",
+    "cancel": "ABBRECHEN",
+    "close": "SCHLIESSEN",
+    "decreaseAria": "{{label}} verringern",
+    "typeToOverride": "Tippe auf den Wert, um einen eigenen einzugeben, auch über den Schieberegler hinaus",
+    "max": "MAX",
+    "overrideMaxAria": "{{label}} Maximum",
+    "overrideMaxHint": "Tippen, um das Maximum dieses Schiebereglers festzulegen (leer = Standard)",
+    "typedOutOfRange": "Eigener Wert außerhalb des Schiebereglerbereichs",
+    "high": "HOCH",
+    "increaseAria": "{{label}} erhöhen",
+    "low": "NIEDRIG",
+    "neutral": "NEUTRAL",
+    "none": "—",
+    "off": "AUS",
+    "on": "AN",
+    "opacity": "DECKKRAFT",
+    "resetAria": "{{label}} zurücksetzen",
+    "texture": "TEXTUR",
+    "with": "MIT"
+  },
+  "consent": {
+    "accept": "AKZEPTIEREN",
+    "body": "Wir möchten Google Analytics verwenden, um zu verstehen, wie die App genutzt wird. Es werden keine personenbezogenen Daten verkauft oder weitergegeben. Du kannst ablehnen, ohne dass sich etwas ändert.",
+    "decline": "ABLEHNEN",
+    "title": "Cookies & Analyse"
+  },
+  "depthSine": {
+    "waveform": {
+      "sawtooth": "SÄGEZAHN",
+      "sine": "SINUS"
+    }
+  },
+  "dial": {
+    "audio": {
+      "off": "TON AUS",
+      "on": "TON AN",
+      "sound": "WASSERGERÄUSCH",
+      "spatial": "RAUMKLANG",
+      "syncSpeed": "TON-SYNC"
+    },
+    "camera": {
+      "chromaticAberration": "CHROMATISCHE ABERRATION",
+      "chromaticAberrationAmount": "ABERRATIONSSTÄRKE",
+      "far": "FERN",
+      "fov": "FOV",
+      "goggles": "SCHWIMMBRILLE",
+      "gogglesBlur": "LINSENUNSCHÄRFE",
+      "gogglesFpsCap": "BILDRATE",
+      "gogglesIntensity": "INTENSITÄT",
+      "gogglesLoop": "TROPFENSCHLEIFE",
+      "hood": "KAPUZE",
+      "hoodHeight": "HÖHE VON UNTEN",
+      "hoodOpening": "ÖFFNUNG",
+      "hoodOpeningWidth": "ÖFFNUNGSBREITE",
+      "hoodOpeningHeight": "ÖFFNUNGSHÖHE",
+      "hoodOffsetX": "KAPUZE HORIZONTAL VERSETZEN",
+      "hoodOffsetY": "KAPUZE VERTIKAL VERSETZEN",
+      "hoodFur": "FELLBESATZ",
+      "hoodFurColor": "FELLFARBE",
+      "hoodFurStyle": "FELLART",
+      "hoodFurStyle_short": "KURZ",
+      "hoodFurStyle_long": "LANG",
+      "hoodFurStyle_curly": "LOCKIG",
+      "hoodFurPattern": "FELLMUSTER",
+      "hoodFurPattern_solid": "EINFARBIG",
+      "hoodFurPattern_tipped": "MIT SPITZEN",
+      "hoodFurPattern_spotted": "GEFLECKT",
+      "hoodFurPattern_striped": "GESTREIFT",
+      "hoodFurSize": "FELLGRÖSSE",
+      "hoodFurWidth": "FELLBREITE",
+      "hoodColor": "KAPUZENFARBE",
+      "hoodMetallic": "METALLISCHER GLANZ",
+      "hoodMotion": "BEWEGUNG",
+      "hoodLower": "MUND UND HALS",
+      "hoodLowerHeight": "ABDECKHÖHE",
+      "hoodZipper": "REISSVERSCHLUSS",
+      "hoodWater": "WASSER IN DER KAPUZE",
+      "hoodWaterLevel": "WASSERSTAND",
+      "hoodLayer": "SCHICHT",
+      "hoodApplyAllLayers": "AUF ALLE KAPUZENSCHICHTEN ANWENDEN",
+      "hoodLayerOn": "SCHICHT SICHTBAR",
+      "hoodReal3d": "ECHTER 3D-STOFF",
+      "hoodMeshResolution": "3D-NETZ-UNTERTEILUNGEN",
+      "hoodSeparate": "KAPUZE GETRENNT VOM HALS",
+      "hoodPullBack": "KAPUZE ZURÜCKGESCHOBEN",
+      "hoodNeckBack": "HALS HERUNTERGEZOGEN",
+      "hoodWaterTint": "WASSERFARBE",
+      "hoodDripping": "TROPFINTENSITÄT",
+      "hoodDripAmount": "TROPFMENGE",
+      "hoodDripGrow": "TROPFENWACHSTUM",
+      "hoodLengthOn": "EIGENE LÄNGE",
+      "hoodLength": "LÄNGE",
+      "hoodPuff3d": "3D-POLSTER",
+      "hoodLayerMoveIn": "NACH INNEN",
+      "hoodLayerMoveOut": "NACH AUSSEN",
+      "hoodAddLayer": "+ SCHICHT",
+      "hoodRemoveLayer": "SCHICHT ENTFERNEN",
+      "hoodLayers": "KAPUZENSCHICHTEN",
+      "hoodDrop": "KAPUZENHÖHE",
+      "hoodWeight": "GEWICHT",
+      "hoodWrinkles": "NASSE FALTEN",
+      "hoodDarkness": "DUNKELHEIT",
+      "hoodRoundness": "RUNDUNG",
+      "hoodStyle": "STIL",
+      "hoodStyle_classic": "KLASSISCH",
+      "hoodStyle_puffy": "BAUSCHIG",
+      "hoodStyle_quilted": "GESTEPPT",
+      "hoodZipperOpen": "REISSVERSCHLUSS ÖFFNEN",
+      "hoodFloating": "SCHWEBEND",
+      "hoodSuit": "SCHWIMMANZUG (IMMER INNERSTE)",
+      "hoodSuitColor": "ANZUGFARBE",
+      "hoodSuitLeg": "BEINLÄNGE",
+      "hoodSuitLeotard": "BODY-SCHNITT",
+      "hoodSuitTrunks": "BADEHOSE",
+      "hoodRotateHead": "KOPF DREHEN",
+      "hoodFloatThreshold": "SCHWIMMSCHWELLE",
+      "hoodClothesBuoyancy": "KLEIDUNG BEEINFLUSST AUFTRIEB",
+      "hoodTop": "KAPUZENTEIL",
+      "hoodCollarUp": "KRAGEN HOCH",
+      "hoodLayerInnermost": "INNERSTE",
+      "hoodLayerOutermost": "ÄUSSERSTE",
+      "hoodViewShadow": "SCHATTEN AUF DER SICHT",
+      "hoodCuffCustom": "EIGENES BÜNDCHEN",
+      "hoodCuffColor": "BÜNDCHENFARBE",
+      "hoodCuffMetallic": "BÜNDCHENGLANZ",
+      "hoodCuffMaterial": "BÜNDCHENMATERIAL",
+      "hoodCuffMaterial_knit": "STRICK",
+      "hoodCuffMaterial_smooth": "GLATTES STRETCH",
+      "hoodCuffMaterial_rubber": "GUMMI",
+      "hoodHanging": "HÄNGT VON OBEN",
+      "hoodWaterCalm": "RUHE DES WASSERS",
+      "hoodCuffTop": "BÜNDCHEN AM HALSRAND",
+      "hoodZipperFixed": "REISSVERSCHLUSS AM STOFF FIXIERT",
+      "hoodZipperPullOut": "ZIPPER AUSSEN",
+      "hoodStyle_shell": "SHELLJACKE",
+      "hoodStyle_down": "DAUNEN",
+      "hoodPuffThickness": "POLSTERDICKE",
+      "hoodPuffInflate": "IM WASSER AUFBLÄHEN",
+      "hoodReflectLight": "REFLEKTIERT LICHT",
+      "hoodPuffSize": "POLSTERGRÖSSE",
+      "hoodPuffHeight": "POLSTERHÖHE",
+      "hoodCuff": "BÜNDCHEN",
+      "hoodCuffHeight": "BÜNDCHENHÖHE",
+      "hoodCuffSize": "RIPPENGRÖSSE",
+      "hoodImportFailed": "Die Datei enthält keine Kapuzenschichten.",
+      "intervalCount": "ANZAHL DER INTERVALLE",
+      "intervalDuration": "INTERVALL",
+      "intervalIncludeFloat": "INTERVALL: STANDARD",
+      "intervalIncludeSwing": "INTERVALL: SCHAUKEL",
+      "intervalSession": "INTERVALLSITZUNG",
+      "lowGraphicsMode": "NIEDRIGE GRAFIK",
+      "mode": "KAMERAMODUS",
+      "near": "NAH",
+      "noclipAutoAlternate": "AUTO-WECHSEL",
+      "noclipAutoAlternateInterval": "WECHSELINTERVALL",
+      "noclipFallRiseSpeed": "FALL-/STEIGTEMPO",
+      "noclipSpeed": "NOCLIP-TEMPO",
+      "noclipVertEaseTime": "FALL-/STEIG-ÜBERGANG",
+      "posX": "POS X",
+      "posY": "POS Y",
+      "posZ": "POS Z",
+      "resolutionScale": "AUFLÖSUNG",
+      "rotation": "DREHUNG",
+      "sessionType": "SITZUNGSART",
+      "showStats": "ZEIT ANZEIGEN",
+      "swingHeight": "SCHAUKELHÖHE",
+      "swingKeepSpeed": "SCHAUKELTEMPO HALTEN",
+      "swingIntensity": "SCHAUKELINTENSITÄT",
+      "swingSpeed": "SCHAUKELTEMPO",
+      "swingForwardAngle": "SCHAUKELWINKEL VORWÄRTS",
+      "swingBackwardAngle": "SCHAUKELWINKEL RÜCKWÄRTS",
+      "swingLeftAngle": "SCHAUKELWINKEL LINKS",
+      "swingRightAngle": "SCHAUKELWINKEL RECHTS",
+      "swingForwardPace": "SCHAUKELTEMPO VORWÄRTS",
+      "swingBackwardPace": "SCHAUKELTEMPO RÜCKWÄRTS",
+      "swingLeftPace": "SCHAUKELTEMPO LINKS",
+      "swingRightPace": "SCHAUKELTEMPO RECHTS",
+      "swingMirror": "GEGENRICHTUNG SPIEGELN",
+      "swingCameraTilt": "KAMERANEIGUNG MIT DER SCHAUKEL",
+      "swingPositionY": "SCHAUKELPOSITION Y",
+      "swingStart": "SCHAUKELSTART",
+      "swingXFactor": "SCHAUKEL X",
+      "swingYWaveform": "SCHAUKEL-Y-WELLENFORM",
+      "swingHook": "SCHAUKELHAKEN",
+      "swingHookNone": "KEINER",
+      "swingCordColor": "SEILFARBE",
+      "swingCordThickness": "SEILDICKE",
+      "swingCordSoftness": "SEILWEICHHEIT",
+      "targetFps": "BILDRATENGRENZE",
+      "tornado": "TORNADO",
+      "tornadoCloud": "TORNADOWOLKE",
+      "tornadoCloudYOffset": "TORNADOWOLKE Y-VERSATZ",
+      "tornadoDirection": "TORNADORICHTUNG",
+      "tornadoDistanceToCenter": "ABSTAND ZUR MITTE",
+      "tornadoFollowCenter": "DER MITTE FOLGEN",
+      "tornadoOpening": "TORNADOÖFFNUNG",
+      "tornadoRadius": "TORNADORADIUS",
+      "tornadoSequence": "TORNADOSEQUENZ",
+      "tornadoSequenceDragDuration": "MINDESTDAUER DES ZIEHENS",
+      "tornadoSequenceDragSpeed": "TEMPO ZUR MITTE",
+      "tornadoSequenceExitMode": "SEQUENZAUSGANG",
+      "tornadoSequenceExitSpeed": "AUSGANGSTEMPO DER SEQUENZ",
+      "tornadoSequenceLiftHeight": "HUBHÖHE DER SEQUENZ",
+      "tornadoSequencePauseDuration": "PAUSENDAUER DER SEQUENZ",
+      "tornadoSequenceStayDuration": "VERWEILDAUER DER SEQUENZ",
+      "tornadoSpeed": "TORNADOTEMPO",
+      "wakeLock": "WACH HALTEN",
+      "freakOut": "FAHRGESCHÄFT",
+      "freakOutSwingAxis": "SCHWINGACHSE",
+      "freakOutSwingAngle": "SCHWINGWINKEL",
+      "freakOutSwingAxis2": "ZWEITE SCHWINGACHSE",
+      "freakOutSwingAngle2": "ZWEITER SCHWINGWINKEL",
+      "freakOutSwingSpeed": "SCHWINGTEMPO",
+      "freakOutSwingLength": "ARMLÄNGE",
+      "freakOutRingRadius": "RINGRADIUS",
+      "freakOutRotationAxis": "DREHACHSE",
+      "freakOutRotationSpeed": "DREHTEMPO",
+      "freakOutRotationPeakSpeed": "DREHUNG AM SCHEITEL",
+      "freakOutRotationRecovery": "RÜCKKEHRBESCHLEUNIGUNG",
+      "freakOutRotationOscillate": "RICHTUNG WECHSELN",
+      "freakOutRotationOscillateSpeed": "WECHSELTEMPO",
+      "freakOutRotationOscillateEveryOther": "JEDE ZWEITE WENDE",
+      "freakOutRotationKickOn": "ANDREHEN AM SCHEITEL",
+      "freakOutRotationKick": "ANDREHSTÄRKE",
+      "freakOutFloatYOffset": "HÖHE IM SCHWIMMMODUS",
+      "freakOutOverlayOn": "FAHRGESCHÄFT-OVERLAY",
+      "freakOutOverlaySwingSpeed": "SCHWINGTEMPO",
+      "freakOutOverlaySwingAngle": "SCHWINGWINKEL",
+      "freakOutOverlaySwingAxis": "SCHWINGACHSE",
+      "freakOutOverlaySwingAxis2": "ZWEITE SCHWINGACHSE",
+      "freakOutOverlaySwingAngle2": "ZWEITER SCHWINGWINKEL",
+      "freakOutOverlayRotationSpeed": "DREHTEMPO",
+      "freakOutOverlayRotationAxis": "DREHACHSE",
+      "freakOutOverlayKick": "ANDREHEN AM SCHEITEL",
+      "freakOutOverlayKickStrength": "ANDREHEN",
+      "freakOutOn": "FAHRGESCHÄFT",
+      "freakOutRotationOn": "DREHUNG",
+      "freakOutRotationDirection": "DREHRICHTUNG",
+      "freakOutViewFixedHeading": "FESTE BLICKRICHTUNG",
+      "freakOutShowArm": "ARM",
+      "freakOutShowTopRing": "OBERER RING",
+      "freakOutShowHub": "NABE & SITZRING",
+      "freakOutRingLevel": "WAAGRECHTER RING",
+      "freakOutSeatsOn": "SITZE",
+      "freakOutSeatCount": "ANZAHL SITZE",
+      "freakOutCameraSeat": "KAMERASITZ",
+      "freakOutSeatPostLength": "SITZPFOSTENHÖHE",
+      "freakOutSeatColor": "SITZFARBE",
+      "freakOutRingColor": "RINGFARBE",
+      "freakOutPostColor": "PFOSTENFARBE",
+      "freakOutArmColor": "ARMFARBE",
+      "freakOutShowFrame": "GESTELL",
+      "freakOutFrameColor": "GESTELLFARBE",
+      "bodyflightAirflow": "LUFTSTROM",
+      "bodyflightGravity": "SCHWERKRAFT",
+      "bodyflightHoverHeight": "SCHWEBEHÖHE",
+      "betterLighting": "BESSERE BELEUCHTUNG",
+      "lightingReflStrength": "SPIEGELUNGSSTÄRKE",
+      "shadows": "SCHATTEN",
+      "retro": "RETRO-90ER-MODUS",
+      "retroPalette": "RETRO-PALETTE",
+      "retroPaletteValue": {
+        "rgb332": "256 FARBEN",
+        "websafe": "216 WEBSICHERE",
+        "ega": "16 EGA",
+        "gray": "16 GRAUSTUFEN"
+      },
+      "retroPixelSize": "RETRO-PIXELGRÖSSE",
+      "retroDither": "DITHERING",
+      "retroScanlines": "SCANLINES",
+      "analogTv": "ANALOGES TV (PAL/NTSC)",
+      "analogTvStandard": "TV-NORM",
+      "analogTvStandardValue": {
+        "pal": "PAL (625 Zeilen, 50 Hz)",
+        "ntsc": "NTSC (525 Zeilen, 60 Hz)"
+      },
+      "analogTvSaturation": "FARBE",
+      "analogTvHue": "FARBTON (TINT)",
+      "analogTvDetune": "VERSTIMMUNG (NEBEN DEM KANAL)",
+      "analogTvNoise": "SCHNEE / RAUSCHEN",
+      "analogTvGhosting": "GEISTERBILDER",
+      "analogTvGhostOffset": "GEISTERBILDABSTAND",
+      "analogTvJitter": "ZITTERN / WACKELN",
+      "analogTvDotCrawl": "DOT CRAWL",
+      "analogTvChromaBleed": "FARBVERLAUFEN",
+      "analogTvLumaBlur": "LUMA-UNSCHÄRFE",
+      "analogTvScanlines": "TV-ZEILEN",
+      "analogTvVignette": "RÖHRENVIGNETTE",
+      "analogTvCurvature": "RÖHRENWÖLBUNG",
+      "analogTvRoll": "VERTIKALES DURCHLAUFEN",
+      "extremeLimits": "EXTREM",
+      "extremeLimitsHint": "Vervierfacht das Maximum von WELLE, WIEGEN, BRANDUNG, STRÖMUNG, NAV, TORNADO, SCHAUKEL und FAHRGESCHÄFT. Aus: Werte über dem normalen Maximum werden gesenkt.",
+      "tornadoCenterDepth": "TIEFE DER STRUDELMITTE",
+      "tornadoCameraBehavior": "STRUDELKAMERA",
+      "tornadoCenterLift": "ANHEBEN & SCHAUKELN IN DER MITTE",
+      "whirlpoolClear": "STRUDELBEREICH FREIRÄUMEN",
+      "whirlpoolClearMargin": "FREIRAUM",
+      "tornadoAutoReset": "STRUDEL AUTOMATISCH ZURÜCKSETZEN",
+      "tornadoAutoResetDelay": "AUTOMATISCH ZURÜCKSETZEN NACH",
+      "tornadoReset": "STRUDEL ZURÜCKSETZEN"
+    },
+    "env": {
+      "backdrop": "HINTERGRUND",
+      "clock": "UHR",
+      "cloudFadeSpeed": "WOLKEN-ÜBERBLENDTEMPO",
+      "dayTime": "TAGESZEIT",
+      "environment": "UMGEBUNG",
+      "era": "EPOCHE",
+      "live": "LIVE",
+      "midClouds": "MITTLERE WOLKEN",
+      "midCloudsHeight": "WOLKENHÖHE",
+      "roomSize": "RAUMGRÖSSE",
+      "scene": "SZENE",
+      "skyClouds": "HIMMELSWOLKEN",
+      "skyCloudsAltitude": "HÖHE DER HIMMELSWOLKEN",
+      "bottomClouds3d": "BODENWOLKEN 3D",
+      "midClouds3d": "MITTLERE WOLKEN 3D",
+      "skyClouds3d": "HIMMELSWOLKEN 3D",
+      "bottomCloudsScale": "BODENWOLKEN-MASSSTAB",
+      "skyCloudsScale": "HIMMELSWOLKEN-MASSSTAB",
+      "skyPuffs": "HIMMELSBÄLLCHEN",
+      "skyPuffsCount": "ANZAHL BÄLLCHEN",
+      "skyPuffsFreq": "Y-FREQUENZ",
+      "skyPuffsOpacity": "DECKKRAFT DER BÄLLCHEN",
+      "skyPuffsSize": "GRÖSSE DER BÄLLCHEN",
+      "spawnLocation": "STARTPUNKT",
+      "time": "ZEIT",
+      "torusCellSize": "ABSTAND XZ",
+      "torusFadeDistance": "AUSBLENDEN",
+      "torusOpacity": "DECKKRAFT",
+      "torusRadius": "RADIUS",
+      "torusRings": "BECKENRINGE",
+      "torusScale": "GRÖSSE",
+      "torusTexture": "TEXTUR",
+      "torusTube": "DICKE",
+      "torusVerticalCount": "RINGE/SÄULE",
+      "torusVerticalSpacing": "ABSTAND Y",
+      "torusViewDistance": "SICHTWEITE",
+      "worldBoundary": "WELTGRENZE",
+      "worldBoundaryHeight": "GRENZHÖHE (Y)",
+      "worldBoundarySize": "GRENZGRÖSSE (XZ)",
+      "worldBoundaryYExtend": "ENDLOSE WOLKENSCHICHTEN",
+      "waterFullWorld": "WASSER ÜBER DER GANZEN WELT",
+      "sunTint": "SONNENAUF-/-UNTERGANGSTÖNUNG",
+      "dayNightAuto": "TAG/NACHT-WECHSEL",
+      "aurora": "NORDLICHT",
+      "auroraIntensity": "NORDLICHTSTÄRKE",
+      "auroraAmount": "NORDLICHTMENGE",
+      "auroraSpeed": "BEWEGUNG",
+      "auroraHeight": "HÖHE AM HIMMEL",
+      "auroraPalette": "NORDLICHTFARBEN",
+      "auroraPaletteValue": {
+        "classic": "KLASSISCH",
+        "green": "GRÜN",
+        "red": "ROT",
+        "violet": "VIOLETT",
+        "blue": "BLAU",
+        "rainbow": "REGENBOGEN",
+        "custom": "EIGENE"
+      },
+      "auroraColorMain": "HAUPTFARBE",
+      "auroraColorTop": "OBERE FARBE",
+      "auroraDaylight": "AM TAG SICHTBAR",
+      "underwaterFog": "UNTERWASSERDUNST",
+      "underwaterFogColor": "DUNSTFARBE",
+      "underwaterFogOpacity": "DUNSTDECKKRAFT",
+      "underwaterFogWaterColorMode": "WASSERFARBE",
+      "underwaterFogWaterColorValue": {
+        "auto": "WASSER FOLGEN",
+        "custom": "EIGENE"
+      },
+      "underwaterFogWaterColorPick": "EIGENE WASSERFARBE",
+      "underwaterFogWaterOpacity": "WASSERDECKKRAFT",
+      "underwaterFogIntensity": "DUNSTSTÄRKE",
+      "underwaterFogSpread": "VERLAUFSLÄNGE",
+      "underwaterFogCurve": "VERLAUFSKURVE",
+      "underwaterFogFeather": "WEICHE KANTE",
+      "underwaterFogDistance": "ABSTAND ZUR WASSERLINIE",
+      "underwaterFogOffset": "VERSATZ",
+      "underwaterFogSubmergedOnly": "NUR UNTER WASSER",
+      "underwaterFogBlend": "MISCHMODUS",
+      "underwaterFogBlendValue": {
+        "normal": "NORMAL",
+        "multiply": "MULTIPLIZIEREN",
+        "screen": "NEGATIV MULTIPLIZIEREN",
+        "overlay": "ÜBERLAGERN",
+        "soft-light": "WEICHES LICHT"
+      },
+      "snow": "SCHNEE",
+      "snowAmount": "SCHNEEMENGE",
+      "snowIntensity": "SCHNEEINTENSITÄT",
+      "snowCover": "SCHNEEDECKE",
+      "snowCoverStrength": "DECKENSTÄRKE",
+      "rain": "REGEN",
+      "rainAmount": "REGENMENGE",
+      "rainIntensity": "REGENINTENSITÄT",
+      "rainDropLength": "TROPFENLÄNGE",
+      "rainDropSize": "TROPFENGRÖSSE",
+      "rainOpacity": "REGENDECKKRAFT",
+      "rainColor": "REGENFARBE",
+      "rainColorValue": {
+        "silver": "SILBER",
+        "white": "WEISS",
+        "blue": "BLAU",
+        "gray": "GRAU"
+      },
+      "rainSplashes": "SPRITZER",
+      "rainSound": "REGENGERÄUSCH",
+      "rainVolume": "REGENLAUTSTÄRKE",
+      "fireworks": "FEUERWERK",
+      "fireworksIntensity": "INTENSITÄT",
+      "fireworksRate": "RAKETEN/MIN",
+      "fireworksDistance": "ABSTAND",
+      "fireworksLights": "FEUERWERKSLICHT",
+      "fireworksLightStrength": "LICHTSTÄRKE",
+      "fireworksSound": "FEUERWERKSGERÄUSCH",
+      "fireworksVolume": "LAUTSTÄRKE",
+      "snowGrayBackdrop": "GRAUER HINTERGRUND",
+      "confetti": "KONFETTI",
+      "confettiAmount": "KONFETTIMENGE",
+      "confettiIntensity": "KONFETTIINTENSITÄT",
+      "confettiPalette": "KONFETTIFARBEN",
+      "confettiPaletteValue": {
+        "rainbow": "BUNT",
+        "pastel": "PASTELL",
+        "gold": "GOLD & SILBER",
+        "white": "WEISS"
+      },
+      "confettiFlutter": "FLATTERN",
+      "daylightTint": "TAGESZEIT-TÖNUNG",
+      "daylightTintStrength": "TÖNUNGSSTÄRKE",
+      "neon": "NEONKANTEN",
+      "neonMode": "NEONMODUS",
+      "neonModeValue": {
+        "solid": "DAUERHAFT",
+        "alternate": "WECHSELND",
+        "fade": "ÜBERBLENDEN",
+        "hue": "FARBZYKLUS"
+      },
+      "neonPrimary": "PRIMÄRFARBE",
+      "neonSecondary": "SEKUNDÄRFARBE",
+      "neonFrequency": "NEONFREQUENZ",
+      "neonStrength": "NEONSTÄRKE",
+      "neonWidth": "NEONBREITE",
+      "neonTint": "NEONTÖNUNG",
+      "neonTintAmount": "TÖNUNGSMENGE",
+      "neonAccent": "NEONAKZENT"
+    },
+    "water": {
+      "bottom": "GRUND",
+      "bottomColor": "GRUNDFARBE",
+      "brightness": "HELLIGKEIT",
+      "caustics": "ECHTE KAUSTIKEN",
+      "color": "WASSER",
+      "customTypes": "EIGENE WASSERTYPEN",
+      "customName": "NAME",
+      "customColor": "FARBE",
+      "customNameDefault": "Eigenes Wasser {{number}}",
+      "addCustomType": "+ WASSERTYP HINZUFÜGEN",
+      "deleteCustomType": "TYP LÖSCHEN",
+      "colorAlpha": "FARBSTÄRKE",
+      "depth": "TIEFE",
+      "depthSine": "TIEFENSINUS",
+      "driftSpeed": "PEGELDRIFT",
+      "driftSine": "DRIFTSINUS",
+      "driftSineAmp": "DRIFTSINUS-AMPLITUDE",
+      "driftSineSpeed": "DRIFTSINUS-TEMPO",
+      "driftSinePhase": "DRIFTSINUS-PHASE",
+      "floorCloudsAnimate": "WOLKEN ANIMIEREN",
+      "foam": "SCHAUM",
+      "foamCoverage": "SCHAUMBEDECKUNG",
+      "foamSize": "SCHAUMGRÖSSE",
+      "foamColor": "SCHAUMFARBE",
+      "detailWaves": "DETAILWELLEN",
+      "detailSize": "DETAILWELLENGRÖSSE",
+      "floorTexture": "TEXTUR",
+      "floorLighting": "GRUNDBELEUCHTUNG",
+      "hue": "FARBTON",
+      "pickColor": "FARBE WÄHLEN",
+      "reflection": "SPIEGELUNG",
+      "skyboxReflection": "SKYBOX",
+      "reflStrength": "STÄRKE",
+      "saturation": "SÄTTIGUNG",
+      "sineAmp": "SINUS-AMPLITUDE",
+      "sineFreq": "SINUS-FREQUENZ",
+      "sineInterval": "SINUS-INTERVALL",
+      "sinePeak": "SINUS-SPITZE",
+      "sineSpeed": "SINUS-TEMPO",
+      "sineWaveform": "SINUS-WELLENFORM",
+      "raytracedStrength": "RAYTRACING-STÄRKE",
+      "sphereStrength": "SPHERE-STÄRKE",
+      "surface": "WASSEROBERFLÄCHE",
+      "surfaceValue": {
+        "hide": "AUSBLENDEN",
+        "visible": "SICHTBAR"
+      },
+      "surfBright": "OBERFLÄCHENLICHT",
+      "surfSat": "OBERFLÄCHENSÄTTIGUNG",
+      "surfaceTint": "TÖNUNG DES OBERFLÄCHENMATERIALS",
+      "surfaceTintOpacity": "TÖNUNGSDECKKRAFT",
+      "turbidity": "TRÜBUNG",
+      "waveBgOpacity": "DECKKRAFT DES WASSERKÖRPERS",
+      "waveBgNatural": "NATÜRLICH",
+      "waveBgCustomColor": "FARBE DES WASSERKÖRPERS",
+      "cloudSurface": "WOLKENOBERFLÄCHE",
+      "waveMaterial": "WELLENMATERIAL",
+      "waveMaterialValue": {
+        "raytraced": "RAYTRACING",
+        "sphereMap": "SPHERE MAP",
+        "standard": "STANDARD"
+      },
+      "glow": "WASSERLEUCHTEN",
+      "glowColor": "LEUCHTFARBE",
+      "glowStrength": "LEUCHTSTÄRKE",
+      "glowEveningOnly": "NUR AM ABEND"
+    },
+    "streamify": {
+      "on": "STRÖMUNGEN & STRUDEL",
+      "speed": "STRÖMUNGSTEMPO",
+      "whirlpoolPull": "STRUDELSOG",
+      "whirlpoolReach": "STRUDELREICHWEITE",
+      "reach": "STRÖMUNGSREICHWEITE",
+      "waveFollow": "WELLEN FOLGEN DER STRÖMUNG",
+      "faceFlow": "IN STRÖMUNGSRICHTUNG SCHAUEN",
+      "showMarkers": "MARKIERUNGSOBJEKTE ZEIGEN"
+    },
+    "wave": {
+      "amp": "WELLE",
+      "anticipation": "VORAHNUNG",
+      "bob": "AUF UND AB",
+      "bobSpeed": "AUF-UND-AB-TEMPO",
+      "crossWave": "KREUZSEE",
+      "currentDirection": "STRÖMUNGSRICHTUNG",
+      "dive": "TAUCHEN",
+      "dyingWave": "AUSLAUFENDE WELLE",
+      "windChop": "WINDSEE",
+      "swellHeight": "DÜNUNGSHÖHE",
+      "swellSpeed": "DÜNUNGSTEMPO",
+      "dyingWaveHeight": "HÖHE DER AUSLAUFENDEN WELLE",
+      "dyingWaveSpeed": "TEMPO DER AUSLAUFENDEN WELLE",
+      "floatLift": "AUFTRIEB",
+      "freq": "FREQUENZ",
+      "travel": "LAUFGESCHWINDIGKEIT",
+      "heaveSkew": "HUB-SCHIEFE",
+      "height": "HÖHE",
+      "peak": "SPITZE",
+      "preset": "WELLEN-VOREINSTELLUNG",
+      "quality": "QUALITÄT",
+      "randomize": "WELLEN ZUFÄLLIG",
+      "realistic": "REALISTISCHE WELLEN",
+      "realisticValue": {
+        "on": "FFT-OZEAN"
+      },
+      "speed": "TEMPO",
+      "surge": "BRANDUNG",
+      "surgeDirection": "BRANDUNGSRICHTUNG",
+      "surgeRotationMode": "BRANDUNGSDREHUNG",
+      "surgeRotationSpeed": "BRANDUNGSDREHTEMPO",
+      "openDrift": "DRIFT IM OFFENEN WASSER",
+      "collision": "SZENENKOLLISION",
+      "collisionDebug": "KOLLISIONS-DEBUG",
+      "openDriftCurve": "DRIFTPFAD",
+      "openDriftCurveValue": {
+        "circle": "KREIS",
+        "wander": "ZUFÄLLIG"
+      },
+      "openDriftRadius": "KREISRADIUS",
+      "openDriftDirection": "RICHTUNG",
+      "openDriftDirectionValue": {
+        "cw": "IM UHRZEIGERSINN",
+        "ccw": "GEGEN DEN UHRZEIGERSINN"
+      },
+      "openDriftCycleSpeed": "ZYKLUSTEMPO",
+      "openDriftMagnitude": "DRIFTSTÄRKE",
+      "surgeSpeed": "BRANDUNGSTEMPO",
+      "sway": "WIEGEN",
+      "swayDirection": "WIEGERICHTUNG",
+      "swayDrift": "WIEGEDRIFT",
+      "swaySpeed": "WIEGETEMPO",
+      "trochoid": "TROCHOIDE",
+      "trochoidOff": "AUS",
+      "waveDirection": "WELLENRICHTUNG",
+      "waveform": "WELLENFORM",
+      "waveformValue": {
+        "regular": "REGELMÄSSIG",
+        "spread": "GESTREUT",
+        "standing": "STEHEND",
+        "slosh": "SCHWAPPEND"
+      },
+      "wavePeriod": "WELLENPERIODE",
+      "waveShape": "WELLENKURVE",
+      "waveShapeInterp": "KURVENSTIL",
+      "waveShapeInterpValue": {
+        "smooth": "GLATT",
+        "curve": "ABSCHNITTE"
+      }
+    },
+    "roaming": {
+      "on": "ROAMING (MIT DEM KÖRPER BEWEGEN)",
+      "moveOn": "DEN BADENDEN BEWEGEN",
+      "wavesOn": "BEWEGUNGSWELLEN",
+      "modesHint": "Nutze eines oder beides: BEWEGEN lässt dich mitschwimmen, während du gehst oder läufst, BEWEGUNGSWELLEN macht das Meer höher und schneller, je mehr du dich bewegst.",
+      "heightCurve": "WELLENHÖHEN-KURVE",
+      "speedCurve": "WELLENTEMPO-KURVE",
+      "speedTarget": "WELLENTEMPO-KURVE STEUERT",
+      "speedTargetValue": {
+        "tempo": "TEMPO",
+        "travel": "LAUFGESCHWINDIGKEIT",
+        "both": "BEIDES"
+      },
+      "resetCurve": "ZURÜCKSETZEN",
+      "curveHint": "Die Bewegung geht von links nach rechts (Stillstand → volle Geschwindigkeit), der Regler WELLE oder WELLENTEMPO wird mit der Höhe der Kurve multipliziert. Punkte ziehen, doppelt tippen zum Hinzufügen oder Entfernen. Aktuelle Bewegung: {{level}} %.",
+      "slowOn": "ABBREMSKURVEN",
+      "slowTime": "ABBREMSZEIT",
+      "heightSlowCurve": "ABBREMSEN WELLENHÖHE",
+      "speedSlowCurve": "ABBREMSEN WELLENTEMPO",
+      "slowOffHint": "Schalte ABBREMSKURVEN ein, damit sich die Wellen von selbst beruhigen, wenn du langsamer wirst oder anhältst, wie das Wasser um dich nach dem Schwimmen oder Wassertreten.",
+      "slowHint": "Während du langsamer wirst, folgen die Wellen den zwei gespiegelten Kurven unten (volle Geschwindigkeit links → Stillstand rechts) und beruhigen sich über die ABBREMSZEIT. Jetzt: {{state}}.",
+      "slowStateSlowing": "bremst ab",
+      "slowStateRising": "Beschleunigungskurven",
+      "curveStill": "still",
+      "curveFull": "volle Geschwindigkeit",
+      "strength": "ROAMING-TEMPO",
+      "accel": "BESCHLEUNIGUNGSZEIT",
+      "glide": "GLEITZEIT",
+      "sideways": "NEIGEN ZUM SEITSCHRITT",
+      "walkSpeed": "GEHTEMPO",
+      "runSpeed": "LAUFTEMPO",
+      "leanSpeed": "SEITSCHRITTTEMPO",
+      "speedHint": "Anteil am ROAMING-TEMPO bei voller Intensität, je Gangart.",
+      "repeat": "GESTENWIEDERHOLUNG",
+      "once": "einmal",
+      "waveAmpStep": "WELLENSCHRITT JE GESTE",
+      "waveDirStep": "WELLENDREHUNG JE GESTE",
+      "swayStep": "WIEGESCHRITT JE GESTE",
+      "swayDirStep": "WIEGEDREHUNG JE GESTE",
+      "mapping": "GESTENZUORDNUNG",
+      "resetMapping": "AUF STANDARD ZURÜCKSETZEN",
+      "mappingHint": "Wähle, was jede Roaming-Bewegung bewirkt. Wellen- und Wiegeaktionen lösen aus, wenn die Geste beginnt, und wiederholen sich, solange du sie hältst. Die Zeile der Bewegung, die Roaming gerade sieht, ist markiert.",
+      "gestureGroup": {
+        "walk": "GEHEN UND NEIGEN",
+        "body": "KÖRPER",
+        "raise": "KAMERAGESTEN (HEBEN)"
+      },
+      "gesture": {
+        "step": "Einzelner Schritt",
+        "walking": "Gehen",
+        "running": "Laufen",
+        "leaning_left": "Nach links neigen",
+        "leaning_right": "Nach rechts neigen",
+        "jumping": "Sprung",
+        "squatting": "Hocke",
+        "arms_raised": "Beide Arme hoch",
+        "raising_up": "Heben nach oben (ein Arm hoch)",
+        "raising_down": "Heben nach unten (Hände runter)",
+        "raising_left": "Heben nach links (linker Arm raus)",
+        "raising_right": "Heben nach rechts (rechter Arm raus)"
+      },
+      "actionGroup": {
+        "move": "BEWEGEN",
+        "waves": "WELLEN",
+        "sway": "WIEGEN"
+      },
+      "action": {
+        "none": "Nichts",
+        "move": "Bewegen (der Bewegung folgen)",
+        "moveForward": "Vorwärts bewegen",
+        "moveBack": "Zurück bewegen",
+        "moveLeft": "Nach links bewegen",
+        "moveRight": "Nach rechts bewegen",
+        "waveHeightUp": "Wellenhöhe rauf",
+        "waveHeightDown": "Wellenhöhe runter",
+        "waveDirLeft": "Wellen nach links drehen",
+        "waveDirRight": "Wellen nach rechts drehen",
+        "swayMore": "Mehr wiegen",
+        "swayLess": "Weniger wiegen",
+        "swayDirLeft": "Wiegen nach links drehen",
+        "swayDirRight": "Wiegen nach rechts drehen"
+      },
+      "unavailable": "Funktioniert in der Android-App: Installiere Roaming, starte das Tracking und geh oder lauf, um zu schwimmen.",
+      "waiting": "Warte auf Bewegung von Roaming… starte das Tracking in der Roaming-App.",
+      "last": "Roaming: {{type}} {{intensity}} %",
+      "type": {
+        "idle": "still",
+        "step": "Schritt",
+        "walking": "geht",
+        "running": "läuft",
+        "jumping": "springt",
+        "squatting": "hockt",
+        "leaning": "neigt sich",
+        "arms_raised": "Arme hoch",
+        "raising": "Armgeste"
+      },
+      "debugWindow": "DEBUG-FENSTER",
+      "debugHint": "Zeigt jedes Ereignis, das von Roaming ankommt, und wie es dich bewegt.",
+      "debug": {
+        "title": "ROAMING-DEBUG",
+        "plugin": "Plugin",
+        "listening": "Empfänger",
+        "app": "App",
+        "yes": "ja",
+        "no": "nein",
+        "held": "vom Modus gehalten",
+        "top": "oben",
+        "target": "Ziel",
+        "velocity": "Tempo",
+        "since": "{{s}} s seit dem letzten Ereignis",
+        "noScene": "Szene läuft noch nicht",
+        "test": "Test:",
+        "clear": "LEEREN",
+        "empty": "Noch keine Ereignisse. Starte das Tracking in Roaming oder tippe auf eine Testtaste.",
+        "holding": "hält",
+        "fired": "ausgelöst"
+      }
+    },
+    "gamepad": {
+      "on": "GAMEPAD",
+      "unavailable": "Dieser Browser unterstützt keine Gamepads.",
+      "waiting": "Schließe einen Controller an und drücke eine beliebige Taste darauf.",
+      "nonStandard": "unbekanntes Layout, prüfe die Belegung",
+      "deadZone": "STICK-TOTZONE",
+      "moveSensitivity": "BEWEGUNGSEMPFINDLICHKEIT",
+      "lookSensitivity": "BLICKEMPFINDLICHKEIT",
+      "invertLookY": "BLICK OBEN/UNTEN UMKEHREN",
+      "boost": "BOOST-TEMPO",
+      "mapping": "TASTENBELEGUNG",
+      "resetMapping": "AUF STANDARD ZURÜCKSETZEN",
+      "mappingHint": "Tippe auf BELEGEN und drücke dann die gewünschte Taste oder bewege den gewünschten Stick. Eine Eingabe kann nur eine Aktion steuern. Esc bricht ab.",
+      "bind": "+ BELEGEN",
+      "pressNow": "Drücke eine Taste…",
+      "cancel": "ABBRECHEN",
+      "unbound": "nicht belegt",
+      "remove": "{{input}} entfernen",
+      "debugWindow": "DEBUG-FENSTER",
+      "debugHint": "Zeigt die rohen Tasten und Sticks des Controllers und was sie tun.",
+      "group": {
+        "move": "BEWEGEN",
+        "look": "BLICK",
+        "height": "AUF / AB",
+        "buttons": "TASTEN"
+      },
+      "action": {
+        "moveForward": "Vorwärts",
+        "moveBack": "Zurück",
+        "moveLeft": "Links",
+        "moveRight": "Rechts",
+        "lookUp": "Nach oben schauen",
+        "lookDown": "Nach unten schauen",
+        "lookLeft": "Nach links drehen",
+        "lookRight": "Nach rechts drehen",
+        "rise": "Aufsteigen",
+        "sink": "Sinken",
+        "boost": "Boost (halten)",
+        "nextMode": "Nächster Kameramodus",
+        "prevMode": "Vorheriger Kameramodus",
+        "recenterLook": "Blick ausrichten",
+        "toggleSettings": "Einstellungen öffnen / schließen"
+      },
+      "debug": {
+        "title": "GAMEPAD-DEBUG",
+        "app": "App",
+        "scene": "Szene",
+        "pads": "Pads",
+        "capturing": "belege…",
+        "yes": "ja",
+        "no": "nein"
+      }
+    },
+    "voice": {
+      "on": "SPRACHSTEUERUNG (ZUHÖREN)",
+      "offHint": "Hört nicht zu. Einschalten, um die App per Sprache zu steuern.",
+      "lang": "SPRACHE DER STIMME",
+      "langAuto": "AUTO ({{lang}})",
+      "threshold": "TREFFERSTRENGE",
+      "thresholdHint": "Wie nah das Gehörte an einem Befehl sein muss. Senke sie, wenn Befehle verpasst werden, erhöhe sie, wenn Dinge von selbst passieren.",
+      "early": "FRÜH HANDELN",
+      "earlyOff": "AUS (WARTEN)",
+      "earlyHint": "Führt einen Befehl aus, sobald die gehörten Wörter so lange gleich geblieben sind, statt zu warten, bis die Erkennung den Satz abschließt (die auf Stille wartet). Niedriger ist schneller; erhöhe den Wert, wenn Befehle ausgeführt werden, bevor du fertig bist. AUS wartet auf das Endergebnis.",
+      "step": "SCHRITTGRÖSSE",
+      "transcript": "GEHÖRTES ANZEIGEN",
+      "debug": "DEBUG-FENSTER",
+      "debugHint": "Jeder gehörte Satz, was er getroffen hat, ein Feld zum Eintippen von Befehlen und alle Befehls- und Einstellungsnamen.",
+      "examples": "WAS MAN SAGEN KANN",
+      "examplesHint": "Modi und Bewegungen sowie jede Einstellung beim Namen: „set <setting> to <value>“, „increase <setting>“, „<setting> on/off“, „reset <setting>“. Sag „stop listening“ zum Pausieren und „wake up“ zum Fortsetzen.",
+      "notUnderstood": "nicht verstanden",
+      "listeningShort": "Höre zu…",
+      "status": {
+        "off": "Hört nicht zu.",
+        "starting": "Mikrofon wird gestartet…",
+        "listening": "Höre zu ({{lang}}).",
+        "asleep": "Pausiert. Sag „wake up“ zum Fortsetzen.",
+        "unsupported": "Hier gibt es keine Spracherkennung auf dem Gerät. Die Sprachsteuerung nutzt nie Cloud-Dienste, daher braucht sie Chrome mit Spracherkennung auf dem Gerät oder die Android-App ab Android 12.",
+        "denied": "Der Mikrofonzugriff wurde verweigert. Erlaube ihn in den Browser- oder App-Einstellungen.",
+        "error": "Fehler bei der Spracherkennung: {{error}}",
+        "nolocal": "Auf diesem Gerät gibt es kein lokales Sprachmodell für {{lang}}. Die Sprachsteuerung sendet nie Audio in die Cloud, daher hört sie nicht zu. Versuche ENGLISCH (US).",
+        "download": "Das lokale Sprachmodell für {{lang}} muss einmal heruntergeladen werden."
+      },
+      "langs": {
+        "en-US": "ENGLISCH (US)",
+        "en-GB": "ENGLISCH (UK)",
+        "sv-SE": "SCHWEDISCH",
+        "nb-NO": "NORWEGISCH",
+        "da-DK": "DÄNISCH",
+        "fi-FI": "FINNISCH",
+        "de-DE": "DEUTSCH",
+        "ru-RU": "RUSSISCH",
+        "uk-UA": "UKRAINISCH",
+        "hy-AM": "ARMENISCH"
+      },
+      "debugWindow": {
+        "title": "SPRACH-DEBUG",
+        "appOff": "Die App SPRACHE ist aus.",
+        "typePlaceholder": "Befehl eingeben, z. B. swing higher",
+        "run": "AUSFÜHREN",
+        "log": "GEHÖRT",
+        "commands": "BEFEHLE",
+        "settings": "EINSTELLUNGEN ({{count}})",
+        "clear": "LEEREN",
+        "filter": "Filtern…",
+        "empty": "Noch nichts gehört. Sag etwas oder tippe oben einen Befehl ein.",
+        "latency": "Reaktion: {{ms}} ms (Median aus {{count}})",
+        "early": "früh",
+        "final": "final",
+        "acted": "{{ms}} ms nachdem sich die Wörter festigten ausgeführt",
+        "finalAfter": "Endergebnis {{ms}} ms danach",
+        "endToFinal": "Sprechende → final {{ms}} ms",
+        "match": "Treffer {{ms}} ms",
+        "llmPending": "KI auf dem Gerät denkt nach…",
+        "llm": "KI: {{status}} in {{ms}} ms",
+        "llmCalls": "Werkzeuge: {{calls}}",
+        "llmRefused": "abgelehnt: {{list}}",
+        "llmFellBack": "stattdessen Regeln verwendet",
+        "llmStatus": {
+          "ok": "fertig",
+          "none": "nichts passte",
+          "timeout": "zu langsam",
+          "error": "Fehler",
+          "unavailable": "nicht bereit",
+          "pending": "denkt nach"
+        }
+      },
+      "downloadModel": "SPRACHMODELL {{lang}} HERUNTERLADEN",
+      "privacy": "Privat: Sprache wird nur auf diesem Gerät erkannt. Es werden weder Audio noch Text irgendwohin gesendet.",
+      "thinking": "denkt nach…",
+      "llm": {
+        "interpreter": "INTERPRET",
+        "interpreters": {
+          "rules": "REGELN",
+          "hybrid": "REGELN + KI AUF DEM GERÄT",
+          "llm": "KI AUF DEM GERÄT ZUERST"
+        },
+        "interpreterHints": {
+          "rules": "Sätze werden mit der Befehlsliste abgeglichen. Sofort, nichts herunterzuladen.",
+          "hybrid": "Bekannte Sätze laufen wie bisher sofort; Sätze, die die Regeln nicht verstehen, gehen an ein kleines KI-Modell auf diesem Gerät.",
+          "llm": "Jeder Satz geht zuerst an das KI-Modell auf dem Gerät; die Regeln übernehmen, wenn es nicht bereit, zu langsam ist oder nichts findet. Langsamer als die Regeln."
+        },
+        "model": "KI-MODELL",
+        "modelOption": "{{name}} (~{{mb}} MB)",
+        "status": {
+          "voiceOff": "Schalte SPRACHSTEUERUNG ein, um das Modell zu laden.",
+          "off": "Nicht geladen.",
+          "unsupported": "Dieses Gerät hat kein WebGPU, daher kann die KI hier nicht laufen. Es werden die Regeln verwendet.",
+          "checking": "Suche das Modell auf diesem Gerät…",
+          "absent": "Das Modell ist noch nicht auf diesem Gerät. Lade es einmal herunter, um die KI zu nutzen; bis dahin werden die Regeln verwendet.",
+          "downloading": "Modell wird heruntergeladen… {{pct}} %",
+          "loading": "Modell wird geladen… {{pct}} %",
+          "ready": "Bereit. Die KI läuft auf diesem Gerät.",
+          "error": "Das Modell konnte nicht geladen werden: {{error}}",
+          "downloadingNative": "Android lädt Gemini Nano herunter… {{done}}",
+          "native": {
+            "unsupported": "Dieses Telefon hat kein Gemini Nano (die KI von Android auf dem Gerät). Wähle stattdessen ein WebGPU-Modell oder nutze die Regeln.",
+            "absent": "Gemini Nano ist für dieses Telefon verfügbar, aber noch nicht heruntergeladen. Android lädt es einmal herunter; bis dahin werden die Regeln verwendet.",
+            "ready": "Bereit. Gemini Nano läuft auf diesem Telefon."
+          }
+        },
+        "download": "MODELL HERUNTERLADEN (~{{mb}} MB, BRAUCHT ~{{gpu}} MB GPU-SPEICHER)",
+        "remove": "MODELL VON DIESEM GERÄT LÖSCHEN",
+        "timeout": "KI-ZEITLIMIT",
+        "timeoutHint": "Hat die KI bis dahin keine Antwort, wird stattdessen die Antwort der Regeln verwendet.",
+        "privacy": "Privat: Das KI-Modell läuft auf diesem Gerät, in der App selbst. Was du sagst, die Einstellungen und seine Antworten verlassen nie das Gerät; sein Netzwerk ist geschlossen, während es arbeitet. Nur die Modelldatei wird einmal heruntergeladen.",
+        "modelAuto": "AUTO ({{name}})",
+        "geminiNano": "GEMINI NANO (ANDROID)",
+        "downloadNative": "GEMINI NANO HERUNTERLADEN",
+        "privacyNative": "Privat: Gemini Nano läuft auf diesem Telefon, in Androids eigenem AICore. Google gibt an, dass Eingabe, Verarbeitung und Ausgabe auf dem Gerät bleiben, und die App sendet nichts irgendwohin. Android lädt das Modell selbst herunter und aktualisiert es."
+      }
+    },
+    "pip": {
+      "on": "BILD-IM-BILD",
+      "auto": "BEIM VERLASSEN DER APP",
+      "aspect": "FENSTERFORM",
+      "aspectScreen": "wie der Bildschirm",
+      "fps": "BILDRATE IM PIP",
+      "fpsNoCap": "keine Grenze",
+      "showNow": "JETZT IM PIP ZEIGEN",
+      "close": "PIP SCHLIESSEN",
+      "failed": "Bild-im-Bild wurde nicht geöffnet. Es ist möglicherweise in den Systemeinstellungen für diese App ausgeschaltet.",
+      "how": {
+        "native": "Drück Home oder wisch nach oben, und das Bad läuft in einem kleinen schwebenden Fenster weiter, wie ein Video.",
+        "nativeOff": "Bild-im-Bild ist für diese App ausgeschaltet (Android-Einstellungen › Apps › Bild-im-Bild), oder dieses Gerät hat es nicht.",
+        "document": "Öffnet das Bad in einem schwebenden Fenster über anderen Fenstern. Chrome kann das auch von selbst, wenn du den Tab wechselst, während Ton läuft.",
+        "video": "Dieser Browser kann die 3D-Ansicht nur als schwebendes Video zeigen, ohne das Hintergrundfoto. Nutze JETZT IM PIP ZEIGEN.",
+        "none": "Dieser Browser kann das Bad nicht im Bild-im-Bild zeigen."
+      }
+    },
+    "liveUpdate": {
+      "title": "APP-UPDATES",
+      "intro": "Die App holt neue Versionen von sich selbst von {{host}}, daher kommen die meisten Updates ohne den Play Store.",
+      "running": {
+        "label": "LAUFENDE VERSION",
+        "installed": "Aus der App-Installation, erstellt {{built}} ({{version}})",
+        "downloaded": "Heruntergeladen, erstellt {{built}} ({{version}})",
+        "trial": "startet"
+      },
+      "pending": "Eine neuere Version ist heruntergeladen (erstellt {{built}}, {{version}}) und wartet darauf, aktiviert zu werden.",
+      "updateNow": "JETZT AKTUALISIEREN",
+      "switchNow": "ZUR NEUEN VERSION WECHSELN",
+      "updating": "AKTUALISIERE…",
+      "restarting": "STARTE NEU…",
+      "progress": {
+        "checking": "Suche nach einer neuen Version…",
+        "downloadingBytes": "Lade {{done}} von {{total}} herunter",
+        "downloadingFiles": "Bereite Datei {{done}} von {{total}} vor",
+        "finishing": "Schließe ab…",
+        "automatic": "(automatische Prüfung)"
+      },
+      "status": {
+        "applying": "Wechsle zur neuen Version…",
+        "upToDate": "Du hast die neueste Version.",
+        "busy": "Eine andere Update-Prüfung läuft. Versuche es gleich noch einmal.",
+        "needsApk": "Die neueste Version braucht eine neuere App aus dem Play Store.",
+        "failedVersion": "Die neueste Version ist auf diesem Gerät nicht gestartet, daher bleibt die App bei der, die funktioniert.",
+        "error": "Aktualisierung fehlgeschlagen: {{message}}",
+        "lastOk": "Zuletzt geprüft {{time}}: aktuell.",
+        "lastError": "Letzte Prüfung {{time}} fehlgeschlagen: {{message}}",
+        "lastSkipped": "Zuletzt geprüft {{time}}: Die neueste Version kann von dieser App-Installation nicht verwendet werden."
+      },
+      "autoCheck": "AUTOMATISCH PRÜFEN",
+      "autoApply": "ZUR NEUEN VERSION WECHSELN",
+      "apply": {
+        "launch": "beim nächsten Start",
+        "background": "bei der Rückkehr",
+        "now": "sofort",
+        "launchHint": "Eine heruntergeladene Version wird beim nächsten Kaltstart der App verwendet.",
+        "backgroundHint": "Eine heruntergeladene Version wird verwendet, wenn du nach einer Minute Abwesenheit zur App zurückkehrst oder direkt nach dem Öffnen. Nie mitten in einem Bad.",
+        "nowHint": "Eine heruntergeladene Version wird verwendet, sobald sie bereit ist: Die App lädt neu, auch mitten in einem Bad."
+      },
+      "oldApk": "Diese App-Installation aktualisiert sich beim nächsten Start selbst. Installiere die neueste App aus dem Play Store für die Einstellungen zur automatischen Aktualisierung.",
+      "reset": "ZURÜCK ZUR INSTALLIERTEN VERSION"
+    }
+  },
+  "docsPhilosophy": {
+    "background": {
+      "disclaimer": {
+        "bodyAfter": "sowie die persönliche Erfahrung und Gestaltungstheorie des Schöpfers des Projekts zusammen. Sie enthält keine medizinischen Aussagen. Wo Wirkungen auf Stimmung oder Entspannung beschrieben werden, beschreiben sie subjektives Erleben und Gestaltungsabsicht, keine klinisch belegten Ergebnisse.",
+        "bodyBefore": "Diese Seite fasst die",
+        "emphasis": "Aquafulness-Fallstudie",
+        "label": "Haftungsausschluss:"
+      },
+      "section1": {
+        "availability": {
+          "body": "Anders als Laufen oder Radfahren braucht Schwimmen Infrastruktur: ein Becken oder natürliches Gewässer mit den richtigen Bedingungen. Schwimmbäder sind teuer in Bau und Betrieb, meist kommunal und nur begrenzt geöffnet. Natürliche Gewässer in einem gemäßigten Klima wie dem Schwedens haben selbst auf dem Höhepunkt im Juli durchschnittlich 13–17 °C – kalt genug, dass sie den größten Teil des Jahres schlicht keine Option sind – und offene Gewässer bringen zusätzlich Strömungen, Algenblüten und Kälteschock mit sich, ohne jede Aufsicht.",
+          "title": "Verfügbarkeit"
+        },
+        "conclusionBody": "Baden ist zweischneidig. Der Genuss, die Ruhe und die Bewegung sind echt; ebenso die finanziellen, hygienischen, sicherheitsbezogenen und praktischen Hürden. Ziel von Aquafulness ist es, einige der am meisten erwarteten positiven Wirkungen des Badens ohne das Eintauchen nachzubilden – zu jeder Stunde, bei jedem Wetter, für jeden mit einem Bildschirm.",
+        "conclusionLabel": "Das Fazit:",
+        "cost": {
+          "body": "Die Eintrittspreise schwedischer öffentlicher Bäder sind mit Inflation und Energiepreisen deutlich gestiegen – typischerweise 70–200 SEK pro Erwachsenenbesuch, Saisonkarten 1.500–3.000 SEK. Selbst mit Ermäßigungen für Studierende, Rentner und ärztlich verordnete Bewegung (FaR) sind die Preise für viele unerschwinglich.",
+          "title": "Kosten"
+        },
+        "dressCodes": {
+          "body": "Hygiene- und Sicherheitsregeln beschränken die Badekleidung auf Badetextilien (Lycra/Elasthan), da gewöhnliche Baumwollkleidung Partikel abgibt, Keime trägt und – schwer vom Wasser – das Ertrinkungsrisiko erhöht. Gleichzeitig bevorzugt ein wachsender Teil der Gäste aus religiösen, kulturellen oder neurodiversen Gründen Badekleidung, die den Körper stärker bedeckt. Das daraus entstehende Spannungsfeld war wirklich umstritten; Einrichtungen reagieren zunehmend mit verleihbarer Ganzkörper-Badekleidung (etwa dem Burkini) und mit eigenen ruhigen oder gruppenspezifischen Zeiten.",
+          "title": "Kleiderordnung und Inklusion"
+        },
+        "hygiene": {
+          "body": "Gemeinsames Wasser und gemeinsame Einrichtungen (Umkleiden, Böden, Möbel) bergen Infektionsrisiken, von Hauterkrankungen bis zu ernsten durch Wasser übertragenen Krankheiten. Das zur Keimbekämpfung eingesetzte Chlor bringt eigene Bedenken für regelmäßige Badegäste und für das Personal mit sich.",
+          "title": "Hygiene"
+        },
+        "overcrowding": {
+          "body": "Weil Baden so beliebt ist, sind Einrichtungen und Strände außerhalb der Arbeitszeiten und an Feiertagen stark überfüllt – das erhöht Keimbelastung, Kollisions- und Ertrinkungsrisiko sowie Lärm, der wiederum Menschen ausschließt, denen Menschenmengen schwerfallen.",
+          "title": "Überfüllung"
+        },
+        "p1": "Baden ist eine seltene Art von Aktivität. Das Eintauchen in warmes Wasser spricht viele Sinne zugleich an und erzeugt, anders als die meisten körperlichen Aktivitäten, Empfindungen von Ruhe, Entspannung, Schwerelosigkeit und sanfter Massage. Für viele Menschen ist Zeit im Wasser ein Grundpfeiler des Wohlbefindens, und Schwimmen gehört seit Langem zu den beliebtesten Freizeitbeschäftigungen überhaupt.",
+        "p2": "Doch die Fallstudie hinter Aquafulness listet eine ebenso lange Reihe von Hürden und Nachteilen des echten Badens auf:",
+        "safety": {
+          "body": "Ertrinken ist die ernsteste Gefahr des Wassers, in Becken wie in offenen Gewässern. Eine Rettung, die zu spät – oder fast zu spät – kommt, kann Tod oder lebenslange Behinderung bedeuten. Deshalb haben Bäder Rettungsschwimmer, setzen Kleiderordnungen durch und begrenzen die Zahl der Badegäste.",
+          "title": "Sicherheit"
+        },
+        "title": "Warum digital baden?",
+        "travel": {
+          "body": "Die Jagd nach warmem Wasser im Ausland – Gran Canaria, Thailand, Mallorca – kostet einen schwedischen Haushalt etwa 28.000–150.000 SEK pro Woche, zunehmend auf Kredit finanziert. Hinzu kommen Visa, Versicherungen gegen ruinöse Krankenhausrechnungen, fremde Rechtssysteme, intensive Sonne und Gefahren im Meer von Rippströmungen bis zu nesselnden Meerestieren. Die Fallstudie stellt zudem fest, dass die geopolitischen Erschütterungen der 2020er Jahre – die Pandemie, der Krieg in der Ukraine, die Eskalation im Nahen Osten – Auslandsreisen riskanter und unsicherer gemacht haben als seit Jahrzehnten.",
+          "title": "Reisen"
+        }
+      },
+      "section2": {
+        "audiovisual": {
+          "body": "was am besten funktioniert. Ton und Bild verstärken einander, sodass kein Kanal das Erlebnis allein tragen muss.",
+          "term": "Audiovisuelle Kombination"
+        },
+        "auditory": {
+          "body": "historisch die häufigste Methode, von Feldaufnahme-Kassetten mit Meereswellen aus den 1980ern bis zu modernen generativen Klanglandschafts-Apps. Wirksam, aber sie stützt sich weiterhin auf die Vorstellungskraft, um das Bild zu ergänzen, was kognitiv kostet.",
+          "term": "Auditive Stimulation"
+        },
+        "conclusion": "Aquafulness beruht auf der audiovisuellen Kombination.",
+        "imagination": {
+          "body": "die ursprünglichste Methode. Sie funktioniert, verlangt aber Freiheit von Ablenkung und ist kognitiv aufwendig; am besten gelingt sie, wenn die Person bereits entspannt ist.",
+          "term": "Vorstellungskraft"
+        },
+        "p1After": ", und sie betrachtet die wichtigsten Kanäle dafür:",
+        "p1Before": "Um die mentale Wirkung des Badens ohne Wasser hervorzurufen, muss das Erlebnis dieselben Assoziationen aktivieren, die der Geist mit echtem Baden verbindet. Der Begriff der Fallstudie für das künstliche Hervorrufen des Badegefühls ist",
+        "p1Emphasis": "Seeding (Aussäen)",
+        "title": "Methodik: das Gefühl von Wasser aussäen",
+        "visual": {
+          "body": "der Anblick von Wasser wirkt an sich beruhigend; die Fallstudie verweist auf den populär so genannten „Blue Mind“-Effekt beim Blick aufs Meer.",
+          "term": "Visuelle Stimulation"
+        }
+      },
+      "section3": {
+        "p1": "Die Fallstudie stellt dann die tiefere Frage: Was genau ist eigentlich das Beruhigende am Wasser?",
+        "p2After": ". Die gefühlten Qualitäten ruhigen, warmen Wassers – Schwerelosigkeit, Sanftheit, das Gefühl, gehalten, getragen und umsorgt zu werden, vielleicht bis in vorgeburtliche Erfahrungen zurückreichend – teilen alle eine physikalische Signatur: Fluss und Kraft ruhigen Wassers sind eine sinusförmige Schwingung. Ob man Wasser sich bewegen sieht, es plätschern hört oder sich von ihm tragen lässt – der Reiz, der die Sinne erreicht, ist sanft, periodisch und vorhersehbar. Die Theorie lautet, dass diese Schwingung den Betrachter auf dieselbe Ruhe einstimmt.",
+        "p2Before": "Ihre Antwort – als persönliche Theorie, nicht als etablierte Wissenschaft – ist die",
+        "p2Emphasis": "Sinuswelle",
+        "p3After": "für den beruhigten Zustand, den diese Stimulation hervorruft.",
+        "p3Before": "Die Fallstudie prägt den Begriff",
+        "p3Emphasis": "„aquaful“",
+        "title": "Die Sinusschwingungstheorie und der „aquaful“-Zustand"
+      },
+      "section4": {
+        "footerAfter": ".",
+        "footerBefore": "Diese App („Aquafulness Core“) setzt denselben Algorithmus im Browser mit three.js und WebGL um – ein Neubau von Grund auf des ursprünglichen",
+        "footerLinkText": "Godot-basierten Aquafulness",
+        "footerMiddle": "für das Web. Warum diese Techniken sich wie Treiben anfühlen sollen, ist Thema der",
+        "footerPageLink": "Seite zur Wahrnehmung",
+        "p1": "Von der Theorie zur Gestaltung: Die Lösung wird in der Fallstudie klar formuliert:",
+        "p2": "Konkret bedeutet das:",
+        "quote": "Schaffe ein audiovisuelles digitales Erlebnis, das der Perspektive eines in einen warmen See eingetauchten Badenden ähnelt. Betone die Farben – das Hellbraun-bis-Blau echten Wassers – und lass dieses Bild eine Überlagerung eines Bildes sein, in dem sich die Projektion sanft wie eine Welle bewegt, um eine kinästhetische Wahrnehmung hervorzurufen, in Wasser eingetaucht zu sein, das mit dir vor und zurück fließt – das Gefühl, umsorgt zu werden, die wiegende Bewegung.",
+        "quoteEmphasis": "Das ist der grundlegende Algorithmus.",
+        "steps": [
+          "Eine Kamera in der Ich-Perspektive auf Höhe eines Badenden in einer Meeres- oder Seeszene.",
+          "Die Position der Kamera wird von sanfter periodischer Bewegung gesteuert und wiegt das gesamte gerenderte Bild so, wie ein treibender Körper schaukelt.",
+          "Wasseroberflächen, deren Eckpunkte und Texturen sich in langsamen Sinuswellen bewegen, in natürlichen Wasserfarben.",
+          "Darunter Meeres- und Windgeräusche in Schleife."
+        ],
+        "title": "Der grundlegende Algorithmus"
+      },
+      "title": "Hintergrund und Zweck: Digitales Baden"
+    },
+    "index": {
+      "card1": {
+        "bodyAfter": "-Methodik, die Sinusschwingungstheorie und der „aquaful“-Zustand, den die App hervorrufen will.",
+        "bodyBefore": "Das Konzept des digitalen Badens, die Fallstudie hinter dem Projekt, die",
+        "bodyEmphasis": "Seeding",
+        "title": "1. Hintergrund und Zweck"
+      },
+      "card2": {
+        "body": "Wie die Visualisierung um visuelle Eigenbewegung herum gestaltet ist: langsamer, kohärenter optischer Fluss, Wiegen des gesamten Sichtfelds und das Ziel, das Gefühl des Treibens in warmem Wasser nachzubilden.",
+        "title": "2. Optischer Fluss und kinästhetische Bewegung"
+      },
+      "card3": {
+        "body": "Echte, begutachtete Studien zu optischem Fluss, Vektion, Wiegen/vestibulärer Stimulation und dem Betrachten von Wasser, mit Harvard-Zitaten und Links zu PubMed/DOI.",
+        "title": "3. Wissenschaftliche Quellen"
+      },
+      "disclaimerBody": "Alles Folgende beschreibt Gestaltungsabsichten, die auf der persönlichen Erfahrung des Schöpfers des Projekts beruhen, zusammen mit allgemein bekannten Wahrnehmungskonzepten als Gestaltungsinspiration. Es werden keine medizinischen Aussagen gemacht. Aquafulness ist kein Medizinprodukt und keine Therapie, und keine Aussage hier über Ruhe, Entspannung oder Wohlbefinden ist als klinisch belegtes Ergebnis zu verstehen.",
+      "disclaimerLabel": "Haftungsausschluss:",
+      "footerAfter": ", aus dem diese Dokumentation stammt.",
+      "footerBefore": "Diese App („Aquafulness Core“) teilt ihre zugrunde liegende Theorie mit dem ursprünglichen Godot-basierten",
+      "footerLinkText": "Aquafulness",
+      "intro": "Das ist die Theorie hinter Aquafulness: woher die Idee stammt und die Wahrnehmungsprinzipien – optischer Fluss und kinästhetische Bewegung –, auf die sich die Gestaltung stützt.",
+      "title": "Dokumentation"
+    },
+    "nav": {
+      "backToAbout": "Über",
+      "backToApp": "Zurück zur App",
+      "backToDocs": "Dokumentation"
+    },
+    "opticFlow": {
+      "disclaimerBody": "Diese Seite beschreibt Gestaltungsüberlegungen, die auf der persönlichen Erfahrung des Schöpfers des Projekts und auf allgemein bekannten Wahrnehmungskonzepten als Inspiration beruhen. Sie enthält keine medizinischen Aussagen. Aquafulness wurde nicht klinisch untersucht; nichts im Folgenden behauptet eine therapeutische Wirkung, und das individuelle Erleben wird variieren.",
+      "disclaimerLabel": "Haftungsausschluss:",
+      "furtherReading": {
+        "after": "für echte, begutachtete Studien mit Harvard-Zitaten und PubMed/DOI-Links.",
+        "before": "Die oben verwendeten Begriffe – optischer Fluss, Vektion und langsame vestibuläre („Hub“-)Stimulation – sind in der Wahrnehmungs- und Schlafforschung etabliert, wurden aber nicht an Aquafulness selbst getestet. Siehe",
+        "link": "Wissenschaftliche Quellen"
+      },
+      "section1": {
+        "p1After": "– ist, dass Bild und Ton, richtig gemacht, die Erinnerung an den Rest wachrufen können. Ein Gehirn, das schon in einem warmen See getrieben ist, weiß, wie sich dieses volle Sinnesbündel anfühlt; ein ausreichend eindrucksvolles audiovisuelles Fragment lädt es ein, den Rest zu ergänzen.",
+        "p1Before": "Echtes Baden ist multisensorisch: Hauttemperatur, Auftrieb, der die Gelenke entlastet, hydrostatischer Druck, das vestibuläre Signal des Gewiegtwerdens, der Klang des Wassers, sein Anblick. Ein Bildschirm und ein Lautsprecher können nur zwei dieser Kanäle ansprechen. Die Wette, die Aquafulness eingeht – die Fallstudie nennt es",
+        "p1Emphasis": "Seeding",
+        "p2": "Die Frage ist, was „richtig gemacht“ bedeutet. Die Antwort von Aquafulness hat drei Teile: kohärenter optischer Fluss, Schwingung des gesamten Sichtfelds und die Sinuswelle als gemeinsame Signatur ruhigen Wassers.",
+        "title": "Das Gestaltungsproblem"
+      },
+      "section2": {
+        "layer1": {
+          "body": "Die Höhe der Kamera folgt einer sanften periodischen Schwingung, sodass sich jedes Pixel des gerenderten Bildes gemeinsam auf und ab bewegt, mit dem sanften Beschleunigungsprofil einer echten Dünung. Kohärente Bewegung des ganzen Sichtfelds ist genau die Reizklasse, die das visuelle System als Beleg für Eigenbewegung statt Objektbewegung wertet.",
+          "term": "Wiegen des ganzen Sichtfelds."
+        },
+        "layer2": {
+          "body": "Textur und Verschiebung des Wassers driften langsam und stetig über die Oberfläche. Das ist das klassische laminare Strömungsmuster von Wasser, das an einem treibenden Beobachter vorbeizieht – gemächlich, gleichmäßig, endlos. Es gibt kein Ziel und kein Ereignis; der Fluss signalisiert nur, dass das Wasser lebt und dich trägt.",
+          "term": "Oberflächenströmung."
+        },
+        "layer3": {
+          "body": "Die Wasseroberfläche selbst hebt und senkt sich in einem Interferenzmuster überlagerter Wellen – in dieser App eine Summe von Sinuskurven aus einem gerichteten Wellenspektrum –, sodass nahe Kämme und ferne Täler sich gegenphasig bewegen wie echte Dünung und dem Flussfeld eine glaubwürdige Tiefenstruktur statt eines flachen Bildlaufs geben.",
+          "term": "Wogen."
+        },
+        "p1Body": "ist das Bewegungsmuster über das gesamte Sichtfeld, das ein Beobachter erlebt, wenn er – oder seine Umgebung – sich bewegt. Es ist einer der stärksten visuellen Hinweise, mit denen das Gehirn die eigene Bewegung erschließt: Ein Flussfeld, das sich von einem Punkt voraus ausdehnt, wird als Vorwärtsbewegung gelesen; eine ganze Szene, die sich sanft nach oben verschiebt, als Sinken, und nach unten als Aufsteigen.",
+        "p1Term": "Optischer Fluss",
+        "p2": "Aquafulness baut seinen optischen Fluss aus drei Schichten auf:",
+        "p3After": ".",
+        "p3Before": "Zusammen ergeben sie die spezifische Optischer-Fluss-Kost eines Badenden: global, langsam, periodisch, kohärent. Nichts in der Szene bewegt sich abrupt; nichts verlangt eine Sakkade; nichts verletzt die Vorhersage, die die letzten Sekunden aufgebaut haben. Im Vokabular der Fallstudie wird der visuelle Kanal mit einer",
+        "p3Emphasis": "reinen Sinusschwingung gespeist",
+        "title": "Optischer Fluss: die visuelle Signatur der Bewegung durch Wasser"
+      },
+      "section3": {
+        "bullet1After": "angewendet, nicht auf Objekte in der Szene, sodass die hervorgerufene Deutung „mein Körper wiegt sich“ lautet und nicht „diese Boje wiegt sich“.",
+        "bullet1Before": "Das Wiegen wird auf die",
+        "bullet1Emphasis": "Kamera",
+        "bullet2": "Das Auf und Ab hat das Tempo einer langsamen, angenehmen Dünung – den Rhythmus einer Hängematte oder einer sanft geschaukelten Wiege statt kabbeliger See oder Turbulenz. Langsames Wiegen dieser Art wird in der Alltagserfahrung weithin mit Beruhigung verbunden; die Fallstudie begründet es persönlicher, im Gefühl, gehalten und umsorgt zu werden, und vermutet, dass es bis in vorgeburtliche Erfahrungen zurückreichen könnte.",
+        "bullet3": "Wellenhöhe, -tempo und -stil lassen sich in den Einstellungen der App anpassen, weil Wohlfühlgrenzen verschieden sind – dieselbe Bewegung, die für den einen ein köstliches Wiegen ist, ist für den anderen zu viel.",
+        "p1After": "– die überzeugende Illusion der Eigenbewegung ohne jede körperliche Bewegung (der Bahnhofseffekt: Der Zug neben deinem fährt an, und du fühlst dich, als ob du fährst). Vektion ist die Brücke vom Betrachten des Wassers zum Gefühl, von ihm getragen zu werden.",
+        "p1Before": "Wenn sich ein großer Teil des Sichtfelds kohärent bewegt, erleben Betrachter häufig",
+        "p1Emphasis": "Vektion",
+        "p2": "Aquafulness ist bewusst so gebaut, dass es eine sanfte, schwingende Vektion einlädt:",
+        "p3After": "meint hier das gefühlte Empfinden von Lage und Bewegung des eigenen Körpers: Ziel ist nicht, dass die Nutzerin oder der Nutzer das Wasser hübsch findet, sondern dass sich der Körper auf irgendeiner Ebene gewiegt fühlt.",
+        "p3Before": "Die Fallstudie benennt das angestrebte Ergebnis direkt: Die sich sanft wie eine Welle bewegende Projektion soll „eine kinästhetische Wahrnehmung hervorrufen, in Wasser eingetaucht zu sein, das mit dir vor und zurück fließt“ – die wiegende Bewegung, das Gefühl, umsorgt zu werden.",
+        "p3Term": "Kinästhetisch",
+        "p4": "Zwei Gestaltungsentscheidungen fördern das Wohlbefinden bei dieser hervorgerufenen Bewegung:",
+        "predictability": {
+          "body": "Sinusförmige Bewegung ist maximal vorhersehbar – das Gehirn rastet innerhalb von ein, zwei Zyklen auf den Rhythmus ein, sodass die visuell-vestibuläre Diskrepanz (die Augen melden Wiegen, das Innenohr Stillstand) sanft und erwartet bleibt. Unregelmäßige oder beschleunigende Bewegung mit derselben Diskrepanz führt eher zu Unbehagen; ein reiner, langsamer Sinus ist etwa die mildeste mögliche Form davon.",
+          "term": "Vorhersehbarkeit."
+        },
+        "stableFrame": {
+          "body": "Auf einem Handy- oder Laptopbildschirm bleiben der Rahmen des Geräts und der Raum dahinter sichtbar und unbewegt, was die Vektion natürlich auf ein angenehmes, teilweises Empfinden begrenzt statt eines destabilisierenden. Eine vollständig umschließende Anzeige ist entsprechend der Ort, an dem die Illusion des Treibens am stärksten werden kann.",
+          "term": "Ein stabiler Rahmen."
+        },
+        "title": "Vektion und kinästhetische Bewegung: Bewegung sehen, Bewegung fühlen"
+      },
+      "section4": {
+        "p1": "Warum sollte irgendetwas davon beruhigen? Die Begründung der Fallstudie, als persönliche Theorie:",
+        "p2After": "– das gemächliche Wiegen, die lebendige Oberfläche, das Licht im Wasser – für die vielen Situationen, in denen echtes Baden außer Reichweite ist: die falsche Stunde, die falsche Jahreszeit, das falsche Budget, ein überfülltes Bad, ein Körper oder Geist, dem die Einrichtung schwerfällt, oder einfach eine fünfminütige Pause am Schreibtisch.",
+        "p2Before": "Der Zweck ist also bescheiden und konkret:",
+        "p2Emphasis": "durch Visualisierung die Beruhigung des Badens nachzubilden",
+        "reason1": {
+          "body": "Der Anblick offenen Wassers – die populär so genannte „Blue Mind“-Beobachtung – wirkt auf die meisten Menschen beruhigend, unabhängig von jeder Bewegungsillusion. Aquafulness stützt sich darauf mit seiner natürlichen Palette: die hellbraunen bis blauen Farben eines echten Sees oder Meeres, warme Töne unter durchscheinendem blaugrünem Wasser, ein in der Sättigung angehobener Himmel.",
+          "term": "Wasser zu betrachten beruhigt an sich."
+        },
+        "reason2": {
+          "body": "Alles, was ein ruhiges Bad den Sinnen bietet – die Dünung, die man spürt, das Plätschern, das man hört, der Fluss, den man sieht –, ist sanfte periodische Schwingung. Die Theorie lautet, dass das Darbieten derselben Signatur über die verfügbaren Kanäle (Augen und Ohren) den Betrachter auf den Zustand einstimmt, den das vollständige Eintauchen erzeugt: den Zustand, den die Fallstudie „aquaful“ nennt.",
+          "term": "Der gemeinsame Nenner ruhigen Wassers ist die Sinuswelle."
+        },
+        "reason3": {
+          "body": "Das Erlebnis ist so komponiert, dass es zur Erinnerung an einen bestimmten, guten Ort passt – das Treiben in warmem, offenem Wasser. Ton verstärkt das Bild: Meeres- und Windgeräusche liefern das auditive Sinusbett, sodass die Bilder die Assoziation nicht allein tragen müssen. Das ist die audiovisuelle Kombination, die die Fallstudie als wirksamste Seeding-Methode benennt – stärker als Ton allein, der die Vorstellungskraft noch beansprucht, und kognitiv weit günstiger als Vorstellungskraft allein.",
+          "term": "Assoziation vervollständigt das Bild."
+        },
+        "title": "Der beruhigende Zweck: das Bad nachbilden"
+      },
+      "section5": {
+        "p1": "Es sei auch außerhalb des Haftungsausschlusses wiederholt: Aquafulness behauptet nicht, Blutdruck zu senken, Angst zu behandeln, Bewegung zu ersetzen oder irgendeine gemessene klinische Wirkung zu erzielen. Es ist eine Visualisierung, die auf der sorgfältigen Aufmerksamkeit eines Menschen dafür beruht, warum sich Baden so anfühlt, wie es sich anfühlt, und auf bewährten Wahrnehmungsideen – optischer Fluss, Vektion, die beruhigende Qualität langsamen Rhythmus – als Handwerk eingesetzt, so wie ein Filmemacher sie nutzt, nicht als Medizin. Wenn sie dir mitten im Winter drei Minuten Meer schenkt, hat sie ihren Zweck erfüllt.",
+        "title": "Was das nicht ist"
+      },
+      "seeAlsoBefore": "Siehe auch:",
+      "seeAlsoLink": "Hintergrund und Zweck",
+      "title": "Optischer Fluss und kinästhetische Bewegung"
+    },
+    "references": {
+      "groups": [
+        {
+          "citations": [
+            {
+              "text": "Wright, W.G., DiZio, P. and Lackner, J.R. (2005) 'Vertical linear self-motion perception during visual and inertial motion: more than weighted summation of sensory inputs', Journal of Vestibular Research, 15(4), pp. 185–195.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/16286700/"
+            },
+            {
+              "text": "Nakamura, S., Palmisano, S. and Kim, J. (2016) 'Relative visual oscillation can facilitate visually induced self-motion perception', i-Perception, 7(4), pp. 1–18. doi: 10.1177/2041669516661903.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/27698982/"
+            },
+            {
+              "text": "Wang, W., Yang, K. and Zhu, Y. (2021) 'Optimal frequency and amplitude of vertical viewpoint oscillation for improving vection strength and reducing neural constraints on gait', Entropy, 23(5), 541. doi: 10.3390/e23050541.",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8145014/"
+            },
+            {
+              "text": "Nooij, S.A.E., Pretto, P. and Bülthoff, H.H. (2018) 'More vection means more velocity storage activity: a factor in visually induced motion sickness?', Experimental Brain Research, 236(11), pp. 3031–3041. doi: 10.1007/s00221-018-5340-1.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30120498/"
+            }
+          ],
+          "note": "Zusammen zeigen sie, dass schwingende visuelle Bewegung allein – ohne jede körperliche Bewegung – die Wahrnehmung von Eigenbewegung hervorruft, dass vertikale Blickpunktschwingung (das „Wiegen des ganzen Sichtfelds“ der App) diese Illusion messbar verstärkt und, als Einschränkung, dass stärkere Vektion auch mit einem höheren Risiko visuell ausgelöster Reisekrankheit verbunden ist – weshalb die App die Bewegung langsam und einstellbar hält, statt die Vektionsstärke zu maximieren.",
+          "title": "Optischer Fluss, Vektion und Wahrnehmung von Eigenbewegung"
+        },
+        {
+          "citations": [
+            {
+              "text": "Yang, A.H.X., Khwaounjoo, P. and Cakmak, Y.O. (2021) 'Directional effects of whole-body spinning and visual flow in virtual reality on vagal neuromodulation', Journal of Vestibular Research, 31(6), pp. 479–494. doi: 10.3233/VES-201574.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/34024797/"
+            },
+            {
+              "text": "Kuldavletova, O., Denise, P., Normand, H., Quarck, G. and Etard, O.M. (2023) 'Both whole-body rotation and visual flow induce cardiovascular autonomic response in human, but visual response is overridden by vestibular stimulation', Scientific Reports, 13, 4191. doi: 10.1038/s41598-023-31431-z.",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10015060/"
+            }
+          ],
+          "note": "Beide Studien finden, dass optischer Fluss allein – ohne körperliche Bewegung – die vagale/parasympathische Aktivität messbar verschiebt, das physiologische Substrat der „beruhigenden“ Aussage über kohärenten visuellen Fluss.",
+          "title": "Visueller Fluss und autonome (vagale/parasympathische) Reaktion"
+        },
+        {
+          "citations": [
+            {
+              "text": "Bayer, L., Constantinescu, I., Perrig, S., Vienne, J., Vidal, P.-P., Mühlethaler, M. and Schwartz, S. (2011) 'Rocking synchronizes brain waves during a short nap', Current Biology, 21(12), pp. R461–R462. doi: 10.1016/j.cub.2011.05.012.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21683897/"
+            },
+            {
+              "text": "Omlin, X., Crivelli, F., Näf, M., Heinicke, L., Skorucak, J., Malafeev, A., Fernandez Guerrero, A., Riener, R. and Achermann, P. (2018) 'The effect of a slowly rocking bed on sleep', Scientific Reports, 8, 2156. doi: 10.1038/s41598-018-19880-3.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29391413/"
+            },
+            {
+              "text": "Perrault, A.A., Khani, A., Quairiaux, C., Kompotis, K., Franken, P., Mühlethaler, M., Schwartz, S. and Bayer, L. (2019) 'Whole-night continuous rocking entrains spontaneous neural oscillations with benefits for sleep and memory', Current Biology, 29(3), pp. 402–411.e3. doi: 10.1016/j.cub.2018.12.028.",
+              "url": "https://doi.org/10.1016/j.cub.2018.12.028"
+            },
+            {
+              "text": "van Sluijs, R.M., Rondei, Q.J., Schluep, D., Jäger, L., Riener, R., Achermann, P. and Wilhelm, E. (2020) 'Effect of rocking movements on afternoon sleep', Frontiers in Neuroscience, 13, 1446. doi: 10.3389/fnins.2019.01446.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/32038144/"
+            },
+            {
+              "text": "Subramaniam, A., Eberhard-Moscicka, A.K., Ertl, M. and Mast, F.W. (2023) 'Rocking devices and the role of vestibular stimulation on sleep — a systematic review', Clinical and Translational Neuroscience, 7(4), 40. doi: 10.3390/ctn7040040.",
+              "url": "https://doi.org/10.3390/ctn7040040"
+            }
+          ],
+          "note": "Diese Studien sind die direkte Evidenzbasis für die zentrale Analogie der App: Langsames (etwa 0,25 Hz) passives Wiegen – dieselbe niederfrequente vertikale „Hub“-Bewegung, die die Kamera auf das ganze Sichtfeld anwendet – fördert beim Menschen messbar Entspannung, schnelleres Einschlafen und tieferen Schlaf und wirkt nach heutigem Verständnis über rhythmische vestibuläre Stimulation.",
+          "title": "Wiegen, vestibuläre („Hub“-)Stimulation, Schlaf und Entspannung"
+        },
+        {
+          "citations": [
+            {
+              "text": "Ulrich, R.S., Simons, R.F., Losito, B.D., Fiorito, E., Miles, M.A. and Zelson, M. (1991) 'Stress recovery during exposure to natural and urban environments', Journal of Environmental Psychology, 11(3), pp. 201–230. doi: 10.1016/S0272-4944(05)80184-7.",
+              "url": "https://doi.org/10.1016/S0272-4944(05)80184-7"
+            },
+            {
+              "text": "White, M.P., Smith, A., Humphryes, K., Pahl, S., Snelling, D. and Depledge, M. (2010) 'Blue space: the importance of water for preference, affect, and restorativeness ratings of natural and built scenes', Journal of Environmental Psychology, 30(4), pp. 482–493. doi: 10.1016/j.jenvp.2010.04.004.",
+              "url": "https://doi.org/10.1016/j.jenvp.2010.04.004"
+            }
+          ],
+          "note": "Die grundlegende Studie von Ulrich zeigt, dass Videos von Naturszenen eine schnellere physiologische Stresserholung bewirken als Videos von Stadtszenen; White et al. fanden, dass Szenen mit Wasser in Vorliebe, positivem Affekt und wahrgenommener Erholsamkeit höher bewertet werden als gleichwertige Szenen ohne Wasser – eine direkte empirische Grundlage für den „Blue Mind“-Effekt des Wasserbetrachtens, unabhängig von jeder Bewegungsillusion.",
+          "title": "Wasser betrachten und Stresserholung („Blue Mind“)"
+        }
+      ],
+      "intro": "Echte, begutachtete Studien zu den auf den vorigen Seiten genannten Wahrnehmungskonzepten – optischer Fluss, Vektion und niederfrequente (Wiegen/„Hub“) vestibuläre Stimulation – sowie zur „Blue Mind“-Beobachtung über das Betrachten von Wasser. Die Zitate folgen dem Harvard-Stil, jeweils mit einem Link zu PubMed/PMC oder der DOI des Verlags.",
+      "scopeNoteBody": "Keine der hier aufgeführten Studien wurde mit Aquafulness durchgeführt, und keine testet speziell eine Visualisierung des Treibens im Meer. Sie belegen die einzelnen Wahrnehmungs- und physiologischen Effekte – dass kohärenter optischer Fluss und Vektion visuell erzeugt werden können, dass langsames Wiegen/vestibuläre Stimulation mit Entspannung und Einschlafen verbunden ist und dass das Betrachten von Wasser und Naturszenen mit Stresserholung verbunden ist –, die die Gestaltung per Analogie kombiniert. Wie die Haftungsausschlüsse an anderer Stelle in dieser App sagen, ist dies eine auf vorhandener Literatur und persönlicher Erfahrung beruhende Gestaltungsüberlegung, keine klinische Aussage über Aquafulness selbst.",
+      "scopeNoteLabel": "Hinweis zum Umfang:",
+      "seeAlsoBefore": "Siehe auch:",
+      "seeAlsoLink": "Optischer Fluss und kinästhetische Bewegung",
+      "title": "Wissenschaftliche Quellen"
+    }
+  },
+  "edgeFilter": {
+    "dir": {
+      "x": "KANTEN ENTLANG X",
+      "y": "KANTEN ENTLANG Y (VERTIKAL)",
+      "z": "KANTEN ENTLANG Z",
+      "other": "ANDERE KANTEN (DIAGONAL)"
+    },
+    "range": "AUF BEREICH BEGRENZEN",
+    "min": "{{axis}} VON",
+    "max": "{{axis}} BIS"
+  },
+  "hud": {
+    "audioMuteAria": "Ton stummschalten",
+    "audioOffTitle": "Ton aus",
+    "audioOnTitle": "Ton an",
+    "audioUnmuteAria": "Ton einschalten",
+    "cameraDrawer": {
+      "closeAria": "Kameraeinstellungen schließen",
+      "closeLabel": "SCHLIESSEN",
+      "openAria": "Kameraeinstellungen öffnen"
+    },
+    "fullscreenEnterAria": "Vollbild",
+    "fullscreenExitAria": "Vollbild beenden",
+    "intervalFixedLabel": "Intervall {{n}}/{{total}}",
+    "intervalInfiniteLabel": "Intervall {{n}}",
+    "intervalRemaining": "noch {{time}}",
+    "joystick": {
+      "swingXZ": "SCHAUKEL XZ",
+      "autoAlternate": "AUTO-WECHSEL",
+      "current": "STRÖMUNG",
+      "freeFall": "FREIER FALL",
+      "heave": "HUB",
+      "jump": "SPRUNG",
+      "levelDrift": "PEGELDRIFT",
+      "look": "BLICK",
+      "lookSpin": "BLICKDREHUNG",
+      "tornadoCenter": "ZUR MITTE",
+      "nav": "NAV",
+      "noclipDriftXZ": "DRIFT XZ",
+      "noclipDriftY": "DRIFT Y",
+      "reverseRise": "UMGEKEHRTER AUFSTIEG",
+      "sway": "WIEGEN",
+      "waveDirection": "WELLENRICHT.",
+      "airflow": "LUFTSTROM",
+      "body": "KÖRPER"
+    },
+    "loading": "LADEN…",
+    "offline": "OFFLINE",
+    "phoneCloseAria": "Telefon schließen",
+    "phoneCloseTitle": "Telefon schließen",
+    "phoneOpenAria": "Telefon öffnen",
+    "phoneOpenTitle": "Telefon öffnen (bathOS, auf Bildschirme übertragen)",
+    "respawnAria": "Neu erscheinen",
+    "settingsCloseAria": "Einstellungen schließen",
+    "settingsCloseLabel": "SCHLIESSEN",
+    "settingsOpenAria": "Einstellungen öffnen",
+    "settingsOpenLabel": "EINSTELLUNGEN",
+    "shareBathAria": "Bade-Link teilen",
+    "slider": {
+      "frequency": "FREQUENZ",
+      "tempo": "TEMPO",
+      "wave": "WELLE"
+    },
+    "timeTravelOpenAria": "Zeitreise öffnen",
+    "tornadoToggle": {
+      "tornado": "TORNADO",
+      "whirlpool": "STRUDEL"
+    },
+    "totalLabel": " · Gesamt ",
+    "driftStop": "DRIFT STOPPEN",
+    "streamify": {
+      "exitWhirlpool": "STRUDEL VERLASSEN",
+      "exitCurrent": "STRÖMUNG VERLASSEN"
+    },
+    "levelReset": "PEGEL ZURÜCKSETZEN",
+    "drawerTab": {
+      "sky": "HIMMEL",
+      "level": "PEGEL"
+    },
+    "torusToggleAria": "Beckenringe ein/aus"
+  },
+  "interval": {
+    "type": {
+      "fixed": "FESTE INTERVALLE",
+      "infinite": "ENDLOS"
+    }
+  },
+  "language": {
+    "da": "Dänisch",
+    "en": "Englisch",
+    "fi": "Finnisch",
+    "label": "SPRACHE",
+    "no": "Norwegisch",
+    "sv": "Schwedisch",
+    "de": "Deutsch",
+    "ru": "Russisch",
+    "uk": "Ukrainisch",
+    "hy": "Armenisch"
+  },
+  "licenses": {
+    "backToAbout": "Über",
+    "backToApp": "Zurück zur App",
+    "columns": {
+      "license": "Lizenz",
+      "package": "Paket",
+      "version": "Version"
+    },
+    "count": "{{count}} Open-Source-Pakete",
+    "intro": "Viele großartige freie Open-Source-Programme haben Aquafulness möglich gemacht. Da einige davon verlangen, dass ein Link oder eine Lizenz beigefügt wird, möchten wir all die großartige Software würdigen, die diese App möglich gemacht hat – hier ist die vollständige Liste.",
+    "tableHeading": "Pakete",
+    "title": "Lizenzen von Drittanbietern"
+  },
+  "live": {
+    "badge": "LIVE",
+    "cellsUnit": "Zellen",
+    "followerFlow": "Qi-Fluss zu 28 Mrd. Followern",
+    "viewerBillion": " Mrd.",
+    "viewerMillion": " Mio.",
+    "viewerThousand": " Tsd."
+  },
+  "offline": {
+    "downloadDismiss": "Schließen",
+    "downloadPercent": "{{percent}} % abgeschlossen",
+    "downloadTitle": "Wird für die Offline-Nutzung heruntergeladen"
+  },
+  "options": {
+    "backdrop": {
+      "off": "AUS",
+      "vanern": "Vänern"
+    },
+    "bottom": {
+      "clouds": "Wolken",
+      "coral": "Koralle",
+      "custom": "Eigener",
+      "darkBottom": "Dunkler Grund",
+      "lightSand": "Heller Sand",
+      "off": "AUS",
+      "sand": "Sand",
+      "stone": "Stein"
+    },
+    "torusTexture": {
+      "off": "AUS",
+      "sand": "Sand"
+    },
+    "waterColor": {
+      "archipelago": "Schären",
+      "caribbean": "Karibik",
+      "deepSea": "Tiefsee",
+      "mediterranean": "Mittelmeer",
+      "nordic": "Nordisches Meer",
+      "tropical": "Tropisch"
+    },
+    "waterSound": {
+      "advanced": "Erweitert",
+      "ocean": "Ozean",
+      "simple": "Einfach"
+    }
+  },
+  "phone": {
+    "addLabel": "Hinzufügen",
+    "appRemote": "Fernbedienung",
+    "appScreens": "Bildschirme",
+    "appSettings": "Einstellungen",
+    "backTitle": "Zurück",
+    "bathOS": "bathOS",
+    "bookmarkTitle": "Lesezeichen",
+    "castTitle": "Auf Bildschirm übertragen",
+    "closeTitle": "Schließen",
+    "emptyScreen": "(leerer Bildschirm)",
+    "forwardTitle": "Vorwärts",
+    "homeTitle": "Startseite",
+    "lockScreen": "Sperrbildschirm",
+    "lockTitle": "Sperren",
+    "menuTitle": "Menü",
+    "mobileLabel": "Handy",
+    "namePlaceholder": "Name",
+    "newMobile": "Neues Handy",
+    "newSmartTv": "Neuer Smart-TV",
+    "removeAllScreens": "Alle Bildschirme entfernen",
+    "resizeTitle": "Größe ändern",
+    "rotateTitle": "Drehen (Hoch-/Querformat)",
+    "searchOrEnterUrl": "Suchen oder Webadresse eingeben",
+    "searchOrEnterUrlShort": "Suchen oder Webadresse",
+    "searchPlaceholder": "Suchen",
+    "signalTitle": "Signal",
+    "title": "TELEFON",
+    "tvLabel": "TV",
+    "unlockHint": "Zum Entsperren tippen",
+    "urlPlaceholder": "Webadresse"
+  },
+  "presets": {
+    "auditLoadConfirm": "Dies ersetzt deine aktuellen Einstellungen, Position und Blickrichtung. Ungespeicherte Änderungen gehen verloren.",
+    "auditLoadConfirmTitle": "Diesen Schnappschuss wiederherstellen?",
+    "auditNamePrompt": "Schnappschuss benennen als:",
+    "auditReasons": {
+      "automatic": "Automatisch",
+      "export": "Exportiert",
+      "resume": "Zur App zurückgekehrt",
+      "session": "Sitzung gestartet",
+      "share": "Geteilt"
+    },
+    "auditTrail": "VERLAUF",
+    "all": "ALLE EINSTELLUNGEN",
+    "chooseAuditEntry": "SCHNAPPSCHUSS WÄHLEN…",
+    "choosePreset": "GESPEICHERTES WÄHLEN…",
+    "chooseState": "GESPEICHERTES WÄHLEN…",
+    "copied": "KOPIERT!",
+    "copyLink": "LINK KOPIEREN",
+    "delete": "LÖSCHEN",
+    "deleteConfirm": "Diese gespeicherte Voreinstellung löschen?",
+    "deleteStateConfirm": "Diesen gespeicherten Zustand löschen?",
+    "export": "EXPORTIEREN",
+    "exportAll": "ALLES EXPORTIEREN",
+    "exportAuditTrail": "VERLAUF EXPORTIEREN",
+    "generateLink": "LINK ERZEUGEN",
+    "generating": "WIRD ERZEUGT…",
+    "import": "IMPORTIEREN",
+    "invalidLibraryFile": "Die Datei konnte nicht gelesen werden – prüfe, ob es eine gültige Aquafulness-Exportdatei ist.",
+    "invalidPresetFile": "Die Voreinstellungsdatei konnte nicht gelesen werden – stelle sicher, dass es eine gültige JSON-Datei ist.",
+    "invalidStateFile": "Die Zustandsdatei konnte nicht gelesen werden – stelle sicher, dass es eine gültige JSON-Datei ist.",
+    "exportFailed": "Die Datei konnte nicht gespeichert werden. Es wurde nichts exportiert.",
+    "exportNeedsAppUpdate": "Diese Datei ist zu groß für diese Version der App. Aktualisiere die App und versuche es erneut. Es wurde nichts exportiert.",
+    "library": "ALLES GESPEICHERTE",
+    "libraryImported": "{{count}} gespeicherte Modi importiert.",
+    "load": "LADEN",
+    "loadConfirm": "Dies ersetzt deine aktuellen Einstellungen für diesen Bereich. Ungespeicherte Änderungen gehen verloren.",
+    "loadConfirmTitle": "Diese Voreinstellung laden?",
+    "loadStateConfirm": "Dies ersetzt deine aktuellen Einstellungen, Position, Blickrichtung und Strömung. Ungespeicherte Änderungen gehen verloren.",
+    "loadStateConfirmTitle": "Diesen Zustand laden?",
+    "nameAuditEntry": "BENENNEN",
+    "save": "SPEICHERN",
+    "savePromptTitle": "Speichern als:",
+    "saveStatePromptTitle": "Zustand speichern als:",
+    "restoreAuditEntry": "WIEDERHERSTELLEN",
+    "scope": {
+      "kamera": "KAMERA-VOREINSTELLUNG",
+      "ljud": "TON-VOREINSTELLUNG",
+      "miljo": "UMGEBUNGS-VOREINSTELLUNG",
+      "vagor": "WELLEN-VOREINSTELLUNG",
+      "vatten": "WASSER-VOREINSTELLUNG"
+    },
+    "shareBathDescriptionPlaceholder": "Beschreibung (optional)",
+    "shareBathError": "Link konnte nicht erzeugt werden – bitte versuche es erneut.",
+    "shareBathLink": "BADE-LINK TEILEN",
+    "scanBathLink": "Scannen, um dieses geteilte Bad zu öffnen",
+    "bathLinkQrTooLong": "Dieser Link ist zu lang für einen QR-Code. Kopiere stattdessen den Link.",
+    "shareBathTitlePlaceholder": "Titel (optional)",
+    "shareNative": "TEILEN…",
+    "state": "ZUSTAND (alles + Position, Blick, Strömung, Wiegen)"
+  },
+  "privacy": {
+    "backToApp": "Zurück zur App",
+    "intro": "Diese Seite erklärt in einfachen Worten, was mit deinen Daten passiert, wenn du Aquafulness nutzt.",
+    "lastUpdated": "Zuletzt aktualisiert: 28. August 2026",
+    "sections": {
+      "contact": {
+        "body": "Bei Fragen zu dieser Datenschutzerklärung wende dich an Alexander Forselius unter drsounds@gmail.com.",
+        "heading": "Fragen"
+      },
+      "localStorage": {
+        "body": "Aquafulness nutzt den lokalen Speicher deines Browsers, um deine Einstellungen zu speichern und dein Erlebnis zu personalisieren – zum Beispiel deine gewählte Sprache, Wellen- und Kameraeinstellungen sowie gespeicherte Voreinstellungen. Diese Daten bleiben auf deinem Gerät, werden niemals an Alexander Forselius oder Dritte übertragen und können jederzeit gelöscht werden, indem du die Websitedaten dieser App in deinem Browser löschst.",
+        "heading": "Lokaler Speicher"
+      },
+      "thirdParty": {
+        "body": "Aquafulness bettet selbst keine Werbung von Drittanbietern, Tracking-Pixel oder Social-Media-Widgets ein.",
+        "heading": "Dritte"
+      },
+      "tracking": {
+        "heading": "Datenerhebung und Tracking",
+        "points": [
+          "Aquafulness selbst verfolgt, erhebt oder verkauft keine personenbezogenen Daten.",
+          "Die App wird bei Lovable gehostet, dessen Plattform ihre eigene übliche Hosting- und Infrastrukturprotokollierung anwendet und im Rahmen ihres Standarddienstes anonymisierte Nutzungsanalysen (etwa Google Analytics) aktivieren kann – dies wird von der Hosting-Plattform konfiguriert, nicht vom Betreiber der App, und dient nicht dazu, dich persönlich zu identifizieren.",
+          "Es ist kein Konto erforderlich, und die App selbst fragt dich nie nach persönlichen Informationen."
+        ]
+      }
+    },
+    "title": "Datenschutzerklärung"
+  },
+  "remote": {
+    "hojd": "HÖHE",
+    "levelDrift": "PEGELDRIFT",
+    "strom": "STRÖMUNG",
+    "svaj": "WIEGEN",
+    "syncButton": "WELLE MIT WIEGEN SYNCHRONISIEREN: {{state}}",
+    "syncTitle": "WELLENRICHTUNG automatisch der WIEGERICHTUNG folgen lassen (Standard: an)",
+    "title": "FERNBEDIENUNG",
+    "vagrikt": "WELLENRICHT."
+  },
+  "sceneryPresets": {
+    "buttonAriaLabel": "Landschaft wählen und Voreinstellungen speichern",
+    "buttonTitle": "LANDSCHAFT",
+    "choosePreset": "GESPEICHERTES WÄHLEN…",
+    "delete": "LÖSCHEN",
+    "deleteConfirm": "Diese gespeicherte Landschaft löschen?",
+    "load": "LADEN",
+    "loadConfirm": "Dies ersetzt die aktuelle Szene, Umgebung und Wasseroberfläche.",
+    "loadConfirmTitle": "Diese Landschaft laden?",
+    "save": "SPEICHERN",
+    "savePromptTitle": "Landschaft speichern als:",
+    "title": "LANDSCHAFT"
+  },
+  "screens": {
+    "editModeDescription": "Pausiert Wellen und Kamerabewegung, damit die TV-/Handy-Bildschirme in der 3D-Ansicht präzise verschoben, gedreht und skaliert werden können.",
+    "editModeOff": "BEARBEITUNGSMODUS",
+    "editModeOn": "BEARBEITUNGSMODUS BEENDEN",
+    "editModeTitleOff": "Bearbeitungsmodus (pausiert Wellen und Bewegung)",
+    "editModeTitleOn": "Bearbeitungsmodus beenden",
+    "title": "BILDSCHIRMVERWALTUNG"
+  },
+  "settings": {
+    "backAriaLabel": "Zurück zu den Einstellungsbereichen",
+    "categories": {
+      "bather": "BADENDER",
+      "scene": "SZENE",
+      "sea": "MEER",
+      "system": "SYSTEM"
+    },
+    "groups": {
+      "app": {
+        "desc": "Sprache, Design, extreme Grenzen, Über",
+        "label": "Allgemein"
+      },
+      "apps": {
+        "desc": "Funktionen ein- oder ausschalten",
+        "label": "Apps"
+      },
+      "bather": {
+        "desc": "Schwimmbrille und Kapuze",
+        "label": "Der Badende"
+      },
+      "bottom": {
+        "desc": "Grund, Tiefe und Tiefenschwingung",
+        "label": "Grund & Tiefe"
+      },
+      "camera": {
+        "desc": "Position, Sichtfeld, Drehung, Bildschirmsperre",
+        "label": "Kamera"
+      },
+      "clouds": {
+        "desc": "Wolkenschichten, 3D-Wolken, Wolkenbällchen",
+        "label": "Wolken"
+      },
+      "drift": {
+        "desc": "Strömungsrichtung, Wiegen, Brandung, Drift im offenen Wasser",
+        "label": "Strömung & Drift"
+      },
+      "effects": {
+        "desc": "Torusringe und Neon",
+        "label": "Effekte"
+      },
+      "events": {
+        "desc": "Konfetti und Feuerwerk",
+        "label": "Ereignisse"
+      },
+      "graphics": {
+        "desc": "Leistung, Auflösung, Beleuchtung, Schatten, Retro",
+        "label": "Grafik"
+      },
+      "interval": {
+        "desc": "Sitzungen, Dauer, Statistik",
+        "label": "Intervallsitzungen"
+      },
+      "mode": {
+        "desc": "Treiben, Schaukel, Fliegen, Tornado, Fahrgeschäft",
+        "label": "Bewegungsmodus"
+      },
+      "place": {
+        "desc": "Szene, Startpunkt, Weltgrenze, Raumgröße",
+        "label": "Ort & Welt"
+      },
+      "sound": {
+        "desc": "Wassergeräusch, Lautstärke, Raumklang",
+        "label": "Ton"
+      },
+      "state": {
+        "desc": "Voreinstellungen, vollständiger Zustand, Landschaften, Teilen, Zurücksetzen",
+        "label": "Speichern, Laden & Landschaften"
+      },
+      "time": {
+        "desc": "Tageszeit, Uhr, Umgebung und Epoche, Hintergrund",
+        "label": "Zeit"
+      },
+      "water": {
+        "desc": "Farbe, Spiegelung, Schaum, Kaustiken, Leuchten",
+        "label": "Wasser"
+      },
+      "waves": {
+        "desc": "Höhe, Geschwindigkeit, Frequenz, Auf und Ab, Wellenform",
+        "label": "Wellen"
+      },
+      "weather": {
+        "desc": "Nordlicht, Unterwasserdunst, Wind und Schnee",
+        "label": "Wetter"
+      },
+      "roaming": {
+        "desc": "Mit dem Körper bewegen: Bewegung aus der Roaming-App, Geschwindigkeiten, Gestenzuordnung, Debug-Fenster",
+        "label": "Roaming"
+      },
+      "gamepad": {
+        "desc": "Gamecontroller: Tastenbelegung, Totzone, Empfindlichkeit, Debug-Fenster",
+        "label": "Gamepad"
+      },
+      "voice": {
+        "label": "Sprache (Stimme)",
+        "desc": "Die App per Stimme steuern: Modi, Bewegungen und jede Einstellung beim Namen"
+      },
+      "pip": {
+        "label": "Bild-im-Bild",
+        "desc": "Das Bad in einem kleinen schwebenden Fenster weiterlaufen lassen, wenn du die App verlässt"
+      },
+      "shortcuts": {
+        "label": "Hauptansicht",
+        "desc": "Verknüpfungen, Tastenanordnung, Export und Import"
+      }
+    },
+    "languageTitle": "Sprache",
+    "layout": {
+      "toList": "Als Liste anzeigen",
+      "toTabs": "Als Tabs anzeigen"
+    },
+    "presetsPerGroupTitle": "VOREINSTELLUNGEN JE KATEGORIE",
+    "reset": "ZURÜCKSETZEN",
+    "resetAriaLabel": "Regler auf Standardwerte zurücksetzen",
+    "resetConfirm": "Dies setzt alle Regler auf ihre Standardwerte zurück (die Tageszeit bleibt unverändert).",
+    "resetConfirmTitle": "Auf Standard zurücksetzen?",
+    "resetTitle": "Regler zurücksetzen (Tageszeit bleibt unverändert)",
+    "restore": "WIEDERHERSTELLEN",
+    "restoreAriaLabel": "Zur zuletzt gespeicherten Kameraposition zurückkehren",
+    "restoreTitle": "Zur zuletzt gespeicherten Kameraposition und Blickrichtung zurückkehren",
+    "saveMenuAriaLabel": "Voreinstellungen oder einen vollständigen Zustand speichern und laden",
+    "saveMenuTitle": "SPEICHERN & LADEN",
+    "sceneryTitle": "LANDSCHAFTEN",
+    "search": {
+      "clear": "Suche löschen",
+      "noResults": "Keine Einstellungen passen zu deiner Suche.",
+      "placeholder": "Einstellungen durchsuchen"
+    },
+    "shareAndResetTitle": "TEILEN & ZURÜCKSETZEN",
+    "tabs": {
+      "kamera": "KAMERA",
+      "ljud": "TON",
+      "miljo": "UMGEBUNG",
+      "tema": "DESIGN",
+      "vagor": "WELLEN",
+      "vatten": "WASSER"
+    },
+    "tabsAriaLabel": "Einstellungs-Tabs",
+    "title": "EINSTELLUNGEN",
+    "apps": {
+      "hint": "Funktionen ein- oder ausschalten. Eine ausgeschaltete App ist verborgen, stumm und arbeitet nicht. Wenn du eine einschaltest, wird auch eingeschaltet, was sie braucht; wenn du eine ausschaltest, wird ausgeschaltet, was sie braucht.",
+      "needs": "Benötigt: {{list}}"
+    }
+  },
+  "spacify": {
+    "hint": "Optional: Melde dich mit deinem Spacify-Konto an, um deine gespeicherten Zustände, Voreinstellungen und Landschaften auf all deinen Geräten zu haben.",
+    "label": "SPACIFY",
+    "signIn": "ANMELDEN",
+    "signInFailed": "Anmeldung bei Spacify fehlgeschlagen.",
+    "signOut": "ABMELDEN",
+    "signOutConfirm": "Von Spacify abmelden? Alles Gespeicherte bleibt auf diesem Gerät; es wird nur nicht mehr synchronisiert.",
+    "signedIn": "ANGEMELDET",
+    "signingIn": "Anmeldung bei Spacify…",
+    "syncFailed": "SYNCHRONISIERUNG FEHLGESCHLAGEN",
+    "syncNow": "JETZT SYNCHRONISIEREN",
+    "synced": "SYNCHRONISIERT",
+    "syncing": "SYNCHRONISIERE…"
+  },
+  "splash": {
+    "copyright": "© {{year}} {{name}}. Alle Rechte vorbehalten.",
+    "logoAlt": "Aquafulness",
+    "startBath": "Bad starten",
+    "starting": "Wird gestartet…"
+  },
+  "stringLights": {
+    "title": "LICHTERKETTEN",
+    "string": "KETTE",
+    "addInFront": "VOR MIR HINZUFÜGEN",
+    "duplicate": "DUPLIZIEREN",
+    "moveHere": "HIERHER VERSCHIEBEN",
+    "remove": "ENTFERNEN",
+    "visible": "SICHTBAR",
+    "section": "EINSTELLUNGEN FÜR",
+    "x": "POSITION X",
+    "z": "POSITION Z",
+    "yaw": "RICHTUNG",
+    "span": "SPANNWEITE",
+    "heightA": "STARTHÖHE",
+    "heightB": "ENDHÖHE",
+    "curve": "HÄNGEKURVE",
+    "sag": "DURCHHANG",
+    "drapes": "BÖGEN",
+    "sway": "WIEGEN IM WIND",
+    "wireColor": "KABELFARBE",
+    "bulbCount": "LAMPEN",
+    "bulbStyle": "LAMPENFORM",
+    "bulbSize": "LAMPENGRÖSSE",
+    "bulbDrop": "HÄNGELÄNGE",
+    "brightness": "HELLIGKEIT",
+    "glow": "LEUCHTEN",
+    "glowSize": "LEUCHTGRÖSSE",
+    "emitLight": "BELEUCHTET DIE SZENE",
+    "palette": "PALETTE",
+    "color": "FARBE",
+    "pattern": "MUSTER",
+    "blockSize": "LAMPEN JE FARBE",
+    "anim": "ANIMATION",
+    "speed": "GESCHWINDIGKEIT",
+    "animDepth": "TIEFE",
+    "direction": "RICHTUNG",
+    "forward": "VORWÄRTS",
+    "backward": "RÜCKWÄRTS",
+    "emitters": "LICHTQUELLEN (MAX)",
+    "dayGlow": "LEUCHTEN AM TAG",
+    "here": "Du bist bei X {{x}}, Z {{z}}",
+    "sections": {
+      "placement": "PLATZIERUNG",
+      "curve": "AUFHÄNGUNG",
+      "bulbs": "LAMPEN",
+      "colors": "FARBEN",
+      "animation": "ANIMATION"
+    },
+    "curves": {
+      "catenary": "KETTENLINIE",
+      "parabola": "PARABEL",
+      "festoon": "GIRLANDE",
+      "straight": "STRAFF"
+    },
+    "bulbs": {
+      "globe": "KUGEL",
+      "fairy": "MINI",
+      "c9": "C9",
+      "lantern": "LATERNE",
+      "star": "STERN"
+    },
+    "palettes": {
+      "warm": "WARMWEISS",
+      "coolwhite": "KALTWEISS",
+      "classic": "KLASSISCH BUNT",
+      "christmas": "WEIHNACHTEN",
+      "candy": "ZUCKERSTANGE",
+      "ocean": "OZEAN",
+      "sunset": "SONNENUNTERGANG",
+      "neon": "NEON",
+      "midsummer": "MITTSOMMER",
+      "custom": "EIGENE"
+    },
+    "patterns": {
+      "repeat": "WIEDERHOLEN",
+      "mirror": "SPIEGELN",
+      "blocks": "BLÖCKE",
+      "gradient": "VERLAUF",
+      "random": "ZUFÄLLIG"
+    },
+    "anims": {
+      "steady": "KONSTANT",
+      "twinkle": "FUNKELN",
+      "chase": "LAUFLICHT",
+      "fade": "ÜBERBLENDEN",
+      "pulse": "PULSIEREN",
+      "alternate": "WECHSELN",
+      "colorshift": "FARBWECHSEL"
+    },
+    "edge": {
+      "title": "AN KANTEN BEFESTIGT",
+      "includeImported": "AUCH IMPORTIERTE GLB",
+      "spacing": "LAMPENABSTAND",
+      "maxBulbs": "MAX. LAMPEN",
+      "radius": "REICHWEITE UM DICH (0 = GANZE SZENE)"
+    }
+  },
+  "swing": {
+    "preset": {
+      "clouds": "WOLKEN",
+      "custom": "EIGENE",
+      "water": "WASSER"
+    },
+    "waveform": {
+      "pendulum": "PENDEL",
+      "sine": "SINUS",
+      "square": "RECHTECK",
+      "triangle": "DREIECK"
+    }
+  },
+  "terms": {
+    "backToApp": "Zurück zur App",
+    "intro": "Diese Seite legt die Bedingungen fest, unter denen du Aquafulness nutzen darfst.",
+    "lastUpdated": "Zuletzt aktualisiert: 19. September 2026",
+    "sections": {
+      "authorizedUse": {
+        "academicResearch": {
+          "body": "Die Nutzung dieser Software, einschließlich ihrer visuellen, akustischen oder simulierten Bewegungsmechanik, als Intervention, Reiz oder Messinstrument in klinischen Studien, Beobachtungsstudien oder akademischer Forschung.",
+          "term": "Akademische und wissenschaftliche Forschung"
+        },
+        "clinicalDeployment": {
+          "body": "Der Einsatz dieser Anwendung in Gesundheitseinrichtungen, psychologischen Behandlungsprogrammen oder formellen Therapiesitzungen.",
+          "term": "Klinischer oder therapeutischer Einsatz"
+        },
+        "contact": "Für Anfragen zu akademischen Kooperationen, Forschungslizenzen oder institutionellen Studien wende dich bitte an: drsounds@gmail.com.",
+        "dataCollection": {
+          "body": "Jede automatisierte oder strukturierte Extraktion, Erfassung oder Protokollierung von Anwendungsleistung, Sinnesreaktionen oder Nutzerinteraktionen für Forschung oder vergleichende Berichte.",
+          "term": "Systematische Datenerhebung"
+        },
+        "heading": "Zulässige Nutzung und Forschungsbeschränkungen",
+        "intro": "Diese Anwendung wird ausschließlich zur persönlichen, nichtkommerziellen Entspannung und zum Wohlbefinden bereitgestellt. Sie ist kein Medizinprodukt und nicht für diagnostische, therapeutische oder medizinische Zwecke bestimmt.",
+        "prohibitedIntro": "Die folgenden Nutzungen sind ohne vorherige ausdrückliche schriftliche Zustimmung und eine formelle Vereinbarung mit dem Urheberrechtsinhaber streng untersagt:"
+      }
+    },
+    "title": "Nutzungsbedingungen"
+  },
+  "theme": {
+    "title": "DESIGN",
+    "aqua": "AQUA",
+    "aquaDescription": "Der klassische Dunkelglas-Look – unverändert.",
+    "scifi": "SCI-FI",
+    "scifiDescription": "Leuchtendes Glas mit diodenartigen Linien – wähle unten deine eigene Akzentfarbe.",
+    "spa": "SPA",
+    "spaDescription": "Minimalistische, flache weiße oder schwarze Flächen – Tasten erhalten einen sanften türkisen Verlauf.",
+    "aspectRatio": "SEITENVERHÄLTNIS",
+    "aspectScreen": "AN BILDSCHIRM ANPASSEN",
+    "overlayLayout": "STEUERUNG & OVERLAYS",
+    "overlayLayout_follow": "DER ANSICHT FOLGEN",
+    "overlayLayout_independent": "VOLLBILD",
+    "aspectReset": "SEITENVERHÄLTNIS ZURÜCKSETZEN",
+    "aspectResetHint": "Setzt nur das Seitenverhältnis und das Overlay-Layout zurück, sonst nichts. Funktioniert auch mit Strg/Cmd+Umschalt+0 oder indem du die App mit ?resetAspect in der Adresse öffnest.",
+    "aspectResetDone": "SEITENVERHÄLTNIS ZURÜCKGESETZT ✓",
+    "accentHue": "AKZENTFARBE",
+    "colorScheme": "MODUS",
+    "light": "HELL",
+    "dark": "DUNKEL",
+    "blur": "GLASUNSCHÄRFE",
+    "blurHint": "Der Unschärfeeffekt hinter Bedienfeldern. Standardmäßig aus für bessere Leistung.",
+    "logo": "LOGO OBEN RECHTS",
+    "logoHint": "Das Logo in der oberen rechten Ecke der Hauptansicht. Blende es für eine klare Sicht aus.",
+    "glass": "LIQUID GLASS",
+    "glassDescription": "Fließendes, lichtbrechendes Glas mit beleuchteten Kanten – stelle unten Unschärfe, Brechung, Tönung, Deckkraft und Ecken ein. Braucht mehr GPU als die anderen Designs.",
+    "glass_tintHue": "TÖNUNGSFARBE",
+    "glass_blur": "UNSCHÄRFE",
+    "glass_refraction": "BRECHUNG",
+    "glass_saturation": "SÄTTIGUNG",
+    "glass_tintStrength": "TÖNUNGSSTÄRKE",
+    "glass_opacity": "DECKKRAFT",
+    "glass_highlight": "KANTENGLANZ",
+    "glass_radius": "ECKENRADIUS",
+    "glass_reset": "GLAS ZURÜCKSETZEN",
+    "glass_hint": "Liquid Glass bringt immer seine eigene Unschärfe mit (stelle UNSCHÄRFE auf aus, um Energie zu sparen). Die Brechung ist in Chrome, Edge und der Android-App zu sehen."
+  },
+  "timeTravel": {
+    "applyButton": "Zeitreise",
+    "closeButton": "Schließen",
+    "dateLabel": "Datum & Uhrzeit",
+    "description": "Lege ein lokales Datum und eine Uhrzeit fest (JJJJ-MM-TTTHH:MM, Jahre 0000–9999) und stelle ein, wie schnell die Zeit vergeht.",
+    "futuristicNote": "Nach dem Jahr 2100 zeigen Umgebungen ihr futuristisches Aussehen.",
+    "liveButton": "Zurück zu jetzt",
+    "liveStatus": "Live",
+    "liveTag": "LIVE",
+    "seekLabel": "Tageszeit ansteuern",
+    "speedLabel": "Zeitgeschwindigkeit (0–1000×)",
+    "recordedColor": "Farbe der aufgezeichneten Zeitleiste",
+    "liveColor": "Farbe der Live-Zeitleiste",
+    "seasonalLabel": "Mit echtem Sonnenauf-/-untergang synchronisieren (jahreszeitlich)",
+    "title": "Zeitreise",
+    "travelingStatus": "Auf Zeitreise"
+  },
+  "tod": {
+    "afternoon": "Nachmittag",
+    "dawn": "Morgendämmerung",
+    "dusk": "Abenddämmerung",
+    "midday": "Mittag",
+    "morning": "Morgen",
+    "night": "Nacht"
+  },
+  "userScenes": {
+    "appName": "EIGENE",
+    "title": "EIGENE SZENEN",
+    "import": "GLB IMPORTIEREN",
+    "importing": "IMPORTIERE…",
+    "importHint": "Lade deine eigene .glb-Datei als Szene. Sie wird auf diesem Gerät gespeichert und bleibt in der Szenenliste.",
+    "remove": "ENTFERNEN",
+    "removeConfirm": "Die importierte Szene „{{name}}“ von diesem Gerät entfernen?",
+    "errors": {
+      "empty": "Die Datei ist leer.",
+      "tooLarge": "Die Datei ist zu groß – max. {{max}} MB.",
+      "notGlb": "Das ist keine .glb-Datei. Exportiere die Szene als binäres glTF (.glb).",
+      "unsupportedVersion": "Nur glTF 2.0 wird unterstützt. Exportiere die Datei erneut als glTF 2.0 (.glb).",
+      "corrupt": "Die Datei konnte nicht gelesen werden – sie scheint beschädigt oder unvollständig zu sein.",
+      "storageFull": "Auf diesem Gerät ist nicht genug Platz, um die Szene zu speichern.",
+      "storageUnavailable": "Szenen können auf diesem Gerät nicht gespeichert werden (Speicher ist deaktiviert, z. B. im privaten Modus).",
+      "loadFailed": "Die importierte Szene konnte nicht angezeigt werden – die Datei verwendet möglicherweise eine nicht unterstützte glTF-Erweiterung."
+    }
+  },
+  "wave": {
+    "preset": {
+      "legacy": "ALT",
+      "standard": "STANDARD"
+    }
+  },
+  "wind": {
+    "title": "WIND",
+    "openAria": "Windbedienfeld öffnen",
+    "add": "+ WIND HINZUFÜGEN",
+    "empty": "Noch keine Winde. Tippe auf WIND HINZUFÜGEN – ein neuer Wind weht direkt auf dich zu, dann kannst du ihn drehen.",
+    "total": "GESAMT",
+    "windN": "WIND {{n}}",
+    "direction": "RICHTUNG",
+    "speed": "WINDGESCHWINDIGKEIT",
+    "gust": "BÖIGKEIT",
+    "headwind": "AUF MICH",
+    "tailwind": "MIT MIR",
+    "remove": "ENTFERNEN",
+    "waves": "WIND → WELLENRICHTUNG",
+    "wavesStrength": "WELLENLENKUNG",
+    "sway": "WIND → WIEGEN",
+    "swayStrength": "WIEGESTÄRKE",
+    "current": "WIND → STRÖMUNG",
+    "currentStrength": "STRÖMUNGSSTÄRKE",
+    "sound": "WINDGERÄUSCH",
+    "altitudeAudio": "HÖHENKLANG",
+    "underwater": "WIND UNTER WASSER",
+    "underwaterLevel": "PEGEL UNTER WASSER",
+    "soundSpeed": "WINDGERÄUSCH-TEMPO",
+    "soundPitch": "WINDGERÄUSCH-TONHÖHE",
+    "keepWaterSound": "WASSERGERÄUSCH IMMER",
+    "soundSource": "WINDGERÄUSCH-QUELLE",
+    "soundSynth": "SYNTHETISIERT",
+    "soundMissing": "(gerade still)",
+    "soundVolume": "WINDLAUTSTÄRKE",
+    "soundHint": "Das Windgeräusch folgt Geschwindigkeit und Richtung des Windes und wie schnell du dich gegen ihn bewegst. HÖHENKLANG: Über dem Wasser geht das Wassergeräusch in Rauschen über, das weiter oben ausklingt, wo der Wind stärker weht. Benötigt TON.",
+    "compass": {
+      "n": "N",
+      "ne": "NO",
+      "e": "O",
+      "se": "SO",
+      "s": "S",
+      "sw": "SW",
+      "w": "W",
+      "nw": "NW"
+    },
+    "from": "AUS"
+  },
+  "decorations": {
+    "title": "DEKORATIONEN",
+    "import": "GLB IMPORTIEREN",
+    "importing": "IMPORTIERE…",
+    "importHint": "Füge dein eigenes .glb-Modell als Dekoration in diese Szene ein. Modelle bis {{max}} werden eingebettet und reisen mit Links, Zuständen und Einstellungen mit; größere werden nur auf diesem Gerät gespeichert.",
+    "empty": "Noch keine Dekorationen in {{scene}}.",
+    "perScene": "{{count}} in {{scene}} – pro Szene gespeichert.",
+    "noScene": "DAS MEER",
+    "place": "PLATZIEREN",
+    "moveToView": "HIERHER VERSCHIEBEN",
+    "duplicate": "DUPLIZIEREN",
+    "remove": "ENTFERNEN",
+    "removeConfirm": "Die Dekoration „{{name}}“ entfernen?",
+    "visible": "SICHTBAR",
+    "transform": "POSITION · DREHUNG · GRÖSSE",
+    "position": "POSITION",
+    "rotation": "DREHUNG °",
+    "scaleXyz": "SKALIERUNG",
+    "size": "GRÖSSE",
+    "turn": "DREHEN",
+    "repeat": "WIEDERHOLEN",
+    "copies": "{{count}} KOPIEN",
+    "repeatCount": "ANZAHL",
+    "repeatSpacing": "ABSTAND",
+    "repeatTurn": "DREHUNG JE KOPIE",
+    "repeatScale": "SKALIERUNG JE KOPIE",
+    "storage": "SPEICHERUNG",
+    "embeddedInfo": "In den Einstellungen eingebettet ({{size}}) – reist mit Links, Zuständen und Einstellungsdateien mit.",
+    "localInfo": "Auf diesem Gerät gespeichert ({{size}}) – wird aus geteilten Links entfernt.",
+    "tooLargeToEmbed": "Zu groß zum Einbetten (max. {{max}}).",
+    "makeLocal": "LOKAL SPEICHERN",
+    "embed": "EINBETTEN",
+    "localNotInLinks": "{{count}} Dekoration(en) existieren nur auf diesem Gerät und werden aus Links entfernt.",
+    "importedLocal": "Das Modell ist zu groß zum Einbetten, daher wird es auf diesem Gerät gespeichert und reist nicht in geteilten Links mit.",
+    "prev": "Vorherige",
+    "next": "Nächste",
+    "tapToPick": "TIPPE AUF EINE DEKORATION",
+    "done": "FERTIG",
+    "gizmo": {
+      "move": "VERSCHIEBEN",
+      "rotate": "DREHEN",
+      "scale": "SKALIEREN",
+      "local": "LOKAL",
+      "world": "WELT"
+    }
+  },
+  "skyLook": {
+    "tintStrength": "TÖNUNGSSTÄRKE",
+    "tintWidth": "DAUER DER GOLDENEN STUNDE",
+    "tintSpread": "TÖNUNGSAUSBREITUNG",
+    "tintColorMode": "TÖNUNGSFARBE",
+    "tintColorModeValue": {
+      "sun": "SONNE",
+      "sky": "VOM HIMMEL",
+      "custom": "EIGENE"
+    },
+    "tintColor": "FARBE",
+    "rotation": "SKYBOX-DREHUNG",
+    "sunDisc": "SONNE AM HIMMEL",
+    "sunDiscSize": "SONNENGRÖSSE",
+    "sunDiscGlow": "SONNENLEUCHTEN",
+    "sceneSunLight": "SONNENLICHT AUF DER SZENE",
+    "sceneSkyLight": "HIMMELSLICHT AUF DER SZENE"
+  },
+  "pip": {
+    "placeholder": "WIRD IM BILD-IM-BILD GEZEIGT",
+    "back": "ZURÜCK HIERHER"
+  },
+  "waveShape": {
+    "editorAria": "Wellenform-Editor: eine Wellenperiode",
+    "crest": "KAMM",
+    "trough": "TAL",
+    "onePeriod": "EINE WELLENPERIODE →",
+    "hint": "Punkte ziehen · doppelt tippen zum Hinzufügen oder Entfernen · Rauten biegen Abschnitte",
+    "hintDraw": "Male die Form über die Periode",
+    "draw": "MALEN",
+    "preset": {
+      "sine": "SINUS",
+      "swell": "DÜNUNG",
+      "saw": "SÄGEZAHN",
+      "triangle": "DREIECK",
+      "square": "RECHTECK",
+      "double": "DOPPELKAMM"
+    }
+  },
+  "shortcuts": {
+    "menu": {
+      "add": "Zur Hauptansicht hinzufügen",
+      "remove": "Aus der Hauptansicht entfernen",
+      "edit": "Hauptansicht bearbeiten",
+      "hide": "In der Hauptansicht ausblenden",
+      "unavailable": "Dieses Steuerelement kann nicht in die Hauptansicht"
+    },
+    "toast": {
+      "added": "Steuerelement zur Hauptansicht hinzugefügt",
+      "removed": "Steuerelement entfernt",
+      "hidden": "Ausgeblendet. Der Stift holt es zurück.",
+      "exported": "Layout der Hauptansicht exportiert",
+      "imported": "Layout der Hauptansicht importiert",
+      "importFailed": "Diese Datei ist kein Layout der Hauptansicht"
+    },
+    "pencilAria": "Hauptansicht bearbeiten",
+    "doneAria": "Bearbeitung der Hauptansicht beenden",
+    "on": "AN",
+    "off": "AUS",
+    "hiddenWhen": "Erscheint, wenn {{what}} an ist",
+    "hiddenMode": "Erscheint in {{what}}",
+    "hiddenApp": "Die zugehörige App ist ausgeschaltet",
+    "hiddenRow": "Die Einstellung ist gerade nicht verfügbar",
+    "edit": {
+      "title": "HAUPTANSICHT BEARBEITEN",
+      "hint": "HALTE EINE EINSTELLUNG GEDRÜCKT, UM SIE HIER HINZUZUFÜGEN",
+      "howTo": "Zieh etwas, um es zu verschieben. Das Auge blendet es aus, der Pfeil setzt es an seinen Platz zurück.",
+      "moveBar": "Diese Leiste an den anderen Rand verschieben",
+      "add": "HINZUFÜGEN",
+      "export": "EXPORTIEREN",
+      "reset": "LAYOUT ZURÜCKSETZEN",
+      "resetTitle": "Alle Elemente zurücksetzen und ausgeblendete anzeigen (behält deine Steuerelemente)",
+      "done": "FERTIG",
+      "import": "IMPORTIEREN"
+    },
+    "item": {
+      "edit": "Einstellungen des Steuerelements",
+      "remove": "Steuerelement entfernen",
+      "hide": "Ausblenden",
+      "show": "Anzeigen",
+      "drag": "Ziehen, um {{what}} zu verschieben",
+      "resetPosition": "Zurück an seinen Platz",
+      "divider": "Trenner"
+    },
+    "element": {
+      "brand": "Logo",
+      "clock": "Uhr",
+      "timeline": "Zeitleiste",
+      "altitude": "Auf-/Ab-Tasten",
+      "level": "Wasserstand",
+      "streamify": "Strömung verlassen",
+      "tornadoCenter": "Strudel rein / raus",
+      "levers": "Hebelkonsole",
+      "rideOverlay": "Fahrgeschäft-Regler",
+      "cameraDrawer": "Kameraschublade"
+    },
+    "sheet": {
+      "title": "Steuerelement",
+      "name": "NAME",
+      "always": "Immer anzeigen",
+      "alwaysDesc": "Auch anzeigen, wenn der Modus oder die Funktion, zu der es gehört, aus ist.",
+      "remove": "ENTFERNEN",
+      "done": "FERTIG"
+    },
+    "panel": {
+      "title": "HAUPTANSICHT",
+      "desc": "Halte eine Einstellung gedrückt (oder klicke mit rechts) und wähle „Zur Hauptansicht hinzufügen“. Sie erscheint als derselbe Schieberegler, Schalter oder dieselbe Liste wie in den Einstellungen, und nur solange ihr Modus oder ihre Funktion an ist. Der Stift in der oberen Ecke öffnet den Bearbeitungsmodus, in dem jedes Element der Hauptansicht beliebig verschoben oder ausgeblendet und das Layout exportiert werden kann.",
+      "edit": "HAUPTANSICHT BEARBEITEN",
+      "empty": "Noch keine Steuerelemente. Halte eine Einstellung gedrückt, um eins hinzuzufügen.",
+      "showAll": "{{count}} AUSGEBLENDETE(S) ELEMENT(E) ANZEIGEN"
+    }
+  },
+  "sceneTransform": {
+    "title": "SZENENPLATZIERUNG",
+    "reset": "ZURÜCKSETZEN",
+    "fromManifest": "{{scene}} liegt dort, wo seine Szenendatei es platziert. Ändere einen Wert, um ihn nur für diese Szene zu überschreiben.",
+    "overridden": "Deine eigene Platzierung von {{scene}}, nur für diese Szene gespeichert.",
+    "position": "POSITION",
+    "rotation": "DREHUNG",
+    "scale": "SKALIERUNG",
+    "scaleUniform": "SKALIERUNG (ALLE)",
+    "mixed": "GEMISCHT",
+    "reset_position": "POSITION ZURÜCKSETZEN",
+    "reset_rotation": "DREHUNG ZURÜCKSETZEN",
+    "reset_scale": "SKALIERUNG ZURÜCKSETZEN"
+  },
+  "airResistance": {
+    "title": "LUFTWIDERSTAND",
+    "on": "LUFTWIDERSTAND",
+    "hint": "Nur über dem Wasser. Wenn du schneller als die Schwelle bist, rauscht das Windgeräusch lauter, je nachdem, wie stark die Luft dich trifft und von welcher Seite. Weiter oben kommen die Höhenwinde Schicht für Schicht hinzu. Benötigt TON.",
+    "strength": "STÄRKE DES LUFTWIDERSTANDS",
+    "threshold": "GESCHWINDIGKEITSSCHWELLE",
+    "vertical": "AUCH STEIGEN & FALLEN",
+    "layers": "HÖHENWINDE",
+    "layersStrength": "STÄRKE DER HÖHENWINDE",
+    "addLayer": "+ SCHICHT HINZUFÜGEN",
+    "layerN": "SCHICHT {{n}}",
+    "layerHeight": "BEGINNT IN HÖHE",
+    "layerRamp": "BLENDET EIN ÜBER",
+    "layerSpeed": "WINDGESCHWINDIGKEIT DER SCHICHT",
+    "resetLayers": "STANDARDSCHICHTEN"
+  },
+  "backdrop3d": {
+    "title": "3D-HINTERGRUND",
+    "on": "3D-HINTERGRUNDOBJEKTE",
+    "hint": "Findet Gebäude, Inseln und Bäume an der Silhouette der Skybox und stellt sie als echte 3D-Formen mit dem Foto als Textur auf, sodass sie sich beim Bewegen verschieben, statt auf eine Kugel gemalt zu sein. Der Himmel dahinter wird aufgefüllt, und Enden und Seiten blenden weich aus, damit aus keiner Richtung eine Naht zu sehen ist. Benötigt eine Umgebungs-Skybox.",
+    "distance": "OBJEKTABSTAND",
+    "parallax": "AN ORT UND STELLE BLEIBEN",
+    "depth": "OBJEKTTIEFE",
+    "depthVariation": "HOHE NÄHER",
+    "minHeight": "MIN. OBJEKTHÖHE",
+    "edgeFade": "ENDENAUSBLENDUNG",
+    "sideFade": "SEITENTEXTUR-AUSBLENDUNG",
+    "debug": "OBJEKTFLÄCHEN ZEIGEN"
+  },
+  "clouds3d": {
+    "title": "3D-WOLKEN",
+    "extend": "ENDLOSE SCHICHTEN 3D",
+    "layers": "WOLKENSCHICHTEN",
+    "ownN": "SCHICHT {{n}}",
+    "addLayer": "+ SCHICHT HINZUFÜGEN",
+    "removeLayer": "SCHICHT ENTFERNEN",
+    "standalone": "OHNE FLACHE SCHICHT",
+    "standaloneHint": "Zeigt diese 3D-Wolken auch dann, wenn die flache Wolkenschicht aus ist, damit du nur 3D-Wolken haben kannst.",
+    "standaloneHintExtend": "Zeigt 3D-Wolken in jeder endlosen Wolkenschicht, auch wenn HIMMELSWOLKEN aus ist. Benötigt WELTGRENZE mit ENDLOSEN WOLKENSCHICHTEN an.",
+    "altitude": "HÖHE",
+    "altitudeHint": "Meter über dem Wasser. Unter 0 liegt die Schicht im Wassermaßstab unter der Oberfläche.",
+    "flat": "FLACHE SCHICHT",
+    "puffs": "3D-WOLKEN",
+    "size": "GRÖSSE",
+    "count": "MENGE",
+    "smallerMore": "KLEINER, MEHR",
+    "largerFewer": "GRÖSSER, WENIGER",
+    "thickness": "HÖHE",
+    "color": "FARBE",
+    "shadeColor": "SCHATTENFARBE",
+    "shading": "SCHATTIERUNG",
+    "brightness": "LICHT",
+    "opacity": "DECKKRAFT",
+    "structure": "STRUKTUR",
+    "structureNone": "ÜBERALL",
+    "structureHint": "Male, wo die Wolken sind, von oben gesehen mit Norden oben. Die Karte wiederholt sich über die Schicht. Radiere, um Lücken zu schneiden, oder LEEREN und Wolken hineinmalen.",
+    "paint": "MALEN",
+    "erase": "RADIEREN",
+    "brush": "PINSEL",
+    "random": "ZUFÄLLIG",
+    "clear": "LEEREN",
+    "invert": "UMKEHREN",
+    "everywhere": "ÜBERALL",
+    "resetLook": "AUSSEHEN ZURÜCKSETZEN"
+  },
+  "playerV2": {
+    "title": "SPIELER V2",
+    "on": "SPIELER V2",
+    "hint": "Du trägst den 3D-Badeanzug mit einem Schwimmgürtel darum. Im Wasser trägt dich der Gürtel; beim Schaukeln trägt dich ein Gurt an den Schulterträgern des Anzugs. Nimm den Gürtel ab, um zu sinken und mit deinem eigenen Auftrieb zu schwimmen.",
+    "viewDistance": "ANSICHT VON HINTEN",
+    "firstPerson": "ICH-PERSPEKTIVE",
+    "bodyHeading": "ASTRALKÖRPER",
+    "height": "KÖRPERGRÖSSE",
+    "bodyColor": "LEUCHTFARBE",
+    "bodyOpacity": "SICHTBARKEIT",
+    "glow": "LEUCHTEN",
+    "suitHeading": "BADEANZUG",
+    "suitColor": "ANZUGFARBE",
+    "suitPattern": "MUSTER",
+    "suitPatternColor": "MUSTERFARBE",
+    "suitPatternScale": "MUSTERGRÖSSE",
+    "beltHeading": "SCHWIMMGÜRTEL",
+    "beltOn": "SCHWIMMGÜRTEL",
+    "beltDepth": "GÜRTELTIEFE",
+    "beltColor": "GÜRTELFARBE",
+    "beltOffHint": "Ohne Gürtel hat der Körper nur seinen eigenen Auftrieb. NAV vorwärts schwimmt dorthin, wohin du schaust, nach oben oder unten; HÖHE schwimmt gerade nach oben oder unten.",
+    "buoyancy": "NATÜRLICHER AUFTRIEB",
+    "sinks": "sinkt",
+    "hovers": "schwebt",
+    "floats": "treibt",
+    "swimSpeed": "SCHWIMMTEMPO",
+    "waterDrag": "WASSERWIDERSTAND",
+    "harnessHeading": "SCHAUKELGURT",
+    "harnessOn": "GURT",
+    "harnessColor": "GURTFARBE",
+    "swingJogOn": "AQUA-JOGGING AUF DER SCHAUKEL",
+    "swingJogSpeed": "JOGGINGTEMPO",
+    "swingJogIntensity": "JOGGINGINTENSITÄT",
+    "swingJogSlowBottom": "LANGSAM UNTEN",
+    "swingJogSlowTop": "LANGSAM OBEN",
+    "pattern": {
+      "plain": "UNI",
+      "stripes": "STREIFEN",
+      "dots": "PUNKTE",
+      "checks": "KARO",
+      "waves": "WELLEN",
+      "scales": "SCHUPPEN"
+    },
+    "hintBody": "Auf der Website trägt sie ein Astralkörper mit der Kamera im Kopf."
+  }
+}
