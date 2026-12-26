@@ -1238,6 +1238,15 @@
       "fingers": "SORMIMELODIAT",
       "fingersHint": "Toinen käsi soittaa melodioita voimakkuuden sijaan: taivuta yhtä sormea kerrallaan. Jokaisella sormella on oma sävelensä soinnussa, ja riffien ollessa päällä taivutettuna pidetty sormi jatkaa riffillä. Nyrkki on tauko.",
       "riffs": "RIFFIT",
+      "riffsHint": "Jokainen sormi on oma riffityyppinsä: etusormi kiipeää ylös ja alas, keskisormi hyppii, nimetön keinuu oktaavien välillä ja pikkusormi putoaa alas. Vaihda sormea, niin riffi vaihtuu matkalla. Ne soittavat nykyisen soinnun säveliä heti sen yläpuolella olevissa oktaaveissa.",
+      "riffValue": {
+        "arpeggio": "arpeggio",
+        "leaps": "hypyt",
+        "octaves": "oktaavit",
+        "cascade": "putous"
+      },
+      "gap": "ASKELVÄLI",
+      "gapHint": "Kuinka kauas sävelet vähintään siirtyvät: riffin sävelestä seuraavaan, kun sormi muuttaa sointua, ja jokaisen uuden soinnun ylimmässä sävelessä. 1 on mikä tahansa asteikon askel, 2 terssi, 3 kvartti ja 4 kvintti.",
       "tempo": "SOINTUJEN TEMPO",
       "meter": "ISKUJA TAHDISSA",
       "timing": "SOINNUT VAIHTUVAT",

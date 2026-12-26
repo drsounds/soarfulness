@@ -6,9 +6,10 @@ import {
   chordRoot,
   CHORD_SCALES,
   chordSteps,
+  chordShape,
   chordWith,
   holdsPitch,
-  melodyNote,
+  melodyRoot,
   moveNotes,
   nextFitting,
   PROGRESSIONS,
@@ -18,6 +19,7 @@ import {
   type ProgressionId,
 } from "./harmony";
 import { HumVoice } from "./HumVoice";
+import { fingerNote, RIFFS, riffNotes, type RiffId } from "./riffs";
 import { indexAt, type Song } from "./song";
 import { SongVoice } from "./SongVoice";
 
@@ -26,6 +28,8 @@ export type ChordOptions = Key & {
   progression: ProgressionId;
   /** A held finger goes on with its riff; otherwise it holds its note. */
   riffs: boolean;
+  /** The fewest steps of the scale between notes in a row, 1..4: see gapSemitones. */
+  gap: number;
   /** Beats per minute; riffs play two notes a beat. */
   tempo: number;
   /** Beats in a bar. */
@@ -92,17 +96,6 @@ export type Notes = {
   off(note: number, source: NoteSource): void;
 };
 
-/**
- * What each finger plays, in scale steps above the chord's root. The first note is the finger's
- * own: root, third, fifth, octave.
- */
-const RIFFS: readonly (readonly number[])[] = [
-  [0, 2, 4, 7, 4, 2],
-  [2, 4, 2, 1, 0, 1],
-  [4, 5, 4, 2, 1, 0],
-  [7, 6, 4, 5, 4, 2],
-];
-
 /** Beats between the notes of a riff. */
 const RIFF_NOTE = 0.5;
 
@@ -131,6 +124,10 @@ export class ChordPlayer {
   private recent: number[] = [];
 
   private chord: number[] = [];
+  /** The chord as the hands have made it, whether it sounds or not. */
+  private shape: number[] = [];
+  /** The same without what single fingers do. */
+  private plain: number[] = [];
   private voicing: number[] = [];
   private voiced = "";
   private chordShift = 0;
@@ -213,7 +210,7 @@ export class ChordPlayer {
   harmony(o: Readonly<ChordOptions>): { root: number; steps: number[] } {
     const root = chordRoot(this.degree, o);
     if (this.moved.length === 0) return { root, steps: chordSteps(this.degree, o, o.format) };
-    return { root, steps: [...new Set(this.chord.map((n) => (n - root + 120) % 12))] };
+    return { root, steps: [...new Set(this.shape.map((n) => (n - root + 120) % 12))] };
   }
 
   /** Name of the chord, and of the one the gesture would bring. */
@@ -227,6 +224,11 @@ export class ChordPlayer {
   /** What the fingers have changed in the chord, as "E→F". */
   changes(): string {
     return this.moved.map((pair) => pair.map((n) => NOTE_NAMES[n % 12]).join("→")).join(" ");
+  }
+
+  /** The type of riff that plays, if any. */
+  riff(o: Readonly<ChordOptions>): RiffId | null {
+    return o.riffs && this.finger !== null ? RIFFS[this.finger] : null;
   }
 
   /** The beat of the bar, from 0; null before the first note. */
@@ -245,7 +247,6 @@ export class ChordPlayer {
     this.chord = [];
     this.moved = [];
     this.bends = [];
-    this.voiced = "";
     this.sing(null, 0);
     this.live = this.struck = this.sounding = false;
     this.waiting = this.hadHand = this.armed = false;
@@ -262,6 +263,7 @@ export class ChordPlayer {
     this.degree = 0;
     this.recent = [];
     this.voicing = [];
+    this.voiced = "";
     this.played = this.waiting = false;
   }
 
@@ -361,14 +363,18 @@ export class ChordPlayer {
     if (fixed && !this.song) this.degree = fixed[this.at % fixed.length];
     const root = chordRoot(this.degree, o);
     const steps = chordSteps(this.degree, o, o.format);
-    const shape = [root, steps, o.root, o.scale, this.chordShift, this.bends, this.bendBy];
-    const wanted = this.sounding && o.chordLevel > 0 ? JSON.stringify(shape) : "";
-    if (wanted === this.voiced) return;
-    this.voiced = wanted;
-    if (wanted) this.voicing = voiceChord(root, steps, this.voicing);
-    const plain = wanted ? moveNotes(this.voicing, this.chordShift) : [];
-    const next = bendNotes(plain, this.bends, this.bendBy, o);
-    this.moved = plain.flatMap((n, i): [number, number][] => (n === next[i] ? [] : [[n, next[i]]]));
+    // Another inversion only comes with another chord.
+    const chord = JSON.stringify([root, steps]);
+    if (chord !== this.voiced) this.voicing = voiceChord(root, steps, this.voicing, o.gap);
+    this.voiced = chord;
+    const plain = moveNotes(this.voicing, this.chordShift);
+    this.plain = plain;
+    this.shape = bendNotes(plain, this.sounding ? this.bends : [], this.bendBy, o, o.gap);
+    const { shape } = this;
+    this.moved = plain.flatMap((n, i): [number, number][] =>
+      n === shape[i] ? [] : [[n, shape[i]]],
+    );
+    const next = this.sounding && o.chordLevel > 0 ? shape : [];
     // Notes the chords share keep sounding.
     for (const n of this.chord) if (!next.includes(n)) this.notes.off(n, "chord");
     for (const n of next) if (!this.chord.includes(n)) this.notes.on(n, o.chordLevel, "chord");
@@ -383,10 +389,12 @@ export class ChordPlayer {
     }
     const finger = this.shownFinger ?? this.bent;
     if (finger !== this.finger || this.bent !== null) {
-      this.finger = finger;
       const beat = this.clock.beat ?? 0;
-      // On a grid the riff keeps to it, however late the frame came.
-      this.riffFrom = o.melodyGrid > 0 ? Math.floor(beat / RIFF_NOTE) * RIFF_NOTE : beat;
+      // Another finger goes on with its own riff from here; after a rest it starts from the top. On a
+      // grid it keeps to the beat, however late the frame came.
+      if (this.finger === null)
+        this.riffFrom = o.melodyGrid > 0 ? Math.floor(beat / RIFF_NOTE) * RIFF_NOTE : beat;
+      this.finger = finger;
       // The same note again has to be let go first to be heard.
       this.sing(null, 0);
     }
@@ -395,13 +403,15 @@ export class ChordPlayer {
 
   private playMelody(o: Readonly<ChordOptions>) {
     if (this.finger === null) return this.sing(null, 0);
-    const riff = RIFFS[this.finger];
-    const beats = (this.clock.beat ?? 0) - this.riffFrom;
-    const step = o.riffs ? Math.max(0, Math.floor(beats / RIFF_NOTE)) : 0;
-    const note = melodyNote(this.degree, riff[step % riff.length], o);
-    // Where a finger has moved this note of the chord, the melody goes along.
-    const moved = this.moved.find(([from]) => (note - from) % 12 === 0);
-    this.sing(moved ? note + moved[1] - moved[0] : note, o.melodyLevel);
+    const { root, steps } = this.harmony(o);
+    const chord = chordShape(steps);
+    let above: number;
+    if (o.riffs) {
+      const riff = riffNotes(RIFFS[this.finger], chord, o.gap);
+      const beats = (this.clock.beat ?? 0) - this.riffFrom;
+      above = riff[Math.max(0, Math.floor(beats / RIFF_NOTE)) % riff.length];
+    } else above = fingerNote(this.finger, chord);
+    this.sing(melodyRoot(root, this.plain) + above, o.melodyLevel);
   }
 
   private sing(note: number | null, level: number) {

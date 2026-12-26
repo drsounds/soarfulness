@@ -1238,6 +1238,15 @@
       "fingers": "FINGER MELODIES",
       "fingersHint": "The other hand plays melodies instead of volume: bend one finger at a time. Each has its own note in the chord, and with riffs on, a finger you hold goes on with a riff. A closed fist is a rest.",
       "riffs": "RIFFS",
+      "riffsHint": "Each finger is a type of riff: the index finger climbs and falls, the middle finger leaps, the ring finger swings between octaves and the little finger tumbles down. Change finger and the riff changes on the way. They play the notes of the current chord, in the octaves right above it.",
+      "riffValue": {
+        "arpeggio": "arpeggio",
+        "leaps": "leaps",
+        "octaves": "octaves",
+        "cascade": "cascade"
+      },
+      "gap": "STEP GAP",
+      "gapHint": "How far notes move at least: from one note of a riff to the next, when a finger changes the chord, and on top of each new chord. 1 is any step of the scale, 2 a third, 3 a fourth and 4 a fifth.",
       "tempo": "CHORD TEMPO",
       "meter": "BEATS PER BAR",
       "timing": "CHORDS CHANGE ON",

@@ -1238,6 +1238,15 @@
       "fingers": "FINGERMELODIER",
       "fingersHint": "Den anden hånd spiller melodier i stedet for lydstyrke: bøj én finger ad gangen. Hver finger har sin egen tone i akkorden, og med riffs slået til fortsætter en finger, du holder bøjet, med et riff. En knyttet hånd er pause.",
       "riffs": "RIFFS",
+      "riffsHint": "Hver finger er en type riff: pegefingeren klatrer op og ned, langfingeren springer, ringfingeren svinger mellem oktaver, og lillefingeren falder nedad. Skift finger, så skifter riffet undervejs. De spiller den aktuelle akkords toner i oktaverne lige over den.",
+      "riffValue": {
+        "arpeggio": "arpeggio",
+        "leaps": "spring",
+        "octaves": "oktaver",
+        "cascade": "kaskade"
+      },
+      "gap": "TRINAFSTAND",
+      "gapHint": "Hvor langt toner mindst flytter sig: fra én tone til den næste i et riff, når en finger ændrer akkorden, og øverst i hver ny akkord. 1 er et hvilket som helst skalatrin, 2 en terts, 3 en kvart og 4 en kvint.",
       "tempo": "AKKORDERNES TEMPO",
       "meter": "SLAG PR. TAKT",
       "timing": "AKKORDER SKIFTER PÅ",

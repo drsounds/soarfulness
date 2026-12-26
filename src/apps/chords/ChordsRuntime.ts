@@ -36,6 +36,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
       format: s.chordsFormat,
       progression: s.chordsProgression,
       riffs: s.chordsRiffs,
+      gap: s.chordsGap,
       tempo: s.chordsTempo,
       meter: s.chordsMeter,
       chordGrid: gridOf(s.chordsTiming, s.chordsMeter),
@@ -99,6 +100,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
     chordsLink.setView({
       ...this.player.names(options),
       changes: this.player.changes(),
+      riff: this.player.riff(options),
       waiting: this.player.waiting,
       beat: options.chordGrid || options.melodyGrid ? this.player.beatOf(s.chordsMeter) : null,
       meter: s.chordsMeter,

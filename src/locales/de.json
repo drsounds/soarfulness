@@ -1238,6 +1238,15 @@
       "fingers": "FINGERMELODIEN",
       "fingersHint": "Die andere Hand spielt Melodien statt der Lautstärke: Beuge einen Finger nach dem anderen. Jeder hat seinen eigenen Ton im Akkord, und mit Riffs spielt ein gehaltener Finger ein Riff weiter. Eine Faust ist Pause.",
       "riffs": "RIFFS",
+      "riffsHint": "Jeder Finger ist eine Art Riff: Der Zeigefinger klettert auf und ab, der Mittelfinger springt, der Ringfinger pendelt zwischen Oktaven, und der kleine Finger fällt hinab. Wechsle den Finger, und das Riff wechselt unterwegs. Sie spielen die Töne des aktuellen Akkords in den Oktaven direkt darüber.",
+      "riffValue": {
+        "arpeggio": "Arpeggio",
+        "leaps": "Sprünge",
+        "octaves": "Oktaven",
+        "cascade": "Kaskade"
+      },
+      "gap": "SCHRITTWEITE",
+      "gapHint": "Wie weit sich Töne mindestens bewegen: von einem Ton des Riffs zum nächsten, wenn ein Finger den Akkord ändert, und oben in jedem neuen Akkord. 1 ist jeder Tonleiterschritt, 2 eine Terz, 3 eine Quarte und 4 eine Quinte.",
       "tempo": "AKKORDTEMPO",
       "meter": "SCHLÄGE PRO TAKT",
       "timing": "AKKORDE WECHSELN AUF",

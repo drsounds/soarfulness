@@ -14,11 +14,14 @@ import {
   chordName,
   chordRoot,
   chordSteps,
-  melodyNote,
+  chordShape,
+  gapSemitones,
+  melodyRoot,
   moveNotes,
   nextFitting,
   voiceChord,
 } from "./harmony";
+import { fingerNote, RIFFS, riffNotes } from "./riffs";
 
 const C = { root: 0, scale: "major" } as const;
 const AM = { root: 9, scale: "harmonicMinor" } as const;
@@ -47,10 +50,20 @@ test("every chord and every melody note is in the scale, and they never share a 
           expect(before[0] % 12).toBe(chordRoot(degree, key));
           expect(new Set(before).size).toBe(before.length);
           expect(Math.max(...before)).toBeLessThanOrEqual(CHORD_TOP);
-          for (let step = 0; step < 8; step++) {
-            const n = melodyNote(degree, step, key);
-            expect(inScale(n)).toBe(true);
-            expect(n).toBeGreaterThan(CHORD_TOP);
+          const chord = chordShape(chordSteps(degree, key, format));
+          const base = melodyRoot(chordRoot(degree, key), before);
+          const pitches = before.map((n) => n % 12);
+          const melodies = RIFFS.flatMap((r) =>
+            [1, 2, 3, 4].map((gap) => riffNotes(r, chord, gap)),
+          );
+          for (const above of [
+            ...melodies.flat(),
+            ...[0, 1, 2, 3].map((f) => fingerNote(f, chord)),
+          ]) {
+            // A note of the chord, in the octaves right above it.
+            expect(pitches).toContain((base + above) % 12);
+            expect(base + above).toBeGreaterThan(Math.max(...before));
+            expect(base + above).toBeLessThanOrEqual(before[1] + 12 + 11 + 24);
           }
         }
       }
@@ -62,6 +75,39 @@ test("chords flow: C to F keeps the C and moves the rest by a step", () => {
   expect(f.slice(1).filter((n) => c.includes(n))).toHaveLength(1);
   for (const n of f.slice(1))
     expect(Math.min(...c.slice(1).map((m) => Math.abs(m - n)))).toBeLessThanOrEqual(2);
+});
+
+test("with a step gap, every new chord leaps on top, and every riff between its notes", () => {
+  for (const scale of CHORD_SCALE_IDS)
+    for (const format of CHORD_FORMAT_IDS)
+      for (let from = 0; from < 7; from++)
+        for (let to = 0; to < 7; to++) {
+          if (from === to) continue;
+          const key = { root: 9, scale };
+          const voice = (d: number, before: number[]) =>
+            voiceChord(chordRoot(d, key), chordSteps(d, key, format), before, 2);
+          const a = voice(from, []);
+          expect(Math.abs(voice(to, a).at(-1)! - a.at(-1)!)).toBeGreaterThanOrEqual(3);
+        }
+  for (const scale of CHORD_SCALE_IDS)
+    for (const format of CHORD_FORMAT_IDS)
+      for (let degree = 0; degree < 7; degree++)
+        for (const gap of [1, 2, 3, 4]) {
+          const chord = chordShape(chordSteps(degree, { root: 0, scale }, format));
+          const riffs = RIFFS.map((r) => riffNotes(r, chord, gap));
+          for (const riff of riffs)
+            for (let i = 1; i < riff.length; i++)
+              expect(Math.abs(riff[i] - riff[i - 1])).toBeGreaterThanOrEqual(gapSemitones(gap));
+          // Four fingers, four different riffs.
+          expect(new Set(riffs.map(String)).size).toBe(4);
+        }
+});
+
+test("with a step gap, a finger takes its note further", () => {
+  const c = [48, 60, 64, 67];
+  // C to F would rub against the E, so C goes one step; E leaps to A, G to B.
+  expect(bendNotes(c, [1], 1, C, 2)).toEqual([48, 60, 69, 67]);
+  expect(bendNotes(c, [2], 1, C, 2)).toEqual([48, 60, 64, 71]);
 });
 
 test("one note of the chord moves at a time, up over the others or down under them", () => {
@@ -95,11 +141,13 @@ test("whatever the fingers do, the chord stays in the scale and nothing rubs tha
           for (let mask = 0; mask < 16; mask++) {
             const key = { root: 9, scale };
             const chord = voiceChord(chordRoot(degree, key), chordSteps(degree, key, format), []);
+            const gap = 1 + (mask % 4);
             const bent = bendNotes(
               chord,
               [0, 1, 2, 3].filter((f) => mask & (1 << f)),
               by,
               key,
+              gap,
             );
             for (const n of bent)
               expect((CHORD_SCALES[scale] as readonly number[]).includes((n + 3) % 12)).toBe(true);
@@ -142,6 +190,7 @@ describe("player", () => {
     format: "triad",
     progression: "I V VI IV",
     riffs: true,
+    gap: 1,
     tempo: 60,
     meter: 4,
     chordGrid: 0,
@@ -237,8 +286,9 @@ describe("player", () => {
     frame({ finger: 0 });
     for (let i = 0; i < 60; i++) frame();
     expect(log).toEqual([72, 76, 79]);
+    // The next note of the riff, now in G major.
     show(true);
-    expect([...held.melody][0]).toBe(86);
+    expect([...held.melody].every((n) => [7, 11, 2].includes(n % 12))).toBe(true);
     frame({ finger: null });
     expect(held.melody.size).toBe(0);
   });
@@ -256,6 +306,19 @@ describe("player", () => {
     frame({ bends: [] }, 0.02, still);
     expect([...held.chord].sort()).toEqual(plain);
     expect([...held.melody]).toEqual([76]);
+  });
+
+  test("another finger changes the riff on the way, without starting over", () => {
+    const { player, log, frame } = start();
+    for (let i = 0; i < 51; i++) frame({ finger: 0 });
+    expect(player.riff(options)).toBe("arpeggio");
+    frame({ finger: 1 });
+    expect(player.riff(options)).toBe("leaps");
+    for (let i = 0; i < 25; i++) frame();
+    // Place 2 and 3 of the leaps: the root, the fifth.
+    expect(log).toEqual([72, 76, 72, 79]);
+    frame({ finger: null });
+    expect(player.riff(options)).toBeNull();
   });
 
   test("without riffs a finger holds its note", () => {

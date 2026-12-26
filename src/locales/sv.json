@@ -1238,6 +1238,15 @@
       "fingers": "FINGERMELODIER",
       "fingersHint": "Den andra handen spelar melodier i stället för volym: böj ett finger i taget. Varje finger har sin egen ton i ackordet, och med riff på fortsätter ett finger du håller böjt med ett riff. En knuten näve är paus.",
       "riffs": "RIFF",
+      "riffsHint": "Varje finger är en typ av riff: pekfingret klättrar upp och ner, långfingret gör språng, ringfingret pendlar mellan oktaver och lillfingret faller nedåt. Byt finger så byts riffet på vägen. De spelar det aktuella ackordets toner, i oktaverna närmast ovanför det.",
+      "riffValue": {
+        "arpeggio": "arpeggio",
+        "leaps": "språng",
+        "octaves": "oktaver",
+        "cascade": "kaskad"
+      },
+      "gap": "STEGAVSTÅND",
+      "gapHint": "Hur långt toner minst flyttar sig: från en ton till nästa i ett riff, när ett finger ändrar ackordet och överst i varje nytt ackord. 1 är vilket skalsteg som helst, 2 en ters, 3 en kvart och 4 en kvint.",
       "tempo": "ACKORDENS TEMPO",
       "meter": "SLAG PER TAKT",
       "timing": "ACKORD BYTS PÅ",

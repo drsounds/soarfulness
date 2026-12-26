@@ -221,6 +221,7 @@ describe("humming along", () => {
     format: "triad",
     progression: "fitting",
     riffs: false,
+    gap: 2,
     tempo: 60,
     meter: 4,
     chordGrid: 1,
