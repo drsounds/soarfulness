@@ -1043,6 +1043,81 @@
         "privacyNative": "Private: Gemini Nano runs on this phone, in Android's own AICore. Google states that input, processing and output stay on the device, and the app sends nothing anywhere. Android downloads and updates the model itself."
       }
     },
+    "theremin": {
+      "on": "PLAY THE THEREMIN",
+      "offHint": "Switch on to play with your hands in front of the camera while you bathe.",
+      "privacy": "Private: your hands are found on this device. The camera picture is never saved or sent.",
+      "stop": "Stop the theremin and the camera",
+      "camera": "CAMERA",
+      "cameraValue": {
+        "user": "front",
+        "environment": "back",
+        "off": "none (touch only)"
+      },
+      "videoOpacity": "CAMERA OPACITY",
+      "bgRemoval": "REMOVE BACKGROUND",
+      "bgSoftness": "SOFT EDGE",
+      "touch": "PLAY BY TOUCH",
+      "touchHint": "Fingers on the water play notes instead of turning the view.",
+      "hands": "GLOWING HANDS",
+      "instrumentOpacity": "INSTRUMENT OPACITY",
+      "guide": "NOTE MARKS",
+      "size": "SIZE",
+      "x": "POSITION SIDEWAYS",
+      "y": "POSITION UP / DOWN",
+      "leftHanded": "LEFT-HANDED",
+      "volume": "VOLUME",
+      "wave": "SOUND",
+      "waveValue": {
+        "theremin": "theremin",
+        "sine": "sine",
+        "triangle": "triangle",
+        "sawtooth": "sawtooth",
+        "square": "square"
+      },
+      "brightness": "BRIGHTNESS",
+      "vibrato": "VIBRATO",
+      "reverb": "REVERB",
+      "glide": "GLIDE",
+      "scale": "SCALE",
+      "scaleValue": {
+        "chromatic": "chromatic",
+        "major": "major",
+        "minor": "minor",
+        "harmonicMinor": "harmonic minor",
+        "pentatonicMajor": "major pentatonic",
+        "pentatonicMinor": "minor pentatonic",
+        "blues": "blues",
+        "wholeTone": "whole tone"
+      },
+      "root": "ROOT NOTE",
+      "correction": "PULL TO THE SCALE",
+      "low": "LOWEST NOTE",
+      "high": "HIGHEST NOTE",
+      "reach": "PITCH FIELD REACH",
+      "loneHand": "VOLUME WITH ONE HAND",
+      "loneHandValue": {
+        "full": "full",
+        "hold": "keep the last",
+        "silent": "silent"
+      },
+      "pinch": "PINCH TO PLAY",
+      "status": {
+        "starting": "Opening the camera…",
+        "denied": "The camera is not allowed. Allow it for this app in the browser or system settings, then switch the theremin on again.",
+        "missing": "No camera found. You can play by touch instead.",
+        "busy": "The camera is in use or was unplugged. Switch the theremin off and on to try again.",
+        "insecure": "The camera only works over a secure connection (https).",
+        "failed": "The camera could not start. Switch the theremin off and on to try again.",
+        "loadingHands": "Loading hand tracking…",
+        "handsFailed": "Hand tracking could not load. You can play by touch instead.",
+        "loadingBackground": "Loading background removal…",
+        "backgroundFailed": "Background removal could not load, so the picture is hidden. Turn it off to see the whole picture.",
+        "muted": "The app's sound is off, so the theremin is silent.",
+        "play": "One hand by the rod plays the pitch, the other over the loop the volume.",
+        "playTouch": "Touch near the rod for the pitch, and a second finger over the loop for the volume."
+      }
+    },
     "pip": {
       "on": "PICTURE-IN-PICTURE",
       "auto": "WHEN LEAVING THE APP",
@@ -1810,6 +1885,10 @@
       "voice": {
         "label": "Voice",
         "desc": "Control the app by talking: modes, moves and every setting by name"
+      },
+      "theremin": {
+        "label": "Theremin",
+        "desc": "Play with your hands over the water: camera picture, background, sound and scale"
       },
       "pip": {
         "label": "Picture-in-Picture",

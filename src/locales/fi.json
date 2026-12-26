@@ -1043,6 +1043,81 @@
         "privacyNative": "Yksityinen: Gemini Nano toimii puhelimessa, Androidin omassa AICoressa. Googlen mukaan syöte, käsittely ja vastaus pysyvät laitteella, eikä sovellus lähetä mitään minnekään. Android lataa ja päivittää mallin itse."
       }
     },
+    "theremin": {
+      "on": "SOITA THEREMINIÄ",
+      "offHint": "Kytke päälle, niin voit soittaa käsilläsi kameran edessä kylpiessäsi.",
+      "privacy": "Yksityinen: kädet tunnistetaan tällä laitteella. Kameran kuvaa ei koskaan tallenneta tai lähetetä.",
+      "stop": "Pysäytä theremini ja kamera",
+      "camera": "KAMERA",
+      "cameraValue": {
+        "user": "etukamera",
+        "environment": "takakamera",
+        "off": "ei kameraa (vain kosketus)"
+      },
+      "videoOpacity": "KAMERAKUVAN PEITTÄVYYS",
+      "bgRemoval": "POISTA TAUSTA",
+      "bgSoftness": "PEHMEÄ REUNA",
+      "touch": "SOITA KOSKETTAMALLA",
+      "touchHint": "Sormet veden päällä soittavat säveliä eivätkä käännä näkymää.",
+      "hands": "HOHTAVAT KÄDET",
+      "instrumentOpacity": "SOITTIMEN PEITTÄVYYS",
+      "guide": "SÄVELMERKIT",
+      "size": "KOKO",
+      "x": "SIJAINTI SIVUSUUNNASSA",
+      "y": "SIJAINTI YLÖS / ALAS",
+      "leftHanded": "VASENKÄTINEN",
+      "volume": "ÄÄNENVOIMAKKUUS",
+      "wave": "ÄÄNI",
+      "waveValue": {
+        "theremin": "theremini",
+        "sine": "sini",
+        "triangle": "kolmio",
+        "sawtooth": "saha",
+        "square": "kantti"
+      },
+      "brightness": "KIRKKAUS",
+      "vibrato": "VIBRATO",
+      "reverb": "KAIKU",
+      "glide": "LIUKU",
+      "scale": "ASTEIKKO",
+      "scaleValue": {
+        "chromatic": "kromaattinen",
+        "major": "duuri",
+        "minor": "molli",
+        "harmonicMinor": "harmoninen molli",
+        "pentatonicMajor": "duuripentatoninen",
+        "pentatonicMinor": "mollipentatoninen",
+        "blues": "blues",
+        "wholeTone": "kokosävelasteikko"
+      },
+      "root": "PERUSSÄVEL",
+      "correction": "VETO ASTEIKKOON",
+      "low": "MATALIN SÄVEL",
+      "high": "KORKEIN SÄVEL",
+      "reach": "SÄVELKENTÄN ULOTTUVUUS",
+      "loneHand": "VOIMAKKUUS YHDELLÄ KÄDELLÄ",
+      "loneHandValue": {
+        "full": "täysi",
+        "hold": "pidä viimeisin",
+        "silent": "hiljaa"
+      },
+      "pinch": "SOITA NIPISTÄMÄLLÄ",
+      "status": {
+        "starting": "Avataan kameraa…",
+        "denied": "Kameraa ei ole sallittu. Salli se sovellukselle selaimen tai järjestelmän asetuksissa ja kytke theremini uudelleen päälle.",
+        "missing": "Kameraa ei löytynyt. Voit soittaa sen sijaan koskettamalla.",
+        "busy": "Kamera on käytössä tai irrotettiin. Yritä uudelleen kytkemällä theremini pois ja päälle.",
+        "insecure": "Kamera toimii vain suojatulla yhteydellä (https).",
+        "failed": "Kamera ei käynnistynyt. Yritä uudelleen kytkemällä theremini pois ja päälle.",
+        "loadingHands": "Ladataan käsien seurantaa…",
+        "handsFailed": "Käsien seurantaa ei voitu ladata. Voit soittaa sen sijaan koskettamalla.",
+        "loadingBackground": "Ladataan taustan poistoa…",
+        "backgroundFailed": "Taustan poistoa ei voitu ladata, joten kuva on piilotettu. Poista se käytöstä nähdäksesi koko kuvan.",
+        "muted": "Sovelluksen ääni on pois päältä, joten theremini on hiljaa.",
+        "play": "Toinen käsi tangon lähellä soittaa sävelkorkeutta, toinen silmukan yllä voimakkuutta.",
+        "playTouch": "Kosketa tangon läheltä sävelkorkeutta ja toisella sormella silmukan yltä voimakkuutta."
+      }
+    },
     "pip": {
       "on": "KUVA KUVASSA",
       "auto": "KUN POISTUT SOVELLUKSESTA",
@@ -1810,6 +1885,10 @@
       "voice": {
         "label": "Ääni",
         "desc": "Ohjaa sovellusta puheella: tilat, liikkeet ja kaikki asetukset nimellä"
+      },
+      "theremin": {
+        "label": "Theremini",
+        "desc": "Soita käsilläsi veden yllä: kamerakuva, tausta, ääni ja asteikko"
       },
       "pip": {
         "label": "Kuva kuvassa",

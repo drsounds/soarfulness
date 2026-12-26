@@ -14,6 +14,7 @@ import { mergeLinkedSceneTransforms } from "@/apps/scene-transform/sceneTransfor
 import { GAMEPAD_SETTING_KEYS } from "@/apps/gamepad/settings";
 import { VOICE_SETTING_KEYS } from "@/apps/voice/settings";
 import { PIP_DEVICE_KEYS } from "@/apps/pip/settings";
+import { THEREMIN_SETTING_KEYS } from "@/apps/theremin/settings";
 import { ROAMING_DEVICE_KEYS } from "@/apps/roaming/settings";
 import { startBatheNotification, stopBatheNotification } from "@/lib/batheNotification";
 
@@ -64,7 +65,8 @@ function BatheRoute() {
         // GAMEPAD: the controller mapping belongs to this device, not to the
         // bath, so links never carry it (not in PRESET_ALL_FIELDS) and the
         // visitor's own gamepad* settings survive the seed. Same for the
-        // ROAMING gesture map, the VOICE settings and PIP.
+        // ROAMING gesture map, the VOICE settings, PIP and
+        // the THEREMIN (a link must never open the camera).
         const deviceLocal: Record<string, unknown> = {};
         try {
           const prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "{}");
@@ -75,6 +77,7 @@ function BatheRoute() {
             ...ROAMING_DEVICE_KEYS,
             ...VOICE_SETTING_KEYS,
             ...PIP_DEVICE_KEYS,
+            ...THEREMIN_SETTING_KEYS,
           ])
             if (prev?.[k] !== undefined) deviceLocal[k] = prev[k];
         } catch {

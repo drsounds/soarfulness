@@ -71,10 +71,11 @@ const lovableConfig = defineConfig({
         // The VOICE on-device LLM worker (apps/voice/llm/llmWorker.ts, ~6 MB
         // of WebLLM) is left out of the precache, so installing the app does
         // not download it for everyone: src/sw.ts's "worker" route caches it
-        // the first time the LLM interpreter is switched on.
+        // the first time the LLM interpreter is switched on. THEREMIN's MediaPipe
+        // files (vision_*) are left out the same way, until it is first played.
         injectManifest: {
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-          globIgnores: ["**/node_modules/**/*", "**/llmWorker-*.js"],
+          globIgnores: ["**/node_modules/**/*", "**/llmWorker-*.js", "**/vision_*"],
         },
         manifest: {
           name: "Aquafulness",

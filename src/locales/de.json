@@ -1043,6 +1043,81 @@
         "privacyNative": "Privat: Gemini Nano läuft auf diesem Telefon, in Androids eigenem AICore. Google gibt an, dass Eingabe, Verarbeitung und Ausgabe auf dem Gerät bleiben, und die App sendet nichts irgendwohin. Android lädt das Modell selbst herunter und aktualisiert es."
       }
     },
+    "theremin": {
+      "on": "THEREMIN SPIELEN",
+      "offHint": "Einschalten, um beim Baden mit den Händen vor der Kamera zu spielen.",
+      "privacy": "Privat: Deine Hände werden auf diesem Gerät erkannt. Das Kamerabild wird nie gespeichert oder gesendet.",
+      "stop": "Theremin und Kamera stoppen",
+      "camera": "KAMERA",
+      "cameraValue": {
+        "user": "vorne",
+        "environment": "hinten",
+        "off": "keine (nur Berührung)"
+      },
+      "videoOpacity": "DECKKRAFT DES KAMERABILDS",
+      "bgRemoval": "HINTERGRUND ENTFERNEN",
+      "bgSoftness": "WEICHE KANTE",
+      "touch": "MIT DEN FINGERN SPIELEN",
+      "touchHint": "Finger auf dem Wasser spielen Töne, statt die Ansicht zu drehen.",
+      "hands": "LEUCHTENDE HÄNDE",
+      "instrumentOpacity": "DECKKRAFT DES INSTRUMENTS",
+      "guide": "TONMARKEN",
+      "size": "GRÖSSE",
+      "x": "POSITION SEITLICH",
+      "y": "POSITION HOCH / RUNTER",
+      "leftHanded": "LINKSHÄNDIG",
+      "volume": "LAUTSTÄRKE",
+      "wave": "KLANG",
+      "waveValue": {
+        "theremin": "Theremin",
+        "sine": "Sinus",
+        "triangle": "Dreieck",
+        "sawtooth": "Sägezahn",
+        "square": "Rechteck"
+      },
+      "brightness": "HELLIGKEIT DES KLANGS",
+      "vibrato": "VIBRATO",
+      "reverb": "HALL",
+      "glide": "GLEITEN",
+      "scale": "TONLEITER",
+      "scaleValue": {
+        "chromatic": "chromatisch",
+        "major": "Dur",
+        "minor": "Moll",
+        "harmonicMinor": "harmonisch Moll",
+        "pentatonicMajor": "Dur-Pentatonik",
+        "pentatonicMinor": "Moll-Pentatonik",
+        "blues": "Blues",
+        "wholeTone": "Ganzton"
+      },
+      "root": "GRUNDTON",
+      "correction": "ZUG ZUR TONLEITER",
+      "low": "TIEFSTER TON",
+      "high": "HÖCHSTER TON",
+      "reach": "REICHWEITE DES TONFELDS",
+      "loneHand": "LAUTSTÄRKE MIT EINER HAND",
+      "loneHandValue": {
+        "full": "voll",
+        "hold": "letzte behalten",
+        "silent": "stumm"
+      },
+      "pinch": "ZUM SPIELEN FINGER SCHLIESSEN",
+      "status": {
+        "starting": "Kamera wird geöffnet …",
+        "denied": "Die Kamera ist nicht erlaubt. Erlaube sie für diese App in den Browser- oder Systemeinstellungen und schalte das Theremin dann wieder ein.",
+        "missing": "Keine Kamera gefunden. Du kannst stattdessen mit den Fingern spielen.",
+        "busy": "Die Kamera wird gerade benutzt oder wurde getrennt. Schalte das Theremin aus und wieder ein, um es noch einmal zu versuchen.",
+        "insecure": "Die Kamera funktioniert nur über eine sichere Verbindung (https).",
+        "failed": "Die Kamera konnte nicht starten. Schalte das Theremin aus und wieder ein, um es noch einmal zu versuchen.",
+        "loadingHands": "Handerkennung wird geladen …",
+        "handsFailed": "Die Handerkennung konnte nicht geladen werden. Du kannst stattdessen mit den Fingern spielen.",
+        "loadingBackground": "Hintergrundentfernung wird geladen …",
+        "backgroundFailed": "Die Hintergrundentfernung konnte nicht geladen werden, darum ist das Bild ausgeblendet. Schalte sie aus, um das ganze Bild zu sehen.",
+        "muted": "Der Ton der App ist aus, darum ist das Theremin stumm.",
+        "play": "Eine Hand am Stab spielt die Tonhöhe, die andere über der Schlaufe die Lautstärke.",
+        "playTouch": "Berühre die Nähe des Stabs für die Tonhöhe und mit einem zweiten Finger die Schlaufe für die Lautstärke."
+      }
+    },
     "pip": {
       "on": "BILD-IM-BILD",
       "auto": "BEIM VERLASSEN DER APP",
@@ -1810,6 +1885,10 @@
       "voice": {
         "label": "Sprache (Stimme)",
         "desc": "Die App per Stimme steuern: Modi, Bewegungen und jede Einstellung beim Namen"
+      },
+      "theremin": {
+        "label": "Theremin",
+        "desc": "Mit den Händen über dem Wasser spielen: Kamerabild, Hintergrund, Klang und Tonleiter"
       },
       "pip": {
         "label": "Bild-im-Bild",

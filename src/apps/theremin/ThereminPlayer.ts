@@ -1,0 +1,57 @@
+import { palmPoint, pitchPoint } from "./handSpace";
+import { pitchDistance, readPitch, readVolume, volumeDistance } from "./mapping";
+import { hzToMidi, midiToHz } from "./music";
+import type { ThereminSettings } from "./settings";
+import type { Hand, InstrumentPose } from "./types";
+
+/** How much moving towards and away from the camera counts. Depth is what the camera knows least. */
+const DEPTH_INFLUENCE = 0.35;
+/** Height over the loop where the volume is full, metres (at full size). */
+const VOLUME_REACH = 0.16;
+/** Seconds for the loudness to follow the hand; soft enough to never click or startle. */
+const SWELL = 0.07;
+
+/** Turns hands near the antennas into pitch and loudness. No drawing, no audio. */
+export class ThereminPlayer {
+  /** Glide included. */
+  hz = 220;
+  /** 0..1 */
+  gain = 0;
+  private heldVolume = 1;
+
+  play(
+    pitchHand: Hand | undefined,
+    volumeHand: Hand | undefined,
+    pose: InstrumentPose,
+    s: Readonly<ThereminSettings>,
+    dt: number,
+  ) {
+    let volume: number;
+    if (volumeHand) {
+      const d = volumeDistance(palmPoint(volumeHand), pose, DEPTH_INFLUENCE);
+      volume = this.heldVolume = readVolume(d, VOLUME_REACH);
+    } else {
+      volume = { full: 1, hold: this.heldVolume, silent: 0 }[s.thereminLoneHand] ?? 1;
+    }
+
+    let target = 0;
+    if (pitchHand) {
+      const d = pitchDistance(pitchPoint(pitchHand), pose, DEPTH_INFLUENCE);
+      const reading = readPitch(d, s.thereminReach / 100, s);
+      const sounding = !s.thereminPinch || pitchHand.pinch > 0.75;
+      target = sounding ? volume * reading.presence : 0;
+      // Out of silence a note starts where the hand is, instead of sliding there.
+      const tau = s.thereminGlide / 1000;
+      const follow = this.gain < 0.01 || tau <= 0 ? 1 : 1 - Math.exp(-dt / tau);
+      const from = hzToMidi(this.hz);
+      this.hz = midiToHz(from + (reading.note - from) * follow);
+    }
+    this.gain += (target - this.gain) * (1 - Math.exp(-dt / SWELL));
+    if (this.gain < 1e-4) this.gain = 0;
+  }
+
+  silence() {
+    this.gain = 0;
+    this.heldVolume = 1;
+  }
+}

@@ -45,6 +45,7 @@ const sidebars: SidebarsConfig = {
         "features/gamepad",
         "features/main-view-shortcuts",
         "features/picture-in-picture",
+        "features/theremin",
         "features/wind",
         "features/snow",
         "features/rain",

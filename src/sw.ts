@@ -72,6 +72,17 @@ registerRoute(
   }),
 );
 
+// THEREMIN's hand and background models and their WebAssembly are fetched by
+// MediaPipe, so they have no `request.destination` either. Their names are
+// hashed; they are kept from the first time the theremin is played.
+registerRoute(
+  ({ sameOrigin, url }) => sameOrigin && /^\/assets\/.+\.(wasm|task|tflite)$/.test(url.pathname),
+  new CacheFirst({
+    cacheName: "aquafulness-assets",
+    plugins: [new ExpirationPlugin({ maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 })],
+  }),
+);
+
 // Scene/environment/surface catalogs, manifests, and .glb/.gltf models —
 // all bundled per-app under /apps/ (see src/lib/appCatalog.ts) — are loaded
 // with plain fetch()/GLTFLoader rather than <img>/<script> tags, so the

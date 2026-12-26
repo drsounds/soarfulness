@@ -1043,6 +1043,81 @@
         "privacyNative": "Privat: Gemini Nano körs på telefonen, i Androids egen AICore. Google uppger att indata, bearbetning och svar stannar på enheten, och appen skickar inget någonstans. Android laddar ner och uppdaterar modellen själv."
       }
     },
+    "theremin": {
+      "on": "SPELA THEREMIN",
+      "offHint": "Slå på för att spela med händerna framför kameran medan du badar.",
+      "privacy": "Privat: händerna hittas på enheten. Kamerabilden sparas eller skickas aldrig.",
+      "stop": "Stoppa thereminen och kameran",
+      "camera": "KAMERA",
+      "cameraValue": {
+        "user": "fram",
+        "environment": "bak",
+        "off": "ingen (bara pekskärm)"
+      },
+      "videoOpacity": "KAMERANS OPACITET",
+      "bgRemoval": "TA BORT BAKGRUNDEN",
+      "bgSoftness": "MJUK KANT",
+      "touch": "SPELA MED FINGRARNA",
+      "touchHint": "Fingrar på vattnet spelar toner i stället för att vrida vyn.",
+      "hands": "LYSANDE HÄNDER",
+      "instrumentOpacity": "INSTRUMENTETS OPACITET",
+      "guide": "TONMARKERINGAR",
+      "size": "STORLEK",
+      "x": "PLACERING I SIDLED",
+      "y": "PLACERING I HÖJDLED",
+      "leftHanded": "VÄNSTERHÄNT",
+      "volume": "VOLYM",
+      "wave": "LJUD",
+      "waveValue": {
+        "theremin": "theremin",
+        "sine": "sinus",
+        "triangle": "triangel",
+        "sawtooth": "sågtand",
+        "square": "fyrkant"
+      },
+      "brightness": "KLANGFÄRG (LJUSHET)",
+      "vibrato": "VIBRATO",
+      "reverb": "EFTERKLANG",
+      "glide": "GLIDNING",
+      "scale": "SKALA",
+      "scaleValue": {
+        "chromatic": "kromatisk",
+        "major": "dur",
+        "minor": "moll",
+        "harmonicMinor": "harmonisk moll",
+        "pentatonicMajor": "durpentatonisk",
+        "pentatonicMinor": "mollpentatonisk",
+        "blues": "blues",
+        "wholeTone": "heltonsskala"
+      },
+      "root": "GRUNDTON",
+      "correction": "DRAG MOT SKALAN",
+      "low": "LÄGSTA TON",
+      "high": "HÖGSTA TON",
+      "reach": "TONFÄLTETS RÄCKVIDD",
+      "loneHand": "VOLYM MED EN HAND",
+      "loneHandValue": {
+        "full": "full",
+        "hold": "behåll den senaste",
+        "silent": "tyst"
+      },
+      "pinch": "NYP FÖR ATT SPELA",
+      "status": {
+        "starting": "Öppnar kameran…",
+        "denied": "Kameran är inte tillåten. Tillåt den för appen i webbläsarens eller systemets inställningar och slå sedan på thereminen igen.",
+        "missing": "Ingen kamera hittades. Du kan spela med fingrarna i stället.",
+        "busy": "Kameran används redan eller kopplades ur. Slå av och på thereminen för att försöka igen.",
+        "insecure": "Kameran fungerar bara över en säker anslutning (https).",
+        "failed": "Kameran kunde inte starta. Slå av och på thereminen för att försöka igen.",
+        "loadingHands": "Laddar handspårningen…",
+        "handsFailed": "Handspårningen kunde inte laddas. Du kan spela med fingrarna i stället.",
+        "loadingBackground": "Laddar bakgrundsborttagningen…",
+        "backgroundFailed": "Bakgrundsborttagningen kunde inte laddas, så bilden är dold. Stäng av den för att se hela bilden.",
+        "muted": "Appens ljud är av, så thereminen är tyst.",
+        "play": "En hand vid staven spelar tonhöjden, den andra över öglan volymen.",
+        "playTouch": "Peka nära staven för tonhöjden och med ett andra finger över öglan för volymen."
+      }
+    },
     "pip": {
       "on": "BILD I BILD",
       "auto": "NÄR DU LÄMNAR APPEN",
@@ -1810,6 +1885,10 @@
       "voice": {
         "label": "Röst",
         "desc": "Styr appen med rösten: lägen, rörelser och alla inställningar med namn"
+      },
+      "theremin": {
+        "label": "Theremin",
+        "desc": "Spela med händerna över vattnet: kamerabild, bakgrund, ljud och skala"
       },
       "pip": {
         "label": "Bild i bild",

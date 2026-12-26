@@ -67,6 +67,8 @@ import type { GamepadSettings } from "@/apps/gamepad/settings";
 import { PipPanel } from "@/apps/pip/PipPanel";
 import { LiveUpdatePanel } from "@/apps/live-update/LiveUpdatePanel";
 import type { PipSettings } from "@/apps/pip/settings";
+import { ThereminPanel } from "@/apps/theremin/ThereminPanel";
+import type { ThereminSettings } from "@/apps/theremin/settings";
 import { VoicePanel } from "@/apps/voice/VoicePanel";
 import type { VoiceSettings } from "@/apps/voice/settings";
 import { NeonPanel } from "@/apps/neon/NeonPanel";
@@ -669,6 +671,7 @@ export type SettingsPanelProps = {
   roaming: AppSettingsHandle<RoamingSettings>;
   gamepad: AppSettingsHandle<GamepadSettings>;
   pip: AppSettingsHandle<PipSettings>;
+  theremin: AppSettingsHandle<ThereminSettings>;
   voice: AppSettingsHandle<VoiceSettings>;
   neon: AppSettingsHandle<NeonSettings>;
   fireworks: AppSettingsHandle<FireworksSettings>;
@@ -1874,6 +1877,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const roamingAppOn = useAppEnabled(appFlags, "roaming");
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const thereminAppOn = useAppEnabled(appFlags, "theremin");
   const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const shortcutsAppOn = useAppEnabled(appFlags, "shortcuts");
   const liveUpdateAppOn = useAppEnabled(appFlags, "live-update");
@@ -6130,6 +6134,9 @@ export function SettingsPanel(props: SettingsPanelProps) {
       <G id="voice">
         <VoicePanel voice={props.voice} />
       </G>
+      <G id="theremin">
+        <ThereminPanel theremin={props.theremin} audioOn={props.audioOn} />
+      </G>
       <G id="pip">
         <PipPanel pip={props.pip} />
       </G>
@@ -6153,13 +6160,14 @@ export function SettingsPanel(props: SettingsPanelProps) {
     </>
   );
 
-  // ROAMING's, GAMEPAD's, VOICE's and PIP's pages only show while the app is switched on under APPS.
+  // ROAMING's, GAMEPAD's, VOICE's, THEREMIN's and PIP's pages only show while the app is switched on under APPS.
   const groups = SETTINGS_GROUPS.filter(
     (g) =>
       (g.id !== "roaming" || roamingAppOn) &&
       (g.id !== "gamepad" || gamepadAppOn) &&
       (g.id !== "voice" || voiceAppOn) &&
       (g.id !== "pip" || pipAppOn) &&
+      (g.id !== "theremin" || thereminAppOn) &&
       (g.id !== "shortcuts" || shortcutsAppOn),
   );
   // GENVÄGAR: rendered off screen so main view shortcuts get their rows.

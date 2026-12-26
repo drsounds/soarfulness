@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "theremin",
+  "name": "THEREMIN",
+  "title": "Theremin",
+  "version": "1.0.0",
+  "description": "Play a theremin with your hands in front of the camera while you bathe. The camera picture lies over the water with its own opacity, and the room behind you can be cut away. Hand tracking and background removal run on the device (MediaPipe); no picture leaves it.",
+  "kind": "feature",
+  "archetype": "camera",
+  "settingsGroup": "theremin",
+  "defaultEnabled": true,
+  "dependencies": {}
+}

@@ -89,6 +89,13 @@
          voice commands. Asked for at runtime the first time voice control
          starts listening. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- THEREMIN (src/apps/theremin): the camera sees the hands that play. Asked for at
+         runtime by Capacitor's BridgeWebChromeClient when the web app calls getUserMedia. The
+         picture never leaves the device. Not required: it can also be played by touch. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <!-- Android 11+ package visibility: lets SpeechRecognizer find the
          system's speech recognition service. -->
