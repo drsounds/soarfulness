@@ -960,7 +960,11 @@
         "sv-SE": "RUOTSI",
         "nb-NO": "NORJA",
         "da-DK": "TANSKA",
-        "fi-FI": "SUOMI"
+        "fi-FI": "SUOMI",
+        "de-DE": "SAKSA",
+        "ru-RU": "VENÄJÄ",
+        "uk-UA": "UKRAINA",
+        "hy-AM": "ARMENIA"
       },
       "debugWindow": {
         "title": "ÄÄNI VIANETSINTÄ",
@@ -1494,7 +1498,11 @@
     "fi": "Suomi",
     "label": "KIELI",
     "no": "Norja",
-    "sv": "Ruotsi"
+    "sv": "Ruotsi",
+    "de": "Saksa",
+    "ru": "Venäjä",
+    "uk": "Ukraina",
+    "hy": "Armenia"
   },
   "licenses": {
     "backToAbout": "Tietoa",

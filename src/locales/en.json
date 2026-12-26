@@ -960,7 +960,11 @@
         "sv-SE": "SWEDISH",
         "nb-NO": "NORWEGIAN",
         "da-DK": "DANISH",
-        "fi-FI": "FINNISH"
+        "fi-FI": "FINNISH",
+        "de-DE": "GERMAN",
+        "ru-RU": "RUSSIAN",
+        "uk-UA": "UKRAINIAN",
+        "hy-AM": "ARMENIAN"
       },
       "debugWindow": {
         "title": "VOICE DEBUG",
@@ -1494,7 +1498,11 @@
     "fi": "Finnish",
     "label": "LANGUAGE",
     "no": "Norwegian",
-    "sv": "Swedish"
+    "sv": "Swedish",
+    "de": "German",
+    "ru": "Russian",
+    "uk": "Ukrainian",
+    "hy": "Armenian"
   },
   "licenses": {
     "backToAbout": "About",

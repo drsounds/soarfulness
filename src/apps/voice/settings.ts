@@ -6,7 +6,18 @@
 // of presets and bath links (see routes/bathing.$payload.bathe.tsx).
 
 /** Recognition language: "auto" follows the app's own language. */
-export type VoiceLang = "auto" | "en-US" | "en-GB" | "sv-SE" | "nb-NO" | "da-DK" | "fi-FI";
+export type VoiceLang =
+  | "auto"
+  | "en-US"
+  | "en-GB"
+  | "sv-SE"
+  | "nb-NO"
+  | "da-DK"
+  | "fi-FI"
+  | "de-DE"
+  | "ru-RU"
+  | "uk-UA"
+  | "hy-AM";
 export const VOICE_LANGS: VoiceLang[] = [
   "auto",
   "en-US",
@@ -15,6 +26,10 @@ export const VOICE_LANGS: VoiceLang[] = [
   "nb-NO",
   "da-DK",
   "fi-FI",
+  "de-DE",
+  "ru-RU",
+  "uk-UA",
+  "hy-AM",
 ];
 
 /**

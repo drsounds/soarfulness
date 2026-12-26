@@ -960,7 +960,11 @@
         "sv-SE": "SVENSK",
         "nb-NO": "NORSK",
         "da-DK": "DANSK",
-        "fi-FI": "FINSK"
+        "fi-FI": "FINSK",
+        "de-DE": "TYSK",
+        "ru-RU": "RUSSISK",
+        "uk-UA": "UKRAINSK",
+        "hy-AM": "ARMENSK"
       },
       "debugWindow": {
         "title": "STEMME FEILSØKING",
@@ -1494,7 +1498,11 @@
     "fi": "Finsk",
     "label": "SPRÅK",
     "no": "Norsk",
-    "sv": "Svensk"
+    "sv": "Svensk",
+    "de": "Tysk",
+    "ru": "Russisk",
+    "uk": "Ukrainsk",
+    "hy": "Armensk"
   },
   "licenses": {
     "backToAbout": "Om",

@@ -60,4 +60,8 @@ export const OPTION_ALIASES: Record<string, string[]> = {
   "nb-NO": ["norwegian", "norska", "norsk"],
   "da-DK": ["danish", "danska", "dansk"],
   "fi-FI": ["finnish", "finska", "suomi"],
+  "de-DE": ["german", "tyska", "deutsch"],
+  "ru-RU": ["russian", "ryska"],
+  "uk-UA": ["ukrainian", "ukrainska"],
+  "hy-AM": ["armenian", "armeniska"],
 };

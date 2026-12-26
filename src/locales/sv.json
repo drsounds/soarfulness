@@ -960,7 +960,11 @@
         "sv-SE": "SVENSKA",
         "nb-NO": "NORSKA",
         "da-DK": "DANSKA",
-        "fi-FI": "FINSKA"
+        "fi-FI": "FINSKA",
+        "de-DE": "TYSKA",
+        "ru-RU": "RYSKA",
+        "uk-UA": "UKRAINSKA",
+        "hy-AM": "ARMENISKA"
       },
       "debugWindow": {
         "title": "RÖST FELSÖKNING",
@@ -1494,7 +1498,11 @@
     "fi": "Finska",
     "label": "SPRÅK",
     "no": "Norska",
-    "sv": "Svenska"
+    "sv": "Svenska",
+    "de": "Tyska",
+    "ru": "Ryska",
+    "uk": "Ukrainska",
+    "hy": "Armeniska"
   },
   "licenses": {
     "backToAbout": "Om",

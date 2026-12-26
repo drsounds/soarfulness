@@ -17,6 +17,10 @@ const APP_LANG_TO_SPEECH: Record<string, string> = {
   no: "nb-NO",
   da: "da-DK",
   fi: "fi-FI",
+  de: "de-DE",
+  ru: "ru-RU",
+  uk: "uk-UA",
+  hy: "hy-AM",
 };
 
 /** The BCP 47 language to listen in: "auto" follows the app's own language. */
