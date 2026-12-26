@@ -105,6 +105,13 @@ export function tuneNote(raw: number, tuning: Tuning, shift = 0): number {
   return note - from + stepInScale(from, steps, root, shift);
 }
 
+/** The hand's note (MIDI) `height` of the way from the lowest to the highest, 0..1. */
+export function noteAtHeight(height: number, tuning: Tuning): number {
+  const low = Math.min(tuning.thereminLow, tuning.thereminHigh);
+  const high = Math.max(tuning.thereminLow, tuning.thereminHigh);
+  return low + clamp01(height) * (high - low);
+}
+
 /** The distance at which `note` is played (for the note guide). */
 export function distanceOfNote(note: number, reach: number, tuning: ThereminTuning): number {
   const low = Math.min(tuning.thereminLow, tuning.thereminHigh);

@@ -1289,6 +1289,39 @@
         "silent": "hiljaa"
       }
     },
+    "bodymin": {
+      "on": "SOITA KOKO KEHOLLA",
+      "offHint": "Kytke theremini päälle soittaaksesi koko keholla.",
+      "cameraHint": "Valitse thereminille etu- tai takakamera: kehoa ei voi soittaa koskettamalla.",
+      "hint": "Koko kehosi soittaa käsien sijaan. Aseta laite pystyyn ja peräänny, kunnes näyt kuvassa kokonaan.",
+      "how": "Nosta kättä saadaksesi korkeampia säveliä ja kurota alas saadaksesi matalampia. Mitä enemmän liikut, sitä voimakkaammin soi, joten siivoa, tanssi tai kävele. Istuessa tai maatessa soi oktaavia matalammalta, ja selin kameraan sointi tummenee.",
+      "sensitivity": "LIIKEHERKKYYS",
+      "still": "VOIMAKKUUS PAIKALLAAN",
+      "steps": "ASKELEET SOITTAVAT",
+      "chordHint": "Kytke myös soinnut päälle. Siihen asti askeleet soittavat säveliä.",
+      "stepLevel": "ASKELTEN TASO",
+      "posture": "ISTUEN SOI MATALAMMALTA",
+      "turn": "POISPÄIN KÄÄNTYMINEN PEHMENTÄÄ",
+      "figure": "HEHKUVA KEHO",
+      "stepsValue": {
+        "note": "sävelen",
+        "chord": "seuraavan soinnun",
+        "off": "ei mitään"
+      },
+      "status": {
+        "loading": "Ladataan kehon seurantaa…",
+        "failed": "Kehon seurantaa ei voitu ladata. Kädet soittavat sen sijaan.",
+        "nobody": "Kuvassa ei ole ketään. Astu kameran eteen.",
+        "legs": "Soi. Peräänny, jotta jalatkin näkyvät kuvassa.",
+        "still": "Paikallaan",
+        "moving": "Liikkuu",
+        "walking": "Kävelee",
+        "turned": "Selin",
+        "bending": "Kumartuu",
+        "sitting": "Istuu",
+        "lying": "Makaa"
+      }
+    },
     "pip": {
       "on": "KUVA KUVASSA",
       "auto": "KUN POISTUT SOVELLUKSESTA",
@@ -2068,6 +2101,10 @@
       "chords": {
         "label": "Soinnut",
         "desc": "Sointukulkuja thereminille ja melodioita sormilla"
+      },
+      "bodymin": {
+        "desc": "Soita thereminiä koko keholla: siivoa, kävele, istu tai käänny",
+        "label": "Bodymin"
       },
       "pip": {
         "label": "Kuva kuvassa",

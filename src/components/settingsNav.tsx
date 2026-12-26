@@ -35,6 +35,7 @@ import {
   Move,
   Music,
   PartyPopper,
+  PersonStanding,
   Save,
   Search,
   Settings2,
@@ -88,6 +89,7 @@ export type SettingsGroupId =
   | "theremin"
   | "synth"
   | "chords"
+  | "bodymin"
   | "graphics"
   | "sound"
   | "pip"
@@ -127,6 +129,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   { id: "theremin", category: "bather", icon: Music },
   { id: "synth", category: "bather", icon: AudioWaveform },
   { id: "chords", category: "bather", icon: ListMusic },
+  { id: "bodymin", category: "bather", icon: PersonStanding },
   { id: "graphics", category: "system", icon: Monitor },
   { id: "sound", category: "system", icon: Volume2 },
   { id: "pip", category: "system", icon: PictureInPicture2 },

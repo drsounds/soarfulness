@@ -1289,6 +1289,39 @@
         "silent": "stille"
       }
     },
+    "bodymin": {
+      "on": "SPILL MED HELE KROPPEN",
+      "offHint": "Slå på thereminen for å spille med hele kroppen.",
+      "cameraHint": "Velg kameraet foran eller bak for thereminen: kroppen kan ikke spilles med berøring.",
+      "hint": "Hele kroppen spiller i stedet for hendene. Still opp enheten og gå bakover til hele deg er i bildet.",
+      "how": "Løft en hånd for høyere toner, og strekk deg ned for dypere. Jo mer du beveger deg, desto sterkere låter det, så vask, dans eller gå rundt. Når du sitter eller ligger, spiller det en oktav dypere, og med ryggen til blir klangen mørkere.",
+      "sensitivity": "BEVEGELSESFØLSOMHET",
+      "still": "VOLUM NÅR DU ER I RO",
+      "steps": "SKRITT SPILLER",
+      "chordHint": "Slå på akkordene også. Inntil da spiller skrittene toner.",
+      "stepLevel": "SKRITTENES NIVÅ",
+      "posture": "SITTENDE SPILLER DYPERE",
+      "turn": "BORTVENDT DEMPER",
+      "figure": "LYSENDE KROPP",
+      "stepsValue": {
+        "note": "en tone",
+        "chord": "neste akkord",
+        "off": "ingenting"
+      },
+      "status": {
+        "loading": "Laster inn kroppssporing…",
+        "failed": "Kroppssporingen kunne ikke lastes inn. Hendene spiller i stedet.",
+        "nobody": "Ingen i bildet. Still deg foran kameraet.",
+        "legs": "Spiller. Gå bakover så beina også er i bildet.",
+        "still": "I ro",
+        "moving": "Beveger seg",
+        "walking": "Går",
+        "turned": "Bortvendt",
+        "bending": "Bøyer seg",
+        "sitting": "Sitter",
+        "lying": "Ligger"
+      }
+    },
     "pip": {
       "on": "BILDE-I-BILDE",
       "auto": "NÅR DU FORLATER APPEN",
@@ -2068,6 +2101,10 @@
       "chords": {
         "label": "Akkorder",
         "desc": "Akkordrekker til thereminen, og melodier med fingrene"
+      },
+      "bodymin": {
+        "desc": "Spill theremin med hele kroppen: vask, gå, sitt eller snu deg",
+        "label": "Bodymin"
       },
       "pip": {
         "label": "Bilde-i-bilde",

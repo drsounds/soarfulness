@@ -48,4 +48,19 @@ describe("theremin player", () => {
     expect(hold(near, undefined, { thereminPinch: true }).gain).toBe(0);
     expect(hold({ ...near, pinch: 1 }, undefined, { thereminPinch: true }).gain).toBeCloseTo(1, 2);
   });
+
+  test("a whole body plays when there is no pitch hand", () => {
+    const play = (height: number, shift = 0, pitch?: Hand) => {
+      const player = new ThereminPlayer();
+      const body = { height, volume: 0.5, shift, muffled: 0 };
+      const s = { ...THEREMIN_DEFAULTS, thereminCorrection: 1 };
+      for (let i = 0; i < 120; i++) player.play(pitch, undefined, pose, s, 1 / 60, null, body);
+      return player;
+    };
+    expect(play(0.5).gain).toBeCloseTo(0.5, 2);
+    expect(hzToMidi(play(0).hz)).toBeCloseTo(THEREMIN_DEFAULTS.thereminLow);
+    expect(hzToMidi(play(1).hz)).toBeCloseTo(THEREMIN_DEFAULTS.thereminHigh);
+    expect(hzToMidi(play(0.5, -12).hz)).toBeCloseTo(hzToMidi(play(0.5).hz) - 12);
+    expect(play(0.5, 0, near).gain).toBeCloseTo(1, 2);
+  });
 });

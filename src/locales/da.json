@@ -1289,6 +1289,39 @@
         "silent": "tavs"
       }
     },
+    "bodymin": {
+      "on": "SPIL MED HELE KROPPEN",
+      "offHint": "Slå thereminen til for at spille med hele kroppen.",
+      "cameraHint": "Vælg kameraet foran eller bagpå til thereminen: kroppen kan ikke spilles med berøring.",
+      "hint": "Hele kroppen spiller i stedet for hænderne. Stil enheden op, og gå tilbage, til hele dig er i billedet.",
+      "how": "Løft en hånd for højere toner, og ræk nedad for dybere. Jo mere du bevæger dig, jo kraftigere lyder det, så gør rent, dans eller gå rundt. Når du sidder eller ligger, spiller det en oktav dybere, og med ryggen til bliver klangen mørkere.",
+      "sensitivity": "BEVÆGELSESFØLSOMHED",
+      "still": "LYDSTYRKE NÅR DU ER STILLE",
+      "steps": "SKRIDT SPILLER",
+      "chordHint": "Slå også akkorderne til. Indtil da spiller skridtene toner.",
+      "stepLevel": "SKRIDTENES NIVEAU",
+      "posture": "SIDDENDE SPILLER DYBERE",
+      "turn": "BORTVENDT DÆMPER",
+      "figure": "LYSENDE KROP",
+      "stepsValue": {
+        "note": "en tone",
+        "chord": "næste akkord",
+        "off": "ingenting"
+      },
+      "status": {
+        "loading": "Indlæser kropssporing…",
+        "failed": "Kropssporingen kunne ikke indlæses. Hænderne spiller i stedet.",
+        "nobody": "Ingen i billedet. Stil dig foran kameraet.",
+        "legs": "Spiller. Gå tilbage, så benene også er i billedet.",
+        "still": "Stille",
+        "moving": "Bevæger sig",
+        "walking": "Går",
+        "turned": "Bortvendt",
+        "bending": "Bøjer sig",
+        "sitting": "Sidder",
+        "lying": "Ligger"
+      }
+    },
     "pip": {
       "on": "BILLEDE-I-BILLEDE",
       "auto": "NÅR DU FORLADER APPEN",
@@ -2068,6 +2101,10 @@
       "chords": {
         "label": "Akkorder",
         "desc": "Akkordforløb til thereminen, og melodier med fingrene"
+      },
+      "bodymin": {
+        "desc": "Spil theremin med hele kroppen: gør rent, gå, sid eller vend dig",
+        "label": "Bodymin"
       },
       "pip": {
         "label": "Billede-i-billede",

@@ -15,7 +15,7 @@ import {
   placeHand,
   pointerHand,
 } from "./handSpace";
-import { INSTRUMENT_WIDTH } from "./mapping";
+import { INSTRUMENT_WIDTH, notesOf } from "./mapping";
 import { PersonSegmenter } from "./PersonSegmenter";
 import { playsByTouch, type ThereminCamera, type ThereminSettings } from "./settings";
 import { ThereminAudio } from "./ThereminAudio";
@@ -23,7 +23,7 @@ import { thereminLink } from "./thereminLink";
 import { ThereminModel } from "./ThereminModel";
 import { ThereminPlayer } from "./ThereminPlayer";
 import { thereminStage } from "./thereminStage";
-import type { Hand, HandRole, InstrumentPose, Vec3 } from "./types";
+import type { CameraView, Hand, HandRole, InstrumentPose, Vec3 } from "./types";
 
 /** Field of view along the picture's long side, degrees: about right for phones and webcams. */
 const CAMERA_FOV = 65;
@@ -32,6 +32,8 @@ const DISTANCE = 0.5;
 /** Keeps playing through this many seconds of lost tracking (a blurred frame or two). */
 const HOLD_SECONDS = 0.2;
 const HAND_SMOOTHING = 0.45;
+/** How much of the brightness is left at the darkest. */
+const MUFFLED = 0.35;
 /** Seconds between looks for the person: the mask can lag a little, the hands can't. */
 const MASK_INTERVAL = { normal: 1 / 16, lowEnd: 1 / 8 };
 /** Without a camera the view is framed as if there was a widescreen one. */
@@ -48,6 +50,7 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
   private readonly layer = new CameraLayer();
   private readonly model = new ThereminModel();
   private readonly handsMesh = new HandsMesh();
+  private readonly overlay = new THREE.Group();
   private readonly player = new ThereminPlayer();
   private readonly audio = new ThereminAudio();
   private readonly smoothers = { pitch: new HandSmoother(), volume: new HandSmoother() };
@@ -86,7 +89,9 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
       this.model.group,
       this.model.beams,
       this.handsMesh.group,
+      this.overlay,
     );
+    thereminStage.overlay = this.overlay;
     document.addEventListener("visibilitychange", this.onVisibility);
   }
 
@@ -101,10 +106,15 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     this.readHands(frame.time, s);
     this.drawPicture(frame, s);
 
+    const { body } = thereminStage;
     const pitch = this.hands.find((h) => h.role === "pitch");
     const volume = this.hands.find((h) => h.role === "volume");
-    this.player.play(pitch, volume, this.pose, s, frame.dt, thereminStage.harmony);
-    this.audio.update(this.player.hz, this.player.gain, frame.audioOn, s);
+    this.player.play(pitch, volume, this.pose, s, frame.dt, thereminStage.harmony, body);
+    const muffle = 1 - (1 - MUFFLED) * (pitch ? 0 : (body?.muffled ?? 0));
+    this.audio.update(this.player.hz, this.player.gain, frame.audioOn, {
+      ...s,
+      thereminBrightness: s.thereminBrightness * muffle,
+    });
     thereminStage.rig = this.audio.rig;
     thereminStage.hz = this.player.hz;
     thereminStage.gain = this.player.gain;
@@ -112,13 +122,14 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     thereminStage.handNote = this.player.handNote;
     thereminStage.hands = this.hands;
     thereminStage.pose = this.pose;
+    const tuning = { ...s, notes: thereminStage.harmony?.notes };
+    thereminStage.notes = notesOf(tuning);
+    thereminStage.view = this.cameraView();
 
     this.model.setPose(this.pose);
-    this.model.setGuide(s.thereminGuideOn, s.thereminReach / 100, {
-      ...s,
-      notes: thereminStage.harmony?.notes,
-    });
-    this.model.setOpacity(s.thereminInstrumentOpacity);
+    this.model.setGuide(s.thereminGuideOn, s.thereminReach / 100, tuning);
+    // A whole body plays without the instrument, unless a finger reaches for it.
+    this.model.setOpacity(body && !this.hands.length ? 0 : s.thereminInstrumentOpacity);
     this.model.setHeight(thereminStage.harmony?.height ?? null);
     this.model.update(
       this.pose,
@@ -148,11 +159,13 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     thereminStage.rig = null;
     thereminStage.gain = thereminStage.reach = 0;
     thereminStage.hands = [];
+    thereminStage.view = null;
     thereminLink.pointers.clear();
   }
 
   dispose() {
     this.shutdown();
+    if (thereminStage.overlay === this.overlay) thereminStage.overlay = null;
     document.removeEventListener("visibilitychange", this.onVisibility);
     this.models++;
     this.tracker?.dispose();
@@ -267,6 +280,12 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
       : VIRTUAL_VIDEO;
   }
 
+  private cameraView(): CameraView | null {
+    if (!this.feed || this.feed.video.readyState < 2) return null;
+    const { video, mirrored } = this.feed;
+    return { video, mirrored, ...this.videoSize(), fov: CAMERA_FOV };
+  }
+
   /** Lines the 3D camera up with the picture and crops the picture to cover the view. */
   private frameView(width: number, height: number) {
     if (!width || !height) return;
@@ -298,7 +317,7 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     if (!this.segmenter.fresh || frame.time - this.lastMask >= interval) {
       this.lastMask = frame.time;
       try {
-        this.segmenter.update(video);
+        this.segmenter.update(video, thereminStage.bodyBox);
       } catch (e) {
         // A model that breaks down must not take the bath with it.
         console.error("[theremin] background removal stopped", e);
@@ -338,6 +357,8 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
       this.pointersWereDown = false;
       this.dropHands();
     }
+    // The whole body plays: its hands are too small to track, and it takes the time instead.
+    if (thereminStage.body) return this.dropHands();
     const video = this.feed?.video;
     if (!video || !this.tracker || video.readyState < 2) return;
     if (video.currentTime === this.lastVideoTime) return;

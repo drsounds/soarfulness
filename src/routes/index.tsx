@@ -141,13 +141,15 @@ import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS, sanitizeRoamingWaveSpeedTarget } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
 import { PIP_DEFAULTS } from "@/apps/pip/settings";
+import { BodyminBadge } from "@/apps/bodymin/BodyminBadge";
+import { BODYMIN_DEFAULTS } from "@/apps/bodymin/settings";
 import { ChordDisplay } from "@/apps/chords/ChordDisplay";
 import { CHORDS_DEFAULTS } from "@/apps/chords/settings";
 import { ScreenKeys } from "@/apps/synth/ScreenKeys";
 import { SYNTH_DEFAULTS } from "@/apps/synth/settings";
 import thereminApp from "@/apps/theremin/app";
 import { THEREMIN_DEFAULTS } from "@/apps/theremin/settings";
-import { ThereminBadge, ThereminTouchSurface } from "@/apps/theremin/ThereminOverlay";
+import { ThereminTouchSurface } from "@/apps/theremin/ThereminOverlay";
 import { usePictureInPicture } from "@/apps/pip/usePictureInPicture";
 import { cancelSceneFrame, requestSceneFrame, sceneFpsCap } from "@/apps/pip/pipFrames";
 import { VOICE_DEFAULTS } from "@/apps/voice/settings";
@@ -1844,6 +1846,7 @@ const DEFAULTS: Persisted = {
   ...THEREMIN_DEFAULTS,
   ...SYNTH_DEFAULTS,
   ...CHORDS_DEFAULTS,
+  ...BODYMIN_DEFAULTS,
   // On by default, generous enough (20km horizontally, 3km up/down) that
   // normal float-mode swimming near origin never brushes it — mainly meant
   // to be discovered by flying far in NOCLIP. worldBoundaryYExtend on means
@@ -2768,6 +2771,10 @@ export function Aquafulness() {
   const chords = useAppSettings(CHORDS_DEFAULTS, initial);
   const chordsSettingsRef = useRef(chords.values);
   chordsSettingsRef.current = chords.values;
+  // BODYMIN (apps/bodymin): the whole body plays the theremin.
+  const bodymin = useAppSettings(BODYMIN_DEFAULTS, initial);
+  const bodyminSettingsRef = useRef(bodymin.values);
+  bodyminSettingsRef.current = bodymin.values;
   const [worldBoundaryOn, setWorldBoundaryOn] = useState(initial.worldBoundaryOn);
   const [worldBoundarySize, setWorldBoundarySize] = useState(initial.worldBoundarySize);
   const [worldBoundaryHeight, setWorldBoundaryHeight] = useState(initial.worldBoundaryHeight);
@@ -3864,6 +3871,7 @@ export function Aquafulness() {
     ...theremin.values,
     ...synth.values,
     ...chords.values,
+    ...bodymin.values,
     waveAmp,
     decorations: deco.decorations,
     timeOfDay,
@@ -4330,6 +4338,7 @@ export function Aquafulness() {
     theremin.values,
     synth.values,
     chords.values,
+    bodymin.values,
     waveAmp,
     deco.decorations,
     timeOfDay,
@@ -6467,6 +6476,7 @@ export function Aquafulness() {
     theremin.reset();
     synth.reset();
     chords.reset();
+    bodymin.reset();
     setWorldBoundaryOn(DEFAULTS.worldBoundaryOn);
     setWorldBoundarySize(DEFAULTS.worldBoundarySize);
     setWorldBoundaryHeight(DEFAULTS.worldBoundaryHeight);
@@ -6781,6 +6791,7 @@ export function Aquafulness() {
     theremin.patch(patch);
     synth.patch(patch);
     chords.patch(patch);
+    bodymin.patch(patch);
     if (patch.worldBoundaryOn !== undefined) setWorldBoundaryOn(patch.worldBoundaryOn);
     if (patch.worldBoundarySize !== undefined) setWorldBoundarySize(patch.worldBoundarySize);
     if (patch.worldBoundaryHeight !== undefined) setWorldBoundaryHeight(patch.worldBoundaryHeight);
@@ -10182,6 +10193,7 @@ export function Aquafulness() {
       theremin: thereminSettingsRef,
       synth: synthSettingsRef,
       chords: chordsSettingsRef,
+      bodymin: bodyminSettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -14318,6 +14330,7 @@ export function Aquafulness() {
     theremin,
     synth,
     chords,
+    bodymin,
     buoyAmp,
     setBuoyAmp,
     bobSpeed,
@@ -15466,7 +15479,7 @@ export function Aquafulness() {
         className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-700 ${uiVisible ? "opacity-100" : "opacity-0"}`}
       >
         {thereminAppOn && theremin.values.thereminOn && !settingsOpen && (
-          <ThereminBadge theremin={theremin} audioOn={audioOn} />
+          <BodyminBadge theremin={theremin} audioOn={audioOn} />
         )}
         {/* Top bar: settings + speaker toggle + phone + fullscreen + share.
             Edit-mode (the "pencil") no longer lives here — it moved into the

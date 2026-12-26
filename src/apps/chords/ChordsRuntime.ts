@@ -68,7 +68,8 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
         bends: this.chordFingers.held.filter((f) => !(pinching && f === 0)),
         // Down in the lower half of the rod, up in the rest.
         bendBy: this.height || 1,
-        gesture: pitch ? this.gesture : null,
+        // A whole body plays chords too, without hands to make a gesture with.
+        gesture: pitch ? this.gesture : stage.body ? false : null,
         touch: !!pitch?.touch,
         finger,
       },
