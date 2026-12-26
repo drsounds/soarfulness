@@ -63,6 +63,8 @@ bent finger has its own note in the chord. Held bent, it goes on with a riff in 
 (`chordsRiffs`, `chordsTempo`). A closed fist is a rest. By touch, the height of the second finger
 picks the note. The melody follows along when the chord changes.
 
+A humming voice can pick the chords and play melodies too, see [Humming](hum.md).
+
 The keys belong to the device: presets and share links never carry them.
 
 ## How it hooks in

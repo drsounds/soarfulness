@@ -143,6 +143,8 @@ import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
 import { PIP_DEFAULTS } from "@/apps/pip/settings";
 import { ChordDisplay } from "@/apps/chords/ChordDisplay";
 import { CHORDS_DEFAULTS } from "@/apps/chords/settings";
+import { HumDisplay } from "@/apps/hum/HumDisplay";
+import { HUM_DEFAULTS } from "@/apps/hum/settings";
 import { ScreenKeys } from "@/apps/synth/ScreenKeys";
 import { SYNTH_DEFAULTS } from "@/apps/synth/settings";
 import thereminApp from "@/apps/theremin/app";
@@ -1844,6 +1846,7 @@ const DEFAULTS: Persisted = {
   ...THEREMIN_DEFAULTS,
   ...SYNTH_DEFAULTS,
   ...CHORDS_DEFAULTS,
+  ...HUM_DEFAULTS,
   // On by default, generous enough (20km horizontally, 3km up/down) that
   // normal float-mode swimming near origin never brushes it — mainly meant
   // to be discovered by flying far in NOCLIP. worldBoundaryYExtend on means
@@ -2768,6 +2771,10 @@ export function Aquafulness() {
   const chords = useAppSettings(CHORDS_DEFAULTS, initial);
   const chordsSettingsRef = useRef(chords.values);
   chordsSettingsRef.current = chords.values;
+  // NYNNA (apps/hum): a humming voice that joins the chords.
+  const hum = useAppSettings(HUM_DEFAULTS, initial);
+  const humSettingsRef = useRef(hum.values);
+  humSettingsRef.current = hum.values;
   const [worldBoundaryOn, setWorldBoundaryOn] = useState(initial.worldBoundaryOn);
   const [worldBoundarySize, setWorldBoundarySize] = useState(initial.worldBoundarySize);
   const [worldBoundaryHeight, setWorldBoundaryHeight] = useState(initial.worldBoundaryHeight);
@@ -3864,6 +3871,7 @@ export function Aquafulness() {
     ...theremin.values,
     ...synth.values,
     ...chords.values,
+    ...hum.values,
     waveAmp,
     decorations: deco.decorations,
     timeOfDay,
@@ -4330,6 +4338,7 @@ export function Aquafulness() {
     theremin.values,
     synth.values,
     chords.values,
+    hum.values,
     waveAmp,
     deco.decorations,
     timeOfDay,
@@ -6467,6 +6476,7 @@ export function Aquafulness() {
     theremin.reset();
     synth.reset();
     chords.reset();
+    hum.reset();
     setWorldBoundaryOn(DEFAULTS.worldBoundaryOn);
     setWorldBoundarySize(DEFAULTS.worldBoundarySize);
     setWorldBoundaryHeight(DEFAULTS.worldBoundaryHeight);
@@ -6781,6 +6791,7 @@ export function Aquafulness() {
     theremin.patch(patch);
     synth.patch(patch);
     chords.patch(patch);
+    hum.patch(patch);
     if (patch.worldBoundaryOn !== undefined) setWorldBoundaryOn(patch.worldBoundaryOn);
     if (patch.worldBoundarySize !== undefined) setWorldBoundarySize(patch.worldBoundarySize);
     if (patch.worldBoundaryHeight !== undefined) setWorldBoundaryHeight(patch.worldBoundaryHeight);
@@ -10182,6 +10193,7 @@ export function Aquafulness() {
       theremin: thereminSettingsRef,
       synth: synthSettingsRef,
       chords: chordsSettingsRef,
+      hum: humSettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -14318,6 +14330,7 @@ export function Aquafulness() {
     theremin,
     synth,
     chords,
+    hum,
     buoyAmp,
     setBuoyAmp,
     bobSpeed,
@@ -15294,6 +15307,8 @@ export function Aquafulness() {
         {thereminAppOn && <ThereminTouchSurface values={theremin.values} />}
         {/* ACKORD: the chord now and the next one, while chords play. */}
         {!settingsOpen && <ChordDisplay />}
+        {/* NYNNA: the hummed note, and the buttons for a hummed phrase. */}
+        {!settingsOpen && <HumDisplay />}
         {/* SYNT: piano keys along the bottom, while the theremin plays. */}
         {synthAppOn && theremin.values.thereminOn && synth.values.synthKeysOn && !settingsOpen && (
           <ScreenKeys base={synth.values.synthKeysBase} />

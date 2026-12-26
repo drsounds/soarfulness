@@ -15,6 +15,7 @@ import { GAMEPAD_SETTING_KEYS } from "@/apps/gamepad/settings";
 import { VOICE_SETTING_KEYS } from "@/apps/voice/settings";
 import { PIP_DEVICE_KEYS } from "@/apps/pip/settings";
 import { CHORDS_SETTING_KEYS } from "@/apps/chords/settings";
+import { HUM_SETTING_KEYS } from "@/apps/hum/settings";
 import { SYNTH_SETTING_KEYS } from "@/apps/synth/settings";
 import { THEREMIN_SETTING_KEYS } from "@/apps/theremin/settings";
 import { ROAMING_DEVICE_KEYS } from "@/apps/roaming/settings";
@@ -82,6 +83,7 @@ function BatheRoute() {
             ...THEREMIN_SETTING_KEYS,
             ...SYNTH_SETTING_KEYS,
             ...CHORDS_SETTING_KEYS,
+            ...HUM_SETTING_KEYS,
           ])
             if (prev?.[k] !== undefined) deviceLocal[k] = prev[k];
         } catch {

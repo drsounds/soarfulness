@@ -143,13 +143,19 @@ describe("player", () => {
     progression: "I V VI IV",
     riffs: true,
     tempo: 60,
+    meter: 4,
     chordGrid: 0,
     melodyGrid: 0,
     chordLevel: 0.5,
     melodyLevel: 0.8,
   };
   const start = () => {
-    const held = { chord: new Set<number>(), melody: new Set<number>() };
+    const held = {
+      chord: new Set<number>(),
+      melody: new Set<number>(),
+      hum: new Set<number>(),
+      song: new Set<number>(),
+    };
     const log: number[] = [];
     const player = new ChordPlayer({
       on(note, _velocity, source) {
@@ -171,6 +177,8 @@ describe("player", () => {
       gesture: false,
       touch: false,
       finger: null,
+      hum: null,
+      song: null,
     };
     const frame = (patch: Partial<ChordInput> = {}, seconds = 0.02, o = options) => {
       time += seconds;

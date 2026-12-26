@@ -32,6 +32,7 @@ import type { RoamingSettings } from "@/apps/roaming/settings";
 import type { GamepadSettings } from "@/apps/gamepad/settings";
 import type { PipSettings } from "@/apps/pip/settings";
 import type { ChordsSettings } from "@/apps/chords/settings";
+import type { HumSettings } from "@/apps/hum/settings";
 import type { SynthSettings } from "@/apps/synth/settings";
 import type { ThereminSettings } from "@/apps/theremin/settings";
 import type { VoiceSettings } from "@/apps/voice/settings";
@@ -718,6 +719,7 @@ export type Persisted = {
   ThereminSettings &
   SynthSettings &
   ChordsSettings &
+  HumSettings &
   VoiceSettings &
   WindSettings &
   AirResistanceSettings &

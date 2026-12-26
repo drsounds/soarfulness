@@ -5,6 +5,7 @@ import { thereminStage } from "@/apps/theremin/thereminStage";
 import type { AppRuntime, FrameContext } from "@/core/apps/types";
 import { gridOf } from "./BeatClock";
 import { ChordPlayer, type ChordOptions } from "./ChordPlayer";
+import { chordsGuest } from "./chordsGuest";
 import { chordsLink } from "./chordsLink";
 import { FingerReader } from "./fingers";
 import { makesGesture, touchedFinger } from "./handGesture";
@@ -36,6 +37,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
       progression: s.chordsProgression,
       riffs: s.chordsRiffs,
       tempo: s.chordsTempo,
+      meter: s.chordsMeter,
       chordGrid: gridOf(s.chordsTiming, s.chordsMeter),
       melodyGrid: gridOf(s.chordsMelodyTiming, s.chordsMeter),
       chordLevel: s.chordsLevel,
@@ -43,6 +45,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
     };
     if (chordsLink.tapped) this.player.advance();
     chordsLink.tapped = false;
+    chordsGuest.options = options;
 
     const pitch = stage.hands.find((h) => h.role === "pitch");
     const other = s.chordsFingers ? stage.hands.find((h) => h.role === "volume") : undefined;
@@ -71,6 +74,8 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
         gesture: pitch ? this.gesture : null,
         touch: !!pitch?.touch,
         finger,
+        hum: chordsGuest.hum,
+        song: chordsGuest.song,
       },
       options,
     );
@@ -106,6 +111,7 @@ export class ChordsRuntime implements AppRuntime<ChordsSettings> {
     this.gesture = false;
     this.height = 0;
     thereminStage.harmony = null;
+    chordsGuest.options = null;
     chordsLink.tapped = false;
     chordsLink.setView(null);
   }

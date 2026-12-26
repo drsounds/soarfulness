@@ -1,10 +1,13 @@
-import { NOTE_NAMES } from "@/apps/theremin/music";
+import { NOTE_NAMES, nearestScaleNote } from "@/apps/theremin/music";
 import { BeatClock } from "./BeatClock";
 import {
   bendNotes,
   chordName,
   chordRoot,
+  CHORD_SCALES,
   chordSteps,
+  chordWith,
+  holdsPitch,
   melodyNote,
   moveNotes,
   nextFitting,
@@ -14,6 +17,9 @@ import {
   type Key,
   type ProgressionId,
 } from "./harmony";
+import { HumVoice } from "./HumVoice";
+import { indexAt, type Song } from "./song";
+import { SongVoice } from "./SongVoice";
 
 export type ChordOptions = Key & {
   format: ChordFormatId;
@@ -22,6 +28,8 @@ export type ChordOptions = Key & {
   riffs: boolean;
   /** Beats per minute; riffs play two notes a beat. */
   tempo: number;
+  /** Beats in a bar. */
+  meter: number;
   /** Beats between the moments where the chord can change; 0 = at any time. */
   chordGrid: number;
   /** The same for the melody and for the note of the pitch hand. */
@@ -29,6 +37,24 @@ export type ChordOptions = Key & {
   /** 0..1 */
   chordLevel: number;
   melodyLevel: number;
+};
+
+/** What a humming voice does, and how it is played. */
+export type HumInput = {
+  /** The hummed note (MIDI, with its fraction); null in silence. */
+  note: number | null;
+  /** It picks chords that hold its note. */
+  chords: boolean;
+  /** It is played as a melody. */
+  melody: boolean;
+  snap: "chord" | "scale" | "off";
+  /** Steps of the scale to a second voice; 0 for none. */
+  interval: number;
+  octave: number;
+  /** 0..1 */
+  level: number;
+  /** A phrase is being taken down: the beat starts over with its first note. */
+  recording: boolean;
 };
 
 export type ChordInput = {
@@ -52,12 +78,18 @@ export type ChordInput = {
   touch: boolean;
   /** Finger of the melody hand that plays, 0..3. */
   finger: number | null;
+  /** Null without a microphone. */
+  hum: HumInput | null;
+  /** A song to play, with the humming's voice; a new one begins on the next bar. */
+  song: Song | null;
 };
+
+export type NoteSource = "chord" | "melody" | "hum" | "song";
 
 /** What it plays on: see KeyBus. */
 export type Notes = {
-  on(note: number, velocity: number, source: "chord" | "melody"): void;
-  off(note: number, source: "chord" | "melody"): void;
+  on(note: number, velocity: number, source: NoteSource): void;
+  off(note: number, source: NoteSource): void;
 };
 
 /**
@@ -81,6 +113,8 @@ const SILENCE = 0.05;
 const STEADY = 0.08;
 /** Away this many seconds, the progression starts over from its first chord, and so does the beat. */
 const START_OVER = 6;
+/** Chords ring on while the voice takes a breath this short. */
+const BREATH = 0.4;
 
 /**
  * Plays chords with one hand and melodies that fit them with the other, in time: what the hands do
@@ -128,19 +162,51 @@ export class ChordPlayer {
   private lastSeen = 0;
   private handNote: number | null = null;
 
-  constructor(private readonly notes: Notes) {}
+  private readonly humVoice: HumVoice;
+  private humAt = -Infinity;
+  private recording = false;
+  private readonly songVoice: SongVoice;
+  private song: Song | null = null;
+  /** The beat the song began on. */
+  private songFrom = 0;
+
+  constructor(private readonly notes: Notes) {
+    this.humVoice = new HumVoice(notes);
+    this.songVoice = new SongVoice(notes);
+  }
 
   frame(input: ChordInput, o: Readonly<ChordOptions>) {
+    const { hum } = input;
+    if (hum?.recording && !this.recording) this.silence();
+    this.recording = !!hum?.recording;
     this.clock.tick(input.time, o.tempo);
+    if (hum && hum.note !== null) this.humAt = input.time;
     this.readPitchHand(input);
     this.readFinger(input.finger);
     this.keepClock(input);
 
+    const songBeat = this.followSong(hum ? input.song : null, o);
+
+    // A gesture is a clearer wish than the voice.
+    const { waiting } = this;
     if (this.clock.opens(o.chordGrid)) this.changeChord(input, o);
+    if (this.song && songBeat !== null) {
+      this.degree = this.song.chords[Math.max(0, indexAt(this.song.chords, songBeat))].degree;
+      this.sounding = true;
+      this.waiting = false;
+    } else if (hum && !waiting) this.followHum(hum, o);
     if (this.clock.opens(o.melodyGrid)) this.changeMelody(input, o);
     this.playChord(o);
     if (!this.live) this.lead = null;
     this.playMelody(o);
+
+    const scale = { root: o.root, steps: CHORD_SCALES[o.scale] };
+    if (hum) {
+      this.humVoice.frame(hum, this.clock.opens(o.melodyGrid), this.harmony(o), scale);
+    } else this.humVoice.release();
+    if (hum && this.song && songBeat !== null)
+      this.songVoice.frame(this.song, songBeat, hum, o, scale);
+    else this.songVoice.release();
   }
 
   /** The chord as root and steps in semitones, for others to play along with. */
@@ -184,6 +250,10 @@ export class ChordPlayer {
     this.live = this.struck = this.sounding = false;
     this.waiting = this.hadHand = this.armed = false;
     this.shownFinger = this.bent = this.finger = this.shown = this.lead = null;
+    this.humVoice.release();
+    this.humAt = -Infinity;
+    this.songVoice.release();
+    this.song = null;
     this.clock.stop();
   }
 
@@ -202,9 +272,9 @@ export class ChordPlayer {
       : nextFitting(this.degree, o, o.format, this.handNote, this.recent);
   }
 
-  private readPitchHand({ time, note, gesture, touch, reach }: ChordInput) {
+  private readPitchHand({ time, note, gesture, touch, reach, hum }: ChordInput) {
     const hand = gesture !== null;
-    if (hand) {
+    if (hand || this.humAt === time) {
       if (time - this.handSeen > START_OVER) this.startOver();
       this.handSeen = time;
     }
@@ -223,7 +293,8 @@ export class ChordPlayer {
     if (live && !this.live) this.struck = true;
     this.live = live;
     if (live) this.played = true;
-    this.handNote = live ? note : null;
+    // The gesture goes to a chord that fits the voice, or else the hand.
+    this.handNote = (hum?.chords ? hum.note : null) ?? (live ? note : null);
   }
 
   private readFinger(finger: number | null) {
@@ -232,30 +303,62 @@ export class ChordPlayer {
   }
 
   /** The first note is the first beat, and the beat goes on through short breaks. */
-  private keepClock({ time }: ChordInput) {
-    if (this.live || this.shownFinger !== null) {
+  private keepClock({ time, song }: ChordInput) {
+    if (this.live || this.shownFinger !== null || this.humAt === time || song) {
       this.lastSeen = time;
       if (this.clock.beat === null) this.clock.start();
     } else if (time - this.lastSeen > START_OVER) this.clock.stop();
   }
 
-  private changeChord({ chordShift }: ChordInput, o: Readonly<ChordOptions>) {
+  /** Where in the song it is, in beats; null while there is none or it waits for its bar. */
+  private followSong(song: Song | null, o: Readonly<ChordOptions>): number | null {
+    if (song !== this.song) {
+      this.song = song;
+      this.songVoice.release();
+      if (this.clock.beat === null) this.clock.start();
+      this.songFrom = Math.ceil((this.clock.beat ?? 0) / o.meter) * o.meter;
+    }
+    if (!song || this.clock.beat === null) return null;
+    const beat = this.clock.beat - this.songFrom;
+    return beat < 0 ? null : beat % song.beats;
+  }
+
+  /**
+   * Lets the hummed note guide the chords, always on the grid. A chord stays while it holds the note;
+   * a fixed progression then goes on to its next chord, never past it.
+   */
+  private followHum({ chords, note }: HumInput, o: Readonly<ChordOptions>) {
+    // Without a grid it is still on the beat, or a sliding voice would run through chord after chord.
+    if (!chords || note === null || !this.clock.opens(o.chordGrid || 1)) return;
+    const pitch = nearestScaleNote(note, CHORD_SCALES[o.scale], o.root) % 12;
+    if (holdsPitch(this.degree, o, o.format, pitch)) return;
+    if (!PROGRESSIONS[o.progression])
+      this.goTo(chordWith(pitch, this.degree, o, o.format, this.recent));
+    // It begins with its first chord, whatever the first note is.
+    else if (this.clock.beat !== 0) this.goTo(this.following(o));
+  }
+
+  private goTo(degree: number) {
+    this.recent = [this.degree, ...this.recent].slice(0, 3);
+    this.degree = degree;
+    this.at++;
+  }
+
+  private changeChord({ chordShift, hum, time }: ChordInput, o: Readonly<ChordOptions>) {
     if (this.waiting) {
-      const to = this.following(o);
-      this.recent = [this.degree, ...this.recent].slice(0, 3);
-      this.degree = to;
-      this.at++;
+      this.goTo(this.following(o));
       this.waiting = false;
     }
     // A touch between two lines is heard on the next one, also when it is over by then.
-    this.sounding = this.live || this.struck;
+    const humming = !!hum?.chords && time - this.humAt < BREATH;
+    this.sounding = this.live || this.struck || humming;
     this.struck = false;
     if (this.live) this.chordShift = chordShift;
   }
 
   private playChord(o: Readonly<ChordOptions>) {
     const fixed = PROGRESSIONS[o.progression];
-    if (fixed) this.degree = fixed[this.at % fixed.length];
+    if (fixed && !this.song) this.degree = fixed[this.at % fixed.length];
     const root = chordRoot(this.degree, o);
     const steps = chordSteps(this.degree, o, o.format);
     const shape = [root, steps, o.root, o.scale, this.chordShift, this.bends, this.bendBy];

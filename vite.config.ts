@@ -33,7 +33,11 @@ const lovableConfig = defineConfig({
   vite: {
     define: { __BUILD_INFO__: JSON.stringify(buildInfo) },
     server: {
-        allowedHosts: ['soarfulness.app.spacify.se', 'aquafulness.app.spacify.se', 'app.aquafulness.se']
+      allowedHosts: [
+        "soarfulness.app.spacify.se",
+        "aquafulness.app.spacify.se",
+        "app.aquafulness.se",
+      ],
     },
     plugins: [
       // Native builds (EXCLUDE_WEB_ONLY_APPS=1, set by build:capacitor) leave
@@ -75,7 +79,12 @@ const lovableConfig = defineConfig({
         // files (vision_*) are left out the same way, until it is first played.
         injectManifest: {
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-          globIgnores: ["**/node_modules/**/*", "**/llmWorker-*.js", "**/vision_*"],
+          globIgnores: [
+            "**/node_modules/**/*",
+            "**/llmWorker-*.js",
+            "**/basicPitchWorker-*.js",
+            "**/vision_*",
+          ],
         },
         manifest: {
           name: "Aquafulness",
@@ -105,7 +114,9 @@ const lovableConfig = defineConfig({
 // vite-tsconfig-paths, which accounted for ~89% of plugin time in CI builds,
 // so swap it for `resolve.tsconfigPaths`.
 const isTsconfigPathsPlugin = (plugin: unknown): boolean =>
-  !!plugin && typeof plugin === "object" && (plugin as { name?: string }).name === "vite-tsconfig-paths";
+  !!plugin &&
+  typeof plugin === "object" &&
+  (plugin as { name?: string }).name === "vite-tsconfig-paths";
 
 const withoutTsconfigPathsPlugin = (plugins: unknown): unknown =>
   Array.isArray(plugins)
