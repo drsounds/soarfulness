@@ -1,0 +1,2429 @@
+{
+  "about": {
+    "backToApp": "Վերադառնալ հավելված",
+    "lastUpdated": "Վերջին թարմացումը՝ 2026 թ. օգոստոսի 28",
+    "navLabel": "ՀԱՎԵԼՎԱԾԻ ՄԱՍԻՆ",
+    "sections": {
+      "aiTransparency": {
+        "body": "Մենք բաց ենք պատմում, թե ինչպես է ԱԲ-ն օգտագործվում այս փորձառությունը ստեղծելու համար։",
+        "heading": "Թափանցիկություն ԱԲ-ի վերաբերյալ",
+        "points": [
+          "Ծրագրավորում․ հավելվածը ստեղծվում է ԱԲ ծրագրավորման գործիքներով, այդ թվում՝ Lovable-ով և Claude Code-ով։",
+          "Ջրի ձայներ․ ստեղծված են ElevenLabs.io-ով և համակցված freesound.org-ից Creative Commons լիցենզիայով ձայների հետ։",
+          "Պատկերներ․ ստեղծված և մշակված են Gemini-ով, Nano Banana-ով և Adobe Firefly-ով։",
+          "Մեր դիրքորոշումը․ ԱԲ-ն արտահայտման և իրականացման գործիք է։ Հիմքում ընկած գաղափարները մերն են, և մենք երբեք թույլ չենք տալիս, որ ԱԲ-ն կայացնի ստեղծագործական որոշումներ։"
+        ]
+      },
+      "disclaimer": {
+        "heading": "Պատասխանատվության սահմանափակում",
+        "points": [
+          "Այս հավելվածը նախատեսված է միայն ժամանցի համար։",
+          "Այն չի տրամադրում և չպետք է դիտարկվի որպես որևէ ֆինանսական, բժշկական, առողջական կամ բարեկեցության օգուտի կամ խորհրդի աղբյուր։",
+          "Հավելվածում ոչինչ մասնագիտական խորհրդատվություն չէ․ ֆինանսական, բժշկական կամ առողջական հարցերով դիմեք որակավորված մասնագետի։",
+          "Հավելվածը տրամադրվում է «ինչպես կա»՝ առանց որևէ երաշխիքի, և օրենքով թույլատրված առավելագույն չափով Ալեքսանդր Ֆորսելիուսը պատասխանատվություն չի կրում դրա օգտագործումից առաջացած որևէ կորստի, վնասվածքի կամ վնասի համար։"
+        ]
+      },
+      "documentation": {
+        "body": "Հետաքրքրվո՞ւմ եք Aquafulness-ի հիմքում ընկած տեսությամբ՝ թվային լողանք, սինուսոիդային տատանումների տեսություն և ինչու է ալիքներին նայելը նախատեսված հանգստացնող լինելու համար։ Կարդացեք ամբողջական ուսումնասիրությունը։",
+        "heading": "Փաստաթղթեր",
+        "linkLabel": "Կարդալ փաստաթղթերը"
+      },
+      "intro": {
+        "body": "Aquafulness-ը օվկիանոսի ալիքների հանգստացնող վիզուալիզացիա է բրաուզերում՝ ստեղծված անձնական հանգստի և ֆոնային դիտման համար։ Այն անկախ հոբբի-նախագիծ է, ոչ թե առևտրային արտադրանք, և բժշկական սարք չէ։",
+        "heading": "Այս հավելվածի մասին"
+      },
+      "openSource": {
+        "body": "Aquafulness-ը հնարավոր դարձավ բազմաթիվ հրաշալի ազատ և բաց կոդով ծրագրերի շնորհիվ։ Քանի որ դրանցից որոշները պահանջում են հղում կամ լիցենզիա ներառել, մենք ցանկանում ենք պատիվ տալ բոլոր այն հրաշալի ծրագրերին, որոնք հնարավոր դարձրին այս հավելվածը։",
+        "heading": "Բաց կոդով ծրագրեր",
+        "linkLabel": "Դիտել երրորդ կողմի լիցենզիաները"
+      },
+      "product": {
+        "body": "Aquafulness-ը անվճար, առանց գովազդի ժամանցային ծրագիր է՝ ինտերակտիվ 3D օվկիանոսային տեսարան, որն աշխատում է ձեր բրաուզերում WebGL-ով։ Այն չի պահանջում տեղադրում, հաշիվ կամ վճարում և չի միանում որևէ արտաքին ծառայության, բացի ստորև Գաղտնիության քաղաքականության մեջ նկարագրված հոսթինգ հարթակից։",
+        "heading": "Թվային բովանդակության բնույթը"
+      },
+      "trader": {
+        "address": "Floragatan 21D, 531 37 Լիդչյոպինգ, Շվեդիա",
+        "addressLabel": "Հասցե",
+        "capacity": "Այս հավելվածը տրամադրում է Ալեքսանդր Ֆորսելիուսը որպես ֆիզիկական անձ, ոչ թե գրանցված ընկերության միջոցով։",
+        "email": "drsounds@gmail.com",
+        "emailLabel": "Էլ. փոստ",
+        "heading": "Օպերատոր և կոնտակտային տվյալներ",
+        "name": "Alexander Forselius",
+        "note": "ԵՄ սպառողների պաշտպանության և թվային արտադրանքի անվտանգության պահանջներին համապատասխան՝ ներառյալ թվային բովանդակության և ծառայությունների մասին (ԵՄ) 2019/770 դիրեկտիվը, սպառողների իրավունքների մասին 2011/83/ԵՄ դիրեկտիվը և էլեկտրոնային առևտրի մասին 2000/31/ԵՀ դիրեկտիվը, այստեղ նշված է, թե ով է պատասխանատու այս հավելվածի համար և ինչպես կապվել նրա հետ։",
+        "phone": "+46 (0) 728-87 28 90",
+        "phoneLabel": "Հեռախոս"
+      }
+    },
+    "title": "Aquafulness-ի մասին"
+  },
+  "appBanner": {
+    "getOnPlay": "ՆԵՐԲԵՌՆԵԼ GOOGLE PLAY-ԻՑ",
+    "open": "ԲԱՑԵԼ ՀԱՎԵԼՎԱԾՈՒՄ",
+    "title": "Aquafulness-ը հասանելի է որպես հավելված"
+  },
+  "bathing": {
+    "bathe": "ԼՈՂԱՆԱԼ",
+    "defaultDescription": "Մտեք այս օվկիանոսը ճիշտ այնպես, ինչպես այն թողնվել է։",
+    "defaultTitle": "Ընդհանուր լողանք",
+    "goHome": "Գլխավոր էջ",
+    "invalidMessage": "Այն կարող է կտրված կամ վնասված լինել։ Դուք դեռ կարող եք սկսել նորից։",
+    "invalidTitle": "Լողանքի այս հղումը չհաջողվեց կարդալ",
+    "shareAria": "Կիսվել այս լողանքով"
+  },
+  "camera": {
+    "mode": {
+      "autoSuffix": "(ԱՎՏՈ)",
+      "float": "ԼՈՂՈՐԴ",
+      "noclip": "ԹՌԻՉՔ",
+      "swing": "ՃՈՃԱՆԱԿ",
+      "watercraft": "ՋՐԱՅԻՆ ՄԻՋՈՑ",
+      "bodyflight": "ԲՈԴԻՖԼԱՅ"
+    },
+    "rotationValue": {
+      "fixed": "ՖԻՔՍՎԱԾ",
+      "leanForward": "ԹԵՔՎԵԼ ԱՌԱՋ"
+    },
+    "surgeRotationMode": {
+      "ccw": "ԺԱՄՍԼԱՔԻՆ ՀԱԿԱՌԱԿ",
+      "cw": "ԺԱՄՍԼԱՔԻ ՈՒՂՂՈՒԹՅԱՄԲ",
+      "off": "ՖԻՔՍՎԱԾ",
+      "random": "ՊԱՏԱՀԱԿԱՆ"
+    },
+    "tornadoDirection": {
+      "ccw": "ԺԱՄՍԼԱՔԻՆ ՀԱԿԱՌԱԿ",
+      "cw": "ԺԱՄՍԼԱՔԻ ՈՒՂՂՈՒԹՅԱՄԲ"
+    },
+    "tornadoSequenceExitMode": {
+      "lift": "ԲԱՐՁՐԱՑՆԵԼ ԵՎ ՎԵՐԱԴԱՐՁՆԵԼ",
+      "outer": "ՔԱՇԵԼ ԴԵՊԻ ԴՈՒՐՍ"
+    },
+    "tornadoCameraBehavior": {
+      "down": "ԿԵՆՏՐՈՆՈՎ ԴԵՊԻ ՆԵՐՔԵՎ",
+      "lift": "ԲԱՐՁՐԱՆԱԼ ՃՈՃԱՆԱԿԻՆ",
+      "usual": "ԻՆՉՊԵՍ ՄԻՇՏ"
+    }
+  },
+  "cameraViews": {
+    "title": "ՏԵՍԱԽՑԻԿԻ ՏԵՍՔԵՐ",
+    "hint": "Որտեղից է գլխավոր էկրանը տեսնում լողորդին։ ԽԱՂԱՑՈՂ V2-ով դուք տեսնում եք ձեր մարմինը, կոստյումը և գոտին դրսից։",
+    "view": "ՏԵՍՔ",
+    "mode": {
+      "eye": "ԱՌԱՋԻՆ ԴԵՄՔԻՑ",
+      "orbit": "ԼՈՂՈՐԴԻ ՇՈՒՐՋԸ",
+      "fixedTrack": "ԱՆՇԱՐԺ + ՀԵՏԵՎՈՒՄ",
+      "zoomFreeze": "ՀԵՌԱՑՆԵԼ + ՍԱՌԵՑՆԵԼ",
+      "follow": "ՍԱՀՈՒՆ ՀԵՏԵՎՈՒՄ"
+    },
+    "side": {
+      "label": "ԿՈՂՄ",
+      "behind": "ՀԵՏԵՎԻՑ",
+      "left": "ՁԱԽԻՑ",
+      "front": "ԱՌՋԵՎԻՑ",
+      "right": "ԱՋԻՑ"
+    },
+    "angle": "ԱՆԿՅՈՒՆ",
+    "distance": "ՀԵՌԱՎՈՐՈՒԹՅՈՒՆ",
+    "height": "ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "zoom": "ՀԵՌԱՑՆԵԼ",
+    "zoomTime": "ՄԱՍՇՏԱԲԻ ԺԱՄԱՆԱԿ",
+    "zoomAgain": "ԿՐԿԻՆ ՀԵՌԱՑՆԵԼ",
+    "placeAgain": "ՆՈՐԻՑ ՏԵՂԱԴՐԵԼ",
+    "followLag": "ՀԵՏԵՎՄԱՆ ՈՒՇԱՑՈՒՄ",
+    "followTurnLag": "ՊՏՈՒՅՏԻ ՈՒՇԱՑՈՒՄ",
+    "followAimLag": "ՆՇԱՆԱՌՄԱՆ ՈՒՇԱՑՈՒՄ",
+    "followLookAhead": "ՆԱՅԵԼ ԱՌԱՋ",
+    "lensHeading": "ՕԲՅԵԿՏԻՎ",
+    "aperture": "ԴԻԱՖՐԱԳՄԱ",
+    "focus": "ՖՈԿՈՒՍ",
+    "focusAuto": "ԼՈՂՈՐԴԻ ՎՐԱ",
+    "maxBlur": "ԱՌԱՎԵԼԱԳՈՒՅՆ ԼՂՈԶՈՒՄ",
+    "windowsHeading": "ԴԻՏՄԱՆ ՊԱՏՈՒՀԱՆՆԵՐ",
+    "addWindow": "ԱՎԵԼԱՑՆԵԼ ԴԻՏՄԱՆ ՊԱՏՈՒՀԱՆ",
+    "removeWindow": "ՀԵՌԱՑՆԵԼ ՊԱՏՈՒՀԱՆԸ",
+    "windowN": "ՊԱՏՈՒՀԱՆ {{n}}",
+    "windowsHint": "Քաշեք պատուհանը տեղափոխման կոճակից և փոխեք չափը անկյունից։ Քաշեք պատկերի վրա՝ լողորդի շուրջը պտտվելու համար․ սեղմեք երկու մատով կամ ոլորեք՝ հեռավորությունը փոխելու համար։",
+    "windowFps": "ՊԱՏՈՒՀԱՆԻ FPS",
+    "everyFrame": "ԱՄԵՆ ԿԱԴՐ",
+    "windowRes": "ՊԱՏՈՒՀԱՆԻ ԼՈՒԾԱՉԱՓ",
+    "fov": "ՏԵՍԱԴԱՇՏ",
+    "window": {
+      "move": "Տեղափոխել պատուհանը",
+      "resize": "Փոխել պատուհանի չափը",
+      "close": "Փակել պատուհանը",
+      "turnLeft": "Պտտել ձախ",
+      "turnRight": "Պտտել աջ"
+    }
+  },
+  "common": {
+    "against": "ԴԵՄ",
+    "auto": "ԱՎՏՈ",
+    "cancel": "ՉԵՂԱՐԿԵԼ",
+    "close": "ՓԱԿԵԼ",
+    "decreaseAria": "{{label}}՝ նվազեցնել",
+    "typeToOverride": "Հպեք արժեքին՝ ձերը մուտքագրելու համար, նույնիսկ սահիչի սահմաններից դուրս",
+    "max": "ՄԱՔՍ",
+    "overrideMaxAria": "{{label}}՝ առավելագույն",
+    "overrideMaxHint": "Հպեք՝ այս սահիչի առավելագույնը սահմանելու համար (դատարկ = լռելյայն)",
+    "typedOutOfRange": "Սեփական արժեք սահիչի միջակայքից դուրս",
+    "high": "ԲԱՐՁՐ",
+    "increaseAria": "{{label}}՝ ավելացնել",
+    "low": "ՑԱԾՐ",
+    "neutral": "ՉԵԶՈՔ",
+    "none": "—",
+    "off": "ԱՆՋ.",
+    "on": "ՄԻԱՑ.",
+    "opacity": "ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+    "resetAria": "{{label}}՝ վերակայել",
+    "texture": "ՏԵՔՍՏՈՒՐԱ",
+    "with": "ՀԵՏ"
+  },
+  "consent": {
+    "accept": "ԸՆԴՈՒՆԵԼ",
+    "body": "Մենք կցանկանայինք օգտագործել Google Analytics՝ հասկանալու համար, թե ինչպես է օգտագործվում հավելվածը։ Անձնական տվյալներ չեն վաճառվում և չեն փոխանցվում։ Կարող եք մերժել, և ոչինչ չի փոխվի։",
+    "decline": "ՄԵՐԺԵԼ",
+    "title": "Cookie-ներ և վերլուծություն"
+  },
+  "depthSine": {
+    "waveform": {
+      "sawtooth": "ՍՂՈՑԱՁԵՎ",
+      "sine": "ՍԻՆՈՒՍ"
+    }
+  },
+  "dial": {
+    "audio": {
+      "off": "ՁԱՅՆՆ ԱՆՋ.",
+      "on": "ՁԱՅՆԸ ՄԻԱՑ.",
+      "sound": "ՋՐԻ ՁԱՅՆ",
+      "spatial": "ՏԱՐԱԾԱԿԱՆ",
+      "syncSpeed": "ՁԱՅՆԻ ՀԱՄԱԺԱՄԵՑՈՒՄ"
+    },
+    "camera": {
+      "chromaticAberration": "ՔՐՈՄԱՏԻԿ ՇԵՂՈՒՄ",
+      "chromaticAberrationAmount": "ՇԵՂՄԱՆ ՉԱՓ",
+      "far": "ՀԵՌՈՒ",
+      "fov": "FOV",
+      "goggles": "ԼՈՂԻ ԱԿՆՈՑՆԵՐ",
+      "gogglesBlur": "ՈՍՊՆՅԱԿԻ ԼՂՈԶՈՒՄ",
+      "gogglesFpsCap": "ԿԱԴՐԵՐԻ ՀԱՃԱԽՈՒԹՅՈՒՆ",
+      "gogglesIntensity": "ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+      "gogglesLoop": "ԿԱԹԻԼՆԵՐԻ ՑԻԿԼ",
+      "hood": "ԳԼԽԱՆՈՑ",
+      "hoodHeight": "ԲԱՐՁՐՈՒԹՅՈՒՆ ՆԵՐՔԵՎԻՑ",
+      "hoodOpening": "ԲԱՑՎԱԾՔ",
+      "hoodOpeningWidth": "ԲԱՑՎԱԾՔԻ ԼԱՅՆՈՒԹՅՈՒՆ",
+      "hoodOpeningHeight": "ԲԱՑՎԱԾՔԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "hoodOffsetX": "ԳԼԽԱՆՈՑԻ ՀՈՐԻԶՈՆԱԿԱՆ ՇԵՂՈՒՄ",
+      "hoodOffsetY": "ԳԼԽԱՆՈՑԻ ՈՒՂՂԱՀԱՅԱՑ ՇԵՂՈՒՄ",
+      "hoodFur": "ՄՈՐԹԵ ԵԶՐԱԶԱՐԴ",
+      "hoodFurColor": "ՄՈՐԹՈՒ ԳՈՒՅՆ",
+      "hoodFurStyle": "ՄՈՐԹՈՒ ՏԵՍԱԿ",
+      "hoodFurStyle_short": "ԿԱՐՃ",
+      "hoodFurStyle_long": "ԵՐԿԱՐ",
+      "hoodFurStyle_curly": "ԳԱՆԳՈՒՐ",
+      "hoodFurPattern": "ՄՈՐԹՈՒ ՆԱԽՇ",
+      "hoodFurPattern_solid": "ՄԻԱԳՈՒՅՆ",
+      "hoodFurPattern_tipped": "ԾԱՅՐԵՐՈՎ",
+      "hoodFurPattern_spotted": "ԲԾԱՎՈՐ",
+      "hoodFurPattern_striped": "ԶՈԼԱՎՈՐ",
+      "hoodFurSize": "ՄՈՐԹՈՒ ՉԱՓ",
+      "hoodFurWidth": "ՄՈՐԹՈՒ ԼԱՅՆՈՒԹՅՈՒՆ",
+      "hoodColor": "ԳԼԽԱՆՈՑԻ ԳՈՒՅՆ",
+      "hoodMetallic": "ՄԵՏԱՂԱԿԱՆ ՓԱՅԼ",
+      "hoodMotion": "ՇԱՐԺՈՒՄ",
+      "hoodLower": "ԲԵՐԱՆ ԵՎ ՊԱՐԱՆՈՑ",
+      "hoodLowerHeight": "ԾԱԾԿԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "hoodZipper": "ԿԱՅԾԱԿԱՃԱՐՄԱՆԴ",
+      "hoodWater": "ՋՈՒՐ ԳԼԽԱՆՈՑՈՒՄ",
+      "hoodWaterLevel": "ՋՐԻ ՄԱԿԱՐԴԱԿ",
+      "hoodLayer": "ՇԵՐՏ",
+      "hoodApplyAllLayers": "ԿԻՐԱՌԵԼ ԳԼԽԱՆՈՑԻ ԲՈԼՈՐ ՇԵՐՏԵՐԻՆ",
+      "hoodLayerOn": "ՇԵՐՏԸ ՏԵՍԱՆԵԼԻ Է",
+      "hoodReal3d": "ԻՐԱԿԱՆ 3D ԳՈՐԾՎԱԾՔ",
+      "hoodMeshResolution": "3D ՑԱՆՑԻ ՄԱՆՐԱՄԱՍՆՈՒՄ",
+      "hoodSeparate": "ԳԼԽԱՆՈՑԸ ՊԱՐԱՆՈՑԻՑ ԱՌԱՆՁԻՆ",
+      "hoodPullBack": "ԳԼԽԱՆՈՑԸ ՀԵՏ Է ՔԱՇՎԱԾ",
+      "hoodNeckBack": "ՕՁԻՔՆ ԻՋԵՑՎԱԾ Է",
+      "hoodWaterTint": "ՋՐԻ ԳՈՒՅՆ",
+      "hoodDripping": "ԿԱԹԵԼՈՒ ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+      "hoodDripAmount": "ԿԱԹԻԼՆԵՐԻ ՔԱՆԱԿ",
+      "hoodDripGrow": "ԿԱԹԻԼՆԵՐԻ ԱՃԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "hoodLengthOn": "ՍԵՓԱԿԱՆ ԵՐԿԱՐՈՒԹՅՈՒՆ",
+      "hoodLength": "ԵՐԿԱՐՈՒԹՅՈՒՆ",
+      "hoodPuff3d": "3D ՈՒՌՈՒՑԻԿՈՒԹՅՈՒՆ",
+      "hoodLayerMoveIn": "ՏԵՂԱՓՈԽԵԼ ՆԵՐՍ",
+      "hoodLayerMoveOut": "ՏԵՂԱՓՈԽԵԼ ԴՈՒՐՍ",
+      "hoodAddLayer": "+ ՇԵՐՏ",
+      "hoodRemoveLayer": "ՀԵՌԱՑՆԵԼ ՇԵՐՏԸ",
+      "hoodLayers": "ԳԼԽԱՆՈՑԻ ՇԵՐՏԵՐ",
+      "hoodDrop": "ԳԼԽԱՆՈՑԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "hoodWeight": "ՔԱՇ",
+      "hoodWrinkles": "ԹԱՑ ԾԱԼՔԵՐ",
+      "hoodDarkness": "ՄԳՈՒԹՅՈՒՆ",
+      "hoodRoundness": "ԿԼՈՐՈՒԹՅՈՒՆ",
+      "hoodStyle": "ՈՃ",
+      "hoodStyle_classic": "ԴԱՍԱԿԱՆ",
+      "hoodStyle_puffy": "ՓՔՎԱԾ",
+      "hoodStyle_quilted": "ԿԱՐՎԱԾ",
+      "hoodZipperOpen": "ԻՋԵՑՆԵԼ ԿԱՅԾԱԿԱՃԱՐՄԱՆԴԸ",
+      "hoodFloating": "ԼՈՂԱՑՈՂ",
+      "hoodSuit": "ԼՈՂԱԼՈՒ ԿՈՍՏՅՈՒՄ (ՄԻՇՏ ԱՄԵՆԱՆԵՐՔԻՆԸ)",
+      "hoodSuitColor": "ԿՈՍՏՅՈՒՄԻ ԳՈՒՅՆ",
+      "hoodSuitLeg": "ՈՏՔԻ ԵՐԿԱՐՈՒԹՅՈՒՆ",
+      "hoodSuitLeotard": "ԼՈՂԱԶԳԵՍՏԻ ԿՏՐՎԱԾՔ",
+      "hoodSuitTrunks": "ԼՈՂԱՎԱՐՏԻՔ",
+      "hoodRotateHead": "ՊՏՏԵԼ ԳԼՈՒԽԸ",
+      "hoodFloatThreshold": "ԼՈՂԱԼՈՒ ՇԵՄ",
+      "hoodClothesBuoyancy": "ՀԱԳՈՒՍՏՆ ԱԶԴՈՒՄ Է ԼՈՂՈՒՆԱԿՈՒԹՅԱՆ ՎՐԱ",
+      "hoodTop": "ԳԼԽԱՆՈՑԻ ՄԱՍ",
+      "hoodCollarUp": "ՕՁԻՔԸ ՎԵՐ",
+      "hoodLayerInnermost": "ԱՄԵՆԱՆԵՐՔԻՆ",
+      "hoodLayerOutermost": "ԱՄԵՆԱԱՐՏԱՔԻՆ",
+      "hoodViewShadow": "ՍՏՎԵՐ ՏԵՍԱԴԱՇՏԻ ՎՐԱ",
+      "hoodCuffCustom": "ՍԵՓԱԿԱՆ ԵԶՐԱԺԱՊԱՎԵՆ",
+      "hoodCuffColor": "ԵԶՐԱԺԱՊԱՎԵՆԻ ԳՈՒՅՆ",
+      "hoodCuffMetallic": "ԵԶՐԱԺԱՊԱՎԵՆԻ ՓԱՅԼ",
+      "hoodCuffMaterial": "ԵԶՐԱԺԱՊԱՎԵՆԻ ՆՅՈՒԹ",
+      "hoodCuffMaterial_knit": "ՏՐԻԿՈՏԱԺ",
+      "hoodCuffMaterial_smooth": "ՀԱՐԹ ՁԳՎՈՂ",
+      "hoodCuffMaterial_rubber": "ՌԵՏԻՆ",
+      "hoodHanging": "ԿԱԽՎԱԾ Է ՎԵՐԵՎԻՑ",
+      "hoodWaterCalm": "ՋՐԻ ՀԱՆԳՍՏՈՒԹՅՈՒՆ",
+      "hoodCuffTop": "ԵԶՐԱԺԱՊԱՎԵՆ ՊԱՐԱՆՈՑԻ ԵԶՐԻՆ",
+      "hoodZipperFixed": "ԿԱՅԾԱԿԱՃԱՐՄԱՆԴՆ ԱՄՐԱՑՎԱԾ Է ԳՈՐԾՎԱԾՔԻՆ",
+      "hoodZipperPullOut": "ՍԱՀՆԱԿԸ ԴՐՍՈՒՄ",
+      "hoodStyle_shell": "ՔԱՄԱԿԱՅՈՒՆ ԲԱՃԿՈՆ",
+      "hoodStyle_down": "ՓԵՏՐԱՎՈՐ",
+      "hoodPuffThickness": "ՈՒՌՈՒՑԻԿՈՒԹՅԱՆ ՀԱՍՏՈՒԹՅՈՒՆ",
+      "hoodPuffInflate": "ՈՒՌՉՈՒՄ Է ՋՐՈՒՄ",
+      "hoodReflectLight": "ԱՆԴՐԱԴԱՐՁՆՈՒՄ Է ԼՈՒՅՍԸ",
+      "hoodPuffSize": "ՀԱՏՎԱԾՆԵՐԻ ՉԱՓ",
+      "hoodPuffHeight": "ՀԱՏՎԱԾՆԵՐԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "hoodCuff": "ԵԶՐԱԺԱՊԱՎԵՆ",
+      "hoodCuffHeight": "ԵԶՐԱԺԱՊԱՎԵՆԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "hoodCuffSize": "ՌԵԼԻԵՖԻ ՉԱՓ",
+      "hoodImportFailed": "Ֆայլում գլխանոցի շերտեր չկան։",
+      "intervalCount": "ԻՆՏԵՐՎԱԼՆԵՐԻ ՔԱՆԱԿ",
+      "intervalDuration": "ԻՆՏԵՐՎԱԼ",
+      "intervalIncludeFloat": "ԻՆՏԵՐՎԱԼ՝ ԼՌԵԼՅԱՅՆ",
+      "intervalIncludeSwing": "ԻՆՏԵՐՎԱԼ՝ ՃՈՃԱՆԱԿ",
+      "intervalSession": "ԻՆՏԵՐՎԱԼԱՅԻՆ ՍԵԱՆՍ",
+      "lowGraphicsMode": "ՑԱԾՐ ԳՐԱՖԻԿԱ",
+      "mode": "ՏԵՍԱԽՑԻԿԻ ՌԵԺԻՄ",
+      "near": "ՄՈՏ",
+      "noclipAutoAlternate": "ԱՎՏՈՓՈԽԱՆԱԿՈՒՄ",
+      "noclipAutoAlternateInterval": "ՓՈԽԱՆԱԿՄԱՆ ԻՆՏԵՐՎԱԼ",
+      "noclipFallRiseSpeed": "ԱՆԿՄԱՆ/ԲԱՐՁՐԱՑՄԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "noclipSpeed": "NOCLIP ԱՐԱԳՈՒԹՅՈՒՆ",
+      "noclipVertEaseTime": "ԱՆԿՄԱՆ/ԲԱՐՁՐԱՑՄԱՆ ՍԱՀՈՒՆՈՒԹՅՈՒՆ",
+      "posX": "ԴԻՐՔ X",
+      "posY": "ԴԻՐՔ Y",
+      "posZ": "ԴԻՐՔ Z",
+      "resolutionScale": "ԼՈՒԾԱՉԱՓ",
+      "rotation": "ՊՏՈՒՅՏ",
+      "sessionType": "ՍԵԱՆՍԻ ՏԵՍԱԿ",
+      "showStats": "ՑՈՒՅՑ ՏԱԼ ԺԱՄԱՆԱԿԸ",
+      "swingHeight": "ՃՈՃԱՆԱԿԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "swingKeepSpeed": "ՊԱՀՊԱՆԵԼ ՃՈՃԱՆԱԿԻ ԱՐԱԳՈՒԹՅՈՒՆԸ",
+      "swingIntensity": "ՃՈՃԱՆԱԿԻ ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+      "swingSpeed": "ՃՈՃԱՆԱԿԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "swingForwardAngle": "ՃՈՃԱՆԱԿԻ ԱՆԿՅՈՒՆ ԱՌԱՋ",
+      "swingBackwardAngle": "ՃՈՃԱՆԱԿԻ ԱՆԿՅՈՒՆ ՀԵՏ",
+      "swingLeftAngle": "ՃՈՃԱՆԱԿԻ ԱՆԿՅՈՒՆ ՁԱԽ",
+      "swingRightAngle": "ՃՈՃԱՆԱԿԻ ԱՆԿՅՈՒՆ ԱՋ",
+      "swingForwardPace": "ՃՈՃԱՆԱԿԻ ՏԵՄՊ ԱՌԱՋ",
+      "swingBackwardPace": "ՃՈՃԱՆԱԿԻ ՏԵՄՊ ՀԵՏ",
+      "swingLeftPace": "ՃՈՃԱՆԱԿԻ ՏԵՄՊ ՁԱԽ",
+      "swingRightPace": "ՃՈՃԱՆԱԿԻ ՏԵՄՊ ԱՋ",
+      "swingMirror": "ՀԱՅԵԼԱՅԻՆ ՀԱԿԱՌԱԿ ՈՒՂՂՈՒԹՅԱՄԲ",
+      "swingCameraTilt": "ՏԵՍԱԽՑԻԿԻ ԹԵՔՈՒՄ ՃՈՃԱՆԱԿԻ ՀԵՏ",
+      "swingPositionY": "ՃՈՃԱՆԱԿԻ ԴԻՐՔ Y",
+      "swingStart": "ՃՈՃԱՆԱԿԻ ՄԵԿՆԱՐԿ",
+      "swingXFactor": "ՃՈՃԱՆԱԿ X",
+      "swingYWaveform": "ՃՈՃԱՆԱԿԻ Y ԱԼԻՔԱՁԵՎ",
+      "swingHook": "ՃՈՃԱՆԱԿԻ ԿԵՌ",
+      "swingHookNone": "ՉԿԱ",
+      "swingCordColor": "ՊԱՐԱՆԻ ԳՈՒՅՆ",
+      "swingCordThickness": "ՊԱՐԱՆԻ ՀԱՍՏՈՒԹՅՈՒՆ",
+      "swingCordSoftness": "ՊԱՐԱՆԻ ՓԱՓԿՈՒԹՅՈՒՆ",
+      "targetFps": "ԿԱԴՐԵՐԻ ՀԱՃԱԽՈՒԹՅԱՆ ՍԱՀՄԱՆ",
+      "tornado": "ՏՈՐՆԱԴՈ",
+      "tornadoCloud": "ՏՈՐՆԱԴՈՅԻ ԱՄՊ",
+      "tornadoCloudYOffset": "ՏՈՐՆԱԴՈՅԻ ԱՄՊԻ Y ՇԵՂՈՒՄ",
+      "tornadoDirection": "ՏՈՐՆԱԴՈՅԻ ՈՒՂՂՈՒԹՅՈՒՆ",
+      "tornadoDistanceToCenter": "ՀԵՌԱՎՈՐՈՒԹՅՈՒՆ ԿԵՆՏՐՈՆԻՑ",
+      "tornadoFollowCenter": "ՀԵՏԵՎԵԼ ԿԵՆՏՐՈՆԻՆ",
+      "tornadoOpening": "ՏՈՐՆԱԴՈՅԻ ԲԱՑՎԱԾՔ",
+      "tornadoRadius": "ՏՈՐՆԱԴՈՅԻ ՇԱՌԱՎԻՂ",
+      "tornadoSequence": "ՏՈՐՆԱԴՈՅԻ ՀԱՋՈՐԴԱԿԱՆՈՒԹՅՈՒՆ",
+      "tornadoSequenceDragDuration": "ՔԱՇԵԼՈՒ ՆՎԱԶ. ՏԵՎՈՂՈՒԹՅՈՒՆ",
+      "tornadoSequenceDragSpeed": "ԴԵՊԻ ԿԵՆՏՐՈՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "tornadoSequenceExitMode": "ՀԱՋՈՐԴԱԿԱՆՈՒԹՅԱՆ ԵԼՔ",
+      "tornadoSequenceExitSpeed": "ԵԼՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "tornadoSequenceLiftHeight": "ԲԱՐՁՐԱՑՄԱՆ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "tornadoSequencePauseDuration": "ԴԱԴԱՐԻ ՏԵՎՈՂՈՒԹՅՈՒՆ",
+      "tornadoSequenceStayDuration": "ՄՆԱԼՈՒ ՏԵՎՈՂՈՒԹՅՈՒՆ",
+      "tornadoSpeed": "ՏՈՐՆԱԴՈՅԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "wakeLock": "ԱՐԹՈՒՆ",
+      "freakOut": "ԱՏՐԱԿՑԻՈՆ",
+      "freakOutSwingAxis": "ՃՈՃՄԱՆ ԱՌԱՆՑՔ",
+      "freakOutSwingAngle": "ՃՈՃՄԱՆ ԱՆԿՅՈՒՆ",
+      "freakOutSwingAxis2": "ՃՈՃՄԱՆ ԵՐԿՐՈՐԴ ԱՌԱՆՑՔ",
+      "freakOutSwingAngle2": "ՃՈՃՄԱՆ ԵՐԿՐՈՐԴ ԱՆԿՅՈՒՆ",
+      "freakOutSwingSpeed": "ՃՈՃՄԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "freakOutSwingLength": "ԹԵՎԻ ԵՐԿԱՐՈՒԹՅՈՒՆ",
+      "freakOutRingRadius": "ՕՂԱԿԻ ՇԱՌԱՎԻՂ",
+      "freakOutRotationAxis": "ՊՏՈՒՅՏԻ ԱՌԱՆՑՔ",
+      "freakOutRotationSpeed": "ՊՏՈՒՅՏԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "freakOutRotationPeakSpeed": "ՊՏՈՒՅՏ ԳԱԳԱԹՆԱԿԵՏՈՒՄ",
+      "freakOutRotationRecovery": "ՎԵՐԱԴԱՐՁԻ ԱՐԱԳԱՑՈՒՄ",
+      "freakOutRotationOscillate": "ՈՒՂՂՈՒԹՅԱՆ ՓՈՓՈԽՈՒԹՅՈՒՆ",
+      "freakOutRotationOscillateSpeed": "ՓՈՓՈԽՈՒԹՅԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "freakOutRotationOscillateEveryOther": "ՅՈՒՐԱՔԱՆՉՅՈՒՐ ԵՐԿՐՈՐԴ ՇՐՋԱԴԱՐՁ",
+      "freakOutRotationKickOn": "ՊՏՏՈՒՄ ԳԱԳԱԹՆԱԿԵՏՈՒՄ",
+      "freakOutRotationKick": "ՊՏՏՄԱՆ ՈՒԺ",
+      "freakOutFloatYOffset": "ԲԱՐՁՐՈՒԹՅՈՒՆ ԼՈՂԻ ՌԵԺԻՄՈՒՄ",
+      "freakOutOverlayOn": "ԱՏՐԱԿՑԻՈՆԻ ՎԵՐԱԴԻՐ",
+      "freakOutOverlaySwingSpeed": "ՃՈՃՄԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "freakOutOverlaySwingAngle": "ՃՈՃՄԱՆ ԱՆԿՅՈՒՆ",
+      "freakOutOverlaySwingAxis": "ՃՈՃՄԱՆ ԱՌԱՆՑՔ",
+      "freakOutOverlaySwingAxis2": "ՃՈՃՄԱՆ ԵՐԿՐՈՐԴ ԱՌԱՆՑՔ",
+      "freakOutOverlaySwingAngle2": "ՃՈՃՄԱՆ ԵՐԿՐՈՐԴ ԱՆԿՅՈՒՆ",
+      "freakOutOverlayRotationSpeed": "ՊՏՈՒՅՏԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "freakOutOverlayRotationAxis": "ՊՏՈՒՅՏԻ ԱՌԱՆՑՔ",
+      "freakOutOverlayKick": "ՊՏՏՈՒՄ ԳԱԳԱԹՆԱԿԵՏՈՒՄ",
+      "freakOutOverlayKickStrength": "ՊՏՏՈՒՄ",
+      "freakOutOn": "ԱՏՐԱԿՑԻՈՆ",
+      "freakOutRotationOn": "ՊՏՈՒՅՏ",
+      "freakOutRotationDirection": "ՊՏՈՒՅՏԻ ՈՒՂՂՈՒԹՅՈՒՆ",
+      "freakOutViewFixedHeading": "ՖԻՔՍՎԱԾ ՀԱՅԱՑՔԻ ՈՒՂՂՈՒԹՅՈՒՆ",
+      "freakOutShowArm": "ԹԵՎ",
+      "freakOutShowTopRing": "ՎԵՐԻՆ ՕՂԱԿ",
+      "freakOutShowHub": "ԱՌԱՆՑՔԱԿԱԼ ԵՎ ՆՍՏԱՏԵՂԵՐԻ ՕՂԱԿ",
+      "freakOutRingLevel": "ՀՈՐԻԶՈՆԱԿԱՆ ՕՂԱԿ",
+      "freakOutSeatsOn": "ՆՍՏԱՏԵՂԵՐ",
+      "freakOutSeatCount": "ՆՍՏԱՏԵՂԵՐԻ ՔԱՆԱԿ",
+      "freakOutCameraSeat": "ՏԵՍԱԽՑԻԿԻ ՆՍՏԱՏԵՂ",
+      "freakOutSeatPostLength": "ՆՍՏԱՏԵՂԻ ՀԵՆԱԿԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "freakOutSeatColor": "ՆՍՏԱՏԵՂԵՐԻ ԳՈՒՅՆ",
+      "freakOutRingColor": "ՕՂԱԿԻ ԳՈՒՅՆ",
+      "freakOutPostColor": "ՀԵՆԱԿՆԵՐԻ ԳՈՒՅՆ",
+      "freakOutArmColor": "ԹԵՎԻ ԳՈՒՅՆ",
+      "freakOutShowFrame": "ՇՐՋԱՆԱԿ",
+      "freakOutFrameColor": "ՇՐՋԱՆԱԿԻ ԳՈՒՅՆ",
+      "bodyflightAirflow": "ՕԴԻ ՀՈՍՔ",
+      "bodyflightGravity": "ՁԳՈՂԱԿԱՆՈՒԹՅՈՒՆ",
+      "bodyflightHoverHeight": "ՃԱԽՐԵԼՈՒ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "betterLighting": "ԱՎԵԼԻ ԼԱՎ ԼՈՒՍԱՎՈՐՈՒԹՅՈՒՆ",
+      "lightingReflStrength": "ԱՆԴՐԱԴԱՐՁՄԱՆ ՈՒԺ",
+      "shadows": "ՍՏՎԵՐՆԵՐ",
+      "retro": "90-ԱԿԱՆՆԵՐԻ ՌԵՏՐՈ ՌԵԺԻՄ",
+      "retroPalette": "ՌԵՏՐՈ ՆԵՐԿԱՊՆԱԿ",
+      "retroPaletteValue": {
+        "rgb332": "256 ԳՈՒՅՆ",
+        "websafe": "216 ՎԵԲ-ԱՆՎՏԱՆԳ",
+        "ega": "16 EGA",
+        "gray": "16 ՄՈԽՐԱԳՈՒՅՆ"
+      },
+      "retroPixelSize": "ՌԵՏՐՈ ՊԻՔՍԵԼԻ ՉԱՓ",
+      "retroDither": "ԴԻԹԵՐԻՆԳ",
+      "retroScanlines": "ՍԿԱՆԱՎՈՐՄԱՆ ԳԾԵՐ",
+      "analogTv": "ԱՆԱԼՈԳԱՅԻՆ ՀԵՌՈՒՍՏԱՑՈՒՅՑ (PAL/NTSC)",
+      "analogTvStandard": "ՀԵՌՈՒՍՏԱՍՏԱՆԴԱՐՏ",
+      "analogTvStandardValue": {
+        "pal": "PAL (625 տող, 50 Հց)",
+        "ntsc": "NTSC (525 տող, 60 Հց)"
+      },
+      "analogTvSaturation": "ԳՈՒՅՆ",
+      "analogTvHue": "ԵՐԱՆԳ (TINT)",
+      "analogTvDetune": "ԼԱՐՈՒՄ (ԱԼԻՔԻՑ ԴՈՒՐՍ)",
+      "analogTvNoise": "ՁՅՈՒՆ / ԱՂՄՈՒԿ",
+      "analogTvGhosting": "ՈՒՐՎԱՊԱՏԿԵՐՆԵՐ",
+      "analogTvGhostOffset": "ՈՒՐՎԱՊԱՏԿԵՐԻ ՇԵՂՈՒՄ",
+      "analogTvJitter": "ԴՈՂԴՈՂՈՑ / ՕՐՈՐՈՒՄ",
+      "analogTvDotCrawl": "ՍՈՂԱՑՈՂ ԿԵՏԵՐ",
+      "analogTvChromaBleed": "ԳՈՒՅՆԻ ՏԱՐԱԾՈՒՄ",
+      "analogTvLumaBlur": "ՊԱՅԾԱՌՈՒԹՅԱՆ ԼՂՈԶՈՒՄ",
+      "analogTvScanlines": "ՀԵՌՈՒՍՏԱՏՈՂԵՐ",
+      "analogTvVignette": "ԿԻՆԵՍԿՈՊԻ ՎԻՆԵՏ",
+      "analogTvCurvature": "ԿԻՆԵՍԿՈՊԻ ԿՈՐՈՒԹՅՈՒՆ",
+      "analogTvRoll": "ՈՒՂՂԱՀԱՅԱՑ ՊՏՏՈՒՄ",
+      "extremeLimits": "ԷՔՍՏՐԻՄ",
+      "extremeLimitsHint": "Քառապատկում է ԱԼԻՔԻ, ՕՐՈՐՄԱՆ, ԱԼԵԲԱԽՈՒԹՅԱՆ, ՀՈՍԱՆՔԻ, ՆԱՎ.-Ի, ՏՈՐՆԱԴՈՅԻ, ՃՈՃԱՆԱԿԻ և ԱՏՐԱԿՑԻՈՆԻ առավելագույնը։ Անջատված․ սովորական առավելագույնից բարձր արժեքները նվազեցվում են։",
+      "tornadoCenterDepth": "ՋՐԱՊՏՈՒՅՏԻ ԿԵՆՏՐՈՆԻ ԽՈՐՈՒԹՅՈՒՆ",
+      "tornadoCameraBehavior": "ՋՐԱՊՏՈՒՅՏԻ ՏԵՍԱԽՑԻԿ",
+      "tornadoCenterLift": "ԲԱՐՁՐԱՑՈՒՄ ԵՎ ՃՈՃԱՆԱԿ ԿԵՆՏՐՈՆՈՒՄ",
+      "whirlpoolClear": "ՄԱՔՐԵԼ ՋՐԱՊՏՈՒՅՏԻ ՏԱՐԱԾՔԸ",
+      "whirlpoolClearMargin": "ՄԱՔՐՄԱՆ ՊԱՇԱՐ",
+      "tornadoAutoReset": "ՋՐԱՊՏՈՒՅՏԻ ԱՎՏՈՎԵՐԱԿԱՅՈՒՄ",
+      "tornadoAutoResetDelay": "ԱՎՏՈՎԵՐԱԿԱՅՈՒՄ՝ ՀԵՏՈ",
+      "tornadoReset": "ՎԵՐԱԿԱՅԵԼ ՋՐԱՊՏՈՒՅՏԸ"
+    },
+    "env": {
+      "backdrop": "ՖՈՆ",
+      "clock": "ԺԱՄԱՑՈՒՅՑ",
+      "cloudFadeSpeed": "ԱՄՊԵՐԻ ՄԱՐՄԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "dayTime": "ՕՐՎԱ ԺԱՄ",
+      "environment": "ՄԻՋԱՎԱՅՐ",
+      "era": "ԴԱՐԱՇՐՋԱՆ",
+      "live": "ՀԻՄԱ",
+      "midClouds": "ՄԻՋԻՆ ԱՄՊԵՐ",
+      "midCloudsHeight": "ԱՄՊԵՐԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "roomSize": "ՍԵՆՅԱԿԻ ՉԱՓ",
+      "scene": "ՏԵՍԱՐԱՆ",
+      "skyClouds": "ԵՐԿՆՔԻ ԱՄՊԵՐ",
+      "skyCloudsAltitude": "ԵՐԿՆՔԻ ԱՄՊԵՐԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "bottomClouds3d": "ՍՏՈՐԻՆ ԱՄՊԵՐ 3D",
+      "midClouds3d": "ՄԻՋԻՆ ԱՄՊԵՐ 3D",
+      "skyClouds3d": "ԵՐԿՆՔԻ ԱՄՊԵՐ 3D",
+      "bottomCloudsScale": "ՍՏՈՐԻՆ ԱՄՊԵՐԻ ՄԱՍՇՏԱԲ",
+      "skyCloudsScale": "ԵՐԿՆՔԻ ԱՄՊԵՐԻ ՄԱՍՇՏԱԲ",
+      "skyPuffs": "ԱՄՊԻԿՆԵՐ",
+      "skyPuffsCount": "ԱՄՊԻԿՆԵՐԻ ՔԱՆԱԿ",
+      "skyPuffsFreq": "Y ՀԱՃԱԽՈՒԹՅՈՒՆ",
+      "skyPuffsOpacity": "ԱՄՊԻԿՆԵՐԻ ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+      "skyPuffsSize": "ԱՄՊԻԿՆԵՐԻ ՉԱՓ",
+      "spawnLocation": "ՀԱՅՏՆՎԵԼՈՒ ԿԵՏ",
+      "time": "ԺԱՄԱՆԱԿ",
+      "torusCellSize": "ՄԻՋԱԿԱՅՔ XZ",
+      "torusFadeDistance": "ՄԱՐՈՒՄ",
+      "torusOpacity": "ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+      "torusRadius": "ՇԱՌԱՎԻՂ",
+      "torusRings": "ԼՈՂԱՎԱԶԱՆԻ ՕՂԱԿՆԵՐ",
+      "torusScale": "ՉԱՓ",
+      "torusTexture": "ՏԵՔՍՏՈՒՐԱ",
+      "torusTube": "ՀԱՍՏՈՒԹՅՈՒՆ",
+      "torusVerticalCount": "ՕՂԱԿ/ՍՅՈՒՆ",
+      "torusVerticalSpacing": "ՄԻՋԱԿԱՅՔ Y",
+      "torusViewDistance": "ՏԵՍԱՆԵԼԻՈՒԹՅԱՆ ՀԵՌԱՎՈՐՈՒԹՅՈՒՆ",
+      "worldBoundary": "ԱՇԽԱՐՀԻ ՍԱՀՄԱՆ",
+      "worldBoundaryHeight": "ՍԱՀՄԱՆԻ ԲԱՐՁՐՈՒԹՅՈՒՆ (Y)",
+      "worldBoundarySize": "ՍԱՀՄԱՆԻ ՉԱՓ (XZ)",
+      "worldBoundaryYExtend": "ԱՆՎԵՐՋ ԱՄՊԱՅԻՆ ՇԵՐՏԵՐ",
+      "waterFullWorld": "ՋՈՒՐԸ ԾԱԾԿՈՒՄ Է ԱՄԲՈՂՋ ԱՇԽԱՐՀԸ",
+      "sunTint": "ԱՐԵՎԱԾԱԳԻ/ՄԱՅՐԱՄՈՒՏԻ ԵՐԱՆԳ",
+      "dayNightAuto": "ՑԵՐԵԿ/ԳԻՇԵՐ ՓՈՓՈԽՈՒԹՅՈՒՆ",
+      "aurora": "ԲԵՎԵՌԱՓԱՅԼ",
+      "auroraIntensity": "ԲԵՎԵՌԱՓԱՅԼԻ ՈՒԺ",
+      "auroraAmount": "ԲԵՎԵՌԱՓԱՅԼԻ ՔԱՆԱԿ",
+      "auroraSpeed": "ՇԱՐԺՈՒՄ",
+      "auroraHeight": "ԲԱՐՁՐՈՒԹՅՈՒՆ ԵՐԿՆՔՈՒՄ",
+      "auroraPalette": "ԲԵՎԵՌԱՓԱՅԼԻ ԳՈՒՅՆԵՐ",
+      "auroraPaletteValue": {
+        "classic": "ԴԱՍԱԿԱՆ",
+        "green": "ԿԱՆԱՉ",
+        "red": "ԿԱՐՄԻՐ",
+        "violet": "ՄԱՆՈՒՇԱԿԱԳՈՒՅՆ",
+        "blue": "ԿԱՊՈՒՅՏ",
+        "rainbow": "ԾԻԱԾԱՆ",
+        "custom": "ՍԵՓԱԿԱՆ"
+      },
+      "auroraColorMain": "ՀԻՄՆԱԿԱՆ ԳՈՒՅՆ",
+      "auroraColorTop": "ՎԵՐԻՆ ԳՈՒՅՆ",
+      "auroraDaylight": "ՏԵՍԱՆԵԼԻ Է ՑԵՐԵԿԸ",
+      "underwaterFog": "ՍՏՈՐՋՐՅԱ ՄՇՈՒՇ",
+      "underwaterFogColor": "ՄՇՈՒՇԻ ԳՈՒՅՆ",
+      "underwaterFogOpacity": "ՄՇՈՒՇԻ ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+      "underwaterFogWaterColorMode": "ՋՐԻ ԳՈՒՅՆ",
+      "underwaterFogWaterColorValue": {
+        "auto": "ԸՍՏ ՋՐԻ",
+        "custom": "ՍԵՓԱԿԱՆ"
+      },
+      "underwaterFogWaterColorPick": "ՋՐԻ ՍԵՓԱԿԱՆ ԳՈՒՅՆ",
+      "underwaterFogWaterOpacity": "ՋՐԻ ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+      "underwaterFogIntensity": "ՄՇՈՒՇԻ ՈՒԺ",
+      "underwaterFogSpread": "ԳՐԱԴԻԵՆՏԻ ԵՐԿԱՐՈՒԹՅՈՒՆ",
+      "underwaterFogCurve": "ԳՐԱԴԻԵՆՏԻ ԿՈՐ",
+      "underwaterFogFeather": "ՓԱՓՈՒԿ ԵԶՐ",
+      "underwaterFogDistance": "ՀԵՌԱՎՈՐՈՒԹՅՈՒՆ ՋՐԱԳԾԻՑ",
+      "underwaterFogOffset": "ՇԵՂՈՒՄ",
+      "underwaterFogSubmergedOnly": "ՄԻԱՅՆ ՋՐԻ ՏԱԿ",
+      "underwaterFogBlend": "ԽԱՌՆՄԱՆ ՌԵԺԻՄ",
+      "underwaterFogBlendValue": {
+        "normal": "ՍՈՎՈՐԱԿԱՆ",
+        "multiply": "ԲԱԶՄԱՊԱՏԿՈՒՄ",
+        "screen": "ԷԿՐԱՆ",
+        "overlay": "ՎԵՐԱԴՐՈՒՄ",
+        "soft-light": "ՓԱՓՈՒԿ ԼՈՒՅՍ"
+      },
+      "snow": "ՁՅՈՒՆ",
+      "snowAmount": "ՁՅԱՆ ՔԱՆԱԿ",
+      "snowIntensity": "ՁՅԱՆ ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+      "snowCover": "ՁՅԱՆ ԾԱԾԿՈՒՅԹ",
+      "snowCoverStrength": "ԾԱԾԿՈՒՅԹԻ ՈՒԺ",
+      "rain": "ԱՆՁՐԵՎ",
+      "rainAmount": "ԱՆՁՐԵՎԻ ՔԱՆԱԿ",
+      "rainIntensity": "ԱՆՁՐԵՎԻ ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+      "rainDropLength": "ԿԱԹԻԼՆԵՐԻ ԵՐԿԱՐՈՒԹՅՈՒՆ",
+      "rainDropSize": "ԿԱԹԻԼՆԵՐԻ ՉԱՓ",
+      "rainOpacity": "ԱՆՁՐԵՎԻ ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+      "rainColor": "ԱՆՁՐԵՎԻ ԳՈՒՅՆ",
+      "rainColorValue": {
+        "silver": "ԱՐԾԱԹԱԳՈՒՅՆ",
+        "white": "ՍՊԻՏԱԿ",
+        "blue": "ԿԱՊՈՒՅՏ",
+        "gray": "ՄՈԽՐԱԳՈՒՅՆ"
+      },
+      "rainSplashes": "ՑԱՅՏՔԵՐ",
+      "rainSound": "ԱՆՁՐԵՎԻ ՁԱՅՆ",
+      "rainVolume": "ԱՆՁՐԵՎԻ ՁԱՅՆԻ ՈՒԺԳՆՈՒԹՅՈՒՆ",
+      "fireworks": "ՀՐԱՎԱՌՈՒԹՅՈՒՆ",
+      "fireworksIntensity": "ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+      "fireworksRate": "ՀՐԹԻՌ/ՐՈՊԵ",
+      "fireworksDistance": "ՀԵՌԱՎՈՐՈՒԹՅՈՒՆ",
+      "fireworksLights": "ՀՐԱՎԱՌՈՒԹՅԱՆ ԼՈՒՅՍ",
+      "fireworksLightStrength": "ԼՈՒՅՍԻ ՈՒԺ",
+      "fireworksSound": "ՀՐԱՎԱՌՈՒԹՅԱՆ ՁԱՅՆ",
+      "fireworksVolume": "ՁԱՅՆԻ ՈՒԺԳՆՈՒԹՅՈՒՆ",
+      "snowGrayBackdrop": "ՄՈԽՐԱԳՈՒՅՆ ՖՈՆ",
+      "confetti": "ԿՈՆՖԵՏԻ",
+      "confettiAmount": "ԿՈՆՖԵՏԻԻ ՔԱՆԱԿ",
+      "confettiIntensity": "ԿՈՆՖԵՏԻԻ ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+      "confettiPalette": "ԿՈՆՖԵՏԻԻ ԳՈՒՅՆԵՐ",
+      "confettiPaletteValue": {
+        "rainbow": "ԳՈՒՆԱՎՈՐ",
+        "pastel": "ՊԱՍՏԵԼ",
+        "gold": "ՈՍԿԻ ԵՎ ԱՐԾԱԹ",
+        "white": "ՍՊԻՏԱԿ"
+      },
+      "confettiFlutter": "ԹՐԹՌՈՑ",
+      "daylightTint": "ՕՐՎԱ ԺԱՄԻ ԵՐԱՆԳ",
+      "daylightTintStrength": "ԵՐԱՆԳԻ ՈՒԺ",
+      "neon": "ՆԵՈՆԱՅԻՆ ԵԶՐԵՐ",
+      "neonMode": "ՆԵՈՆԻ ՌԵԺԻՄ",
+      "neonModeValue": {
+        "solid": "ԱՆԸՆԴՀԱՏ",
+        "alternate": "ՀԵՐԹԱՓՈԽ",
+        "fade": "ՄԱՐՈՒՄ",
+        "hue": "ԵՐԱՆԳՆԵՐԻ ՑԻԿԼ"
+      },
+      "neonPrimary": "ՀԻՄՆԱԿԱՆ ԳՈՒՅՆ",
+      "neonSecondary": "ԵՐԿՐՈՐԴ ԳՈՒՅՆ",
+      "neonFrequency": "ՆԵՈՆԻ ՀԱՃԱԽՈՒԹՅՈՒՆ",
+      "neonStrength": "ՆԵՈՆԻ ՈՒԺ",
+      "neonWidth": "ՆԵՈՆԻ ԼԱՅՆՈՒԹՅՈՒՆ",
+      "neonTint": "ՆԵՈՆԻ ԵՐԱՆԳ",
+      "neonTintAmount": "ԵՐԱՆԳԻ ՉԱՓ",
+      "neonAccent": "ՆԵՈՆԱՅԻՆ ՇԵՇՏԱԴՐՈՒՄ"
+    },
+    "water": {
+      "bottom": "ՀԱՏԱԿ",
+      "bottomColor": "ՀԱՏԱԿԻ ԳՈՒՅՆ",
+      "brightness": "ՊԱՅԾԱՌՈՒԹՅՈՒՆ",
+      "caustics": "ԻՐԱԿԱՆ ԿԱՈՒՍՏԻԿԱ",
+      "color": "ՋՈՒՐ",
+      "customTypes": "ՋՐԻ ՍԵՓԱԿԱՆ ՏԵՍԱԿՆԵՐ",
+      "customName": "ԱՆՈՒՆ",
+      "customColor": "ԳՈՒՅՆ",
+      "customNameDefault": "Սեփական ջուր {{number}}",
+      "addCustomType": "+ ԱՎԵԼԱՑՆԵԼ ՋՐԻ ՏԵՍԱԿ",
+      "deleteCustomType": "ՋՆՋԵԼ ՏԵՍԱԿԸ",
+      "colorAlpha": "ԳՈՒՅՆԻ ՈՒԺ",
+      "depth": "ԽՈՐՈՒԹՅՈՒՆ",
+      "depthSine": "ԽՈՐՈՒԹՅԱՆ ՍԻՆՈՒՍ",
+      "driftSpeed": "ՄԱԿԱՐԴԱԿԻ ԴՐԵՅՖ",
+      "driftSine": "ԴՐԵՅՖԻ ՍԻՆՈՒՍ",
+      "driftSineAmp": "ԴՐԵՅՖԻ ՍԻՆՈՒՍԻ ԱՄՊԼԻՏՈՒԴ",
+      "driftSineSpeed": "ԴՐԵՅՖԻ ՍԻՆՈՒՍԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "driftSinePhase": "ԴՐԵՅՖԻ ՍԻՆՈՒՍԻ ՓՈՒԼ",
+      "floorCloudsAnimate": "ԱՆԻՄԱՑՆԵԼ ԱՄՊԵՐԸ",
+      "foam": "ՓՐՓՈՒՐ",
+      "foamCoverage": "ՓՐՓՈՒՐԻ ԾԱԾԿՈՒՅԹ",
+      "foamSize": "ՓՐՓՈՒՐԻ ՉԱՓ",
+      "foamColor": "ՓՐՓՈՒՐԻ ԳՈՒՅՆ",
+      "detailWaves": "ՄԱՆՐ ԱԼԻՔՆԵՐ",
+      "detailSize": "ՄԱՆՐ ԱԼԻՔՆԵՐԻ ՉԱՓ",
+      "floorTexture": "ՏԵՔՍՏՈՒՐԱ",
+      "floorLighting": "ՀԱՏԱԿԻ ԼՈՒՍԱՎՈՐՈՒԹՅՈՒՆ",
+      "hue": "ԵՐԱՆԳ",
+      "pickColor": "ԸՆՏՐԵԼ ԳՈՒՅՆ",
+      "reflection": "ԱՆԴՐԱԴԱՐՁՈՒՄ",
+      "skyboxReflection": "SKYBOX",
+      "reflStrength": "ՈՒԺ",
+      "saturation": "ՀԱԳԵՑՎԱԾՈՒԹՅՈՒՆ",
+      "sineAmp": "ՍԻՆՈՒՍԻ ԱՄՊԼԻՏՈՒԴ",
+      "sineFreq": "ՍԻՆՈՒՍԻ ՀԱՃԱԽՈՒԹՅՈՒՆ",
+      "sineInterval": "ՍԻՆՈՒՍԻ ԻՆՏԵՐՎԱԼ",
+      "sinePeak": "ՍԻՆՈՒՍԻ ԳԱԳԱԹ",
+      "sineSpeed": "ՍԻՆՈՒՍԻ ՏԵՄՊ",
+      "sineWaveform": "ՍԻՆՈՒՍԻ ԱԼԻՔԱՁԵՎ",
+      "raytracedStrength": "ՃԱՌԱԳԱՅԹԱՀԵՏԱԳԾՄԱՆ ՈՒԺ",
+      "sphereStrength": "ԳՆԴԻ ՈՒԺ",
+      "surface": "ՋՐԻ ՄԱԿԵՐԵՍ",
+      "surfaceValue": {
+        "hide": "ԹԱՔՑՆԵԼ",
+        "visible": "ՏԵՍԱՆԵԼԻ"
+      },
+      "surfBright": "ՄԱԿԵՐԵՍԻ ԼՈՒՅՍ",
+      "surfSat": "ՄԱԿԵՐԵՍԻ ՀԱԳԵՑՎԱԾՈՒԹՅՈՒՆ",
+      "surfaceTint": "ՄԱԿԵՐԵՍԻ ՆՅՈՒԹԻ ԵՐԱՆԳ",
+      "surfaceTintOpacity": "ԵՐԱՆԳԻ ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+      "turbidity": "ՊՂՏՈՐՈՒԹՅՈՒՆ",
+      "waveBgOpacity": "ՋՐԻ ԶԱՆԳՎԱԾԻ ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+      "waveBgNatural": "ԲՆԱԿԱՆ",
+      "waveBgCustomColor": "ՋՐԻ ԶԱՆԳՎԱԾԻ ԳՈՒՅՆ",
+      "cloudSurface": "ԱՄՊԱՅԻՆ ՄԱԿԵՐԵՍ",
+      "waveMaterial": "ԱԼԻՔՆԵՐԻ ՆՅՈՒԹ",
+      "waveMaterialValue": {
+        "raytraced": "ՃԱՌԱԳԱՅԹԱՀԵՏԱԳԾՈՒՄ",
+        "sphereMap": "ԳՆԴԱՅԻՆ ՔԱՐՏԵԶ",
+        "standard": "ՍՏԱՆԴԱՐՏ"
+      },
+      "glow": "ՋՐԻ ՓԱՅԼ",
+      "glowColor": "ՓԱՅԼԻ ԳՈՒՅՆ",
+      "glowStrength": "ՓԱՅԼԻ ՈՒԺ",
+      "glowEveningOnly": "ՄԻԱՅՆ ԵՐԵԿՈՅԱՆ"
+    },
+    "streamify": {
+      "on": "ՀՈՍԱՆՔՆԵՐ ԵՎ ՋՐԱՊՏՈՒՅՏՆԵՐ",
+      "speed": "ՀՈՍԱՆՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "whirlpoolPull": "ՋՐԱՊՏՈՒՅՏԻ ՁԳՈՒՄ",
+      "whirlpoolReach": "ՋՐԱՊՏՈՒՅՏԻ ԸՆԴԳՐԿՈՒՄ",
+      "reach": "ՀՈՍԱՆՔԻ ԸՆԴԳՐԿՈՒՄ",
+      "waveFollow": "ԱԼԻՔՆԵՐԸ ՀԵՏԵՎՈՒՄ ԵՆ ՀՈՍԱՆՔԻՆ",
+      "faceFlow": "ՆԱՅԵԼ ՀՈՍԱՆՔԻ ՈՒՂՂՈՒԹՅԱՄԲ",
+      "showMarkers": "ՑՈՒՅՑ ՏԱԼ ՆՇԻՉ ՕԲՅԵԿՏՆԵՐԸ"
+    },
+    "wave": {
+      "amp": "ԱԼԻՔ",
+      "anticipation": "ԿԱՆԽԱԶԳԱՑՈՒՄ",
+      "bob": "ՃՈՃՈՒՄ",
+      "bobSpeed": "ՃՈՃՄԱՆ ՏԵՄՊ",
+      "crossWave": "ԽԱՉՎՈՂ ԱԼԻՔ",
+      "currentDirection": "ՀՈՍԱՆՔԻ ՈՒՂՂՈՒԹՅՈՒՆ",
+      "dive": "ՍՈՒԶՈՒՄ",
+      "dyingWave": "ՄԱՐՈՂ ԱԼԻՔ",
+      "windChop": "ՔԱՄՈՒ ԾՓԱՆՔ",
+      "swellHeight": "ԱԼԵԿՈԾՈՒԹՅԱՆ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "swellSpeed": "ԱԼԵԿՈԾՈՒԹՅԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "dyingWaveHeight": "ՄԱՐՈՂ ԱԼԻՔԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "dyingWaveSpeed": "ՄԱՐՈՂ ԱԼԻՔԻ ՏԵՄՊ",
+      "floatLift": "ԼՈՂՈՒՆԱԿՈՒԹՅՈՒՆ",
+      "freq": "ՀԱՃԱԽՈՒԹՅՈՒՆ",
+      "travel": "ԸՆԹԱՑՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "heaveSkew": "ԲԱՐՁՐԱՑՄԱՆ ԱՆՀԱՄԱՉԱՓՈՒԹՅՈՒՆ",
+      "height": "ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "peak": "ԳԱԳԱԹ",
+      "preset": "ԱԼԻՔՆԵՐԻ ՆԱԽԱԴՐՎԱԾՔ",
+      "quality": "ՈՐԱԿ",
+      "randomize": "ՊԱՏԱՀԱԿԱՆ ԱԼԻՔՆԵՐ",
+      "realistic": "ԻՐԱՏԵՍԱԿԱՆ ԱԼԻՔՆԵՐ",
+      "realisticValue": {
+        "on": "FFT ՕՎԿԻԱՆՈՍ"
+      },
+      "speed": "ՏԵՄՊ",
+      "surge": "ԱԼԵԲԱԽՈՒԹՅՈՒՆ",
+      "surgeDirection": "ԱԼԵԲԱԽՈՒԹՅԱՆ ՈՒՂՂՈՒԹՅՈՒՆ",
+      "surgeRotationMode": "ԱԼԵԲԱԽՈՒԹՅԱՆ ՊՏՈՒՅՏ",
+      "surgeRotationSpeed": "ԱԼԵԲԱԽՈՒԹՅԱՆ ՊՏՈՒՅՏԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "openDrift": "ԴՐԵՅՖ ԲԱՑ ՋՐՈՒՄ",
+      "collision": "ԲԱԽՈՒՄ ՏԵՍԱՐԱՆԻ ՀԵՏ",
+      "collisionDebug": "ԲԱԽՈՒՄՆԵՐԻ ՎՐԻՊԱԶԵՐԾՈՒՄ",
+      "openDriftCurve": "ԴՐԵՅՖԻ ՈՒՂԻ",
+      "openDriftCurveValue": {
+        "circle": "ՇՐՋԱՆ",
+        "wander": "ՊԱՏԱՀԱԿԱՆ"
+      },
+      "openDriftRadius": "ՇՐՋԱՆԻ ՇԱՌԱՎԻՂ",
+      "openDriftDirection": "ՈՒՂՂՈՒԹՅՈՒՆ",
+      "openDriftDirectionValue": {
+        "cw": "ԺԱՄՍԼԱՔԻ ՈՒՂՂՈՒԹՅԱՄԲ",
+        "ccw": "ԺԱՄՍԼԱՔԻՆ ՀԱԿԱՌԱԿ"
+      },
+      "openDriftCycleSpeed": "ՑԻԿԼԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "openDriftMagnitude": "ԴՐԵՅՖԻ ՈՒԺ",
+      "surgeSpeed": "ԱԼԵԲԱԽՈՒԹՅԱՆ ՏԵՄՊ",
+      "sway": "ՕՐՈՐՈՒՄ",
+      "swayDirection": "ՕՐՈՐՄԱՆ ՈՒՂՂՈՒԹՅՈՒՆ",
+      "swayDrift": "ՕՐՈՐՄԱՆ ԴՐԵՅՖ",
+      "swaySpeed": "ՕՐՈՐՄԱՆ ՏԵՄՊ",
+      "trochoid": "ՏՐՈԽՈԻԴ",
+      "trochoidOff": "ԱՆՋ.",
+      "waveDirection": "ԱԼԻՔԻ ՈՒՂՂՈՒԹՅՈՒՆ",
+      "waveform": "ԱԼԻՔԱՁԵՎ",
+      "waveformValue": {
+        "regular": "ԿԱՆՈՆԱՎՈՐ",
+        "spread": "ՑՐՎԱԾ",
+        "standing": "ԿԱՆԳՈՒՆ",
+        "slosh": "ՃՈՂՓՈՂ"
+      },
+      "wavePeriod": "ԱԼԻՔԻ ՊԱՐԲԵՐՈՒԹՅՈՒՆ",
+      "waveShape": "ԱԼԻՔԻ ԿՈՐ",
+      "waveShapeInterp": "ԿՈՐԻ ՈՃ",
+      "waveShapeInterpValue": {
+        "smooth": "ՍԱՀՈՒՆ",
+        "curve": "ՀԱՏՎԱԾՆԵՐ"
+      }
+    },
+    "roaming": {
+      "on": "ROAMING (ՇԱՐԺՎԵՔ ՄԱՐՄՆՈՎ)",
+      "moveOn": "ՇԱՐԺԵԼ ԼՈՂՈՐԴԻՆ",
+      "wavesOn": "ՇԱՐԺՄԱՆ ԱԼԻՔՆԵՐ",
+      "modesHint": "Օգտագործեք մեկը կամ երկուսը․ ՇԱՐԺԵԼ-ը ձեզ լողացնում է առաջ, մինչ քայլում կամ վազում եք, ՇԱՐԺՄԱՆ ԱԼԻՔՆԵՐԸ ծովն ավելի բարձր և արագ են դարձնում, որքան շատ եք շարժվում։",
+      "heightCurve": "ԱԼԻՔԻ ԲԱՐՁՐՈՒԹՅԱՆ ԿՈՐ",
+      "speedCurve": "ԱԼԻՔԻ ԱՐԱԳՈՒԹՅԱՆ ԿՈՐ",
+      "speedTarget": "ԱՐԱԳՈՒԹՅԱՆ ԿՈՐԸ ԿԱՌԱՎԱՐՈՒՄ Է",
+      "speedTargetValue": {
+        "tempo": "ՏԵՄՊ",
+        "travel": "ԸՆԹԱՑՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+        "both": "ԵՐԿՈՒՍՆ ԷԼ"
+      },
+      "resetCurve": "ՎԵՐԱԿԱՅԵԼ",
+      "curveHint": "Շարժումը գնում է ձախից աջ (կանգնած → լրիվ արագություն), ԱԼԻՔ կամ ԱԼԻՔԻ ԱՐԱԳՈՒԹՅՈՒՆ կարգավարը բազմապատկվում է կորի բարձրությամբ։ Քաշեք կետերը, կրկնակի հպեք՝ ավելացնելու կամ հեռացնելու համար։ Հիմա շարժումը՝ {{level}} %։",
+      "slowOn": "ԴԱՆԴԱՂՄԱՆ ԿՈՐԵՐ",
+      "slowTime": "ԴԱՆԴԱՂՄԱՆ ԺԱՄԱՆԱԿ",
+      "heightSlowCurve": "ԴԱՆԴԱՂՈՒՄ՝ ԱԼԻՔԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+      "speedSlowCurve": "ԴԱՆԴԱՂՈՒՄ՝ ԱԼԻՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "slowOffHint": "Միացրեք ԴԱՆԴԱՂՄԱՆ ԿՈՐԵՐԸ, որպեսզի ալիքներն ինքնուրույն հանդարտվեն, երբ դանդաղում կամ կանգ եք առնում, ինչպես ջուրը ձեր շուրջը լողալուց կամ տեղում ոտքերով աշխատելուց հետո։",
+      "slowHint": "Մինչ դանդաղում եք, ալիքները հետևում են ստորև երկու հայելային կորերին (լրիվ արագությունը ձախում → կանգնածը աջում) և հանդարտվում ԴԱՆԴԱՂՄԱՆ ԺԱՄԱՆԱԿԻ ընթացքում։ Հիմա՝ {{state}}։",
+      "slowStateSlowing": "դանդաղում է",
+      "slowStateRising": "արագացման կորեր",
+      "curveStill": "կանգնած",
+      "curveFull": "լրիվ արագություն",
+      "strength": "ROAMING-Ի ԱՐԱԳՈՒԹՅՈՒՆ",
+      "accel": "ԱՐԱԳԱՑՄԱՆ ԺԱՄԱՆԱԿ",
+      "glide": "ՍԱՀԵԼՈՒ ԺԱՄԱՆԱԿ",
+      "sideways": "ԹԵՔՎԵԼ՝ ԿՈՂՔԻ ՔԱՅԼ ԱՆԵԼՈՒ ՀԱՄԱՐ",
+      "walkSpeed": "ՔԱՅԼՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "runSpeed": "ՎԱԶՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "leanSpeed": "ԿՈՂՔԻ ՔԱՅԼԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "speedHint": "ROAMING-Ի ԱՐԱԳՈՒԹՅԱՆ բաժինը լրիվ ինտենսիվության դեպքում՝ ըստ քայլվածքի։",
+      "repeat": "ԺԵՍՏԻ ԿՐԿՆՈՒԹՅՈՒՆ",
+      "once": "մեկ անգամ",
+      "waveAmpStep": "ԱԼԻՔԻ ՔԱՅԼ ՄԵԿ ԺԵՍՏԻ ՀԱՄԱՐ",
+      "waveDirStep": "ԱԼԻՔԻ ՊՏՈՒՅՏ ՄԵԿ ԺԵՍՏԻ ՀԱՄԱՐ",
+      "swayStep": "ՕՐՈՐՄԱՆ ՔԱՅԼ ՄԵԿ ԺԵՍՏԻ ՀԱՄԱՐ",
+      "swayDirStep": "ՕՐՈՐՄԱՆ ՊՏՈՒՅՏ ՄԵԿ ԺԵՍՏԻ ՀԱՄԱՐ",
+      "mapping": "ԺԵՍՏԵՐԻ ՆՇԱՆԱԿՈՒՄ",
+      "resetMapping": "ՎԵՐԱԿԱՅԵԼ ԼՌԵԼՅԱՅՆԻՆ",
+      "mappingHint": "Ընտրեք, թե ինչ է անում Roaming-ի յուրաքանչյուր շարժում։ Ալիքների և օրորման գործողությունները գործարկվում են ժեստի սկզբում և կրկնվում, քանի դեռ պահում եք այն։ Roaming-ի հիմա տեսած շարժման տողը նշված է։",
+      "gestureGroup": {
+        "walk": "ՔԱՅԼՔ ԵՎ ԹԵՔՈՒՄ",
+        "body": "ՄԱՐՄԻՆ",
+        "raise": "ՏԵՍԱԽՑԻԿԻ ԺԵՍՏԵՐ (ԲԱՐՁՐԱՑՈՒՄ)"
+      },
+      "gesture": {
+        "step": "Մեկ քայլ",
+        "walking": "Քայլք",
+        "running": "Վազք",
+        "leaning_left": "Թեքվել ձախ",
+        "leaning_right": "Թեքվել աջ",
+        "jumping": "Ցատկ",
+        "squatting": "Կքանստել",
+        "arms_raised": "Երկու ձեռքերը վեր",
+        "raising_up": "Բարձրացում վեր (մեկ ձեռքը վեր)",
+        "raising_down": "Բարձրացում վար (ձեռքերը վար)",
+        "raising_left": "Բարձրացում ձախ (ձախ ձեռքը կողք)",
+        "raising_right": "Բարձրացում աջ (աջ ձեռքը կողք)"
+      },
+      "actionGroup": {
+        "move": "ՇԱՐԺՈՒՄ",
+        "waves": "ԱԼԻՔՆԵՐ",
+        "sway": "ՕՐՈՐՈՒՄ"
+      },
+      "action": {
+        "none": "Ոչինչ",
+        "move": "Շարժվել (հետևել շարժմանը)",
+        "moveForward": "Շարժվել առաջ",
+        "moveBack": "Շարժվել հետ",
+        "moveLeft": "Շարժվել ձախ",
+        "moveRight": "Շարժվել աջ",
+        "waveHeightUp": "Ալիքներն ավելի բարձր",
+        "waveHeightDown": "Ալիքներն ավելի ցածր",
+        "waveDirLeft": "Պտտել ալիքները ձախ",
+        "waveDirRight": "Պտտել ալիքները աջ",
+        "swayMore": "Ավելի շատ օրորում",
+        "swayLess": "Ավելի քիչ օրորում",
+        "swayDirLeft": "Պտտել օրորումը ձախ",
+        "swayDirRight": "Պտտել օրորումը աջ"
+      },
+      "unavailable": "Աշխատում է Android հավելվածում․ տեղադրեք Roaming-ը, սկսեք հետևումը և քայլեք կամ վազեք՝ լողալու համար։",
+      "waiting": "Սպասում ենք Roaming-ից շարժման… սկսեք հետևումը Roaming հավելվածում։",
+      "last": "Roaming՝ {{type}} {{intensity}} %",
+      "type": {
+        "idle": "կանգնած",
+        "step": "քայլ",
+        "walking": "քայլում է",
+        "running": "վազում է",
+        "jumping": "ցատկում է",
+        "squatting": "կքանստում է",
+        "leaning": "թեքվում է",
+        "arms_raised": "ձեռքերը վեր",
+        "raising": "ձեռքի ժեստ"
+      },
+      "debugWindow": "ՎՐԻՊԱԶԵՐԾՄԱՆ ՊԱՏՈՒՀԱՆ",
+      "debugHint": "Ցույց է տալիս Roaming-ից եկող յուրաքանչյուր իրադարձություն և թե ինչպես է այն ձեզ շարժում։",
+      "debug": {
+        "title": "ROAMING-Ի ՎՐԻՊԱԶԵՐԾՈՒՄ",
+        "plugin": "պլագին",
+        "listening": "ընդունիչ",
+        "app": "հավելված",
+        "yes": "այո",
+        "no": "ոչ",
+        "held": "պահվում է ռեժիմով",
+        "top": "վերև",
+        "target": "նպատակ",
+        "velocity": "արագություն",
+        "since": "{{s}} վ վերջին իրադարձությունից",
+        "noScene": "Տեսարանը դեռ չի աշխատում",
+        "test": "թեստ՝",
+        "clear": "ՄԱՔՐԵԼ",
+        "empty": "Իրադարձություններ դեռ չկան։ Սկսեք հետևումը Roaming-ում կամ հպեք թեստային կոճակին։",
+        "holding": "պահում է",
+        "fired": "գործարկվեց"
+      }
+    },
+    "gamepad": {
+      "on": "ԳԵՅՄՓԵԴ",
+      "unavailable": "Այս բրաուզերը գեյմփեդ չի աջակցում։",
+      "waiting": "Միացրեք կարգավարը և սեղմեք դրա ցանկացած կոճակ։",
+      "nonStandard": "անհայտ դասավորություն, ստուգեք նշանակումը",
+      "deadZone": "ԼԾԱԿԻ ՄԵՌՅԱԼ ԳՈՏԻ",
+      "moveSensitivity": "ՇԱՐԺՄԱՆ ԶԳԱՅՈՒՆՈՒԹՅՈՒՆ",
+      "lookSensitivity": "ՀԱՅԱՑՔԻ ԶԳԱՅՈՒՆՈՒԹՅՈՒՆ",
+      "invertLookY": "ՇՐՋԵԼ ՀԱՅԱՑՔԸ ՎԵՐ/ՎԱՐ",
+      "boost": "ԱՐԱԳԱՑՄԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",
+      "mapping": "ԿՈՃԱԿՆԵՐԻ ՆՇԱՆԱԿՈՒՄ",
+      "resetMapping": "ՎԵՐԱԿԱՅԵԼ ԼՌԵԼՅԱՅՆԻՆ",
+      "mappingHint": "Հպեք ՆՇԱՆԱԿԵԼ, ապա սեղմեք ցանկալի կոճակը կամ շարժեք ցանկալի լծակը։ Մեկ մուտքը կարող է կառավարել միայն մեկ գործողություն։ Esc-ը չեղարկում է։",
+      "bind": "+ ՆՇԱՆԱԿԵԼ",
+      "pressNow": "Սեղմեք կոճակ…",
+      "cancel": "ՉԵՂԱՐԿԵԼ",
+      "unbound": "նշանակված չէ",
+      "remove": "Հեռացնել {{input}}",
+      "debugWindow": "ՎՐԻՊԱԶԵՐԾՄԱՆ ՊԱՏՈՒՀԱՆ",
+      "debugHint": "Ցույց է տալիս կարգավարի չմշակված կոճակներն ու լծակները և թե ինչ են դրանք անում։",
+      "group": {
+        "move": "ՇԱՐԺՈՒՄ",
+        "look": "ՀԱՅԱՑՔ",
+        "height": "ՎԵՐ / ՎԱՐ",
+        "buttons": "ԿՈՃԱԿՆԵՐ"
+      },
+      "action": {
+        "moveForward": "Առաջ",
+        "moveBack": "Հետ",
+        "moveLeft": "Ձախ",
+        "moveRight": "Աջ",
+        "lookUp": "Նայել վեր",
+        "lookDown": "Նայել վար",
+        "lookLeft": "Պտտվել ձախ",
+        "lookRight": "Պտտվել աջ",
+        "rise": "Բարձրանալ",
+        "sink": "Իջնել",
+        "boost": "Արագացում (պահել)",
+        "nextMode": "Տեսախցիկի հաջորդ ռեժիմ",
+        "prevMode": "Տեսախցիկի նախորդ ռեժիմ",
+        "recenterLook": "Հավասարեցնել հայացքը",
+        "toggleSettings": "Բացել / փակել կարգավորումները"
+      },
+      "debug": {
+        "title": "ԳԵՅՄՓԵԴԻ ՎՐԻՊԱԶԵՐԾՈՒՄ",
+        "app": "հավելված",
+        "scene": "տեսարան",
+        "pads": "գեյմփեդներ",
+        "capturing": "նշանակում…",
+        "yes": "այո",
+        "no": "ոչ"
+      }
+    },
+    "voice": {
+      "on": "ՁԱՅՆԱՅԻՆ ԿԱՌԱՎԱՐՈՒՄ (ԼՍԵԼ)",
+      "offHint": "Չի լսում։ Միացրեք՝ հավելվածը խոսքով կառավարելու համար։",
+      "lang": "ԽՈՍՔԻ ԼԵԶՈՒ",
+      "langAuto": "ԱՎՏՈ ({{lang}})",
+      "threshold": "ՀԱՄԸՆԿՆՄԱՆ ԽՍՏՈՒԹՅՈՒՆ",
+      "thresholdHint": "Որքան մոտ պետք է լսվածը լինի հրամանին։ Նվազեցրեք, եթե հրամանները բաց են թողնվում, ավելացրեք, եթե բաներ են տեղի ունենում ինքնուրույն։",
+      "early": "ԳՈՐԾԵԼ ԱՎԵԼԻ ՇՈՒՏ",
+      "earlyOff": "ԱՆՋ. (ՍՊԱՍԵԼ)",
+      "earlyHint": "Կատարում է հրամանը, հենց որ լսված բառերը այդքան ժամանակ չեն փոխվել, փոխարենը սպասելու, որ ճանաչիչն ավարտի արտահայտությունը (որը սպասում է լռության)։ Ավելի քիչը՝ ավելի արագ է․ ավելացրեք, եթե հրամանները կատարվում են մինչև դուք կավարտեք։ ԱՆՋ.-ը սպասում է վերջնական արդյունքին։",
+      "step": "ՔԱՅԼԻ ՉԱՓ",
+      "transcript": "ՑՈՒՅՑ ՏԱԼ ԼՍՎԱԾԸ",
+      "debug": "ՎՐԻՊԱԶԵՐԾՄԱՆ ՊԱՏՈՒՀԱՆ",
+      "debugHint": "Յուրաքանչյուր լսված արտահայտություն, ինչի հետ այն համընկավ, հրամաններ մուտքագրելու դաշտ և բոլոր հրամանների ու կարգավորումների անունները։",
+      "examples": "ԻՆՉ ԿԱՐԵԼԻ Է ԱՍԵԼ",
+      "examplesHint": "Ռեժիմներ և շարժումներ, ինչպես նաև ցանկացած կարգավորում իր անունով՝ «set <setting> to <value>», «increase <setting>», «<setting> on/off», «reset <setting>»։ Ասեք «stop listening»՝ դադարեցնելու և «wake up»՝ շարունակելու համար։",
+      "notUnderstood": "չհասկացվեց",
+      "listeningShort": "Լսում եմ…",
+      "status": {
+        "off": "Չի լսում։",
+        "starting": "Միկրոֆոնը միանում է…",
+        "listening": "Լսում եմ ({{lang}})։",
+        "asleep": "Դադար։ Ասեք «wake up»՝ շարունակելու համար։",
+        "unsupported": "Այստեղ սարքի վրա խոսքի ճանաչում չկա։ Ձայնային կառավարումը երբեք չի օգտագործում ամպային ծառայություններ, ուստի անհրաժեշտ է Chrome՝ սարքի վրա խոսքի ճանաչմամբ, կամ Android 12+ հավելվածը։",
+        "denied": "Միկրոֆոնի հասանելիությունը մերժվել է։ Թույլատրեք այն բրաուզերի կամ հավելվածի կարգավորումներում։",
+        "error": "Խոսքի ճանաչման սխալ՝ {{error}}",
+        "nolocal": "Այս սարքում {{lang}} լեզվի համար տեղային խոսքի մոդել չկա։ Ձայնային կառավարումը երբեք ձայն չի ուղարկում ամպ, ուստի չի լսի։ Փորձեք ԱՆԳԼԵՐԵՆ (ԱՄՆ)։",
+        "download": "{{lang}} լեզվի տեղային խոսքի մոդելը պետք է մեկ անգամ ներբեռնել։"
+      },
+      "langs": {
+        "en-US": "ԱՆԳԼԵՐԵՆ (ԱՄՆ)",
+        "en-GB": "ԱՆԳԼԵՐԵՆ (ՄԵԾ ԲՐԻՏԱՆԻԱ)",
+        "sv-SE": "ՇՎԵԴԵՐԵՆ",
+        "nb-NO": "ՆՈՐՎԵԳԵՐԵՆ",
+        "da-DK": "ԴԱՆԻԵՐԵՆ",
+        "fi-FI": "ՖԻՆՆԵՐԵՆ",
+        "de-DE": "ԳԵՐՄԱՆԵՐԵՆ",
+        "ru-RU": "ՌՈՒՍԵՐԵՆ",
+        "uk-UA": "ՈՒԿՐԱԻՆԵՐԵՆ",
+        "hy-AM": "ՀԱՅԵՐԵՆ"
+      },
+      "debugWindow": {
+        "title": "ՁԱՅՆԻ ՎՐԻՊԱԶԵՐԾՈՒՄ",
+        "appOff": "ՁԱՅՆ հավելվածն անջատված է։",
+        "typePlaceholder": "Մուտքագրեք հրաման, օր.՝ swing higher",
+        "run": "ԿԱՏԱՐԵԼ",
+        "log": "ԼՍՎԱԾ",
+        "commands": "ՀՐԱՄԱՆՆԵՐ",
+        "settings": "ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ ({{count}})",
+        "clear": "ՄԱՔՐԵԼ",
+        "filter": "Զտել…",
+        "empty": "Դեռ ոչինչ չի լսվել։ Ասեք ինչ-որ բան կամ մուտքագրեք հրաման վերևում։",
+        "latency": "Արձագանք՝ {{ms}} մվ ({{count}}-ի միջնարժեքը)",
+        "early": "շուտ",
+        "final": "վերջնական",
+        "acted": "կատարվեց բառերը կայունանալուց {{ms}} մվ հետո",
+        "finalAfter": "վերջնական արդյունքը {{ms}} մվ հետո",
+        "endToFinal": "խոսքի ավարտ → վերջնական {{ms}} մվ",
+        "match": "համընկնում {{ms}} մվ",
+        "llmPending": "սարքի ԱԲ-ն մտածում է…",
+        "llm": "ԱԲ՝ {{status}} {{ms}} մվ-ում",
+        "llmCalls": "գործիքներ՝ {{calls}}",
+        "llmRefused": "մերժված՝ {{list}}",
+        "llmFellBack": "փոխարենը օգտագործվեցին կանոնները",
+        "llmStatus": {
+          "ok": "պատրաստ է",
+          "none": "ոչինչ չհամապատասխանեց",
+          "timeout": "չափազանց դանդաղ",
+          "error": "սխալ",
+          "unavailable": "պատրաստ չէ",
+          "pending": "մտածում է"
+        }
+      },
+      "downloadModel": "ՆԵՐԲԵՌՆԵԼ {{lang}} ԽՈՍՔԻ ՄՈԴԵԼԸ",
+      "privacy": "Գաղտնի․ խոսքը ճանաչվում է միայն այս սարքում։ Ոչ ձայն, ոչ տեքստ ոչ մի տեղ չեն ուղարկվում։",
+      "thinking": "մտածում է…",
+      "llm": {
+        "interpreter": "ՄԵԿՆԱԲԱՆԻՉ",
+        "interpreters": {
+          "rules": "ԿԱՆՈՆՆԵՐ",
+          "hybrid": "ԿԱՆՈՆՆԵՐ + ՍԱՐՔԻ ԱԲ",
+          "llm": "ՆԱԽ ՍԱՐՔԻ ԱԲ"
+        },
+        "interpreterHints": {
+          "rules": "Արտահայտությունները համեմատվում են հրամանների ցանկի հետ։ Ակնթարթորեն, ոչինչ ներբեռնելու կարիք չկա։",
+          "hybrid": "Հայտնի արտահայտությունները կատարվում են ակնթարթորեն, ինչպես նախկինում․ այն արտահայտությունները, որոնք կանոնները չեն հասկանում, փոխանցվում են այս սարքում աշխատող փոքր ԱԲ մոդելին։",
+          "llm": "Յուրաքանչյուր արտահայտություն նախ փոխանցվում է սարքի ԱԲ մոդելին․ կանոնները ստանձնում են, երբ այն պատրաստ չէ, չափազանց դանդաղ է կամ ոչինչ չի գտնում։ Ավելի դանդաղ է, քան կանոնները։"
+        },
+        "model": "ԱԲ ՄՈԴԵԼ",
+        "modelOption": "{{name}} (~{{mb}} ՄԲ)",
+        "status": {
+          "voiceOff": "Միացրեք ՁԱՅՆԱՅԻՆ ԿԱՌԱՎԱՐՈՒՄԸ՝ մոդելը բեռնելու համար։",
+          "off": "Բեռնված չէ։",
+          "unsupported": "Այս սարքը WebGPU չունի, ուստի ԱԲ-ն այստեղ չի կարող աշխատել։ Օգտագործվում են կանոնները։",
+          "checking": "Որոնում ենք մոդելը այս սարքում…",
+          "absent": "Մոդելը դեռ այս սարքում չէ։ Ներբեռնեք այն մեկ անգամ՝ ԱԲ-ն օգտագործելու համար․ մինչ այդ օգտագործվում են կանոնները։",
+          "downloading": "Մոդելը ներբեռնվում է… {{pct}}%",
+          "loading": "Մոդելը բեռնվում է… {{pct}}%",
+          "ready": "Պատրաստ է։ ԱԲ-ն աշխատում է այս սարքում։",
+          "error": "Մոդելը չհաջողվեց բեռնել՝ {{error}}",
+          "downloadingNative": "Android-ը ներբեռնում է Gemini Nano… {{done}}",
+          "native": {
+            "unsupported": "Այս հեռախոսը Gemini Nano չունի (Android-ի սարքային ԱԲ)։ Փոխարենը ընտրեք WebGPU մոդել կամ օգտագործեք կանոնները։",
+            "absent": "Gemini Nano-ն հասանելի է այս հեռախոսի համար, բայց դեռ ներբեռնված չէ։ Android-ը կներբեռնի այն մեկ անգամ․ մինչ այդ օգտագործվում են կանոնները։",
+            "ready": "Պատրաստ է։ Gemini Nano-ն աշխատում է այս հեռախոսում։"
+          }
+        },
+        "download": "ՆԵՐԲԵՌՆԵԼ ՄՈԴԵԼԸ (~{{mb}} ՄԲ, ԱՆՀՐԱԺԵՇՏ Է ~{{gpu}} ՄԲ GPU ՀԻՇՈՂՈՒԹՅՈՒՆ)",
+        "remove": "ՋՆՋԵԼ ՄՈԴԵԼԸ ԱՅՍ ՍԱՐՔԻՑ",
+        "timeout": "ԱԲ-Ի ԺԱՄԱՆԱԿԻ ՍԱՀՄԱՆ",
+        "timeoutHint": "Եթե մինչ այդ ԱԲ-ն պատասխան չունի, օգտագործվում է կանոնների պատասխանը։",
+        "privacy": "Գաղտնի․ ԱԲ մոդելն աշխատում է այս սարքում՝ հենց հավելվածի ներսում։ Ձեր ասածը, կարգավորումները և դրա պատասխանները երբեք չեն լքում սարքը․ աշխատելու ընթացքում դրա ցանցը փակ է։ Ներբեռնվում է միայն մոդելի ֆայլը, մեկ անգամ։",
+        "modelAuto": "ԱՎՏՈ ({{name}})",
+        "geminiNano": "GEMINI NANO (ANDROID)",
+        "downloadNative": "ՆԵՐԲԵՌՆԵԼ GEMINI NANO",
+        "privacyNative": "Գաղտնի․ Gemini Nano-ն աշխատում է այս հեռախոսում՝ Android-ի սեփական AICore-ում։ Google-ը նշում է, որ մուտքը, մշակումը և ելքը մնում են սարքում, իսկ հավելվածը ոչինչ ոչ մի տեղ չի ուղարկում։ Android-ն ինքն է ներբեռնում և թարմացնում մոդելը։"
+      }
+    },
+    "pip": {
+      "on": "ՆԿԱՐ ՆԿԱՐԻ ՄԵՋ",
+      "auto": "ՀԱՎԵԼՎԱԾԻՑ ԴՈՒՐՍ ԳԱԼԻՍ",
+      "aspect": "ՊԱՏՈՒՀԱՆԻ ՁԵՎ",
+      "aspectScreen": "ինչպես էկրանը",
+      "fps": "ԿԱԴՐԵՐԻ ՀԱՃԱԽՈՒԹՅՈՒՆ PIP-ՈՒՄ",
+      "fpsNoCap": "առանց սահմանի",
+      "showNow": "ՑՈՒՅՑ ՏԱԼ PIP-ՈՒՄ ՀԻՄԱ",
+      "close": "ՓԱԿԵԼ PIP-Ը",
+      "failed": "«Նկար նկարի մեջ»-ը չբացվեց։ Հնարավոր է՝ այն անջատված է այս հավելվածի համար համակարգի կարգավորումներում։",
+      "how": {
+        "native": "Սեղմեք «Գլխավոր» կամ սահեցրեք վեր, և լողանքը կշարունակվի փոքր լողացող պատուհանում, ինչպես տեսանյութը։",
+        "nativeOff": "«Նկար նկարի մեջ»-ն անջատված է այս հավելվածի համար (Android-ի կարգավորումներ › Հավելվածներ › Նկար նկարի մեջ), կամ այս սարքը այն չունի։",
+        "document": "Բացում է լողանքը լողացող պատուհանում՝ այլ պատուհանների վերևում։ Chrome-ը կարող է դա անել նաև ինքնուրույն, երբ ձայնի նվագարկման ժամանակ փոխում եք ներդիրը։",
+        "video": "Այս բրաուզերը կարող է 3D տեսքը ցույց տալ միայն որպես լողացող տեսանյութ՝ առանց ֆոնային լուսանկարի։ Օգտագործեք ՑՈՒՅՑ ՏԱԼ PIP-ՈՒՄ ՀԻՄԱ։",
+        "none": "Այս բրաուզերը չի կարող լողանքը ցույց տալ «նկար նկարի մեջ» ռեժիմում։"
+      }
+    },
+    "liveUpdate": {
+      "title": "ՀԱՎԵԼՎԱԾԻ ԹԱՐՄԱՑՈՒՄՆԵՐ",
+      "intro": "Հավելվածն իր նոր տարբերակները ստանում է {{host}}-ից, ուստի թարմացումների մեծ մասը գալիս է առանց Play Store-ի։",
+      "running": {
+        "label": "ԱՇԽԱՏՈՂ ՏԱՐԲԵՐԱԿ",
+        "installed": "Հավելվածի տեղադրումից, կառուցված {{built}} ({{version}})",
+        "downloaded": "Ներբեռնված, կառուցված {{built}} ({{version}})",
+        "trial": "մեկնարկում է"
+      },
+      "pending": "Ավելի նոր տարբերակ ներբեռնված է (կառուցված {{built}}, {{version}}) և սպասում է անցման։",
+      "updateNow": "ԹԱՐՄԱՑՆԵԼ ՀԻՄԱ",
+      "switchNow": "ԱՆՑՆԵԼ ՆՈՐ ՏԱՐԲԵՐԱԿԻՆ",
+      "updating": "ԹԱՐՄԱՑՎՈՒՄ Է…",
+      "restarting": "ՎԵՐԱԳՈՐԾԱՐԿՎՈՒՄ Է…",
+      "progress": {
+        "checking": "Ստուգում ենք նոր տարբերակը…",
+        "downloadingBytes": "Ներբեռնվում է {{done}}՝ {{total}}-ից",
+        "downloadingFiles": "Պատրաստվում է ֆայլ {{done}}՝ {{total}}-ից",
+        "finishing": "Ավարտվում է…",
+        "automatic": "(ավտոմատ ստուգում)"
+      },
+      "status": {
+        "applying": "Անցում նոր տարբերակին…",
+        "upToDate": "Դուք ունեք ամենանոր տարբերակը։",
+        "busy": "Թարմացման մեկ այլ ստուգում է ընթանում։ Փորձեք մի փոքր ուշ։",
+        "needsApk": "Ամենանոր տարբերակին անհրաժեշտ է Play Store-ից ավելի նոր հավելված։",
+        "failedVersion": "Ամենանոր տարբերակը չգործարկվեց այս սարքում, ուստի հավելվածը մնում է աշխատողի վրա։",
+        "error": "Չհաջողվեց թարմացնել՝ {{message}}",
+        "lastOk": "Վերջին ստուգումը {{time}}՝ թարմ է։",
+        "lastError": "Վերջին ստուգումը {{time}} ձախողվեց՝ {{message}}",
+        "lastSkipped": "Վերջին ստուգումը {{time}}՝ ամենանոր տարբերակը չի կարող օգտագործվել հավելվածի այս տեղադրման կողմից։"
+      },
+      "autoCheck": "ՍՏՈՒԳԵԼ ԱՎՏՈՄԱՏ",
+      "autoApply": "ԱՆՑՆԵԼ ՆՈՐ ՏԱՐԲԵՐԱԿԻՆ",
+      "apply": {
+        "launch": "հաջորդ մեկնարկին",
+        "background": "վերադառնալիս",
+        "now": "անմիջապես",
+        "launchHint": "Ներբեռնված տարբերակը օգտագործվում է հավելվածի հաջորդ լրիվ մեկնարկին։",
+        "backgroundHint": "Ներբեռնված տարբերակը օգտագործվում է, երբ մեկ րոպե բացակայելուց հետո վերադառնում եք հավելված, կամ անմիջապես այն բացելուց հետո։ Երբեք լողանքի կեսին։",
+        "nowHint": "Ներբեռնված տարբերակը օգտագործվում է հենց որ պատրաստ է․ հավելվածը վերաբեռնվում է նույնիսկ լողանքի կեսին։"
+      },
+      "oldApk": "Հավելվածի այս տեղադրումը կթարմացվի ինքնուրույն հաջորդ մեկնարկին։ Տեղադրեք վերջին հավելվածը Play Store-ից՝ ավտոմատ թարմացման կարգավորումների համար։",
+      "reset": "ՎԵՐԱԴԱՌՆԱԼ ՏԵՂԱԴՐՎԱԾ ՏԱՐԲԵՐԱԿԻՆ"
+    }
+  },
+  "docsPhilosophy": {
+    "background": {
+      "disclaimer": {
+        "bodyAfter": "և նախագծի հեղինակի անձնական փորձն ու դիզայնի տեսությունը։ Այն բժշկական պնդումներ չի պարունակում։ Որտեղ նկարագրվում են ազդեցություններ տրամադրության կամ հանգստի վրա, դրանք նկարագրում են սուբյեկտիվ փորձառություն և դիզայնի մտադրություն, ոչ թե կլինիկորեն հաստատված արդյունքներ։",
+        "bodyBefore": "այս էջն ամփոփում է",
+        "emphasis": "Aquafulness-ի ուսումնասիրությունը",
+        "label": "Պատասխանատվության սահմանափակում՝"
+      },
+      "section1": {
+        "availability": {
+          "body": "Ի տարբերություն վազքի կամ հեծանվավարության՝ լողը պահանջում է ենթակառուցվածք՝ լողավազան կամ համապատասխան պայմաններով բնական ջրավազան։ Լողավազանները թանկ են կառուցելու և շահագործելու համար, սովորաբար համայնքային են և ունեն սահմանափակ աշխատանքային ժամեր։ Շվեդիայի նման բարեխառն կլիմայում բնական ջուրը նույնիսկ հուլիսյան գագաթնակետին միջինում 13–17 °C է՝ բավական սառը, որ տարվա մեծ մասում պարզապես տարբերակ չէ, իսկ բաց ջուրը, հսկողության բացակայության պայմաններում, բերում է նաև հոսանքներ, ջրիմուռների ծաղկում և սառը ցնցում։",
+          "title": "Հասանելիություն"
+        },
+        "conclusionBody": "լողանքը երկսայրի է։ Հաճույքը, հանգստությունը և ֆիզիկական ակտիվությունը իրական են․ իրական են նաև ֆինանսական, հիգիենիկ, անվտանգության և հասանելիության խոչընդոտները։ Aquafulness-ի նպատակն է վերստեղծել լողանքի ամենասպասված դրական ազդեցություններից մի քանիսը՝ առանց ջրի մեջ ընկղմվելու՝ ցանկացած ժամի, ցանկացած եղանակին, յուրաքանչյուրի համար, ով էկրան ունի։",
+        "conclusionLabel": "Եզրակացություն՝",
+        "cost": {
+          "body": "Շվեդական հանրային լողավազանների մուտքի գները զգալիորեն աճել են գնաճի և էներգիայի գների հետ՝ սովորաբար 70–200 SEK մեծահասակի մեկ այցի համար, իսկ սեզոնային աբոնեմենտները՝ 1 500–3 000 SEK։ Նույնիսկ ուսանողների, թոշակառուների և բժշկի նշանակմամբ ֆիզիկական ակտիվության (FaR) զեղչերով գները շատերի համար անմատչելի են։",
+          "title": "Արժեք"
+        },
+        "dressCodes": {
+          "body": "Հիգիենայի և անվտանգության կանոնները լողավազանի հագուստը սահմանափակում են լողազգեստի գործվածքներով (լայկրա/սպանդեքս), քանի որ սովորական բամբակե հագուստը մասնիկներ է արտանետում, մանրէներ է կրում և, ջրից ծանրանալով, մեծացնում է խեղդվելու վտանգը։ Միևնույն ժամանակ այցելուների աճող մասը կրոնական, մշակութային կամ նեյրոբազմազանության պատճառներով նախընտրում է մարմինն ավելի ամբողջությամբ ծածկող լողազգեստ։ Առաջացած լարվածությունն իսկապես վիճահարույց է եղել․ հաստատություններն ավելի հաճախ առաջարկում են ամբողջությամբ ծածկող լողազգեստներ (օրինակ՝ բուրկինի) վարձույթով, ինչպես նաև հատուկ հանգիստ կամ խմբային ժամեր։",
+          "title": "Հագուստի կանոններ և ներառականություն"
+        },
+        "hygiene": {
+          "body": "Ընդհանուր ջուրը և ընդհանուր տարածքները (հանդերձարաններ, հատակներ, կահույք) վարակի ռիսկ են պարունակում՝ մաշկային հիվանդություններից մինչև ջրով փոխանցվող լուրջ հիվանդություններ։ Մանրէների դեմ օգտագործվող քլորն ինքն էլ մտահոգություններ է առաջացնում մշտական այցելուների և անձնակազմի համար։",
+          "title": "Հիգիենա"
+        },
+        "overcrowding": {
+          "body": "Քանի որ լողանքն այդքան տարածված է, լողավազաններն ու լողափերը աշխատանքային ժամերից դուրս և տոներին խիստ գերբեռնված են, ինչը մեծացնում է մանրէների քանակը, բախման ու խեղդվելու ռիսկը և աղմուկը, որն ինքնին հեռու է պահում մարդկանց, ում համար ամբոխը դժվար է։",
+          "title": "Գերբեռնվածություն"
+        },
+        "p1": "Լողանքը հազվագյուտ գործունեություն է։ Տաք ջրի մեջ ընկղմվելը միաժամանակ ներգրավում է բազմաթիվ զգայարաններ և, ի տարբերություն ֆիզիկական ակտիվության մեծ մասի, առաջացնում է հանգստության, թուլացման, անկշռության և մեղմ մերսման զգացողություններ։ Շատերի համար ջրում անցկացրած ժամանակը բարեկեցության հիմնաքարն է, և լողը վաղուց ի վեր ամենատարածված ժամանցային զբաղմունքներից է։",
+        "p2": "Սակայն Aquafulness-ի հիմքում ընկած ուսումնասիրությունը թվարկում է իրական լողանքի նույնքան երկար խոչընդոտների և թերությունների ցանկ՝",
+        "safety": {
+          "body": "Խեղդվելը ջրի ամենալուրջ վտանգն է՝ թե՛ լողավազաններում, թե՛ բաց ջրում։ Չափազանց ուշ, կամ գրեթե չափազանց ուշ, եկած փրկությունը կարող է նշանակել մահ կամ ցմահ հաշմանդամություն։ Այդ պատճառով լողավազաններում աշխատում են փրկարարներ, պահպանվում են հագուստի կանոններ և սահմանափակվում է լողորդների թիվը։",
+          "title": "Անվտանգություն"
+        },
+        "title": "Ինչու՞ լողանալ թվայնորեն",
+        "travel": {
+          "body": "Տաք ջուր փնտրելը արտերկրում՝ Գրան Կանարիա, Թաիլանդ, Մայորկա, շվեդական ընտանիքին արժենում է մոտավորապես 28 000–150 000 SEK մեկ շաբաթի համար, որն ավելի ու ավելի հաճախ ֆինանսավորվում է վարկով։ Ավելացրեք վիզաներ, ապահովագրություն կործանարար հիվանդանոցային հաշիվների դեմ, անծանոթ իրավական համակարգեր, ուժեղ արև և օվկիանոսի վտանգներ՝ հետհոսքերից մինչև խայթող ծովային կենդանիներ։ Ուսումնասիրությունը նաև նշում է, որ 2020-ականների աշխարհաքաղաքական ցնցումները՝ համավարակը, պատերազմը Ուկրաինայում, լարվածության սրումը Մերձավոր Արևելքում, արտասահմանյան ճամփորդությունները դարձրել են ավելի ռիսկային և անորոշ, քան վերջին տասնամյակներում։",
+          "title": "Ճամփորդություն"
+        }
+      },
+      "section2": {
+        "audiovisual": {
+          "body": "այն, ինչը լավագույնս է աշխատում։ Ձայնը և պատկերը ուժեղացնում են միմյանց, այնպես որ ոչ մի ալիք ստիպված չէ միայնակ կրել փորձառությունը։",
+          "term": "Աուդիովիզուալ համակցություն"
+        },
+        "auditory": {
+          "body": "պատմականորեն ամենատարածված մեթոդը՝ 1980-ականների ծովի ալիքների ձայնագրություններով ձայներիզներից մինչև ժամանակակից գեներատիվ ձայնային լանդշաֆտների հավելվածներ։ Արդյունավետ է, բայց դեռ հենվում է երևակայության վրա՝ պատկերը լրացնելու համար, ինչը ճանաչողական ջանք է պահանջում։",
+          "term": "Լսողական խթանում"
+        },
+        "conclusion": "Aquafulness-ը կառուցված է աուդիովիզուալ համակցության վրա։",
+        "imagination": {
+          "body": "ամենապարզունակ մեթոդը։ Այն աշխատում է, բայց պահանջում է շեղումներից ազատություն և ճանաչողականորեն թանկ է․ լավագույնս հաջողվում է, երբ մարդն արդեն հանգիստ է։",
+          "term": "Երևակայություն"
+        },
+        "p1After": ", և այն ուսումնասիրում է այդ «սերմանման» հիմնական ալիքները՝",
+        "p1Before": "Առանց ջրի լողանքի հոգեկան ազդեցությունն առաջացնելու համար փորձառությունը պետք է ակտիվացնի նույն ասոցիացիաները, որոնք միտքը կապում է իրական լողանքի հետ։ Լողանքի զգացողությունն արհեստականորեն առաջացնելու ուսումնասիրության տերմինն է",
+        "p1Emphasis": "«սերմանում» (seeding)",
+        "title": "Մեթոդաբանություն․ ջրի զգացողության սերմանում",
+        "visual": {
+          "body": "ջրի տեսքն ինքնին հանգստացնող է․ ուսումնասիրությունը վկայակոչում է օվկիանոսին նայելու այսպես կոչված «կապույտ մտքի» (blue mind) էֆեկտը։",
+          "term": "Տեսողական խթանում"
+        }
+      },
+      "section3": {
+        "p1": "Ապա ուսումնասիրությունը տալիս է ավելի խորը հարց․ ի՞նչն է իրականում հանգստացնողը ջրի մեջ։",
+        "p2After": "։ Հանգիստ տաք ջրի զգացվող որակները՝ անկշռություն, սահունություն, պահված, տարված և խնամված լինելու զգացում, որը, թերևս, արմատներով հասնում է մինչև նախածննդյան փորձառություն, բոլորն ունեն մեկ ընդհանուր ֆիզիկական ստորագրություն․ հանգիստ ջրի հոսքը և ուժը սինուսոիդային տատանում են։ Լինի դա ջրի շարժմանը նայելը, դրա շառաչը լսելը, թե զգալը, թե ինչպես է այն ձեզ տանում, զգայարաններին հասնող խթանը սահուն է, պարբերական և կանխատեսելի։ Տեսության համաձայն՝ այս տատանումը դիտողին լարում է նույն հանգստության վրա։",
+        "p2Before": "Դրա պատասխանը, որն առաջարկվում է որպես անձնական տեսություն, ոչ թե հաստատված գիտություն, դա",
+        "p2Emphasis": "սինուսոիդն է",
+        "p3After": "այս խթանման առաջացրած հանգստացած վիճակի համար։",
+        "p3Before": "Ուսումնասիրությունը ներմուծում է",
+        "p3Emphasis": "«aquaful» տերմինը",
+        "title": "Սինուսոիդային տատանումների տեսությունը և «aquaful» վիճակը"
+      },
+      "section4": {
+        "footerAfter": "։",
+        "footerBefore": "Այս հավելվածը («Aquafulness Core») իրականացնում է նույն ալգորիթմը բրաուզերում three.js-ով և WebGL-ով՝ զրոյից վերակառուցելով օրիգինալ",
+        "footerLinkText": "Godot-ի վրա հիմնված Aquafulness-ը",
+        "footerMiddle": "վեբի համար։ Թե ինչու են այս տեխնիկաները նախատեսված լողալու զգացողություն տալու համար, նկարագրված է",
+        "footerPageLink": "ընկալման էջում",
+        "p1": "Տեսությունից դիզայն․ լուծումը ուսումնասիրության մեջ ձևակերպված է պարզ՝",
+        "p2": "Կոնկրետ դա նշանակում է՝",
+        "quote": "Ստեղծել աուդիովիզուալ թվային փորձառություն, որը նման է տաք լճում ընկղմված լողորդի տեսանկյունին։ Ընդգծել գույները՝ իրական ջրի բաց շագանակագույնից կապույտ բնույթը, և թույլ տալ, որ այդ պատկերը լինի վերադիր մի տեսարանի, որտեղ պրոյեկցիան սահուն շարժվում է ալիքի պես, որպեսզի առաջացնի ջրի մեջ ընկղմված լինելու կինեսթետիկ ընկալում, ջուր, որը քեզ հետ հոսում է առաջ ու հետ՝ խնամված լինելու զգացում, ճոճվող շարժում։",
+        "quoteEmphasis": "Սա է հիմնական ալգորիթմը։",
+        "steps": [
+          "Առաջին դեմքի տեսախցիկ՝ լողորդի բարձրության վրա, ծովի կամ լճի տեսարանում։",
+          "Տեսախցիկի դիրքը կառավարվում է սահուն պարբերական շարժումով՝ ճոճելով ամբողջ ցուցադրվող պատկերը այնպես, ինչպես ճոճվում է ջրի վրա լողացող մարմինը։",
+          "Ջրի մակերեսներ, որոնց գագաթներն ու տեքստուրաները շարժվում են դանդաղ սինուսոիդային ալիքներով՝ ջրի բնական գույներով։",
+          "Ներքևում՝ օվկիանոսի և քամու կրկնվող ձայներ։"
+        ],
+        "title": "Հիմնական ալգորիթմը"
+      },
+      "title": "Նախապատմություն և նպատակ․ թվային լողանք"
+    },
+    "index": {
+      "card1": {
+        "bodyAfter": "մեթոդաբանությունը, սինուսոիդային տատանումների տեսությունը և «aquaful» վիճակը, որը հավելվածը փորձում է առաջացնել։",
+        "bodyBefore": "Թվային լողանքի գաղափարը, նախագծի հիմքում ընկած ուսումնասիրությունը,",
+        "bodyEmphasis": "«սերմանման»",
+        "title": "1. Նախապատմություն և նպատակ"
+      },
+      "card2": {
+        "body": "Ինչպես է վիզուալիզացիան կառուցված սեփական շարժման տեսողական զգացողության շուրջ․ դանդաղ համաձայնեցված օպտիկական հոսք, ամբողջ տեսադաշտի ճոճում և տաք ջրում լողալու զգացողությունը վերստեղծելու նպատակ։",
+        "title": "2. Օպտիկական հոսք և կինեսթետիկ շարժում"
+      },
+      "card3": {
+        "body": "Իրական, գրախոսված ուսումնասիրություններ օպտիկական հոսքի, վեկցիայի, ճոճման/վեստիբուլյար խթանման և ջրին նայելու մասին՝ Հարվարդյան ոճի մեջբերումներով և PubMed/DOI հղումներով։",
+        "title": "3. Գիտական աղբյուրներ"
+      },
+      "disclaimerBody": "ստորև ամեն ինչ նկարագրում է դիզայնի մտադրություն՝ հիմնված նախագծի հեղինակի անձնական փորձի վրա, ինչպես նաև ընկալման ընդհանուր հայտնի հասկացություններ՝ օգտագործված որպես ոգեշնչման աղբյուր։ Բժշկական պնդումներ չեն արվում։ Aquafulness-ը բժշկական սարք կամ թերապիա չէ, և այստեղ հանգստության, թուլացման կամ բարեկեցության մասին ոչ մի պնդում չպետք է ընկալվի որպես կլինիկորեն հաստատված արդյունք։",
+      "disclaimerLabel": "Պատասխանատվության սահմանափակում՝",
+      "footerAfter": "-ի հետ, որտեղից էլ սկիզբ է առնում այս փաստաթղթավորումը։",
+      "footerBefore": "Այս հավելվածը («Aquafulness Core») կիսում է իր տեսությունը օրիգինալ Godot-ի վրա հիմնված",
+      "footerLinkText": "Aquafulness",
+      "intro": "Սա Aquafulness-ի հիմքում ընկած տեսությունն է՝ որտեղից է գաղափարը և ընկալման որ սկզբունքների վրա է հենվում դիզայնը՝ օպտիկական հոսք և կինեսթետիկ շարժում։",
+      "title": "Փաստաթղթեր"
+    },
+    "nav": {
+      "backToAbout": "Մասին",
+      "backToApp": "Վերադառնալ հավելված",
+      "backToDocs": "Փաստաթղթեր"
+    },
+    "opticFlow": {
+      "disclaimerBody": "այս էջը նկարագրում է դիզայնի դատողություններ՝ հիմնված նախագծի հեղինակի անձնական փորձի և ընկալման ընդհանուր հայտնի հասկացությունների վրա, որոնք այստեղ օգտագործվում են որպես ոգեշնչում։ Այն բժշկական պնդումներ չի պարունակում։ Aquafulness-ը կլինիկորեն չի գնահատվել․ ստորև ոչինչ չի պնդում թերապևտիկ ազդեցություն, և անհատական փորձառությունը կտարբերվի։",
+      "disclaimerLabel": "Պատասխանատվության սահմանափակում՝",
+      "furtherReading": {
+        "after": "էջը՝ իրական, գրախոսված ուսումնասիրությունների համար՝ Հարվարդյան ոճի մեջբերումներով և PubMed/DOI հղումներով։",
+        "before": "Վերևում օգտագործված տերմինները՝ օպտիկական հոսք, վեկցիա և դանդաղ վեստիբուլյար («ուղղահայաց ճոճում») խթանում, հաստատված են ընկալման և քնի գիտական գրականության մեջ, թեև Aquafulness-ի վրա չեն ստուգվել։ Տե՛ս",
+        "link": "Գիտական աղբյուրներ"
+      },
+      "section1": {
+        "p1After": ", այն է, որ տեսողությունն ու լսողությունը, ճիշտ արված լինելու դեպքում, կարող են արթնացնել մնացածի հիշողությունը։ Ուղեղը, որը լողացել է տաք լճում, գիտի, թե ինչպիսին է այդ ամբողջական զգայական փաթեթը․ բավականաչափ արտահայտիչ աուդիովիզուալ հատվածը հրավիրում է նրան լրացնել մնացածը։",
+        "p1Before": "Իրական լողանքը բազմազգայական է՝ մաշկի ջերմաստիճան, լողունակություն, որը թեթևացնում է հոդերը, հիդրոստատիկ ճնշում, ճոճվելու վեստիբուլյար ազդանշան, ջրի ձայնը, դրա տեսքը։ Էկրանը և բարձրախոսը կարող են դիմել այդ ալիքներից միայն երկուսին։ Aquafulness-ի խաղադրույքը, որը ուսումնասիրությունն անվանում է",
+        "p1Emphasis": "«սերմանում»",
+        "p2": "Հարցն այն է, թե ինչ է նշանակում «ճիշտ արված»։ Aquafulness-ի պատասխանը երեք մասից է՝ համաձայնեցված օպտիկական հոսք, ամբողջ տեսադաշտի տատանում և սինուսոիդը՝ որպես հանգիստ ջրի ընդհանուր ստորագրություն։",
+        "title": "Դիզայնի խնդիրը"
+      },
+      "section2": {
+        "layer1": {
+          "body": "Տեսախցիկի բարձրությունը հետևում է սահուն պարբերական տատանման, այնպես որ ցուցադրվող պատկերի յուրաքանչյուր պիքսել միասին տեղաշարժվում է վեր ու վար՝ իրական ալեկոծության սահուն արագացման պրոֆիլով։ Ամբողջ տեսադաշտի համաձայնեցված շարժումը հենց այն խթանների դասն է, որը տեսողական համակարգը համարում է սեփական շարժման, այլ ոչ թե օբյեկտների շարժման ապացույց։",
+          "term": "Ամբողջ տեսադաշտի ճոճում։"
+        },
+        "layer2": {
+          "body": "Ջրի տեքստուրան և տեղաշարժը դանդաղ և անընդհատ սահում են մակերեսով։ Սա լողացող դիտողի կողքով անցնող ջրի դասական լամինար հոսքի նախշն է՝ անշտապ, միատեսակ, անվերջ։ Չկա ոչ նպատակակետ, ոչ իրադարձություն․ հոսքը միայն ազդարարում է, որ ջուրը կենդանի է և տանում է ձեզ։",
+          "term": "Մակերեսի հոսք։"
+        },
+        "layer3": {
+          "body": "Ջրի մակերեսն ինքը բարձրանում և իջնում է վերադրված ալիքների ինտերֆերենցիոն նախշով, այս հավելվածում՝ ուղղորդված ալիքային սպեկտրից վերցված սինուսոիդների գումար, այնպես որ մոտակա կատարները և հեռավոր փոսերը շարժվում են հակափուլով, ինչպես իրական ալեկոծությունը, ինչը հոսքի դաշտին տալիս է համոզիչ խորության կառուցվածք՝ հարթ ոլորման փոխարեն։",
+          "term": "Ալեկոծում։"
+        },
+        "p1Body": "շարժման պատկերն է ամբողջ տեսադաշտում, որը դիտողն ընկալում է, երբ ինքը կամ իր շրջապատը շարժվում է։ Սա այն ամենաուժեղ տեսողական ազդանշաններից է, որոնցով ուղեղը որոշում է սեփական շարժումը․ առջևի կետից ընդարձակվող հոսքի դաշտը ընկալվում է որպես առաջ շարժում․ ամբողջ տեսարանը, որը մեղմորեն տեղաշարժվում է վեր, ընկալվում է որպես սուզվել, իսկ վար՝ որպես բարձրանալ։",
+        "p1Term": "Օպտիկական հոսքը",
+        "p2": "Aquafulness-ը իր օպտիկական հոսքը կառուցում է երեք շերտից՝",
+        "p3After": "։",
+        "p3Before": "Միասին դրանք ստեղծում են լողորդի օպտիկական հոսքի հատուկ «սննդակարգ»՝ գլոբալ, դանդաղ, պարբերական, համաձայնեցված։ Տեսարանում ոչինչ կտրուկ չի շարժվում․ ոչինչ սակկադ չի պահանջում․ ոչինչ չի խախտում վերջին վայրկյանների ձևավորած կանխատեսումը։ Ուսումնասիրության բառապաշարով՝ տեսողական ալիքը սնվում է",
+        "p3Emphasis": "մաքուր սինուսոիդային տատանումով",
+        "title": "Օպտիկական հոսք․ ջրի միջով շարժման տեսողական ստորագրությունը"
+      },
+      "section3": {
+        "bullet1After": ", ոչ թե տեսարանի օբյեկտների նկատմամբ, այնպես որ առաջացած մեկնաբանությունն է «իմ մարմինն է ճոճվում», ոչ թե «այն լողանը ճոճվում է»։",
+        "bullet1Before": "Ճոճումը կիրառվում է",
+        "bullet1Emphasis": "տեսախցիկի նկատմամբ",
+        "bullet2": "Ճոճումն ընթանում է դանդաղ, հարմարավետ ալեկոծության տեմպով՝ ճոճաթոռի կամ դանդաղ օրորվող օրորոցի ռիթմով, ոչ թե ծփանքի կամ տուրբուլենտության։ Այս տեսակի դանդաղ ճոճումը առօրյա փորձառության մեջ լայնորեն կապվում է հանգստացման հետ․ ուսումնասիրությունն այն հիմնավորում է ավելի անձնական՝ պահված և խնամված լինելու զգացումով, ենթադրելով, որ այն կարող է արմատներով հասնել նախածննդյան փորձառությանը։",
+        "bullet3": "Ալիքների բարձրությունը, արագությունը և ոճը կարգավորելի են հավելվածի կարգավորումներում, քանի որ հարմարավետության շեմերը տարբեր են․ նույն շարժումը, որը մեկի համար հաճելի օրորում է, մյուսի համար չափից շատ է։",
+        "p1After": "՝ սեփական շարժման համոզիչ պատրանք ֆիզիկական որևէ շարժման բացակայության պայմաններում (վագոնի էֆեկտ․ ձեր կողքի գնացքը շարժվում է, և ձեզ թվում է, թե դուք եք շարժվում)։ Վեկցիան կամուրջ է ջրին նայելուց դեպի այն զգացումը, որ ջուրը ձեզ տանում է։",
+        "p1Before": "Երբ տեսադաշտի մեծ մասը շարժվում է համաձայնեցված, դիտողները սովորաբար ապրում են",
+        "p1Emphasis": "վեկցիա",
+        "p2": "Aquafulness-ը միտումնավոր կառուցված է մեղմ, տատանողական վեկցիա հրավիրելու համար՝",
+        "p3After": "այստեղ նշանակում է սեփական մարմնի դիրքի և շարժման զգացողություն․ նպատակն այն չէ, որ օգտատերը ջուրը գեղեցիկ համարի, այլ որ նրա մարմինը ինչ-որ մակարդակում զգա ճոճումը։",
+        "p3Before": "Ուսումնասիրությունն ուղղակիորեն անվանում է ցանկալի արդյունքը․ ալիքի պես սահուն շարժվող պրոյեկցիան պետք է «առաջացնի ջրի մեջ ընկղմված լինելու կինեսթետիկ ընկալում, ջուր, որը քեզ հետ հոսում է առաջ ու հետ»՝ ճոճվող շարժում, խնամված լինելու զգացում։",
+        "p3Term": "Կինեսթետիկը",
+        "p4": "Դիզայնի երկու որոշում աջակցում են հարմարավետությանը այս առաջացված շարժման ընթացքում՝",
+        "predictability": {
+          "body": "Սինուսոիդային շարժումն առավելագույնս կանխատեսելի է․ ուղեղը մեկ-երկու ցիկլում որսում է ռիթմը, այնպես որ տեսողական-վեստիբուլյար անհամապատասխանությունը (աչքերը հաղորդում են ճոճման, ներքին ականջը՝ անշարժության մասին) մնում է մեղմ և սպասելի։ Անկանոն կամ արագացող շարժումը նույն անհամապատասխանությամբ է, որ սովորաբար անհարմարության է հանգեցնում․ մաքուր դանդաղ սինուսոիդը դրա գրեթե ամենամեղմ հնարավոր ձևն է։",
+          "term": "Կանխատեսելիություն։"
+        },
+        "stableFrame": {
+          "body": "Հեռախոսի կամ նոութբուքի էկրանին սարքի շրջանակը և դրա հետևի սենյակը մնում են տեսանելի և անշարժ, ինչը բնականաբար սահմանափակում է վեկցիան հաճելի, մասնակի զգացողությամբ՝ ապակայունացնողի փոխարեն։ Համապատասխանաբար, ամբողջությամբ պարփակող էկրանն այն միջավայրն է, որտեղ լողալու պատրանքը կարող է ամենաուժեղը դառնալ։",
+          "term": "Կայուն շրջանակ։"
+        },
+        "title": "Վեկցիա և կինեսթետիկ շարժում․ տեսնել շարժումը, զգալ շարժումը"
+      },
+      "section4": {
+        "p1": "Ինչու՞ պետք է սրանցից որևէ մեկը հանգստացնի։ Ուսումնասիրության դատողությունը՝ առաջարկված որպես անձնական տեսություն՝",
+        "p2After": "՝ անշտապ ճոճում, կենդանի մակերես, ջրի լույս, բազմաթիվ իրավիճակների համար, երբ իրական լողանքն անհասանելի է՝ ոչ այն ժամը, ոչ այն եղանակը, ոչ այն բյուջեն, գերբեռնված լողավազան, մարմին կամ միտք, որի համար հաստատությունը դժվար է, կամ պարզապես հինգ րոպեանոց դադար գրասեղանի մոտ։",
+        "p2Before": "Ուրեմն նպատակը համեստ է և կոնկրետ՝",
+        "p2Emphasis": "վիզուալիզացիայի միջոցով վերստեղծել լողանքի հանգստացնող ազդեցությունը",
+        "reason1": {
+          "body": "Բաց ջրի տեսքը՝ այսպես կոչված «կապույտ մտքի» դիտարկումը, հանգստացնում է մարդկանց մեծամասնությանը՝ անկախ շարժման որևէ պատրանքից։ Aquafulness-ը հենվում է դրա վրա իր բնական ներկապնակով՝ իրական լճի կամ օվկիանոսի բաց շագանակագույնից կապույտ գույներ, տաք երանգներ կիսաթափանցիկ կապտականաչ ջրի տակ, բարձրացված հագեցվածությամբ երկինք։",
+          "term": "Ջրին նայելն ինքնին հանգստացնում է։"
+        },
+        "reason2": {
+          "body": "Այն ամենը, ինչ հանգիստ լողանքը մատուցում է զգայարաններին՝ ալեկոծությունը, որը զգում ես, շառաչը, որը լսում ես, հոսքը, որը տեսնում ես, սահուն պարբերական տատանում է։ Տեսության համաձայն՝ նույն ստորագրությունը հասանելի ալիքներով (աչքեր և ականջներ) մատուցելը դիտողին լարում է այն վիճակի վրա, որը տալիս է ամբողջական ընկղմումը՝ այն վիճակի, որը ուսումնասիրությունն անվանում է «aquaful»։",
+          "term": "Հանգիստ ջրի ընդհանուր հայտարարը սինուսոիդն է։"
+        },
+        "reason3": {
+          "body": "Փորձառությունը կազմված է այնպես, որ համապատասխանի կոնկրետ, լավ վայրի հիշողությանը՝ տաք, բաց ջրում լողալուն։ Ձայնը ուժեղացնում է տեսողությունը․ օվկիանոսի և քամու ձայները ստեղծում են լսողական սինուսոիդային հիմք, որպեսզի պատկերները ստիպված չլինեն միայնակ կրել ասոցիացիան։ Սա այն աուդիովիզուալ համակցությունն է, որը ուսումնասիրությունը համարում է «սերմանման» ամենաարդյունավետ մեթոդը՝ ավելի ուժեղ, քան միայն ձայնը, որը դեռ ծանրաբեռնում է երևակայությունը, և ճանաչողականորեն շատ ավելի էժան, քան միայն երևակայությունը։",
+          "term": "Ասոցիացիան լրացնում է պատկերը։"
+        },
+        "title": "Հանգստացնող նպատակը․ վերստեղծել լողանքը"
+      },
+      "section5": {
+        "p1": "Արժե կրկնել նաև պատասխանատվության սահմանափակումից դուրս․ Aquafulness-ը չի պնդում, որ իջեցնում է արյան ճնշումը, բուժում է անհանգստությունը, փոխարինում է ֆիզիկական ակտիվությանը կամ տալիս է որևէ չափված կլինիկական ազդեցություն։ Սա վիզուալիզացիա է, որը կառուցված է մի մարդու ուշադիր դիտարկման վրա, թե ինչու է լողանքն այդպես զգացվում, և ընկալման լավ հայտնի գաղափարների վրա՝ օպտիկական հոսք, վեկցիա, դանդաղ ռիթմի հանգստացնող որակ, որոնք օգտագործվում են որպես արհեստ, ինչպես կինոռեժիսորն է դրանք օգտագործում, ոչ թե որպես բժշկություն։ Եթե այն ձեզ ձմռան կեսին երեք րոպե օվկիանոս է պարգևում, ուրեմն իր գործն արել է։",
+        "title": "Ինչ չէ սա"
+      },
+      "seeAlsoBefore": "Տե՛ս նաև՝",
+      "seeAlsoLink": "Նախապատմություն և նպատակ",
+      "title": "Օպտիկական հոսք և կինեսթետիկ շարժում"
+    },
+    "references": {
+      "groups": [
+        {
+          "citations": [
+            {
+              "text": "Wright, W.G., DiZio, P. and Lackner, J.R. (2005) 'Vertical linear self-motion perception during visual and inertial motion: more than weighted summation of sensory inputs', Journal of Vestibular Research, 15(4), pp. 185–195.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/16286700/"
+            },
+            {
+              "text": "Nakamura, S., Palmisano, S. and Kim, J. (2016) 'Relative visual oscillation can facilitate visually induced self-motion perception', i-Perception, 7(4), pp. 1–18. doi: 10.1177/2041669516661903.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/27698982/"
+            },
+            {
+              "text": "Wang, W., Yang, K. and Zhu, Y. (2021) 'Optimal frequency and amplitude of vertical viewpoint oscillation for improving vection strength and reducing neural constraints on gait', Entropy, 23(5), 541. doi: 10.3390/e23050541.",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8145014/"
+            },
+            {
+              "text": "Nooij, S.A.E., Pretto, P. and Bülthoff, H.H. (2018) 'More vection means more velocity storage activity: a factor in visually induced motion sickness?', Experimental Brain Research, 236(11), pp. 3031–3041. doi: 10.1007/s00221-018-5340-1.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30120498/"
+            }
+          ],
+          "note": "Միասին դրանք ցույց են տալիս, որ միայն տատանողական տեսողական շարժումը՝ առանց որևէ ֆիզիկական շարժման, առաջացնում է սեփական շարժման ընկալում, որ տեսակետի ուղղահայաց տատանումը (հավելվածի «ամբողջ տեսադաշտի ճոճումը») չափելիորեն ուժեղացնում է այդ պատրանքը, և, որպես վերապահում, որ ավելի ուժեղ վեկցիան կապված է նաև տեսողականորեն առաջացած ճոճախտի ավելի բարձր ռիսկի հետ, այդ պատճառով հավելվածը շարժումը պահում է դանդաղ և կարգավորելի՝ վեկցիայի ուժը առավելագույնի հասցնելու փոխարեն։",
+          "title": "Օպտիկական հոսք, վեկցիա և սեփական շարժման ընկալում"
+        },
+        {
+          "citations": [
+            {
+              "text": "Yang, A.H.X., Khwaounjoo, P. and Cakmak, Y.O. (2021) 'Directional effects of whole-body spinning and visual flow in virtual reality on vagal neuromodulation', Journal of Vestibular Research, 31(6), pp. 479–494. doi: 10.3233/VES-201574.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/34024797/"
+            },
+            {
+              "text": "Kuldavletova, O., Denise, P., Normand, H., Quarck, G. and Etard, O.M. (2023) 'Both whole-body rotation and visual flow induce cardiovascular autonomic response in human, but visual response is overridden by vestibular stimulation', Scientific Reports, 13, 4191. doi: 10.1038/s41598-023-31431-z.",
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10015060/"
+            }
+          ],
+          "note": "Երկու ուսումնասիրություններն էլ ցույց են տալիս, որ միայն օպտիկական հոսքը՝ առանց ֆիզիկական շարժման, չափելիորեն փոխում է թափառող նյարդի/պարասիմպաթիկ ակտիվությունը, որը համաձայնեցված տեսողական հոսքի «հանգստացնող» լինելու պնդման ֆիզիոլոգիական հիմքն է։",
+          "title": "Տեսողական հոսք և վեգետատիվ (թափառող նյարդի/պարասիմպաթիկ) արձագանք"
+        },
+        {
+          "citations": [
+            {
+              "text": "Bayer, L., Constantinescu, I., Perrig, S., Vienne, J., Vidal, P.-P., Mühlethaler, M. and Schwartz, S. (2011) 'Rocking synchronizes brain waves during a short nap', Current Biology, 21(12), pp. R461–R462. doi: 10.1016/j.cub.2011.05.012.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21683897/"
+            },
+            {
+              "text": "Omlin, X., Crivelli, F., Näf, M., Heinicke, L., Skorucak, J., Malafeev, A., Fernandez Guerrero, A., Riener, R. and Achermann, P. (2018) 'The effect of a slowly rocking bed on sleep', Scientific Reports, 8, 2156. doi: 10.1038/s41598-018-19880-3.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29391413/"
+            },
+            {
+              "text": "Perrault, A.A., Khani, A., Quairiaux, C., Kompotis, K., Franken, P., Mühlethaler, M., Schwartz, S. and Bayer, L. (2019) 'Whole-night continuous rocking entrains spontaneous neural oscillations with benefits for sleep and memory', Current Biology, 29(3), pp. 402–411.e3. doi: 10.1016/j.cub.2018.12.028.",
+              "url": "https://doi.org/10.1016/j.cub.2018.12.028"
+            },
+            {
+              "text": "van Sluijs, R.M., Rondei, Q.J., Schluep, D., Jäger, L., Riener, R., Achermann, P. and Wilhelm, E. (2020) 'Effect of rocking movements on afternoon sleep', Frontiers in Neuroscience, 13, 1446. doi: 10.3389/fnins.2019.01446.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/32038144/"
+            },
+            {
+              "text": "Subramaniam, A., Eberhard-Moscicka, A.K., Ertl, M. and Mast, F.W. (2023) 'Rocking devices and the role of vestibular stimulation on sleep — a systematic review', Clinical and Translational Neuroscience, 7(4), 40. doi: 10.3390/ctn7040040.",
+              "url": "https://doi.org/10.3390/ctn7040040"
+            }
+          ],
+          "note": "Այս ուսումնասիրությունները հավելվածի կենտրոնական համեմատության ուղղակի ապացուցողական հիմքն են․ դանդաղ (մոտ 0,25 Հց) պասիվ ճոճումը՝ նույն ցածր հաճախականության ուղղահայաց («ճոճում») շարժումը, որը տեսախցիկը կիրառում է ամբողջ տեսադաշտի նկատմամբ, չափելիորեն նպաստում է մարդկանց թուլացմանը, ավելի արագ քնելուն և ավելի խոր քնին և, ինչպես ենթադրվում է, գործում է ռիթմիկ վեստիբուլյար խթանման միջոցով։",
+          "title": "Ճոճում, վեստիբուլյար («ճոճում») խթանում, քուն և թուլացում"
+        },
+        {
+          "citations": [
+            {
+              "text": "Ulrich, R.S., Simons, R.F., Losito, B.D., Fiorito, E., Miles, M.A. and Zelson, M. (1991) 'Stress recovery during exposure to natural and urban environments', Journal of Environmental Psychology, 11(3), pp. 201–230. doi: 10.1016/S0272-4944(05)80184-7.",
+              "url": "https://doi.org/10.1016/S0272-4944(05)80184-7"
+            },
+            {
+              "text": "White, M.P., Smith, A., Humphryes, K., Pahl, S., Snelling, D. and Depledge, M. (2010) 'Blue space: the importance of water for preference, affect, and restorativeness ratings of natural and built scenes', Journal of Environmental Psychology, 30(4), pp. 482–493. doi: 10.1016/j.jenvp.2010.04.004.",
+              "url": "https://doi.org/10.1016/j.jenvp.2010.04.004"
+            }
+          ],
+          "note": "Ուլրիխի հիմնարար ուսումնասիրությունը ցույց է տալիս, որ բնական տեսարանների տեսանյութերն ապահովում են սթրեսից ավելի արագ ֆիզիոլոգիական վերականգնում, քան քաղաքային տեսարանների տեսանյութերը․ Ուայթը և համահեղինակները պարզել են, որ ջուր պարունակող տեսարանները նախընտրության, դրական աֆեկտի և ընկալվող վերականգնողականության ավելի բարձր գնահատականներ են ստանում, քան համարժեք տեսարանները՝ առանց ջրի, ինչը ջրին նայելու «կապույտ մտքի» էֆեկտի ուղղակի էմպիրիկ հիմնավորումն է՝ անկախ շարժման որևէ պատրանքից։",
+          "title": "Ջրին նայելը և վերականգնումը սթրեսից («կապույտ միտք»)"
+        }
+      ],
+      "intro": "Իրական, գրախոսված ուսումնասիրություններ՝ կապված նախորդ էջերում նշված ընկալման հասկացությունների հետ՝ օպտիկական հոսք, վեկցիա և ցածր հաճախականության (ճոճում/«ուղղահայաց ճոճում») վեստիբուլյար խթանում, ինչպես նաև ջրին նայելու «կապույտ մտքի» դիտարկման հետ։ Մեջբերումները Հարվարդյան ոճով են, յուրաքանչյուրը՝ PubMed/PMC կամ հրատարակչի DOI հղումով։",
+      "scopeNoteBody": "Այստեղ նշված ոչ մի ուսումնասիրություն չի անցկացվել Aquafulness-ի վրա, և ոչ մեկը չի ստուգում հատկապես օվկիանոսում լողալու վիզուալիզացիա։ Դրանք հաստատում են առանձին ընկալողական և ֆիզիոլոգիական ազդեցություններ՝ որ համաձայնեցված օպտիկական հոսքը և վեկցիան կարող են առաջանալ տեսողականորեն, որ դանդաղ ճոճումը/վեստիբուլյար խթանումը կապված են թուլացման և քնելու հետ, և որ ջրին ու բնությանը նայելը կապված է սթրեսից վերականգնման հետ, որոնք դիզայնը միավորում է համանմանությամբ։ Ինչպես նշված է այս հավելվածի այլ տեղերում պատասխանատվության սահմանափակումներում, սա դիզայնի դատողություն է՝ հիմնված առկա գրականության և անձնական փորձի վրա, ոչ թե կլինիկական պնդում Aquafulness-ի մասին։",
+      "scopeNoteLabel": "Ծանոթագրություն ընդգրկման մասին՝",
+      "seeAlsoBefore": "Տե՛ս նաև՝",
+      "seeAlsoLink": "Օպտիկական հոսք և կինեսթետիկ շարժում",
+      "title": "Գիտական աղբյուրներ"
+    }
+  },
+  "edgeFilter": {
+    "dir": {
+      "x": "ԿՈՂԵՐ X-Ի ԵՐԿԱՅՆՔՈՎ",
+      "y": "ԿՈՂԵՐ Y-Ի ԵՐԿԱՅՆՔՈՎ (ՈՒՂՂԱՀԱՅԱՑ)",
+      "z": "ԿՈՂԵՐ Z-Ի ԵՐԿԱՅՆՔՈՎ",
+      "other": "ԱՅԼ ԿՈՂԵՐ (ԱՆԿՅՈՒՆԱԳԾԱՅԻՆ)"
+    },
+    "range": "ՍԱՀՄԱՆԱՓԱԿԵԼ ՏԱՐԱԾՔՈՎ",
+    "min": "{{axis}} ՍԿՍԱԾ",
+    "max": "{{axis}} ՄԻՆՉԵՎ"
+  },
+  "hud": {
+    "audioMuteAria": "Անջատել ձայնը",
+    "audioOffTitle": "Ձայնն անջատված է",
+    "audioOnTitle": "Ձայնը միացված է",
+    "audioUnmuteAria": "Միացնել ձայնը",
+    "cameraDrawer": {
+      "closeAria": "Փակել տեսախցիկի կարգավորումները",
+      "closeLabel": "ՓԱԿԵԼ",
+      "openAria": "Բացել տեսախցիկի կարգավորումները"
+    },
+    "fullscreenEnterAria": "Լիաէկրան",
+    "fullscreenExitAria": "Դուրս գալ լիաէկրանից",
+    "intervalFixedLabel": "Ինտերվալ {{n}}/{{total}}",
+    "intervalInfiniteLabel": "Ինտերվալ {{n}}",
+    "intervalRemaining": "մնաց {{time}}",
+    "joystick": {
+      "swingXZ": "ՃՈՃԱՆԱԿ XZ",
+      "autoAlternate": "ԱՎՏՈՓՈԽ.",
+      "current": "ՀՈՍԱՆՔ",
+      "freeFall": "ԱԶԱՏ ԱՆԿՈՒՄ",
+      "heave": "ԲԱՐՁՐԱՑՈՒՄ",
+      "jump": "ՑԱՏԿ",
+      "levelDrift": "ՄԱԿԱՐԴԱԿԻ ԴՐԵՅՖ",
+      "look": "ՀԱՅԱՑՔ",
+      "lookSpin": "ՀԱՅԱՑՔԻ ՊՏՈՒՅՏ",
+      "tornadoCenter": "ԴԵՊԻ ԿԵՆՏՐՈՆ",
+      "nav": "ՆԱՎ.",
+      "noclipDriftXZ": "ԴՐԵՅՖ XZ",
+      "noclipDriftY": "ԴՐԵՅՖ Y",
+      "reverseRise": "ՀԱԿԱՌԱԿ ԲԱՐՁՐԱՑՈՒՄ",
+      "sway": "ՕՐՈՐՈՒՄ",
+      "waveDirection": "ԱԼԻՔԻ ՈՒՂՂ.",
+      "airflow": "ՕԴԻ ՀՈՍՔ",
+      "body": "ՄԱՐՄԻՆ"
+    },
+    "loading": "ԲԵՌՆՎՈՒՄ Է…",
+    "offline": "ԱՆՑԱՆՑ",
+    "phoneCloseAria": "Փակել հեռախոսը",
+    "phoneCloseTitle": "Փակել հեռախոսը",
+    "phoneOpenAria": "Բացել հեռախոսը",
+    "phoneOpenTitle": "Բացել հեռախոսը (bathOS, հեռարձակում էկրաններին)",
+    "respawnAria": "Վերադառնալ սկզբնակետ",
+    "settingsCloseAria": "Փակել կարգավորումները",
+    "settingsCloseLabel": "ՓԱԿԵԼ",
+    "settingsOpenAria": "Բացել կարգավորումները",
+    "settingsOpenLabel": "ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ",
+    "shareBathAria": "Կիսվել լողանքի հղումով",
+    "slider": {
+      "frequency": "ՀԱՃԱԽՈՒԹՅՈՒՆ",
+      "tempo": "ՏԵՄՊ",
+      "wave": "ԱԼԻՔ"
+    },
+    "timeTravelOpenAria": "Բացել ժամանակի ճամփորդությունը",
+    "tornadoToggle": {
+      "tornado": "ՏՈՐՆԱԴՈ",
+      "whirlpool": "ՋՐԱՊՏՈՒՅՏ"
+    },
+    "totalLabel": " · Ընդամենը ",
+    "driftStop": "ԿԱՆԳՆԵՑՆԵԼ ԴՐԵՅՖԸ",
+    "streamify": {
+      "exitWhirlpool": "ԴՈՒՐՍ ԳԱԼ ՋՐԱՊՏՈՒՅՏԻՑ",
+      "exitCurrent": "ԴՈՒՐՍ ԳԱԼ ՀՈՍԱՆՔԻՑ"
+    },
+    "levelReset": "ՎԵՐԱԿԱՅԵԼ ՄԱԿԱՐԴԱԿԸ",
+    "drawerTab": {
+      "sky": "ԵՐԿԻՆՔ",
+      "level": "ՄԱԿԱՐԴԱԿ"
+    },
+    "torusToggleAria": "Միացնել/անջատել լողավազանի օղակները"
+  },
+  "interval": {
+    "type": {
+      "fixed": "ՖԻՔՍՎԱԾ ԻՆՏԵՐՎԱԼՆԵՐ",
+      "infinite": "ԱՆՎԵՐՋ"
+    }
+  },
+  "language": {
+    "da": "Դանիերեն",
+    "en": "Անգլերեն",
+    "fi": "Ֆիններեն",
+    "label": "ԼԵԶՈՒ",
+    "no": "Նորվեգերեն",
+    "sv": "Շվեդերեն",
+    "de": "Գերմաներեն",
+    "ru": "Ռուսերեն",
+    "uk": "Ուկրաիներեն",
+    "hy": "Հայերեն"
+  },
+  "licenses": {
+    "backToAbout": "Մասին",
+    "backToApp": "Վերադառնալ հավելված",
+    "columns": {
+      "license": "Լիցենզիա",
+      "package": "Փաթեթ",
+      "version": "Տարբերակ"
+    },
+    "count": "Բաց կոդով փաթեթներ՝ {{count}}",
+    "intro": "Aquafulness-ը հնարավոր դարձավ բազմաթիվ հրաշալի ազատ և բաց կոդով ծրագրերի շնորհիվ։ Քանի որ դրանցից որոշները պահանջում են հղում կամ լիցենզիա ներառել, մենք ցանկանում ենք պատիվ տալ բոլոր այն հրաշալի ծրագրերին, որոնք հնարավոր դարձրին այս հավելվածը․ ահա ամբողջական ցանկը։",
+    "tableHeading": "Փաթեթներ",
+    "title": "Երրորդ կողմի լիցենզիաներ"
+  },
+  "live": {
+    "badge": "ՈՒՂԻՂ ԵԹԵՐ",
+    "cellsUnit": "բջիջ",
+    "followerFlow": "Ցի հոսք 28 մլրդ հետևորդների",
+    "viewerBillion": " ՄԼՐԴ",
+    "viewerMillion": " ՄԼՆ",
+    "viewerThousand": " ՀԶ."
+  },
+  "offline": {
+    "downloadDismiss": "Փակել",
+    "downloadPercent": "Ավարտված է {{percent}}%",
+    "downloadTitle": "Ներբեռնվում է անցանց օգտագործման համար"
+  },
+  "options": {
+    "backdrop": {
+      "off": "ԱՆՋ.",
+      "vanern": "Վեներն"
+    },
+    "bottom": {
+      "clouds": "Ամպեր",
+      "coral": "Մարջան",
+      "custom": "Սեփական",
+      "darkBottom": "Մուգ հատակ",
+      "lightSand": "Բաց ավազ",
+      "off": "ԱՆՋ.",
+      "sand": "Ավազ",
+      "stone": "Քար"
+    },
+    "torusTexture": {
+      "off": "ԱՆՋ.",
+      "sand": "Ավազ"
+    },
+    "waterColor": {
+      "archipelago": "Արշիպելագ",
+      "caribbean": "Կարիբյան",
+      "deepSea": "Խորը ծով",
+      "mediterranean": "Միջերկրական",
+      "nordic": "Հյուսիսային ծով",
+      "tropical": "Արևադարձային"
+    },
+    "waterSound": {
+      "advanced": "Ընդլայնված",
+      "ocean": "Օվկիանոս",
+      "simple": "Պարզ"
+    }
+  },
+  "phone": {
+    "addLabel": "Ավելացնել",
+    "appRemote": "Հեռակառավարում",
+    "appScreens": "Էկրաններ",
+    "appSettings": "Կարգավորումներ",
+    "backTitle": "Հետ",
+    "bathOS": "bathOS",
+    "bookmarkTitle": "Էջանիշ",
+    "castTitle": "Հեռարձակել էկրանին",
+    "closeTitle": "Փակել",
+    "emptyScreen": "(դատարկ էկրան)",
+    "forwardTitle": "Առաջ",
+    "homeTitle": "Գլխավոր",
+    "lockScreen": "Կողպման էկրան",
+    "lockTitle": "Կողպել",
+    "menuTitle": "Ընտրացանկ",
+    "mobileLabel": "Բջջային",
+    "namePlaceholder": "Անուն",
+    "newMobile": "Նոր բջջային",
+    "newSmartTv": "Նոր սմարթ հեռուստացույց",
+    "removeAllScreens": "Հեռացնել բոլոր էկրանները",
+    "resizeTitle": "Փոխել չափը",
+    "rotateTitle": "Պտտել (ուղղահայաց/հորիզոնական)",
+    "searchOrEnterUrl": "Որոնեք կամ մուտքագրեք վեբ հասցե",
+    "searchOrEnterUrlShort": "Որոնում կամ հասցե",
+    "searchPlaceholder": "Որոնում",
+    "signalTitle": "Ազդանշան",
+    "title": "ՀԵՌԱԽՈՍ",
+    "tvLabel": "ՀԵՌՈՒՍՏԱՑՈՒՅՑ",
+    "unlockHint": "Հպեք ապակողպելու համար",
+    "urlPlaceholder": "Վեբ հասցե"
+  },
+  "presets": {
+    "auditLoadConfirm": "Սա կփոխարինի ձեր ընթացիկ կարգավորումները, դիրքը և հայացքը։ Չպահպանված փոփոխությունները կկորչեն։",
+    "auditLoadConfirmTitle": "Վերականգնե՞լ այս պատկերը",
+    "auditNamePrompt": "Անվանել պատկերը՝",
+    "auditReasons": {
+      "automatic": "Ավտոմատ",
+      "export": "Արտահանված",
+      "resume": "Վերադարձ հավելված",
+      "session": "Սեանսը սկսվեց",
+      "share": "Կիսված"
+    },
+    "auditTrail": "ՊԱՏՄՈՒԹՅՈՒՆ",
+    "all": "ԲՈԼՈՐ ԿԱՐԳԱՎՈՐՈՒՄՆԵՐԸ",
+    "chooseAuditEntry": "ԸՆՏՐԵԼ ՊԱՏԿԵՐ…",
+    "choosePreset": "ԸՆՏՐԵԼ ՊԱՀՊԱՆՎԱԾԸ…",
+    "chooseState": "ԸՆՏՐԵԼ ՊԱՀՊԱՆՎԱԾԸ…",
+    "copied": "ՊԱՏՃԵՆՎԱԾ Է։",
+    "copyLink": "ՊԱՏՃԵՆԵԼ ՀՂՈՒՄԸ",
+    "delete": "ՋՆՋԵԼ",
+    "deleteConfirm": "Ջնջե՞լ այս պահպանված նախադրվածքը",
+    "deleteStateConfirm": "Ջնջե՞լ այս պահպանված վիճակը",
+    "export": "ԱՐՏԱՀԱՆԵԼ",
+    "exportAll": "ԱՐՏԱՀԱՆԵԼ ԱՄԲՈՂՋԸ",
+    "exportAuditTrail": "ԱՐՏԱՀԱՆԵԼ ՊԱՏՄՈՒԹՅՈՒՆԸ",
+    "generateLink": "ՍՏԵՂԾԵԼ ՀՂՈՒՄ",
+    "generating": "ՍՏԵՂԾՎՈՒՄ Է…",
+    "import": "ՆԵՐՄՈՒԾԵԼ",
+    "invalidLibraryFile": "Ֆայլը չհաջողվեց կարդալ․ ստուգեք, որ այն Aquafulness-ի վավեր արտահանման ֆայլ է։",
+    "invalidPresetFile": "Նախադրվածքի ֆայլը չհաջողվեց կարդալ․ համոզվեք, որ այն վավեր JSON ֆայլ է։",
+    "invalidStateFile": "Վիճակի ֆայլը չհաջողվեց կարդալ․ համոզվեք, որ այն վավեր JSON ֆայլ է։",
+    "exportFailed": "Ֆայլը չհաջողվեց պահպանել։ Ոչինչ չի արտահանվել։",
+    "exportNeedsAppUpdate": "Այս ֆայլը չափազանց մեծ է հավելվածի այս տարբերակի համար։ Թարմացրեք հավելվածը և փորձեք կրկին։ Ոչինչ չի արտահանվել։",
+    "library": "ԱՄԲՈՂՋ ՊԱՀՊԱՆՎԱԾԸ",
+    "libraryImported": "Ներմուծված պահպանված ռեժիմներ՝ {{count}}։",
+    "load": "ԲԵՌՆԵԼ",
+    "loadConfirm": "Սա կփոխարինի այս բաժնի ձեր ընթացիկ կարգավորումները։ Չպահպանված փոփոխությունները կկորչեն։",
+    "loadConfirmTitle": "Բեռնե՞լ այս նախադրվածքը",
+    "loadStateConfirm": "Սա կփոխարինի ձեր ընթացիկ կարգավորումները, դիրքը, հայացքը և հոսանքը։ Չպահպանված փոփոխությունները կկորչեն։",
+    "loadStateConfirmTitle": "Բեռնե՞լ այս վիճակը",
+    "nameAuditEntry": "ԱՆՎԱՆԵԼ",
+    "save": "ՊԱՀՊԱՆԵԼ",
+    "savePromptTitle": "Պահպանել որպես՝",
+    "saveStatePromptTitle": "Պահպանել վիճակը որպես՝",
+    "restoreAuditEntry": "ՎԵՐԱԿԱՆԳՆԵԼ",
+    "scope": {
+      "kamera": "ՏԵՍԱԽՑԻԿԻ ՆԱԽԱԴՐՎԱԾՔ",
+      "ljud": "ՁԱՅՆԻ ՆԱԽԱԴՐՎԱԾՔ",
+      "miljo": "ՄԻՋԱՎԱՅՐԻ ՆԱԽԱԴՐՎԱԾՔ",
+      "vagor": "ԱԼԻՔՆԵՐԻ ՆԱԽԱԴՐՎԱԾՔ",
+      "vatten": "ՋՐԻ ՆԱԽԱԴՐՎԱԾՔ"
+    },
+    "shareBathDescriptionPlaceholder": "Նկարագրություն (ըստ ցանկության)",
+    "shareBathError": "Հղումը չհաջողվեց ստեղծել․ խնդրում ենք փորձել կրկին։",
+    "shareBathLink": "ԿԻՍՎԵԼ ԼՈՂԱՆՔԻ ՀՂՈՒՄՈՎ",
+    "scanBathLink": "Սկանավորեք՝ այս ընդհանուր լողանքը բացելու համար",
+    "bathLinkQrTooLong": "Այս հղումը չափազանց երկար է QR կոդի համար։ Փոխարենը պատճենեք հղումը։",
+    "shareBathTitlePlaceholder": "Վերնագիր (ըստ ցանկության)",
+    "shareNative": "ԿԻՍՎԵԼ…",
+    "state": "Վիճակ (ամբողջը + դիրք, հայացք, հոսանք, օրորում)"
+  },
+  "privacy": {
+    "backToApp": "Վերադառնալ հավելված",
+    "intro": "Այս էջը պարզ բառերով բացատրում է, թե ինչ է կատարվում ձեր տվյալների հետ, երբ օգտագործում եք Aquafulness-ը։",
+    "lastUpdated": "Վերջին թարմացումը՝ 2026 թ. օգոստոսի 28",
+    "sections": {
+      "contact": {
+        "body": "Այս գաղտնիության քաղաքականության վերաբերյալ ցանկացած հարցով դիմեք Ալեքսանդր Ֆորսելիուսին՝ drsounds@gmail.com հասցեով։",
+        "heading": "Հարցեր"
+      },
+      "localStorage": {
+        "body": "Aquafulness-ը օգտագործում է ձեր բրաուզերի տեղային պահոցը՝ ձեր կարգավորումները հիշելու և փորձառությունը անհատականացնելու համար, օրինակ՝ ընտրված լեզուն, ալիքների և տեսախցիկի նախընտրությունները և պահպանված նախադրվածքները։ Այս տվյալները մնում են ձեր սարքում, երբեք չեն փոխանցվում Ալեքսանդր Ֆորսելիուսին կամ երրորդ կողմերին և կարող են ջնջվել ցանկացած պահի՝ բրաուզերում այս հավելվածի կայքի տվյալները մաքրելով։",
+        "heading": "Տեղային պահոց"
+      },
+      "thirdParty": {
+        "body": "Aquafulness-ն ինքը չի ներկառուցում երրորդ կողմի գովազդ, հետևման պիքսելներ կամ սոցիալական ցանցերի վիջեթներ։",
+        "heading": "Երրորդ կողմեր"
+      },
+      "tracking": {
+        "heading": "Տվյալների հավաքում և հետևում",
+        "points": [
+          "Aquafulness-ն ինքը չի հետևում, չի հավաքում և չի վաճառում որևէ անձնական տվյալ։",
+          "Հավելվածը տեղակայված է Lovable-ում, որի հարթակը կիրառում է իր ստանդարտ հոսթինգի և ենթակառուցվածքի գրանցումը և կարող է իր ստանդարտ ծառայության շրջանակում միացնել անանուն օգտագործման վերլուծություն (օրինակ՝ Google Analytics). սա կարգավորվում է հոսթինգ հարթակի, ոչ թե հավելվածի օպերատորի կողմից, և չի օգտագործվում ձեզ անձնապես նույնականացնելու համար։",
+          "Հաշիվ չի պահանջվում, և հավելվածն ինքը երբեք ձեզնից անձնական տեղեկություններ չի խնդրում։"
+        ]
+      }
+    },
+    "title": "Գաղտնիության քաղաքականություն"
+  },
+  "remote": {
+    "hojd": "ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "levelDrift": "ՄԱԿԱՐԴԱԿԻ ԴՐԵՅՖ",
+    "strom": "ՀՈՍԱՆՔ",
+    "svaj": "ՕՐՈՐՈՒՄ",
+    "syncButton": "ՀԱՄԱԺԱՄԵՑՆԵԼ ԱԼԻՔԸ ՕՐՈՐՄԱՆ ՀԵՏ՝ {{state}}",
+    "syncTitle": "ԱԼԻՔԻ ՈՒՂՂՈՒԹՅՈՒՆԸ ավտոմատ հետևում է ՕՐՈՐՄԱՆ ՈՒՂՂՈՒԹՅԱՆԸ (լռելյայն՝ միացված)",
+    "title": "ՀԵՌԱԿԱՌԱՎԱՐՈՒՄ",
+    "vagrikt": "ԱԼԻՔԻ ՈՒՂՂ."
+  },
+  "sceneryPresets": {
+    "buttonAriaLabel": "Ընտրել բնանկար և պահպանել նախադրվածքներ",
+    "buttonTitle": "ԲՆԱՆԿԱՐ",
+    "choosePreset": "ԸՆՏՐԵԼ ՊԱՀՊԱՆՎԱԾԸ…",
+    "delete": "ՋՆՋԵԼ",
+    "deleteConfirm": "Ջնջե՞լ այս պահպանված բնանկարը",
+    "load": "ԲԵՌՆԵԼ",
+    "loadConfirm": "Սա կփոխարինի ընթացիկ տեսարանը, միջավայրը և ջրի մակերեսը։",
+    "loadConfirmTitle": "Բեռնե՞լ այս բնանկարը",
+    "save": "ՊԱՀՊԱՆԵԼ",
+    "savePromptTitle": "Պահպանել բնանկարը որպես՝",
+    "title": "ԲՆԱՆԿԱՐ"
+  },
+  "screens": {
+    "editModeDescription": "Դադարեցնում է ալիքները և տեսախցիկի շարժումը, որպեսզի 3D տեսքում հեռուստացույցի/բջջայինի էկրանները ճշգրիտ տեղափոխվեն, պտտվեն և չափափոխվեն։",
+    "editModeOff": "ԽՄԲԱԳՐՄԱՆ ՌԵԺԻՄ",
+    "editModeOn": "ԴՈՒՐՍ ԳԱԼ ԽՄԲԱԳՐՄԱՆ ՌԵԺԻՄԻՑ",
+    "editModeTitleOff": "Խմբագրման ռեժիմ (դադարեցնում է ալիքներն ու շարժումը)",
+    "editModeTitleOn": "Դուրս գալ խմբագրման ռեժիմից",
+    "title": "ԷԿՐԱՆՆԵՐԻ ԿԱՌԱՎԱՐՈՒՄ"
+  },
+  "settings": {
+    "backAriaLabel": "Վերադառնալ կարգավորումների բաժիններ",
+    "categories": {
+      "bather": "ԼՈՂՈՐԴ",
+      "scene": "ՏԵՍԱՐԱՆ",
+      "sea": "ԾՈՎ",
+      "system": "ՀԱՄԱԿԱՐԳ"
+    },
+    "groups": {
+      "app": {
+        "desc": "Լեզու, թեմա, ծայրահեղ սահմաններ, մասին",
+        "label": "Ընդհանուր"
+      },
+      "apps": {
+        "desc": "Միացնել կամ անջատել գործառույթները",
+        "label": "Հավելվածներ"
+      },
+      "bather": {
+        "desc": "Ակնոցներ և գլխանոց",
+        "label": "Լողորդը"
+      },
+      "bottom": {
+        "desc": "Հատակ, խորություն և խորության տատանում",
+        "label": "Հատակ և խորություն"
+      },
+      "camera": {
+        "desc": "Դիրք, տեսադաշտ, պտույտ, էկրանի կողպում",
+        "label": "Տեսախցիկ"
+      },
+      "clouds": {
+        "desc": "Ամպերի շերտեր, 3D ամպեր, ամպիկներ",
+        "label": "Ամպեր"
+      },
+      "drift": {
+        "desc": "Հոսանքի ուղղություն, օրորում, ալեբախություն, դրեյֆ բաց ջրում",
+        "label": "Հոսանք և դրեյֆ"
+      },
+      "effects": {
+        "desc": "Տորուսային օղակներ և նեոն",
+        "label": "Էֆեկտներ"
+      },
+      "events": {
+        "desc": "Կոնֆետի և հրավառություն",
+        "label": "Իրադարձություններ"
+      },
+      "graphics": {
+        "desc": "Արտադրողականություն, լուծաչափ, լուսավորություն, ստվերներ, ռետրո",
+        "label": "Գրաֆիկա"
+      },
+      "interval": {
+        "desc": "Սեանսներ, տևողություն, վիճակագրություն",
+        "label": "Ինտերվալային սեանսներ"
+      },
+      "mode": {
+        "desc": "Լողալ, ճոճանակ, թռիչք, տորնադո, ատրակցիոն",
+        "label": "Շարժման ռեժիմ"
+      },
+      "place": {
+        "desc": "Տեսարան, հայտնվելու կետ, աշխարհի սահման, սենյակի չափ",
+        "label": "Վայր և աշխարհ"
+      },
+      "sound": {
+        "desc": "Ջրի ձայն, ձայնի ուժգնություն, տարածական ձայն",
+        "label": "Ձայն"
+      },
+      "state": {
+        "desc": "Նախադրվածքներ, ամբողջական վիճակ, բնանկարներ, կիսվել, վերակայել",
+        "label": "Պահպանել, բեռնել և բնանկարներ"
+      },
+      "time": {
+        "desc": "Օրվա ժամ, ժամացույց, միջավայր և դարաշրջան, ֆոն",
+        "label": "Ժամանակ"
+      },
+      "water": {
+        "desc": "Գույն, անդրադարձում, փրփուր, կաուստիկա, փայլ",
+        "label": "Ջուր"
+      },
+      "waves": {
+        "desc": "Բարձրություն, արագություն, հաճախություն, ճոճում, ալիքաձև",
+        "label": "Ալիքներ"
+      },
+      "weather": {
+        "desc": "Բևեռափայլ, ստորջրյա մշուշ, քամի և ձյուն",
+        "label": "Եղանակ"
+      },
+      "roaming": {
+        "desc": "Շարժվեք ձեր մարմնով․ Roaming հավելվածի շարժում, արագություններ, ժեստերի նշանակում, վրիպազերծման պատուհան",
+        "label": "Roaming"
+      },
+      "gamepad": {
+        "desc": "Խաղային կարգավար․ կոճակների նշանակում, մեռյալ գոտի, զգայունություն, վրիպազերծման պատուհան",
+        "label": "Գեյմփեդ"
+      },
+      "voice": {
+        "label": "Ձայն (խոսք)",
+        "desc": "Կառավարեք հավելվածը խոսքով․ ռեժիմներ, շարժումներ և ցանկացած կարգավորում անունով"
+      },
+      "pip": {
+        "label": "Նկար նկարի մեջ",
+        "desc": "Լողանքը շարունակվում է փոքր լողացող պատուհանում, երբ դուրս եք գալիս հավելվածից"
+      },
+      "shortcuts": {
+        "label": "Գլխավոր տեսք",
+        "desc": "Դյուրանցումներ, կոճակների դասավորություն, արտահանում և ներմուծում"
+      }
+    },
+    "languageTitle": "Լեզու",
+    "layout": {
+      "toList": "Ցույց տալ ցանկով",
+      "toTabs": "Ցույց տալ ներդիրներով"
+    },
+    "presetsPerGroupTitle": "ՆԱԽԱԴՐՎԱԾՔՆԵՐ ԸՍՏ ԿԱՏԵԳՈՐԻԱՅԻ",
+    "reset": "ՎԵՐԱԿԱՅԵԼ",
+    "resetAriaLabel": "Վերակայել կառավարման տարրերը լռելյայն արժեքներին",
+    "resetConfirm": "Սա կվերակայի բոլոր կառավարման տարրերը լռելյայն արժեքներին (օրվա ժամը չի փոխվում)։",
+    "resetConfirmTitle": "Վերակայե՞լ լռելյայնին",
+    "resetTitle": "Վերակայել կառավարման տարրերը (օրվա ժամը չի փոխվում)",
+    "restore": "ՎԵՐԱԿԱՆԳՆԵԼ",
+    "restoreAriaLabel": "Վերադառնալ տեսախցիկի վերջին պահպանված դիրքին",
+    "restoreTitle": "Վերադառնալ տեսախցիկի վերջին պահպանված դիրքին և ուղղությանը",
+    "saveMenuAriaLabel": "Պահպանել և բեռնել նախադրվածքներ կամ ամբողջական վիճակ",
+    "saveMenuTitle": "ՊԱՀՊԱՆԵԼ ԵՎ ԲԵՌՆԵԼ",
+    "sceneryTitle": "ԲՆԱՆԿԱՐՆԵՐ",
+    "search": {
+      "clear": "Մաքրել որոնումը",
+      "noResults": "Ձեր որոնմանը համապատասխանող կարգավորումներ չկան։",
+      "placeholder": "Որոնել կարգավորումներում"
+    },
+    "shareAndResetTitle": "ԿԻՍՎԵԼ ԵՎ ՎԵՐԱԿԱՅԵԼ",
+    "tabs": {
+      "kamera": "ՏԵՍԱԽՑԻԿ",
+      "ljud": "ՁԱՅՆ",
+      "miljo": "ՄԻՋԱՎԱՅՐ",
+      "tema": "ԹԵՄԱ",
+      "vagor": "ԱԼԻՔՆԵՐ",
+      "vatten": "ՋՈՒՐ"
+    },
+    "tabsAriaLabel": "Կարգավորումների ներդիրներ",
+    "title": "ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ",
+    "apps": {
+      "hint": "Միացրեք կամ անջատեք գործառույթները։ Անջատված հավելվածը թաքնված է, լուռ է և ոչինչ չի անում։ Միացնելիս միանում է նաև այն, ինչ նրան անհրաժեշտ է․ անջատելիս անջատվում է այն, ինչին նա անհրաժեշտ է։",
+      "needs": "Անհրաժեշտ է՝ {{list}}"
+    }
+  },
+  "spacify": {
+    "hint": "Ըստ ցանկության․ մուտք գործեք ձեր Spacify հաշիվ, որպեսզի պահպանված վիճակները, նախադրվածքներն ու բնանկարները լինեն ձեր բոլոր սարքերում։",
+    "label": "SPACIFY",
+    "signIn": "ՄՈՒՏՔ ԳՈՐԾԵԼ",
+    "signInFailed": "Չհաջողվեց մուտք գործել Spacify-ով։",
+    "signOut": "ԴՈՒՐՍ ԳԱԼ",
+    "signOutConfirm": "Դուրս գա՞լ Spacify-ից։ Ամբողջ պահպանվածը կմնա այս սարքում․ պարզապես համաժամեցումը կդադարի։",
+    "signedIn": "ՄՈՒՏՔ Է ԳՈՐԾՎԱԾ",
+    "signingIn": "Մուտք Spacify-ով…",
+    "syncFailed": "ՀԱՄԱԺԱՄԵՑՈՒՄԸ ՁԱԽՈՂՎԵՑ",
+    "syncNow": "ՀԱՄԱԺԱՄԵՑՆԵԼ ՀԻՄԱ",
+    "synced": "ՀԱՄԱԺԱՄԵՑՎԱԾ Է",
+    "syncing": "ՀԱՄԱԺԱՄԵՑՈՒՄ…"
+  },
+  "splash": {
+    "copyright": "© {{year}} {{name}}։ Բոլոր իրավունքները պաշտպանված են։",
+    "logoAlt": "Aquafulness",
+    "startBath": "Սկսել լողանքը",
+    "starting": "Մեկնարկում…"
+  },
+  "stringLights": {
+    "title": "ԼՈՒՅՍԵՐԻ ԳԻՐԼՅԱՆԴՆԵՐ",
+    "string": "ԳԻՐԼՅԱՆԴ",
+    "addInFront": "ԱՎԵԼԱՑՆԵԼ ԻՄ ԱՌՋԵՎ",
+    "duplicate": "ԿՐԿՆՕՐԻՆԱԿԵԼ",
+    "moveHere": "ՏԵՂԱՓՈԽԵԼ ԱՅՍՏԵՂ",
+    "remove": "ՀԵՌԱՑՆԵԼ",
+    "visible": "ՏԵՍԱՆԵԼԻ",
+    "section": "ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ՝",
+    "x": "ԴԻՐՔ X",
+    "z": "ԴԻՐՔ Z",
+    "yaw": "ՈՒՂՂՈՒԹՅՈՒՆ",
+    "span": "ԹՌԻՉՔ",
+    "heightA": "ՍԿԶԲՆԱԿԱՆ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "heightB": "ՎԵՐՋՆԱԿԱՆ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "curve": "ԿԱԽՄԱՆ ԿՈՐ",
+    "sag": "ԿԱԽՎԱԾՔ",
+    "drapes": "ԿԱՄԱՐՆԵՐ",
+    "sway": "ՕՐՈՐՈՒՄ ՔԱՄՈՒՑ",
+    "wireColor": "ԼԱՐԻ ԳՈՒՅՆ",
+    "bulbCount": "ԼԱՄՊԵՐ",
+    "bulbStyle": "ԼԱՄՊԵՐԻ ՁԵՎ",
+    "bulbSize": "ԼԱՄՊԵՐԻ ՉԱՓ",
+    "bulbDrop": "ԿԱԽՄԱՆ ԵՐԿԱՐՈՒԹՅՈՒՆ",
+    "brightness": "ՊԱՅԾԱՌՈՒԹՅՈՒՆ",
+    "glow": "ՓԱՅԼ",
+    "glowSize": "ՓԱՅԼԻ ՉԱՓ",
+    "emitLight": "ԼՈՒՍԱՎՈՐՈՒՄ Է ՏԵՍԱՐԱՆԸ",
+    "palette": "ՆԵՐԿԱՊՆԱԿ",
+    "color": "ԳՈՒՅՆ",
+    "pattern": "ՆԱԽՇ",
+    "blockSize": "ԼԱՄՊԵՐ ՄԵԿ ԳՈՒՅՆԻ ՀԱՄԱՐ",
+    "anim": "ԱՆԻՄԱՑԻԱ",
+    "speed": "ԱՐԱԳՈՒԹՅՈՒՆ",
+    "animDepth": "ԽՈՐՈՒԹՅՈՒՆ",
+    "direction": "ՈՒՂՂՈՒԹՅՈՒՆ",
+    "forward": "ԱՌԱՋ",
+    "backward": "ՀԵՏ",
+    "emitters": "ԼՈՒՅՍԻ ԱՂԲՅՈՒՐՆԵՐ (ՄԱՔՍ.)",
+    "dayGlow": "ՓԱՅԼ ՑԵՐԵԿԸ",
+    "here": "Դուք գտնվում եք X {{x}}, Z {{z}}",
+    "sections": {
+      "placement": "ՏԵՂԱԴՐՈՒՄ",
+      "curve": "ԿԱԽՈՒՄ",
+      "bulbs": "ԼԱՄՊԵՐ",
+      "colors": "ԳՈՒՅՆԵՐ",
+      "animation": "ԱՆԻՄԱՑԻԱ"
+    },
+    "curves": {
+      "catenary": "ՇՂԹԱՅԱԳԻԾ",
+      "parabola": "ՊԱՐԱԲՈԼ",
+      "festoon": "ՖԵՍՏՈՆ",
+      "straight": "ՁԳՎԱԾ"
+    },
+    "bulbs": {
+      "globe": "ԳՈՒՆԴ",
+      "fairy": "ՄԻՆԻ",
+      "c9": "C9",
+      "lantern": "ԼԱՊՏԵՐ",
+      "star": "ԱՍՏՂ"
+    },
+    "palettes": {
+      "warm": "ՏԱՔ ՍՊԻՏԱԿ",
+      "coolwhite": "ՍԱՌԸ ՍՊԻՏԱԿ",
+      "classic": "ԴԱՍԱԿԱՆ ԳՈՒՆԱՎՈՐ",
+      "christmas": "ՍՈՒՐԲ ԾՆՈՒՆԴ",
+      "candy": "ԿՈՆՖԵՏԱՁՈՂ",
+      "ocean": "ՕՎԿԻԱՆՈՍ",
+      "sunset": "ՄԱՅՐԱՄՈՒՏ",
+      "neon": "ՆԵՈՆ",
+      "midsummer": "ԱՄԱՌԱՅԻՆ ԱՐԵՎԱԴԱՐՁ",
+      "custom": "ՍԵՓԱԿԱՆ"
+    },
+    "patterns": {
+      "repeat": "ԿՐԿՆԵԼ",
+      "mirror": "ՀԱՅԵԼԻ",
+      "blocks": "ԲԼՈԿՆԵՐ",
+      "gradient": "ԳՐԱԴԻԵՆՏ",
+      "random": "ՊԱՏԱՀԱԿԱՆ"
+    },
+    "anims": {
+      "steady": "ԱՆԸՆԴՀԱՏ",
+      "twinkle": "ԱՌԿԱՅԾՈՒՄ",
+      "chase": "ՎԱԶՈՂ ԼՈՒՅՍ",
+      "fade": "ՄԱՐՈՒՄ",
+      "pulse": "ԶԱՐԿԵՐԱԿ",
+      "alternate": "ՀԵՐԹԱՓՈԽ",
+      "colorshift": "ԳՈՒՅՆԻ ՓՈՓՈԽՈՒԹՅՈՒՆ"
+    },
+    "edge": {
+      "title": "ԿԱՊՎԱԾ ԿՈՂԵՐԻՆ",
+      "includeImported": "ՆԱԵՎ ՆԵՐՄՈՒԾՎԱԾ GLB",
+      "spacing": "ԼԱՄՊԵՐԻ ՔԱՅԼ",
+      "maxBulbs": "ՄԱՔՍ. ԼԱՄՊԵՐ",
+      "radius": "ՇԱՌԱՎԻՂ ՁԵՐ ՇՈՒՐՋԸ (0 = ԱՄԲՈՂՋ ՏԵՍԱՐԱՆԸ)"
+    }
+  },
+  "swing": {
+    "preset": {
+      "clouds": "ԱՄՊԵՐ",
+      "custom": "ՍԵՓԱԿԱՆ",
+      "water": "ՋՈՒՐ"
+    },
+    "waveform": {
+      "pendulum": "ՃՈՃԱՆԱԿ",
+      "sine": "ՍԻՆՈՒՍ",
+      "square": "ՈՒՂՂԱՆԿՅՈՒՆ",
+      "triangle": "ԵՌԱՆԿՅՈՒՆ"
+    }
+  },
+  "terms": {
+    "backToApp": "Վերադառնալ հավելված",
+    "intro": "Այս էջը սահմանում է այն պայմանները, որոնցով կարող եք օգտագործել Aquafulness-ը։",
+    "lastUpdated": "Վերջին թարմացումը՝ 2026 թ. սեպտեմբերի 19",
+    "sections": {
+      "authorizedUse": {
+        "academicResearch": {
+          "body": "Այս ծրագրի, ներառյալ դրա տեսողական, ակուստիկ կամ շարժման նմանակման մեխանիզմների օգտագործումը որպես միջամտություն, խթան կամ չափման գործիք ցանկացած կլինիկական փորձարկման, դիտողական ուսումնասիրության կամ ակադեմիական հետազոտության մեջ։",
+          "term": "Ակադեմիական և գիտական հետազոտություն"
+        },
+        "clinicalDeployment": {
+          "body": "Այս հավելվածի ներդրումը առողջապահական միջավայրերում, հոգեբանական բուժման ծրագրերում կամ պաշտոնական թերապիայի սեանսներում։",
+          "term": "Կլինիկական կամ թերապևտիկ կիրառում"
+        },
+        "contact": "Ակադեմիական համագործակցության, հետազոտական լիցենզավորման կամ ինստիտուցիոնալ փորձարկումների վերաբերյալ հարցումների համար դիմեք՝ drsounds@gmail.com։",
+        "dataCollection": {
+          "body": "Հավելվածի աշխատանքի, զգայական արձագանքների կամ օգտատերերի փոխազդեցության ցանկացած ավտոմատացված կամ կառուցվածքային դուրսբերում, հավաքում կամ գրանցում հետազոտության կամ համեմատական հաշվետվությունների համար։",
+          "term": "Տվյալների համակարգված հավաքում"
+        },
+        "heading": "Թույլատրված օգտագործում և հետազոտական սահմանափակումներ",
+        "intro": "Այս հավելվածը տրամադրվում է բացառապես անձնական, ոչ առևտրային հանգստի և բարեկեցության նպատակներով։ Այն բժշկական սարք չէ և նախատեսված չէ ախտորոշիչ, թերապևտիկ կամ բժշկական օգտագործման համար։",
+        "prohibitedIntro": "Հետևյալ օգտագործումները խստիվ արգելված են առանց հեղինակային իրավունքի տիրոջ նախնական բացահայտ գրավոր համաձայնության և պաշտոնական պայմանագրի՝"
+      }
+    },
+    "title": "Օգտագործման պայմաններ"
+  },
+  "theme": {
+    "title": "ԹԵՄԱ",
+    "aqua": "AQUA",
+    "aquaDescription": "Դասական մուգ ապակու տեսքը՝ անփոփոխ։",
+    "scifi": "SCI-FI",
+    "scifiDescription": "Լուսավորվող ապակի դիոդանման գծերով․ ընտրեք ձեր շեշտադրման գույնը ստորև։",
+    "spa": "SPA",
+    "spaDescription": "Մինիմալիստական, հարթ սպիտակ կամ սև մակերեսներ․ կոճակները ստանում են մեղմ փիրուզագույն գրադիենտ։",
+    "aspectRatio": "ՏԵՍՔԻ ՀԱՄԱՄԱՍՆՈՒԹՅՈՒՆ",
+    "aspectScreen": "ԸՍՏ ԷԿՐԱՆԻ",
+    "overlayLayout": "ԿԱՌԱՎԱՐՈՒՄ ԵՎ ՎԵՐԱԴԻՐՆԵՐ",
+    "overlayLayout_follow": "ԸՍՏ ՏԵՍՔԻ",
+    "overlayLayout_independent": "ԱՄԲՈՂՋ ԷԿՐԱՆ",
+    "aspectReset": "ՎԵՐԱԿԱՅԵԼ ՏԵՍՔԻ ՀԱՄԱՄԱՍՆՈՒԹՅՈՒՆԸ",
+    "aspectResetHint": "Վերակայում է միայն տեսքի համամասնությունը և վերադիրների դասավորությունը, ուրիշ ոչինչ։ Աշխատում է նաև Ctrl/Cmd+Shift+0-ով կամ հավելվածը հասցեում ?resetAspect-ով բացելով։",
+    "aspectResetDone": "ՏԵՍՔԻ ՀԱՄԱՄԱՍՆՈՒԹՅՈՒՆԸ ՎԵՐԱԿԱՅՎԱԾ Է ✓",
+    "accentHue": "ՇԵՇՏԱԴՐՄԱՆ ԳՈՒՅՆ",
+    "colorScheme": "ՌԵԺԻՄ",
+    "light": "ԲԱՑ",
+    "dark": "ՄՈՒԳ",
+    "blur": "ԱՊԱԿՈՒ ԼՂՈԶՈՒՄ",
+    "blurHint": "Լղոզման էֆեկտը վահանակների հետևում։ Լռելյայն անջատված է ավելի լավ արտադրողականության համար։",
+    "logo": "ԼՈԳՈ ՎԵՐԵՎՈՒՄ ԱՋ",
+    "logoHint": "Լոգոն գլխավոր տեսքի վերին աջ անկյունում։ Թաքցրեք այն մաքուր տեսքի համար։",
+    "glass": "LIQUID GLASS",
+    "glassDescription": "Հոսուն, բեկող ապակի լուսավորված եզրերով․ կարգավորեք լղոզումը, բեկումը, երանգը, անթափանցիկությունը և անկյունները ստորև։ Օգտագործում է ավելի շատ GPU, քան մյուս թեմաները։",
+    "glass_tintHue": "ԵՐԱՆԳԻ ԳՈՒՅՆ",
+    "glass_blur": "ԼՂՈԶՈՒՄ",
+    "glass_refraction": "ԲԵԿՈՒՄ",
+    "glass_saturation": "ՀԱԳԵՑՎԱԾՈՒԹՅՈՒՆ",
+    "glass_tintStrength": "ԵՐԱՆԳԻ ՈՒԺ",
+    "glass_opacity": "ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+    "glass_highlight": "ԵԶՐԻ ՓԱՅԼ",
+    "glass_radius": "ԱՆԿՅՈՒՆՆԵՐԻ ՇԱՌԱՎԻՂ",
+    "glass_reset": "ՎԵՐԱԿԱՅԵԼ ԱՊԱԿԻՆ",
+    "glass_hint": "Liquid Glass-ը միշտ ունի իր սեփական լղոզումը (անջատեք ԼՂՈԶՈՒՄԸ էներգիա խնայելու համար)։ Բեկումը երևում է Chrome-ում, Edge-ում և Android հավելվածում։"
+  },
+  "timeTravel": {
+    "applyButton": "Ճամփորդել ժամանակում",
+    "closeButton": "Փակել",
+    "dateLabel": "Ամսաթիվ և ժամ",
+    "description": "Սահմանեք տեղական ամսաթիվ և ժամ (ՏՏՏՏ-ԱԱ-ՕՕTԺԺ:ՐՐ, տարիներ 0000–9999) և կարգավորեք, թե որքան արագ է այն առաջ գնում։",
+    "futuristicNote": "2100 թվականից հետո միջավայրերը ցույց են տալիս իրենց ֆուտուրիստական տեսքը։",
+    "liveButton": "Վերադառնալ ներկա",
+    "liveStatus": "Ուղիղ",
+    "liveTag": "ՀԻՄԱ",
+    "seekLabel": "Անցնել օրվա ժամին",
+    "speedLabel": "Ժամանակի արագություն (0–1000×)",
+    "recordedColor": "Ձայնագրված ժամանակագծի գույն",
+    "liveColor": "Ուղիղ ժամանակագծի գույն",
+    "seasonalLabel": "Համաժամեցնել իրական արևածագի/մայրամուտի հետ (սեզոնային)",
+    "title": "Ժամանակի ճամփորդություն",
+    "travelingStatus": "Ճամփորդում է ժամանակում"
+  },
+  "tod": {
+    "afternoon": "Կեսօրից հետո",
+    "dawn": "Արշալույս",
+    "dusk": "Մթնշաղ",
+    "midday": "Կեսօր",
+    "morning": "Առավոտ",
+    "night": "Գիշեր"
+  },
+  "userScenes": {
+    "appName": "ՍԵՓԱԿԱՆ",
+    "title": "ՍԵՓԱԿԱՆ ՏԵՍԱՐԱՆՆԵՐ",
+    "import": "ՆԵՐՄՈՒԾԵԼ GLB",
+    "importing": "ՆԵՐՄՈՒԾՎՈՒՄ Է…",
+    "importHint": "Բեռնեք ձեր սեփական .glb ֆայլը որպես տեսարան։ Այն պահպանվում է այս սարքում և մնում է տեսարանների ցանկում։",
+    "remove": "ՀԵՌԱՑՆԵԼ",
+    "removeConfirm": "Հեռացնե՞լ ներմուծված «{{name}}» տեսարանը այս սարքից",
+    "errors": {
+      "empty": "Ֆայլը դատարկ է։",
+      "tooLarge": "Ֆայլը չափազանց մեծ է․ առավելագույնը {{max}} ՄԲ։",
+      "notGlb": "Սա .glb ֆայլ չէ։ Արտահանեք տեսարանը որպես երկուական glTF (.glb)։",
+      "unsupportedVersion": "Աջակցվում է միայն glTF 2.0-ն։ Կրկին արտահանեք ֆայլը որպես glTF 2.0 (.glb)։",
+      "corrupt": "Ֆայլը չհաջողվեց կարդալ․ այն կարծես վնասված կամ թերի է։",
+      "storageFull": "Այս սարքում բավարար տեղ չկա տեսարանը պահպանելու համար։",
+      "storageUnavailable": "Այս սարքում տեսարաններ հնարավոր չէ պահպանել (պահոցն անջատված է, օրինակ՝ գաղտնի ռեժիմում)։",
+      "loadFailed": "Ներմուծված տեսարանը չհաջողվեց ցուցադրել․ ֆայլը կարող է օգտագործել չաջակցվող glTF ընդլայնում։"
+    }
+  },
+  "wave": {
+    "preset": {
+      "legacy": "ՀԻՆ",
+      "standard": "ՍՏԱՆԴԱՐՏ"
+    }
+  },
+  "wind": {
+    "title": "ՔԱՄԻ",
+    "openAria": "Բացել քամու վահանակը",
+    "add": "+ ԱՎԵԼԱՑՆԵԼ ՔԱՄԻ",
+    "empty": "Քամիներ դեռ չկան։ Հպեք ԱՎԵԼԱՑՆԵԼ ՔԱՄԻ․ նոր քամին կփչի ուղիղ ձեզ վրա, հետո կարող եք այն պտտել։",
+    "total": "ԸՆԴԱՄԵՆԸ",
+    "windN": "ՔԱՄԻ {{n}}",
+    "direction": "ՈՒՂՂՈՒԹՅՈՒՆ",
+    "speed": "ՔԱՄՈՒ ԱՐԱԳՈՒԹՅՈՒՆ",
+    "gust": "ՊՈՌԹԿՈՒՄՆԵՐ",
+    "headwind": "ԴԵՊԻ ԻՆՁ",
+    "tailwind": "ԻՄ ՀԵՏ",
+    "remove": "ՀԵՌԱՑՆԵԼ",
+    "waves": "ՔԱՄԻ → ԱԼԻՔԻ ՈՒՂՂՈՒԹՅՈՒՆ",
+    "wavesStrength": "ԱԼԻՔՆԵՐԻ ՂԵԿԱՎԱՐՈՒՄ",
+    "sway": "ՔԱՄԻ → ՕՐՈՐՈՒՄ",
+    "swayStrength": "ՕՐՈՐՄԱՆ ՈՒԺ",
+    "current": "ՔԱՄԻ → ՀՈՍԱՆՔ",
+    "currentStrength": "ՀՈՍԱՆՔԻ ՈՒԺ",
+    "sound": "ՔԱՄՈՒ ՁԱՅՆ",
+    "altitudeAudio": "ԲԱՐՁՐՈՒԹՅԱՆ ՁԱՅՆ",
+    "underwater": "ՔԱՄԻ ՋՐԻ ՏԱԿ",
+    "underwaterLevel": "ՍՏՈՐՋՐՅԱ ՄԱԿԱՐԴԱԿ",
+    "soundSpeed": "ՔԱՄՈՒ ՁԱՅՆԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+    "soundPitch": "ՔԱՄՈՒ ՁԱՅՆԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "keepWaterSound": "ՋՐԻ ՁԱՅՆԸ ՄԻՇՏ",
+    "soundSource": "ՔԱՄՈՒ ՁԱՅՆԻ ԱՂԲՅՈՒՐ",
+    "soundSynth": "ՍԻՆԹԵԶՎԱԾ",
+    "soundMissing": "(հիմա լուռ է)",
+    "soundVolume": "ՔԱՄՈՒ ՁԱՅՆԻ ՈՒԺԳՆՈՒԹՅՈՒՆ",
+    "soundHint": "Քամու ձայնը հետևում է քամու արագությանը և ուղղությանը, ինչպես նաև նրան, թե որքան արագ եք շարժվում դրա դեմ։ ԲԱՐՁՐՈՒԹՅԱՆ ՁԱՅՆ․ ջրից վեր ջրի ձայնը վերածվում է աղմուկի, որը մարում է ավելի վերևում, որտեղ քամին ավելի ուժեղ է փչում։ Անհրաժեշտ է ՁԱՅՆ։",
+    "compass": {
+      "n": "ՀՍ",
+      "ne": "ՀՍԱՐ",
+      "e": "ԱՐ",
+      "se": "ՀՎԱՐ",
+      "s": "ՀՎ",
+      "sw": "ՀՎԱՄ",
+      "w": "ԱՄ",
+      "nw": "ՀՍԱՄ"
+    },
+    "from": "ԻՑ"
+  },
+  "decorations": {
+    "title": "ԶԱՐԴԱՐԱՆՔՆԵՐ",
+    "import": "ՆԵՐՄՈՒԾԵԼ GLB",
+    "importing": "ՆԵՐՄՈՒԾՎՈՒՄ Է…",
+    "importHint": "Ավելացրեք ձեր սեփական .glb մոդելը որպես զարդարանք այս տեսարանում։ Մինչև {{max}} մոդելները ներկառուցվում են և փոխանցվում հղումների, վիճակների և կարգավորումների հետ․ ավելի մեծերը պահպանվում են միայն այս սարքում։",
+    "empty": "{{scene}}-ում դեռ զարդարանքներ չկան։",
+    "perScene": "{{count}}՝ {{scene}}-ում․ պահպանվում է յուրաքանչյուր տեսարանի համար։",
+    "noScene": "ԾՈՎԸ",
+    "place": "ՏԵՂԱԴՐԵԼ",
+    "moveToView": "ՏԵՂԱՓՈԽԵԼ ԱՅՍՏԵՂ",
+    "duplicate": "ԿՐԿՆՕՐԻՆԱԿԵԼ",
+    "remove": "ՀԵՌԱՑՆԵԼ",
+    "removeConfirm": "Հեռացնե՞լ «{{name}}» զարդարանքը",
+    "visible": "ՏԵՍԱՆԵԼԻ",
+    "transform": "ԴԻՐՔ · ՊՏՈՒՅՏ · ՉԱՓ",
+    "position": "ԴԻՐՔ",
+    "rotation": "ՊՏՈՒՅՏ °",
+    "scaleXyz": "ՄԱՍՇՏԱԲ",
+    "size": "ՉԱՓ",
+    "turn": "ՊՏՏԵԼ",
+    "repeat": "ԿՐԿՆԵԼ",
+    "copies": "{{count}} ՊԱՏՃԵՆ",
+    "repeatCount": "ՔԱՆԱԿ",
+    "repeatSpacing": "ՄԻՋԱԿԱՅՔ",
+    "repeatTurn": "ՊՏՈՒՅՏ ՅՈՒՐԱՔԱՆՉՅՈՒՐ ՊԱՏՃԵՆԻ ՀԱՄԱՐ",
+    "repeatScale": "ՄԱՍՇՏԱԲ ՅՈՒՐԱՔԱՆՉՅՈՒՐ ՊԱՏՃԵՆԻ ՀԱՄԱՐ",
+    "storage": "ՊԱՀՊԱՆՈՒՄ",
+    "embeddedInfo": "Ներկառուցված է կարգավորումներում ({{size}})․ փոխանցվում է հղումների, վիճակների և կարգավորումների ֆայլերի հետ։",
+    "localInfo": "Պահպանված է այս սարքում ({{size}})․ հեռացվում է ընդհանուր հղումներից։",
+    "tooLargeToEmbed": "Չափազանց մեծ է ներկառուցելու համար (մաքս. {{max}})։",
+    "makeLocal": "ՊԱՀԵԼ ՏԵՂՈՒՄ",
+    "embed": "ՆԵՐԿԱՌՈՒՑԵԼ",
+    "localNotInLinks": "{{count}} զարդարանք կա միայն այս սարքում և հեռացվում է հղումներից։",
+    "importedLocal": "Մոդելը չափազանց մեծ է ներկառուցելու համար, ուստի պահպանվում է այս սարքում և չի փոխանցվի ընդհանուր հղումներով։",
+    "prev": "Նախորդ",
+    "next": "Հաջորդ",
+    "tapToPick": "ՀՊԵՔ ԶԱՐԴԱՐԱՆՔԻՆ",
+    "done": "ՊԱՏՐԱՍՏ Է",
+    "gizmo": {
+      "move": "ՏԵՂԱՓՈԽԵԼ",
+      "rotate": "ՊՏՏԵԼ",
+      "scale": "ՄԱՍՇՏԱԲԵԼ",
+      "local": "ՏԵՂԱՅԻՆ",
+      "world": "ԱՇԽԱՐՀ"
+    }
+  },
+  "skyLook": {
+    "tintStrength": "ԵՐԱՆԳԻ ՈՒԺ",
+    "tintWidth": "ՈՍԿԵ ԺԱՄԻ ՏԵՎՈՂՈՒԹՅՈՒՆ",
+    "tintSpread": "ԵՐԱՆԳԻ ՏԱՐԱԾՈՒՄ",
+    "tintColorMode": "ԵՐԱՆԳԻ ԳՈՒՅՆ",
+    "tintColorModeValue": {
+      "sun": "ԱՐԵՎ",
+      "sky": "ԵՐԿՆՔԻՑ",
+      "custom": "ՍԵՓԱԿԱՆ"
+    },
+    "tintColor": "ԳՈՒՅՆ",
+    "rotation": "SKYBOX-Ի ՊՏՈՒՅՏ",
+    "sunDisc": "ԱՐԵՎԸ ԵՐԿՆՔՈՒՄ",
+    "sunDiscSize": "ԱՐԵՎԻ ՉԱՓ",
+    "sunDiscGlow": "ԱՐԵՎԻ ՓԱՅԼ",
+    "sceneSunLight": "ԱՐԵՎԻ ԼՈՒՅՍ ՏԵՍԱՐԱՆՈՒՄ",
+    "sceneSkyLight": "ԵՐԿՆՔԻ ԼՈՒՅՍ ՏԵՍԱՐԱՆՈՒՄ"
+  },
+  "pip": {
+    "placeholder": "ՑՈՒՑԱԴՐՎՈՒՄ Է «ՆԿԱՐ ՆԿԱՐԻ ՄԵՋ» ՌԵԺԻՄՈՒՄ",
+    "back": "ՎԵՐԱԴԱՐՁՆԵԼ ԱՅՍՏԵՂ"
+  },
+  "waveShape": {
+    "editorAria": "Ալիքի ձևի խմբագրիչ․ ալիքի մեկ պարբերություն",
+    "crest": "ԿԱՏԱՐ",
+    "trough": "ՓՈՍ",
+    "onePeriod": "ԱԼԻՔԻ ՄԵԿ ՊԱՐԲԵՐՈՒԹՅՈՒՆ →",
+    "hint": "Քաշեք կետերը · կրկնակի հպում՝ ավելացնելու կամ հեռացնելու համար · շեղանկյունները ծռում են հատվածները",
+    "hintDraw": "Նկարեք ձևը ամբողջ պարբերության երկայնքով",
+    "draw": "ՆԿԱՐԵԼ",
+    "preset": {
+      "sine": "ՍԻՆՈՒՍ",
+      "swell": "ԱԼԵԿՈԾ",
+      "saw": "ՍՂՈՑԱՁԵՎ",
+      "triangle": "ԵՌԱՆԿՅՈՒՆ",
+      "square": "ՈՒՂՂԱՆԿՅՈՒՆ",
+      "double": "ԿՐԿՆԱԿԻ ԿԱՏԱՐ"
+    }
+  },
+  "shortcuts": {
+    "menu": {
+      "add": "Ավելացնել գլխավոր տեսքին",
+      "remove": "Հեռացնել գլխավոր տեսքից",
+      "edit": "Խմբագրել գլխավոր տեսքը",
+      "hide": "Թաքցնել գլխավոր տեսքից",
+      "unavailable": "Այս տարրը չի կարող տեղադրվել գլխավոր տեսքում"
+    },
+    "toast": {
+      "added": "Տարրը ավելացվեց գլխավոր տեսքին",
+      "removed": "Տարրը հեռացվեց",
+      "hidden": "Թաքցված է։ Մատիտը կվերադարձնի այն։",
+      "exported": "Գլխավոր տեսքի դասավորությունն արտահանվեց",
+      "imported": "Գլխավոր տեսքի դասավորությունը ներմուծվեց",
+      "importFailed": "Այդ ֆայլը գլխավոր տեսքի դասավորություն չէ"
+    },
+    "pencilAria": "Խմբագրել գլխավոր տեսքը",
+    "doneAria": "Ավարտել գլխավոր տեսքի խմբագրումը",
+    "on": "ՄԻԱՑ.",
+    "off": "ԱՆՋ.",
+    "hiddenWhen": "Երևում է, երբ միացված է՝ {{what}}",
+    "hiddenMode": "Երևում է ռեժիմում՝ {{what}}",
+    "hiddenApp": "Դրա հավելվածն անջատված է",
+    "hiddenRow": "Դրա կարգավորումը հիմա հասանելի չէ",
+    "edit": {
+      "title": "ԳԼԽԱՎՈՐ ՏԵՍՔԻ ԽՄԲԱԳՐՈՒՄ",
+      "hint": "ԵՐԿԱՐ ՍԵՂՄԵՔ ՑԱՆԿԱՑԱԾ ԿԱՐԳԱՎՈՐՈՒՄ՝ ԱՅՆ ԱՅՍՏԵՂ ԱՎԵԼԱՑՆԵԼՈՒ ՀԱՄԱՐ",
+      "howTo": "Քաշեք ցանկացած տարր՝ այն տեղափոխելու համար։ Աչքը թաքցնում է այն, սլաքը վերադարձնում է իր տեղը։",
+      "moveBar": "Տեղափոխել այս վահանակը մյուս եզր",
+      "add": "ԱՎԵԼԱՑՆԵԼ",
+      "export": "ԱՐՏԱՀԱՆԵԼ",
+      "reset": "ՎԵՐԱԿԱՅԵԼ ԴԱՍԱՎՈՐՈՒԹՅՈՒՆԸ",
+      "resetTitle": "Վերադարձնել բոլոր տարրերն իրենց տեղերը և ցույց տալ թաքցվածները (կառավարման տարրերը պահպանվում են)",
+      "done": "ՊԱՏՐԱՍՏ Է",
+      "import": "ՆԵՐՄՈՒԾԵԼ"
+    },
+    "item": {
+      "edit": "Տարրի կարգավորումներ",
+      "remove": "Հեռացնել տարրը",
+      "hide": "Թաքցնել",
+      "show": "Ցույց տալ",
+      "drag": "Քաշեք՝ տեղափոխելու համար՝ {{what}}",
+      "resetPosition": "Վերադարձնել իր տեղը",
+      "divider": "Բաժանարար"
+    },
+    "element": {
+      "brand": "Լոգո",
+      "clock": "Ժամացույց",
+      "timeline": "Ժամանակագիծ",
+      "altitude": "Վեր / վար կոճակներ",
+      "level": "Ջրի մակարդակ",
+      "streamify": "Դուրս գալ հոսանքից",
+      "tornadoCenter": "Ջրապտույտ ներս / դուրս",
+      "levers": "Լծակների վահանակ",
+      "rideOverlay": "Ատրակցիոնի կարգավարներ",
+      "cameraDrawer": "Տեսախցիկի դարակ"
+    },
+    "sheet": {
+      "title": "Տարր",
+      "name": "ԱՆՈՒՆ",
+      "always": "Միշտ ցույց տալ",
+      "alwaysDesc": "Ցույց տալ նույնիսկ այն ժամանակ, երբ ռեժիմը կամ գործառույթը, որին այն պատկանում է, անջատված է։",
+      "remove": "ՀԵՌԱՑՆԵԼ",
+      "done": "ՊԱՏՐԱՍՏ Է"
+    },
+    "panel": {
+      "title": "ԳԼԽԱՎՈՐ ՏԵՍՔ",
+      "desc": "Երկար սեղմեք (կամ աջ սեղմեք) ցանկացած կարգավորում և ընտրեք «Ավելացնել գլխավոր տեսքին»։ Այն կհայտնվի նույն սահիչով, անջատիչով կամ ցանկով, ինչպես կարգավորումներում, և միայն քանի դեռ դրա ռեժիմը կամ գործառույթը միացված է։ Վերին անկյունի մատիտը բացում է խմբագրման ռեժիմը, որտեղ գլխավոր տեսքի ցանկացած տարր կարելի է քաշել ցանկացած տեղ կամ թաքցնել, իսկ դասավորությունը՝ արտահանել։",
+      "edit": "ԽՄԲԱԳՐԵԼ ԳԼԽԱՎՈՐ ՏԵՍՔԸ",
+      "empty": "Տարրեր դեռ չկան։ Երկար սեղմեք կարգավորումը՝ այն ավելացնելու համար։",
+      "showAll": "ՑՈՒՅՑ ՏԱԼ {{count}} ԹԱՔՑՎԱԾ ՏԱՐՐ(ԵՐ)"
+    }
+  },
+  "sceneTransform": {
+    "title": "ՏԵՍԱՐԱՆԻ ՏԵՂԱԴՐՈՒՄ",
+    "reset": "ՎԵՐԱԿԱՅԵԼ",
+    "fromManifest": "{{scene}}-ը գտնվում է այնտեղ, որտեղ այն տեղադրում է իր տեսարանի ֆայլը։ Փոխեք արժեքը՝ այն միայն այս տեսարանի համար վերասահմանելու համար։",
+    "overridden": "{{scene}}-ի ձեր սեփական տեղադրումը՝ պահպանված միայն այս տեսարանի համար։",
+    "position": "ԴԻՐՔ",
+    "rotation": "ՊՏՈՒՅՏ",
+    "scale": "ՄԱՍՇՏԱԲ",
+    "scaleUniform": "ՄԱՍՇՏԱԲ (ԲՈԼՈՐԸ)",
+    "mixed": "ԽԱՌԸ",
+    "reset_position": "ՎԵՐԱԿԱՅԵԼ ԴԻՐՔԸ",
+    "reset_rotation": "ՎԵՐԱԿԱՅԵԼ ՊՏՈՒՅՏԸ",
+    "reset_scale": "ՎԵՐԱԿԱՅԵԼ ՄԱՍՇՏԱԲԸ"
+  },
+  "airResistance": {
+    "title": "ՕԴԻ ԴԻՄԱԴՐՈՒԹՅՈՒՆ",
+    "on": "ՕԴԻ ԴԻՄԱԴՐՈՒԹՅՈՒՆ",
+    "hint": "Միայն ջրից վեր։ Շեմից արագ շարժվելիս քամու ձայնն ավելի բարձր է աղմկում՝ կախված նրանից, թե որքան ուժեղ և որ կողմից է օդը դիմավորում ձեզ։ Ավելի վերևում շերտ առ շերտ միանում են բարձրադիր քամիները։ Անհրաժեշտ է ՁԱՅՆ։",
+    "strength": "ՕԴԻ ԴԻՄԱԴՐՈՒԹՅԱՆ ՈՒԺ",
+    "threshold": "ԱՐԱԳՈՒԹՅԱՆ ՇԵՄ",
+    "vertical": "ՆԱԵՎ ԲԱՐՁՐԱՆԱԼ ԵՎ ԸՆԿՆԵԼ",
+    "layers": "ԲԱՐՁՐԱԴԻՐ ՔԱՄԻՆԵՐ",
+    "layersStrength": "ԲԱՐՁՐԱԴԻՐ ՔԱՄԻՆԵՐԻ ՈՒԺ",
+    "addLayer": "+ ԱՎԵԼԱՑՆԵԼ ՇԵՐՏ",
+    "layerN": "ՇԵՐՏ {{n}}",
+    "layerHeight": "ՍԿՍՎՈՒՄ Է ԲԱՐՁՐՈՒԹՅԱՆ ՎՐԱ",
+    "layerRamp": "ԱՃՈՒՄ Է",
+    "layerSpeed": "ՇԵՐՏԻ ՔԱՄՈՒ ԱՐԱԳՈՒԹՅՈՒՆ",
+    "resetLayers": "ԼՌԵԼՅԱՅՆ ՇԵՐՏԵՐ"
+  },
+  "backdrop3d": {
+    "title": "3D ՖՈՆ",
+    "on": "3D ՖՈՆԱՅԻՆ ՕԲՅԵԿՏՆԵՐ",
+    "hint": "Գտնում է շենքերը, կղզիները և ծառերը skybox-ի հորիզոնագծում և դրանք կանգնեցնում որպես իրական 3D ձևեր՝ լուսանկարը որպես տեքստուրա, այնպես որ դրանք տեղաշարժվում են, երբ շարժվում եք, փոխարենը գնդի վրա նկարված լինելու։ Դրանց հետևի երկինքը լրացվում է, իսկ ծայրերն ու կողերը մեղմ մարում են, որպեսզի ոչ մի կողմից կար չերևա։ Անհրաժեշտ է միջավայրի skybox։",
+    "distance": "ՕԲՅԵԿՏՆԵՐԻ ՀԵՌԱՎՈՐՈՒԹՅՈՒՆ",
+    "parallax": "ՄՆԱԼ ՏԵՂՈՒՄ",
+    "depth": "ՕԲՅԵԿՏՆԵՐԻ ԽՈՐՈՒԹՅՈՒՆ",
+    "depthVariation": "ԲԱՐՁՐԵՐԸ՝ ԱՎԵԼԻ ՄՈՏ",
+    "minHeight": "ՕԲՅԵԿՏԻ ՆՎԱԶ. ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "edgeFade": "ԾԱՅՐԵՐԻ ՄԱՐՈՒՄ",
+    "sideFade": "ԿՈՂԱՅԻՆ ՏԵՔՍՏՈՒՐԱՅԻ ՄԱՐՈՒՄ",
+    "debug": "ՑՈՒՅՑ ՏԱԼ ՕԲՅԵԿՏՆԵՐԻ ՆԻՍՏԵՐԸ"
+  },
+  "clouds3d": {
+    "title": "3D ԱՄՊԵՐ",
+    "extend": "ԱՆՎԵՐՋ ՇԵՐՏԵՐ 3D",
+    "layers": "ԱՄՊԵՐԻ ՇԵՐՏԵՐ",
+    "ownN": "ՇԵՐՏ {{n}}",
+    "addLayer": "+ ԱՎԵԼԱՑՆԵԼ ՇԵՐՏ",
+    "removeLayer": "ՀԵՌԱՑՆԵԼ ՇԵՐՏԸ",
+    "standalone": "ԱՌԱՆՑ ՀԱՐԹ ՇԵՐՏԻ",
+    "standaloneHint": "Ցույց է տալիս այս 3D ամպերը նույնիսկ այն ժամանակ, երբ հարթ ամպային շերտն անջատված է, որպեսզի կարողանաք ունենալ միայն 3D ամպեր։",
+    "standaloneHintExtend": "Ցույց է տալիս 3D ամպեր յուրաքանչյուր անվերջ ամպային շերտում, նույնիսկ երբ ԵՐԿՆՔԻ ԱՄՊԵՐԸ անջատված են։ Անհրաժեշտ է ԱՇԽԱՐՀԻ ՍԱՀՄԱՆ՝ միացված ԱՆՎԵՐՋ ԱՄՊԱՅԻՆ ՇԵՐՏԵՐՈՎ։",
+    "altitude": "ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "altitudeHint": "Մետրեր ջրից վեր։ 0-ից ցածր շերտը գտնվում է մակերեսի տակ՝ ջրի մասշտաբով։",
+    "flat": "ՀԱՐԹ ՇԵՐՏ",
+    "puffs": "3D ԱՄՊԵՐ",
+    "size": "ՉԱՓ",
+    "count": "ՔԱՆԱԿ",
+    "smallerMore": "ՓՈՔՐ, ՇԱՏ",
+    "largerFewer": "ՄԵԾ, ՔԻՉ",
+    "thickness": "ԲԱՐՁՐՈՒԹՅՈՒՆ",
+    "color": "ԳՈՒՅՆ",
+    "shadeColor": "ՍՏՎԵՐԻ ԳՈՒՅՆ",
+    "shading": "ՍՏՎԵՐԱՎՈՐՈՒՄ",
+    "brightness": "ԼՈՒՅՍ",
+    "opacity": "ԱՆԹԱՓԱՆՑԻԿՈՒԹՅՈՒՆ",
+    "structure": "ԿԱՌՈՒՑՎԱԾՔ",
+    "structureNone": "ԱՄԵՆՈՒՐ",
+    "structureHint": "Նկարեք, թե որտեղ են ամպերը՝ վերևից տեսքով, հյուսիսը վերևում։ Քարտեզը կրկնվում է ամբողջ շերտով։ Ջնջեք՝ բացվածքներ կտրելու համար, կամ ՄԱՔՐԵԼ և նկարեք ամպեր։",
+    "paint": "ՆԿԱՐԵԼ",
+    "erase": "ՋՆՋԵԼ",
+    "brush": "ՎՐՁԻՆ",
+    "random": "ՊԱՏԱՀԱԿԱՆ",
+    "clear": "ՄԱՔՐԵԼ",
+    "invert": "ՇՐՋԵԼ",
+    "everywhere": "ԱՄԵՆՈՒՐ",
+    "resetLook": "ՎԵՐԱԿԱՅԵԼ ՏԵՍՔԸ"
+  },
+  "playerV2": {
+    "title": "ԽԱՂԱՑՈՂ V2",
+    "on": "ԽԱՂԱՑՈՂ V2",
+    "hint": "Դուք կրում եք 3D լողազգեստ՝ լողալու գոտիով։ Ջրում ձեզ պահում է գոտին․ ճոճվելիս՝ լողազգեստի ուսակապերի վրայի ամրագոտին։ Հանեք գոտին՝ սուզվելու և ձեր սեփական լողունակությամբ լողալու համար։",
+    "viewDistance": "ՏԵՍՔ ՀԵՏԵՎԻՑ",
+    "firstPerson": "ԱՌԱՋԻՆ ԴԵՄՔԻՑ",
+    "bodyHeading": "ԱՍՏՐԱԼ ՄԱՐՄԻՆ",
+    "height": "ՄԱՐՄՆԻ ՀԱՍԱԿ",
+    "bodyColor": "ՓԱՅԼԻ ԳՈՒՅՆ",
+    "bodyOpacity": "ՏԵՍԱՆԵԼԻՈՒԹՅՈՒՆ",
+    "glow": "ՓԱՅԼ",
+    "suitHeading": "ԼՈՂԱԶԳԵՍՏ",
+    "suitColor": "ԼՈՂԱԶԳԵՍՏԻ ԳՈՒՅՆ",
+    "suitPattern": "ՆԱԽՇ",
+    "suitPatternColor": "ՆԱԽՇԻ ԳՈՒՅՆ",
+    "suitPatternScale": "ՆԱԽՇԻ ՉԱՓ",
+    "beltHeading": "ԼՈՂԱԼՈՒ ԳՈՏԻ",
+    "beltOn": "ԼՈՂԱԼՈՒ ԳՈՏԻ",
+    "beltDepth": "ԳՈՏՈՒ ԽՈՐՈՒԹՅՈՒՆ",
+    "beltColor": "ԳՈՏՈՒ ԳՈՒՅՆ",
+    "beltOffHint": "Առանց գոտու մարմինն ունի միայն իր սեփական լողունակությունը։ ՆԱՎ. առաջ լողում է այնտեղ, ուր նայում եք՝ վեր կամ վար․ ԲԱՐՁՐՈՒԹՅՈՒՆԸ լողում է ուղիղ վեր կամ վար։",
+    "buoyancy": "ԲՆԱԿԱՆ ԼՈՂՈՒՆԱԿՈՒԹՅՈՒՆ",
+    "sinks": "սուզվում է",
+    "hovers": "կախված է",
+    "floats": "լողում է",
+    "swimSpeed": "ԼՈՂԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+    "waterDrag": "ՋՐԻ ԴԻՄԱԴՐՈՒԹՅՈՒՆ",
+    "harnessHeading": "ՃՈՃԱՆԱԿԻ ԱՄՐԱԳՈՏԻ",
+    "harnessOn": "ԱՄՐԱԳՈՏԻ",
+    "harnessColor": "ԱՄՐԱԳՈՏՈՒ ԳՈՒՅՆ",
+    "swingJogOn": "ՋՐԱՅԻՆ ՎԱԶՔ ՃՈՃԱՆԱԿԻՆ",
+    "swingJogSpeed": "ՎԱԶՔԻ ԱՐԱԳՈՒԹՅՈՒՆ",
+    "swingJogIntensity": "ՎԱԶՔԻ ԻՆՏԵՆՍԻՎՈՒԹՅՈՒՆ",
+    "swingJogSlowBottom": "ԴԱՆԴԱՂ ՆԵՐՔԵՎՈՒՄ",
+    "swingJogSlowTop": "ԴԱՆԴԱՂ ՎԵՐԵՎՈՒՄ",
+    "pattern": {
+      "plain": "ՄԻԱԳՈՒՅՆ",
+      "stripes": "ՇԵՐՏԵՐ",
+      "dots": "ԿԵՏԵՐ",
+      "checks": "ՎԱՆԴԱԿՆԵՐ",
+      "waves": "ԱԼԻՔՆԵՐ",
+      "scales": "ԹԵՓՈՒԿՆԵՐ"
+    },
+    "hintBody": "Կայքում դրանք կրում է աստրալ մարմինը՝ տեսախցիկը գլխում։"
+  }
+}
