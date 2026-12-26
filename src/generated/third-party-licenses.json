@@ -165,6 +165,11 @@
     "license": "MIT"
   },
   {
+    "name": "@mediapipe/tasks-vision",
+    "version": "0.10.35",
+    "license": "Apache-2.0"
+  },
+  {
     "name": "@napi-rs/wasm-runtime",
     "version": "1.1.6",
     "license": "MIT"

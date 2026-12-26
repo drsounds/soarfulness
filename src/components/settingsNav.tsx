@@ -31,6 +31,7 @@ import {
   MapPin,
   Monitor,
   Move,
+  Music,
   PartyPopper,
   Save,
   Search,
@@ -82,6 +83,7 @@ export type SettingsGroupId =
   | "roaming"
   | "gamepad"
   | "voice"
+  | "theremin"
   | "graphics"
   | "sound"
   | "pip"
@@ -118,6 +120,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   { id: "roaming", category: "bather", icon: Footprints },
   { id: "gamepad", category: "bather", icon: Gamepad2 },
   { id: "voice", category: "bather", icon: Mic },
+  { id: "theremin", category: "bather", icon: Music },
   { id: "graphics", category: "system", icon: Monitor },
   { id: "sound", category: "system", icon: Volume2 },
   { id: "pip", category: "system", icon: PictureInPicture2 },

@@ -1,0 +1,63 @@
+import { useSyncExternalStore } from "react";
+import type { CameraProblem } from "./CameraFeed";
+import type { ThereminSettings } from "./settings";
+
+// What the render loop's ThereminRuntime and the React side (ThereminOverlay, ThereminPanel) tell
+// each other.
+
+export type ThereminStatus = {
+  camera: "off" | "starting" | "on" | CameraProblem;
+  /** The hand model, and the one that finds the person in the picture. */
+  hands: "idle" | "loading" | "ready" | "failed";
+  background: "idle" | "loading" | "ready" | "failed";
+};
+
+let status: ThereminStatus = { camera: "off", hands: "idle", background: "idle" };
+const listeners = new Set<() => void>();
+
+export const thereminLink = {
+  /** Fingers (or the mouse) on the playing surface: 0..1 from its top left corner, by pointer id. */
+  pointers: new Map<number, { x: number; y: number }>(),
+  status: () => status,
+  setStatus(patch: Partial<ThereminStatus>) {
+    const next = { ...status, ...patch };
+    if (
+      next.camera === status.camera &&
+      next.hands === status.hands &&
+      next.background === status.background
+    )
+      return;
+    status = next;
+    for (const l of [...listeners]) l();
+  },
+  subscribe(listener: () => void) {
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
+  },
+};
+
+export function useThereminStatus(): ThereminStatus {
+  return useSyncExternalStore(thereminLink.subscribe, thereminLink.status, thereminLink.status);
+}
+
+/** What to tell the player right now, as a key under dial.theremin.status. */
+export function thereminStatusKey(
+  status: ThereminStatus,
+  s: Pick<ThereminSettings, "thereminCamera" | "thereminBgRemoval" | "thereminVideoOpacity">,
+  audioOn: boolean,
+): string {
+  if (s.thereminCamera !== "off") {
+    if (status.camera === "off") return "starting";
+    if (status.camera !== "on") return status.camera;
+    if (status.hands === "failed") return "handsFailed";
+    if (status.hands !== "ready") return "loadingHands";
+    if (s.thereminBgRemoval && s.thereminVideoOpacity > 0) {
+      if (status.background === "failed") return "backgroundFailed";
+      if (status.background !== "ready") return "loadingBackground";
+    }
+  }
+  if (!audioOn) return "muted";
+  return s.thereminCamera === "off" ? "playTouch" : "play";
+}

@@ -141,6 +141,9 @@ import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS, sanitizeRoamingWaveSpeedTarget } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
 import { PIP_DEFAULTS } from "@/apps/pip/settings";
+import thereminApp from "@/apps/theremin/app";
+import { THEREMIN_DEFAULTS } from "@/apps/theremin/settings";
+import { ThereminBadge, ThereminTouchSurface } from "@/apps/theremin/ThereminOverlay";
 import { usePictureInPicture } from "@/apps/pip/usePictureInPicture";
 import { cancelSceneFrame, requestSceneFrame, sceneFpsCap } from "@/apps/pip/pipFrames";
 import { VOICE_DEFAULTS } from "@/apps/voice/settings";
@@ -1834,6 +1837,7 @@ const DEFAULTS: Persisted = {
   ...GAMEPAD_DEFAULTS,
   ...VOICE_DEFAULTS,
   ...PIP_DEFAULTS,
+  ...THEREMIN_DEFAULTS,
   // On by default, generous enough (20km horizontally, 3km up/down) that
   // normal float-mode swimming near origin never brushes it — mainly meant
   // to be discovered by flying far in NOCLIP. worldBoundaryYExtend on means
@@ -2745,6 +2749,11 @@ export function Aquafulness() {
   const voice = useAppSettings(VOICE_DEFAULTS, initial);
   // PIP (apps/pip): the bath in a floating Picture-in-Picture window.
   const pip = useAppSettings(PIP_DEFAULTS, initial);
+  // THEREMIN (apps/theremin): played with the hands in front of the camera, over the water. Always
+  // off at the start, so the camera only ever opens when somebody switches it on.
+  const theremin = useAppSettings(THEREMIN_DEFAULTS, { ...initial, thereminOn: false });
+  const thereminSettingsRef = useRef(theremin.values);
+  thereminSettingsRef.current = theremin.values;
   const [worldBoundaryOn, setWorldBoundaryOn] = useState(initial.worldBoundaryOn);
   const [worldBoundarySize, setWorldBoundarySize] = useState(initial.worldBoundarySize);
   const [worldBoundaryHeight, setWorldBoundaryHeight] = useState(initial.worldBoundaryHeight);
@@ -3033,6 +3042,7 @@ export function Aquafulness() {
   const gamepadAppOn = useAppEnabled(appFlags, "gamepad");
   const voiceAppOn = useAppEnabled(appFlags, "voice");
   const pipAppOn = useAppEnabled(appFlags, "pip");
+  const thereminAppOn = useAppEnabled(appFlags, "theremin");
   const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
   const pipActive = usePictureInPicture(pip.values, pipAppOn, {
     message: t("pip.placeholder"),
@@ -3836,6 +3846,7 @@ export function Aquafulness() {
     ...gamepad.values,
     ...voice.values,
     ...pip.values,
+    ...theremin.values,
     waveAmp,
     decorations: deco.decorations,
     timeOfDay,
@@ -4299,6 +4310,7 @@ export function Aquafulness() {
     gamepad.values,
     voice.values,
     pip.values,
+    theremin.values,
     waveAmp,
     deco.decorations,
     timeOfDay,
@@ -6433,6 +6445,7 @@ export function Aquafulness() {
     gamepad.reset();
     voice.reset();
     pip.reset();
+    theremin.reset();
     setWorldBoundaryOn(DEFAULTS.worldBoundaryOn);
     setWorldBoundarySize(DEFAULTS.worldBoundarySize);
     setWorldBoundaryHeight(DEFAULTS.worldBoundaryHeight);
@@ -6744,6 +6757,7 @@ export function Aquafulness() {
     gamepad.patch(patch);
     voice.patch(patch);
     pip.patch(patch);
+    theremin.patch(patch);
     if (patch.worldBoundaryOn !== undefined) setWorldBoundaryOn(patch.worldBoundaryOn);
     if (patch.worldBoundarySize !== undefined) setWorldBoundarySize(patch.worldBoundarySize);
     if (patch.worldBoundaryHeight !== undefined) setWorldBoundaryHeight(patch.worldBoundaryHeight);
@@ -10108,6 +10122,7 @@ export function Aquafulness() {
     const gamepadRt = apps.runtime(gamepadApp);
     let gamepadWasConnected = false;
     const underwaterFog = apps.runtime(underwaterFogApp);
+    const thereminRt = apps.runtime(thereminApp);
     // VÅGKURVA: the runtime keeps the curve's lookup table and eased mix;
     // waveHeight() reads them through waveShapeState, the shader through
     // uShapeLut/uShapeMix (uploaded below whenever the table changes).
@@ -10141,6 +10156,7 @@ export function Aquafulness() {
       streamify: streamifySettingsRef,
       "backdrop-3d": backdrop3dSettingsRef,
       "whirlpool-clear": whirlpoolClearSettingsRef,
+      theremin: thereminSettingsRef,
     };
     const appSettings = (id: string) => appSettingsRefs[id]?.current;
 
@@ -13659,6 +13675,8 @@ export function Aquafulness() {
         if (apps.isOn("camera-views") && cameraViewsRt.hasWindows()) {
           cameraViewsRt.renderWindows(renderer, scene, camera);
         }
+        // THEREMIN: the camera picture, the instrument and the hands, over it all.
+        thereminRt.render(renderer);
       }
       // From the window the scene shows in (a Document PiP window has its own frames).
       raf = requestSceneFrame(animate);
@@ -14272,6 +14290,7 @@ export function Aquafulness() {
     gamepad,
     voice,
     pip,
+    theremin,
     buoyAmp,
     setBuoyAmp,
     bobSpeed,
@@ -15244,6 +15263,9 @@ export function Aquafulness() {
           />
         )}
 
+        {/* THEREMIN played by touch: fingers on the water play instead of turning the view. */}
+        {thereminAppOn && <ThereminTouchSurface values={theremin.values} />}
+
         {/* prettier-ignore */}
         <ViewUiLayer mode={viewUiMode}>
       {/* GAMEPAD → DEBUG WINDOW: the pads' raw buttons/sticks and what they drive. */}
@@ -15410,6 +15432,9 @@ export function Aquafulness() {
       <div
         className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-700 ${uiVisible ? "opacity-100" : "opacity-0"}`}
       >
+        {thereminAppOn && theremin.values.thereminOn && !settingsOpen && (
+          <ThereminBadge theremin={theremin} audioOn={audioOn} />
+        )}
         {/* Top bar: settings + speaker toggle + phone + fullscreen + share.
             Edit-mode (the "pencil") no longer lives here — it moved into the
             bathOS phone's dedicated Skärmar app.
