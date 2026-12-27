@@ -1048,6 +1048,14 @@
       "offHint": "Kytke päälle, niin voit soittaa käsilläsi kameran edessä kylpiessäsi.",
       "privacy": "Yksityinen: kädet tunnistetaan tällä laitteella. Kameran kuvaa ei koskaan tallenneta tai lähetetä.",
       "stop": "Pysäytä theremini ja kamera",
+      "source": "LIIKKEET LÄHTEESTÄ",
+      "sourceValue": {
+        "roaming": "Roaming-sovellus",
+        "camera": "oma kamera (vanha tila)"
+      },
+      "roamingUnavailable": "Uusimmassa Android-sovelluksessa Roaming-sovellus voi seurata liikkeitäsi tämän kameran sijaan. Se on paljon nopeampaa.",
+      "roamingHow": "Roaming seuraa käsiä ja kehoa omalla, nopeammalla tunnistuksellaan. Käynnistä se niin, että ”Body and finger tracking” on päällä, ja palaa sitten tänne. Tässä tilassa veden päällä ei ole kameran kuvaa, mutta Roamingin ”Floating camera view” voi näyttää sinut pienessä ikkunassa.",
+      "openRoaming": "AVAA ROAMING",
       "camera": "KAMERA",
       "cameraValue": {
         "user": "etukamera",
@@ -1104,6 +1112,13 @@
       "pinch": "SOITA NIPISTÄMÄLLÄ",
       "status": {
         "starting": "Avataan kameraa…",
+        "roaming": {
+          "connecting": "Yhdistetään Roamingiin…",
+          "missing": "Roaming-sovellusta ei ole asennettu. Asenna se tai valitse oma kamera thereminin asetuksista.",
+          "outdated": "Roaming on liian vanha seuraamaan käsiäsi. Päivitä se.",
+          "stopped": "Käynnistä Roaming niin, että ”Body and finger tracking” on päällä, ja palaa sitten.",
+          "waiting": "Näytä kädet etukameralle. Jos mitään ei tapahdu, kytke ”Body and finger tracking” päälle Roamingissa."
+        },
         "denied": "Kameraa ei ole sallittu. Salli se sovellukselle selaimen tai järjestelmän asetuksissa ja kytke theremini uudelleen päälle.",
         "missing": "Kameraa ei löytynyt. Voit soittaa sen sijaan koskettamalla.",
         "busy": "Kamera on käytössä tai irrotettiin. Yritä uudelleen kytkemällä theremini pois ja päälle.",
@@ -1359,6 +1374,13 @@
       "cameraHint": "Valitse thereminille etu- tai takakamera: kehoa ei voi soittaa koskettamalla.",
       "hint": "Koko kehosi soittaa käsien sijaan. Aseta laite pystyyn ja peräänny, kunnes näyt kuvassa kokonaan.",
       "how": "Nosta kättä saadaksesi korkeampia säveliä ja kurota alas saadaksesi matalampia. Mitä enemmän liikut, sitä voimakkaammin soi, joten siivoa, tanssi tai kävele. Istuessa tai maatessa soi oktaavia matalammalta, ja selin kameraan sointi tummenee.",
+      "input": "SOITA",
+      "inputValue": {
+        "auto": "keholla tai askelilla ja liikkeillä",
+        "body": "keholla kameran edessä",
+        "movement": "askelilla ja liikkeillä"
+      },
+      "movementHow": "Askeleet ja liikkeet toimivat myös puhelin taskussa tai kädessä, kun Roamingin ”Step sensor” on päällä. Askeleet soittavat säveliä, nopeampi tahti soi voimakkaammin ja korkeammalta, kallistus vasemmalle tai oikealle taivuttaa säveltä, ja hyppy tai nostetut kädet vievät ylös asti.",
       "sensitivity": "LIIKEHERKKYYS",
       "still": "VOIMAKKUUS PAIKALLAAN",
       "steps": "ASKELEET SOITTAVAT",
@@ -1376,6 +1398,7 @@
         "loading": "Ladataan kehon seurantaa…",
         "failed": "Kehon seurantaa ei voitu ladata. Kädet soittavat sen sijaan.",
         "nobody": "Kuvassa ei ole ketään. Astu kameran eteen.",
+        "unseen": "Mitään ei ole vielä havaittu. Astu kameran eteen tai lähde kävelemään, kun haluamasi lähteet ovat päällä Roamingissa.",
         "legs": "Soi. Peräänny, jotta jalatkin näkyvät kuvassa.",
         "still": "Paikallaan",
         "moving": "Liikkuu",

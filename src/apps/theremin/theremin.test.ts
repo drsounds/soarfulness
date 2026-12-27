@@ -36,7 +36,7 @@ test("the room decays 60 dB in the time asked for, and never feeds back forever"
 });
 
 describe("status line", () => {
-  const ready = { camera: "on", hands: "ready", background: "ready" } as const;
+  const ready = { roaming: "off", camera: "on", hands: "ready", background: "ready" } as const;
   const s = THEREMIN_DEFAULTS;
   test("says what stands in the way, most important first", () => {
     expect(thereminStatusKey({ ...ready, camera: "denied" }, s, false)).toBe("denied");

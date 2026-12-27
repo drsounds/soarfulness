@@ -1,18 +1,25 @@
 import { useSyncExternalStore } from "react";
 import type { CameraProblem } from "./CameraFeed";
-import type { ThereminSettings } from "./settings";
+import { sourceOf, touchOnly, type ThereminSettings } from "./settings";
+import type { RoamingLink } from "./types";
 
 // What the render loop's ThereminRuntime and the React side (ThereminOverlay, ThereminPanel) tell
 // each other.
 
 export type ThereminStatus = {
+  roaming: RoamingLink;
   camera: "off" | "starting" | "on" | CameraProblem;
   /** The hand model, and the one that finds the person in the picture. */
   hands: "idle" | "loading" | "ready" | "failed";
   background: "idle" | "loading" | "ready" | "failed";
 };
 
-let status: ThereminStatus = { camera: "off", hands: "idle", background: "idle" };
+let status: ThereminStatus = {
+  roaming: "off",
+  camera: "off",
+  hands: "idle",
+  background: "idle",
+};
 const listeners = new Set<() => void>();
 
 export const thereminLink = {
@@ -22,6 +29,7 @@ export const thereminLink = {
   setStatus(patch: Partial<ThereminStatus>) {
     const next = { ...status, ...patch };
     if (
+      next.roaming === status.roaming &&
       next.camera === status.camera &&
       next.hands === status.hands &&
       next.background === status.background
@@ -45,12 +53,20 @@ export function useThereminStatus(): ThereminStatus {
 /** What to tell the player right now, as a key under dial.theremin.status. */
 export function thereminStatusKey(
   status: ThereminStatus,
-  s: Pick<ThereminSettings, "thereminCamera" | "thereminBgRemoval" | "thereminVideoOpacity">,
+  s: Pick<
+    ThereminSettings,
+    "thereminSource" | "thereminCamera" | "thereminBgRemoval" | "thereminVideoOpacity"
+  >,
   audioOn: boolean,
   /** False while something else than the hands plays. */
   withHands = true,
 ): string {
-  if (s.thereminCamera !== "off") {
+  if (sourceOf(s) === "roaming") {
+    if (status.roaming === "off") return "roaming.connecting";
+    // A whole body also plays without a picture, from steps and movements.
+    const plays = status.roaming === "tracking" || (status.roaming === "waiting" && !withHands);
+    if (!plays) return `roaming.${status.roaming}`;
+  } else if (!touchOnly(s)) {
     if (status.camera === "off") return "starting";
     if (status.camera !== "on") return status.camera;
     if (withHands && status.hands === "failed") return "handsFailed";
@@ -61,5 +77,5 @@ export function thereminStatusKey(
     }
   }
   if (!audioOn) return "muted";
-  return s.thereminCamera === "off" ? "playTouch" : "play";
+  return touchOnly(s) ? "playTouch" : "play";
 }

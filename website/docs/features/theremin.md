@@ -13,12 +13,32 @@ loop sets the volume. The instrument, hand tracking and voice come from
 It works in every camera mode. The picture, the instrument and the hands are drawn with their own
 still camera on top of the finished frame, so waves and turning never move the instrument.
 
+## Who watches your hands
+
+| `thereminSource`    | What watches                                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `roaming` (default) | The [Roaming](https://github.com/drsounds/roaming-android-app) app, with its native tracking. Android only. |
+| `camera`            | The legacy mode: the camera and MediaPipe models in the page. Works everywhere, but is slow on phones.      |
+
+Outside an Android app with `RoamingBodyPlugin`, the theremin always uses the legacy mode
+(`sourceOf()` in `settings.ts`); the stored choice is kept.
+
+With Roaming, start its tracking with **Body and finger tracking** switched on and come back. The
+status line says what is missing, with a button that opens Roaming. The camera here stays closed,
+since Android gives it to one app at a time, so no picture lies over the water and the camera's
+dials are hidden. Roaming's **Floating camera view** can show you in a small window. Its steps and
+movements can play too, see [Bodymin](bodymin.md#steps-and-movements).
+
+Roaming sends the same values as a broadcast and through a bound service. The plugin uses the bound
+service, because broadcasts wait in a queue shared with every other app. `RoamingFeed.ts` keeps only
+the newest picture, so the sound never falls behind.
+
 ## Settings
 
 | Key                                                                                                          | UI label (en)                                 | Default                                  |                                                                                                                             |
 | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `thereminOn`                                                                                                 | PLAY THE THEREMIN                             | off                                      | Always off when the app starts, so the camera only opens when somebody switches it on.                                      |
-| `thereminCamera`                                                                                             | CAMERA                                        | `user`                                   | `user` (front), `environment` (back) or `off` (touch only).                                                                 |
+| `thereminCamera`                                                                                             | CAMERA                                        | `user`                                   | Legacy mode: `user` (front), `environment` (back) or `off` (touch only).                                                    |
 | `thereminVideoOpacity`                                                                                       | CAMERA OPACITY                                | 0.5                                      | 0 shows only the instrument and the glowing hands.                                                                          |
 | `thereminBgRemoval`                                                                                          | REMOVE BACKGROUND                             | on                                       | Keeps the person and cuts the room away. The picture stays hidden until the model has loaded, so the room never flashes by. |
 | `thereminBgSoftness`                                                                                         | SOFT EDGE                                     | 0.4                                      | Width of the edge around the person.                                                                                        |
@@ -37,6 +57,7 @@ In `src/apps/theremin/`:
 
 - `ThereminRuntime.ts`: the whole of it, once per frame. The host calls `render()` after its own
   drawing.
+- `RoamingFeed.ts`: what the Roaming app sees, from `RoamingBodyPlugin.java`.
 - `CameraFeed.ts`, `HandTracker.ts`, `PersonSegmenter.ts`, `visionFiles.ts`: the camera and
   MediaPipe. `CameraLayer.ts` draws the picture through the person mask.
 - `handSpace.ts`, `mapping.ts`, `music.ts`, `ThereminPlayer.ts`: from landmarks to pitch and
@@ -58,6 +79,8 @@ when you come back.
 
 ## Gotchas
 
+- Roaming needs a new APK too. An older one that gets this version as a live update keeps using the
+  legacy mode.
 - Android needs the `CAMERA` permission from the manifest, so it takes a new APK. An older APK that
   gets this version as a live update can only play by touch.
 - Hand tracking and the mask run on the main thread. The mask is renewed at most 16 times a second,

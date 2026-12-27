@@ -1048,6 +1048,14 @@
       "offHint": "Slå på för att spela med händerna framför kameran medan du badar.",
       "privacy": "Privat: händerna hittas på enheten. Kamerabilden sparas eller skickas aldrig.",
       "stop": "Stoppa thereminen och kameran",
+      "source": "RÖRELSER FRÅN",
+      "sourceValue": {
+        "roaming": "appen Roaming",
+        "camera": "egen kamera (äldre läge)"
+      },
+      "roamingUnavailable": "I den nyaste Android-appen kan appen Roaming följa dina rörelser i stället för kameran här. Det går mycket snabbare.",
+      "roamingHow": "Roaming följer händerna och kroppen med sin egen, snabbare spårning. Starta den med ”Body and finger tracking” påslaget och kom sedan tillbaka hit. I det här läget ligger ingen kamerabild över vattnet, men Roamings ”Floating camera view” kan visa dig i ett litet fönster.",
+      "openRoaming": "ÖPPNA ROAMING",
       "camera": "KAMERA",
       "cameraValue": {
         "user": "fram",
@@ -1104,6 +1112,13 @@
       "pinch": "NYP FÖR ATT SPELA",
       "status": {
         "starting": "Öppnar kameran…",
+        "roaming": {
+          "connecting": "Ansluter till Roaming…",
+          "missing": "Appen Roaming är inte installerad. Installera den, eller välj egen kamera i thereminens inställningar.",
+          "outdated": "Roaming är för gammal för att följa händerna. Uppdatera den.",
+          "stopped": "Starta Roaming med ”Body and finger tracking” påslaget och kom sedan tillbaka.",
+          "waiting": "Visa händerna för den främre kameran. Händer inget, slå på ”Body and finger tracking” i Roaming."
+        },
         "denied": "Kameran är inte tillåten. Tillåt den för appen i webbläsarens eller systemets inställningar och slå sedan på thereminen igen.",
         "missing": "Ingen kamera hittades. Du kan spela med fingrarna i stället.",
         "busy": "Kameran används redan eller kopplades ur. Slå av och på thereminen för att försöka igen.",
@@ -1359,6 +1374,13 @@
       "cameraHint": "Välj kameran fram eller bak för thereminen: kroppen kan inte spelas på pekskärmen.",
       "hint": "Hela kroppen spelar i stället för händerna. Ställ upp enheten och backa tills hela du syns i bilden.",
       "how": "Lyft en hand för högre toner och sträck dig nedåt för lägre. Ju mer du rör dig, desto starkare låter det, så städa, dansa eller gå omkring. Sitter eller ligger du spelar det en oktav lägre, och med ryggen mot kameran blir klangen mörkare.",
+      "input": "SPELA MED",
+      "inputValue": {
+        "auto": "kroppen, eller steg och rörelser",
+        "body": "kroppen i kameran",
+        "movement": "steg och rörelser"
+      },
+      "movementHow": "Steg och rörelser fungerar också med telefonen i fickan eller handen, med Roamings ”Step sensor”. Steg spelar toner, högre takt låter starkare och ljusare, lutar du dig eller telefonen åt vänster eller höger böjs tonen, och ett hopp eller höjda armar går högst upp.",
       "sensitivity": "RÖRELSEKÄNSLIGHET",
       "still": "VOLYM NÄR DU ÄR STILLA",
       "steps": "STEG SPELAR",
@@ -1376,6 +1398,7 @@
         "loading": "Laddar kroppsspårningen…",
         "failed": "Kroppsspårningen kunde inte laddas. Händerna spelar i stället.",
         "nobody": "Ingen i bilden. Ställ dig framför kameran.",
+        "unseen": "Inget har märkts än. Ställ dig framför kameran eller börja gå, med de källor du vill ha påslagna i Roaming.",
         "legs": "Spelar. Backa så att benen också syns i bilden.",
         "still": "Stilla",
         "moving": "Rör sig",

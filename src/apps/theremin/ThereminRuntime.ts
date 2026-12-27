@@ -17,13 +17,22 @@ import {
 } from "./handSpace";
 import { INSTRUMENT_WIDTH, notesOf } from "./mapping";
 import { PersonSegmenter } from "./PersonSegmenter";
-import { playsByTouch, type ThereminCamera, type ThereminSettings } from "./settings";
+import { RoamingFeed, roamingPicture } from "./RoamingFeed";
+import { playsByTouch, sourceOf, type ThereminCamera, type ThereminSettings } from "./settings";
 import { ThereminAudio } from "./ThereminAudio";
 import { thereminLink } from "./thereminLink";
 import { ThereminModel } from "./ThereminModel";
 import { ThereminPlayer } from "./ThereminPlayer";
 import { thereminStage } from "./thereminStage";
-import type { CameraView, Hand, HandRole, InstrumentPose, Vec3 } from "./types";
+import type {
+  CameraView,
+  Hand,
+  HandRole,
+  InstrumentPose,
+  PictureFrame,
+  RoamingFrame,
+  Vec3,
+} from "./types";
 
 /** Field of view along the picture's long side, degrees: about right for phones and webcams. */
 const CAMERA_FOV = 65;
@@ -37,7 +46,7 @@ const MUFFLED = 0.35;
 /** Seconds between looks for the person: the mask can lag a little, the hands can't. */
 const MASK_INTERVAL = { normal: 1 / 16, lowEnd: 1 / 8 };
 /** Without a camera the view is framed as if there was a widescreen one. */
-const VIRTUAL_VIDEO = { width: 1280, height: 720 };
+const VIRTUAL_VIDEO = { width: 1280, height: 720, mirrored: false, fov: CAMERA_FOV };
 
 /**
  * The theremin over the water: the camera picture, the instrument and the hands, drawn with their
@@ -58,6 +67,10 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
   private pose: InstrumentPose = { x: 0, y: 0, z: -DISTANCE, scale: 1, flipped: false };
   private hands: Hand[] = [];
   private single: HandRole | null = null;
+
+  /** While Roaming watches. Android gives the camera to one app at a time, so ours stays closed. */
+  private roaming: RoamingFeed | null = null;
+  private roamingSeen: RoamingFrame | null = null;
 
   private feed: CameraFeed | null = null;
   /** The camera asked for, also while it opens or after it failed (so it isn't retried forever). */
@@ -100,8 +113,9 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     this.active = true;
     this.lastFrame = performance.now();
     this.audio.start();
-    this.keepCamera(s.thereminCamera);
-    this.frameView(frame.viewportHeight * frame.camera.aspect, frame.viewportHeight);
+    const width = frame.viewportHeight * frame.camera.aspect;
+    this.keepSource(s, width < frame.viewportHeight);
+    this.frameView(width, frame.viewportHeight);
     this.pose = this.poseFor(s);
     this.readHands(frame.time, s);
     this.drawPicture(frame, s);
@@ -153,6 +167,7 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
   shutdown() {
     if (!this.active) return;
     this.active = false;
+    this.closeRoaming();
     this.closeCamera();
     this.player.silence();
     this.audio.stop();
@@ -176,6 +191,31 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     this.layer.dispose();
     this.model.dispose();
     this.handsMesh.dispose();
+  }
+
+  // ---- Roaming ----
+
+  private keepSource(s: Readonly<ThereminSettings>, portrait: boolean) {
+    if (sourceOf(s) === "camera") {
+      this.closeRoaming();
+      return this.keepCamera(s.thereminCamera);
+    }
+    this.keepCamera("off");
+    this.roaming ??= new RoamingFeed((roaming) => thereminLink.setStatus({ roaming }));
+    thereminStage.roaming = {
+      frame: this.roaming.latest(),
+      moves: this.roaming.takeMoves(),
+      picture: roamingPicture(portrait),
+    };
+  }
+
+  private closeRoaming() {
+    if (!this.roaming) return;
+    this.roaming.close();
+    this.roaming = null;
+    this.roamingSeen = null;
+    thereminStage.roaming = null;
+    this.dropHands();
   }
 
   // ---- camera and models ----
@@ -273,31 +313,31 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
 
   // ---- picture ----
 
-  private videoSize() {
-    const video = this.feed?.video;
-    return video?.videoWidth
-      ? { width: video.videoWidth, height: video.videoHeight }
-      : VIRTUAL_VIDEO;
+  /** The picture that what is drawn has to line up with. */
+  private picture(): PictureFrame {
+    if (thereminStage.roaming) return thereminStage.roaming.picture;
+    if (!this.feed?.video.videoWidth) return VIRTUAL_VIDEO;
+    const { video, mirrored } = this.feed;
+    return { width: video.videoWidth, height: video.videoHeight, mirrored, fov: CAMERA_FOV };
   }
 
   private cameraView(): CameraView | null {
     if (!this.feed || this.feed.video.readyState < 2) return null;
-    const { video, mirrored } = this.feed;
-    return { video, mirrored, ...this.videoSize(), fov: CAMERA_FOV };
+    return { video: this.feed.video, ...this.picture() };
   }
 
   /** Lines the 3D camera up with the picture and crops the picture to cover the view. */
   private frameView(width: number, height: number) {
     if (!width || !height) return;
-    const video = this.videoSize();
+    const picture = this.picture();
     const aspect = width / height;
-    const fov = coverFov(video, { width, height }, CAMERA_FOV);
+    const fov = coverFov(picture, { width, height }, picture.fov);
     if (Math.abs(this.view.fov - fov) > 0.01 || Math.abs(this.view.aspect - aspect) > 0.001) {
       this.view.fov = fov;
       this.view.aspect = aspect;
       this.view.updateProjectionMatrix();
     }
-    this.layer.fit(video.width / video.height, aspect, !!this.feed?.mirrored);
+    this.layer.fit(picture.width / picture.height, aspect, picture.mirrored);
   }
 
   private drawPicture(frame: FrameContext, s: Readonly<ThereminSettings>) {
@@ -359,13 +399,13 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     }
     // The whole body plays: its hands are too small to track, and it takes the time instead.
     if (thereminStage.body) return this.dropHands();
+    if (thereminStage.roaming) return this.readRoaming(thereminStage.roaming.frame, time);
     const video = this.feed?.video;
     if (!video || !this.tracker || video.readyState < 2) return;
     if (video.currentTime === this.lastVideoTime) return;
     this.lastVideoTime = video.currentTime;
 
-    const { mirrored } = this.feed!;
-    const size = this.videoSize();
+    const picture = this.picture();
     let result: HandLandmarkerResult;
     try {
       result = this.tracker.detect(video);
@@ -378,7 +418,13 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     }
     const placed: Vec3[][] = [];
     result.landmarks.forEach((image, i) => {
-      const hand = placeHand(image, result.worldLandmarks[i], size, CAMERA_FOV, mirrored);
+      const hand = placeHand(
+        image,
+        result.worldLandmarks[i],
+        picture,
+        picture.fov,
+        picture.mirrored,
+      );
       if (hand) placed.push(hand);
     });
     if (placed.length > 0) {
@@ -387,6 +433,14 @@ export class ThereminRuntime implements AppRuntime<ThereminSettings> {
     } else if (this.hands.length > 0 && time - this.lastSeen > HOLD_SECONDS) {
       this.dropHands();
     }
+  }
+
+  /** Roaming has already placed and smoothed the hands, and held them through a blurred picture. */
+  private readRoaming(frame: RoamingFrame | null, time: number) {
+    if (!frame?.hands.length) return this.dropHands();
+    if (frame === this.roamingSeen && this.hands.length > 0) return;
+    this.roamingSeen = frame;
+    this.setHands(frame.hands, time, 0);
   }
 
   private setHands(placed: Vec3[][], time: number, smoothing: number, touch = false) {

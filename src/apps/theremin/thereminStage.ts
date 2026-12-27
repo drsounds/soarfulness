@@ -8,6 +8,7 @@ import type {
   InstrumentPose,
   NoteSet,
   PictureBox,
+  RoamingView,
 } from "./types";
 
 /**
@@ -30,6 +31,8 @@ export const thereminStage: {
   notes: NoteSet;
   /** The camera picture; null while there is none. */
   view: CameraView | null;
+  /** What the Roaming app sees; null while the camera in here is used instead. */
+  roaming: RoamingView | null;
   /** Drawn with the hands, in metres in front of the camera. */
   overlay: Group | null;
   /** Set by the chords while they are on; the theremin reads it on its next frame. */
@@ -48,6 +51,7 @@ export const thereminStage: {
   pose: { x: 0, y: 0, z: -0.5, scale: 1, flipped: false },
   notes: { root: 0, steps: [0] },
   view: null,
+  roaming: null,
   overlay: null,
   harmony: null,
   body: null,

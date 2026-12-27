@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { SettingRow } from "@/components/SettingRow";
 import type { AppSettingsHandle } from "@/core/apps/useAppSettings";
-import type { ThereminSettings } from "@/apps/theremin/settings";
+import { sourceOf, touchOnly, type ThereminSettings } from "@/apps/theremin/settings";
 import { useBodyminStatus } from "./bodyminLink";
-import { BODYMIN_STEPS, type BodyminSettings } from "./settings";
+import { BODYMIN_INPUTS, BODYMIN_STEPS, type BodyminSettings } from "./settings";
 
 // Bodymin dials. Reads and writes the app's settings handle
 // (`useAppSettings(BODYMIN_DEFAULTS, ...)` in routes/index.tsx).
@@ -31,9 +31,14 @@ export function BodyminPanel({
   const toStep = (i: number) =>
     s.bodyminSteps(BODYMIN_STEPS[(i + BODYMIN_STEPS.length) % BODYMIN_STEPS.length]);
 
+  const roaming = sourceOf(theremin) === "roaming";
+  const input = Math.max(0, BODYMIN_INPUTS.indexOf(b.bodyminInput));
+  const toInput = (i: number) =>
+    s.bodyminInput(BODYMIN_INPUTS[(i + BODYMIN_INPUTS.length) % BODYMIN_INPUTS.length]);
+
   let info = t("dial.bodymin.hint");
   if (!theremin.thereminOn) info = t("dial.bodymin.offHint");
-  else if (theremin.thereminCamera === "off") info = t("dial.bodymin.cameraHint");
+  else if (touchOnly(theremin)) info = t("dial.bodymin.cameraHint");
   else if (status) info = t(`dial.bodymin.status.${status}`);
 
   return (
@@ -46,6 +51,20 @@ export function BodyminPanel({
       />
       <p className={hint}>{info}</p>
       <p className={hint}>{t("dial.bodymin.how")}</p>
+      {roaming && (
+        <>
+          <SettingRow
+            label={t("dial.bodymin.input")}
+            value={t(`dial.bodymin.inputValue.${b.bodyminInput}`)}
+            options={BODYMIN_INPUTS.map((x) => t(`dial.bodymin.inputValue.${x}`))}
+            selectedIndex={input}
+            onSelectIndex={toInput}
+            onDec={() => toInput(input - 1)}
+            onInc={() => toInput(input + 1)}
+          />
+          <p className={hint}>{t("dial.bodymin.movementHow")}</p>
+        </>
+      )}
       <SettingRow
         label={t("dial.bodymin.sensitivity")}
         mode="number"
