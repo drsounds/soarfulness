@@ -331,6 +331,10 @@ an older APK without the plugin; there `Capacitor.isPluginAvailable` is
 false and the setting only shows that it needs the newer app. See
 `website/docs/features/roaming.md`.
 
+`RoamingBodyPlugin.java` binds to Roaming's motion service for the THEREMIN app
+(`src/apps/theremin/RoamingFeed.ts`): hands, body, steps and movements, as directly
+as Android allows. It needs the `<queries>` entry in the manifest to find Roaming.
+
 ## Picture-in-Picture on Home
 
 `PictureInPicturePlugin.java` lets the app shrink into Android's

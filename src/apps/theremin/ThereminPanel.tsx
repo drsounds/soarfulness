@@ -3,10 +3,13 @@ import { useTranslation } from "react-i18next";
 import { SettingRow } from "@/components/SettingRow";
 import type { AppSettingsHandle } from "@/core/apps/useAppSettings";
 import { NOTE_NAMES, noteName } from "./music";
+import { openRoaming, roamingAvailable } from "./RoamingFeed";
 import {
+  sourceOf,
   THEREMIN_CAMERAS,
   THEREMIN_LONE_HANDS,
   THEREMIN_SCALES,
+  THEREMIN_SOURCES,
   THEREMIN_WAVES,
   type ThereminSettings,
 } from "./settings";
@@ -59,7 +62,8 @@ export function ThereminPanel({
     onDec: () => set((x) => add(x, -step, min, max)),
     onInc: () => set((x) => add(x, step, min, max)),
   });
-  const withCamera = th.thereminCamera !== "off";
+  const roaming = sourceOf(th) === "roaming";
+  const withCamera = !roaming && th.thereminCamera !== "off";
 
   return (
     <>
@@ -75,12 +79,35 @@ export function ThereminPanel({
           : t("dial.theremin.offHint")}
       </p>
       <p className={hint}>{t("dial.theremin.privacy")}</p>
-      <SettingRow
-        label={t("dial.theremin.camera")}
-        {...list(THEREMIN_CAMERAS, th.thereminCamera, s.thereminCamera, (c) =>
-          t(`dial.theremin.cameraValue.${c}`),
-        )}
-      />
+      {roamingAvailable() ? (
+        <SettingRow
+          label={t("dial.theremin.source")}
+          {...list(THEREMIN_SOURCES, th.thereminSource, s.thereminSource, (c) =>
+            t(`dial.theremin.sourceValue.${c}`),
+          )}
+        />
+      ) : (
+        <p className={hint}>{t("dial.theremin.roamingUnavailable")}</p>
+      )}
+      {roaming ? (
+        <>
+          <p className={hint}>{t("dial.theremin.roamingHow")}</p>
+          <button
+            type="button"
+            onClick={openRoaming}
+            className="self-center rounded-full border ui-line-2 px-4 py-1.5 text-[10px] font-light tracking-[0.2em] ui-ink-muted ui-press transition active:scale-95"
+          >
+            {t("dial.theremin.openRoaming")}
+          </button>
+        </>
+      ) : (
+        <SettingRow
+          label={t("dial.theremin.camera")}
+          {...list(THEREMIN_CAMERAS, th.thereminCamera, s.thereminCamera, (c) =>
+            t(`dial.theremin.cameraValue.${c}`),
+          )}
+        />
+      )}
       {withCamera && (
         <>
           <SettingRow
@@ -113,6 +140,10 @@ export function ThereminPanel({
               {...number(s.thereminBgSoftness, 0, 1, 0.05)}
             />
           )}
+        </>
+      )}
+      {(roaming || withCamera) && (
+        <>
           <SettingRow
             label={t("dial.theremin.touch")}
             value={onOff(th.thereminTouch)}

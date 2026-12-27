@@ -56,13 +56,70 @@ export type BodyLead = {
 /** A part of the camera picture, 0..1 from its top left corner. It may reach outside. */
 export type PictureBox = { x: number; y: number; width: number; height: number };
 
-/** The camera picture, for apps that look at it too. */
-export type CameraView = {
-  video: HTMLVideoElement;
+/** Size and angle of a camera picture. */
+export type PictureFrame = {
   width: number;
   height: number;
   /** Shown like a mirror. */
   mirrored: boolean;
   /** Field of view along the picture's long side, degrees. */
   fov: number;
+};
+
+/** The camera picture, for apps that look at it too. */
+export type CameraView = PictureFrame & { video: HTMLVideoElement };
+
+/** How the connection to the Roaming app is (apps/theremin/RoamingFeed.ts). */
+export type RoamingLink =
+  | "off"
+  | "connecting"
+  /** Roaming isn't installed. */
+  | "missing"
+  /** Roaming is too old to follow hands and bodies. */
+  | "outdated"
+  /** Roaming isn't tracking. */
+  | "stopped"
+  /** It is tracking, but has sent nothing yet: nobody is in view, or it doesn't follow hands. */
+  | "waiting"
+  | "tracking";
+
+/** What Roaming saw in one picture of its camera. Replaced (never mutated) by the next one. */
+export type RoamingFrame = {
+  /** performance.now() when it came. */
+  at: number;
+  /** Up to two hands, their points placed like `Hand.points`. */
+  hands: Vec3[][];
+  body: {
+    /** The same measures as BodyReader's in apps/bodymin. */
+    height: number;
+    speed: number;
+    away: number;
+    posture: "standing" | "bending" | "sitting" | "lying";
+    walking: boolean;
+    /** Steps since Roaming started tracking. */
+    steps: number;
+    /** 33 pose points, 0..1 from the top left corner of the mirrored picture. */
+    points: { x: number; y: number; z: number; visibility: number }[];
+  } | null;
+};
+
+/** A step or a movement that Roaming noticed, with its step sensor or its camera. */
+export type RoamingMove = {
+  /** Roaming's motion_type: "walking", "jumping"... New ones may come. */
+  type: string;
+  /** From the player's point of view: "left", "up"... */
+  direction: string;
+  /** 0..1 */
+  intensity: number;
+  /** What noticed it. Null when Roaming stopped, so that nothing moves any more. */
+  source: string | null;
+};
+
+/** Set while Roaming watches instead of the camera here; `frame` is null when nobody is in view. */
+export type RoamingView = {
+  frame: RoamingFrame | null;
+  /** What came since the last frame drawn here, oldest first. */
+  moves: readonly RoamingMove[];
+  /** Roaming's picture. It is never seen here, but the hands stand where it saw them. */
+  picture: PictureFrame;
 };

@@ -26,11 +26,28 @@ theremin's scale, or the [chords](chords.md) while they are on. Steps sound thro
 While the body plays, hand tracking rests and the instrument is hidden. A finger on the water still
 plays, if the theremin's touch is on.
 
+## Steps and movements
+
+While the [Roaming app watches](theremin.md#who-watches-your-hands), it reads the body itself, and
+its steps and movements (its `MOTION` events) can play without a picture, for example with the phone
+in a pocket. `bodyminInput` picks what plays: the body in the camera (`body`), steps and movements
+(`movement`), or the body when it is seen and movements otherwise (`auto`).
+
+| Roaming notices               | Sound                                                  |
+| ----------------------------- | ------------------------------------------------------ |
+| A step                        | Plays what STEPS PLAY says: a note, or the next chord  |
+| Pace of walking or running    | Faster is louder and higher                            |
+| Leaning, or tilting the phone | Left bends the note down, right up, also while walking |
+| One arm or both up, a jump    | High notes                                             |
+| Both hands down, a squat      | Low notes                                              |
+| Standing still                | VOLUME WHEN STILL, on the last note                    |
+
 ## Settings
 
 | Key                  | UI label (en)            | Default |                                                                                                 |
 | -------------------- | ------------------------ | ------- | ----------------------------------------------------------------------------------------------- |
 | `bodyminOn`          | PLAY WITH THE WHOLE BODY | off     |                                                                                                 |
+| `bodyminInput`       | PLAY WITH                | `auto`  | `auto`, `body` or `movement`. Only shown while Roaming watches.                                 |
 | `bodyminSensitivity` | MOVEMENT SENSITIVITY     | 0.5     | How small a movement is heard.                                                                  |
 | `bodyminStill`       | VOLUME WHEN STILL        | 0.2     | 0 makes a still body silent.                                                                    |
 | `bodyminSteps`       | STEPS PLAY               | `note`  | `note`, `chord` (the next chord, on its beat; notes until the chords are switched on) or `off`. |
@@ -51,6 +68,8 @@ In `src/apps/bodymin/`:
   measured in torso lengths, so the distance to the camera doesn't matter. `BodyVoice.ts` turns that
   into pitch, volume and foot notes. Neither draws or makes sound, so they have unit tests. Both are
   shared with [Thereminen](https://github.com/drsounds/thereminen), apart from their imports.
+- `MovementReader.ts`: from Roaming's steps and movements to the same reading as `BodyReader.ts`.
+  Shared with Thereminen too.
 - `PoseTracker.ts`, `models/`: MediaPipe's pose landmark model, the lite one (Apache-2.0, 5.5 MB),
   bundled and run on the device like the hand model.
 - `BodyMesh.ts`: the glowing body.

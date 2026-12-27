@@ -24,6 +24,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AppLinksPlugin.class);
         registerPlugin(DeviceFilesPlugin.class);
         registerPlugin(RoamingMotionPlugin.class);
+        registerPlugin(RoamingBodyPlugin.class);
         registerPlugin(VoiceRecognitionPlugin.class);
         registerPlugin(OnDeviceLlmPlugin.class);
         registerPlugin(PictureInPicturePlugin.class);

@@ -101,8 +101,10 @@
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <!-- Android 11+ package visibility: lets SpeechRecognizer find the
-         system's speech recognition service. -->
+         system's speech recognition service, and THEREMIN (RoamingBodyPlugin)
+         find the Roaming app. -->
     <queries>
+        <package android:name="se.spacify.app.roaming" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>

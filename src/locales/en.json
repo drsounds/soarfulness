@@ -1048,6 +1048,14 @@
       "offHint": "Switch on to play with your hands in front of the camera while you bathe.",
       "privacy": "Private: your hands are found on this device. The camera picture is never saved or sent.",
       "stop": "Stop the theremin and the camera",
+      "source": "MOVEMENTS FROM",
+      "sourceValue": {
+        "roaming": "Roaming app",
+        "camera": "own camera (legacy)"
+      },
+      "roamingUnavailable": "In the newest Android app, the Roaming app can follow your movements instead of the camera in here. That is much faster.",
+      "roamingHow": "Roaming follows your hands and body with its own, faster tracking. Start it with “Body and finger tracking” switched on, then come back here. No camera picture lies over the water in this mode; Roaming's “Floating camera view” can show you in a small window instead.",
+      "openRoaming": "OPEN ROAMING",
       "camera": "CAMERA",
       "cameraValue": {
         "user": "front",
@@ -1104,6 +1112,13 @@
       "pinch": "PINCH TO PLAY",
       "status": {
         "starting": "Opening the camera…",
+        "roaming": {
+          "connecting": "Connecting to Roaming…",
+          "missing": "The Roaming app isn't installed. Install it, or choose the own camera in the theremin's settings.",
+          "outdated": "Roaming is too old to follow your hands. Update it.",
+          "stopped": "Start Roaming with “Body and finger tracking” on, then come back.",
+          "waiting": "Show your hands to the front camera. If nothing happens, switch on “Body and finger tracking” in Roaming."
+        },
         "denied": "The camera is not allowed. Allow it for this app in the browser or system settings, then switch the theremin on again.",
         "missing": "No camera found. You can play by touch instead.",
         "busy": "The camera is in use or was unplugged. Switch the theremin off and on to try again.",
@@ -1359,6 +1374,13 @@
       "cameraHint": "Choose a front or back camera for the theremin: the body can't be played by touch.",
       "hint": "Your whole body plays instead of your hands. Prop the device up and step back until all of you is in the picture.",
       "how": "Raise a hand for higher notes, reach down for lower ones. The more you move, the louder it gets, so clean, dance or walk around. Sitting or lying down plays an octave lower, and turning your back makes the sound darker.",
+      "input": "PLAY WITH",
+      "inputValue": {
+        "auto": "body, or steps and movements",
+        "body": "body in the camera",
+        "movement": "steps and movements"
+      },
+      "movementHow": "Steps and movements also work with the phone in your pocket or hand, with Roaming's “Step sensor”. Steps play notes, a faster pace is louder and higher, leaning or tilting left and right bends the note, and a jump or raised arms go to the top.",
       "sensitivity": "MOVEMENT SENSITIVITY",
       "still": "VOLUME WHEN STILL",
       "steps": "STEPS PLAY",
@@ -1376,6 +1398,7 @@
         "loading": "Loading body tracking…",
         "failed": "Body tracking could not load. Your hands play instead.",
         "nobody": "Nobody in the picture. Step in front of the camera.",
+        "unseen": "Nothing noticed yet. Step in front of the camera or start walking, with the inputs you want switched on in Roaming.",
         "legs": "Playing. Step back to get your legs in the picture too.",
         "still": "Still",
         "moving": "Moving",

@@ -1,10 +1,18 @@
 import { SCALES, type ScaleId } from "./music";
+import { roamingAvailable } from "./RoamingFeed";
 
 // Theremin settings: this app's slice of the persisted settings snapshot (lib/settingsShared.ts
 // `Persisted` is the intersection of every app's slice). The defaults are spread into DEFAULTS in
 // routes/index.tsx.
 
-/** "user" is the selfie camera, "environment" the one on the back, "off" plays by touch only. */
+/**
+ * Who watches the hands: the Roaming app (Android only), or the camera and models in here. The
+ * latter is the legacy mode: it works everywhere, but is slow on phones.
+ */
+export const THEREMIN_SOURCES = ["roaming", "camera"] as const;
+export type ThereminSource = (typeof THEREMIN_SOURCES)[number];
+
+/** For the legacy mode. "user" is the selfie camera, "environment" the one on the back, "off" plays by touch only. */
 export const THEREMIN_CAMERAS = ["user", "environment", "off"] as const;
 export type ThereminCamera = (typeof THEREMIN_CAMERAS)[number];
 
@@ -31,6 +39,7 @@ export type ThereminTuning = {
 export type ThereminSettings = ThereminTuning & {
   // THEREMIN: play a theremin with your hands in front of the camera, over the water.
   thereminOn: boolean;
+  thereminSource: ThereminSource;
   thereminCamera: ThereminCamera;
   /** How much of the camera picture shows over the water, 0 (hands only) .. 1. */
   thereminVideoOpacity: number;
@@ -69,6 +78,7 @@ export type ThereminSettings = ThereminTuning & {
 
 export const THEREMIN_DEFAULTS: ThereminSettings = {
   thereminOn: false,
+  thereminSource: "roaming",
   thereminCamera: "user",
   thereminVideoOpacity: 0.5,
   thereminBgRemoval: true,
@@ -101,7 +111,15 @@ export const THEREMIN_DEFAULTS: ThereminSettings = {
 /** Every key ThereminSettings owns, in declaration order. */
 export const THEREMIN_SETTING_KEYS = Object.keys(THEREMIN_DEFAULTS) as (keyof ThereminSettings)[];
 
-/** Whether fingers on the screen play: always when there is no camera to play with. */
+/** Who watches the hands on this device: without Roaming's plugin, always the camera in here. */
+export const sourceOf = (s: Pick<ThereminSettings, "thereminSource">): ThereminSource =>
+  s.thereminSource === "roaming" && roamingAvailable() ? "roaming" : "camera";
+
+/** Whether nothing watches, so there is only touch. */
+export const touchOnly = (s: Pick<ThereminSettings, "thereminSource" | "thereminCamera">) =>
+  sourceOf(s) === "camera" && s.thereminCamera === "off";
+
+/** Whether fingers on the screen play: always when there is nothing else to play with. */
 export const playsByTouch = (
-  s: Pick<ThereminSettings, "thereminOn" | "thereminTouch" | "thereminCamera">,
-) => s.thereminOn && (s.thereminTouch || s.thereminCamera === "off");
+  s: Pick<ThereminSettings, "thereminOn" | "thereminTouch" | "thereminSource" | "thereminCamera">,
+) => s.thereminOn && (s.thereminTouch || touchOnly(s));

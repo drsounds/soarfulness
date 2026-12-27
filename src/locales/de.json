@@ -1048,6 +1048,14 @@
       "offHint": "Einschalten, um beim Baden mit den Händen vor der Kamera zu spielen.",
       "privacy": "Privat: Deine Hände werden auf diesem Gerät erkannt. Das Kamerabild wird nie gespeichert oder gesendet.",
       "stop": "Theremin und Kamera stoppen",
+      "source": "BEWEGUNGEN VON",
+      "sourceValue": {
+        "roaming": "App Roaming",
+        "camera": "eigene Kamera (alter Modus)"
+      },
+      "roamingUnavailable": "In der neuesten Android-App kann die App Roaming deinen Bewegungen folgen statt der Kamera hier. Das ist viel schneller.",
+      "roamingHow": "Roaming verfolgt Hände und Körper mit seiner eigenen, schnelleren Erkennung. Starte es mit eingeschaltetem „Body and finger tracking“ und komm dann hierher zurück. In diesem Modus liegt kein Kamerabild über dem Wasser, aber Roamings „Floating camera view“ kann dich in einem kleinen Fenster zeigen.",
+      "openRoaming": "ROAMING ÖFFNEN",
       "camera": "KAMERA",
       "cameraValue": {
         "user": "vorne",
@@ -1104,6 +1112,13 @@
       "pinch": "ZUM SPIELEN FINGER SCHLIESSEN",
       "status": {
         "starting": "Kamera wird geöffnet …",
+        "roaming": {
+          "connecting": "Verbindung zu Roaming …",
+          "missing": "Die App Roaming ist nicht installiert. Installiere sie oder wähle in den Theremin-Einstellungen die eigene Kamera.",
+          "outdated": "Roaming ist zu alt, um deinen Händen zu folgen. Aktualisiere es.",
+          "stopped": "Starte Roaming mit eingeschaltetem „Body and finger tracking“ und komm dann zurück.",
+          "waiting": "Zeig der Frontkamera deine Hände. Passiert nichts, schalte in Roaming „Body and finger tracking“ ein."
+        },
         "denied": "Die Kamera ist nicht erlaubt. Erlaube sie für diese App in den Browser- oder Systemeinstellungen und schalte das Theremin dann wieder ein.",
         "missing": "Keine Kamera gefunden. Du kannst stattdessen mit den Fingern spielen.",
         "busy": "Die Kamera wird gerade benutzt oder wurde getrennt. Schalte das Theremin aus und wieder ein, um es noch einmal zu versuchen.",
@@ -1359,6 +1374,13 @@
       "cameraHint": "Wähle für das Theremin die vordere oder hintere Kamera: Der Körper lässt sich nicht per Berührung spielen.",
       "hint": "Dein ganzer Körper spielt statt der Hände. Stelle das Gerät auf und geh zurück, bis du ganz im Bild bist.",
       "how": "Hebe eine Hand für höhere Töne und greife nach unten für tiefere. Je mehr du dich bewegst, desto lauter wird es, also putze, tanze oder geh umher. Im Sitzen oder Liegen klingt es eine Oktave tiefer, und mit dem Rücken zur Kamera wird der Klang dunkler.",
+      "input": "SPIELEN MIT",
+      "inputValue": {
+        "auto": "Körper oder Schritte und Bewegungen",
+        "body": "Körper in der Kamera",
+        "movement": "Schritte und Bewegungen"
+      },
+      "movementHow": "Schritte und Bewegungen gehen auch mit dem Telefon in der Tasche oder Hand, mit Roamings „Step sensor“. Schritte spielen Töne, ein schnelleres Tempo klingt lauter und höher, Neigen nach links oder rechts biegt den Ton, und ein Sprung oder erhobene Arme gehen ganz nach oben.",
       "sensitivity": "BEWEGUNGSEMPFINDLICHKEIT",
       "still": "LAUTSTÄRKE IN RUHE",
       "steps": "SCHRITTE SPIELEN",
@@ -1376,6 +1398,7 @@
         "loading": "Körpererkennung wird geladen …",
         "failed": "Die Körpererkennung konnte nicht geladen werden. Stattdessen spielen die Hände.",
         "nobody": "Niemand im Bild. Stell dich vor die Kamera.",
+        "unseen": "Noch nichts bemerkt. Stell dich vor die Kamera oder geh los, mit den gewünschten Eingaben in Roaming eingeschaltet.",
         "legs": "Spielt. Geh zurück, damit auch die Beine im Bild sind.",
         "still": "Ruhig",
         "moving": "In Bewegung",
