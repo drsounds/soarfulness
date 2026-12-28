@@ -603,7 +603,8 @@
       "neonWidth": "ՆԵՈՆԻ ԼԱՅՆՈՒԹՅՈՒՆ",
       "neonTint": "ՆԵՈՆԻ ԵՐԱՆԳ",
       "neonTintAmount": "ԵՐԱՆԳԻ ՉԱՓ",
-      "neonAccent": "ՆԵՈՆԱՅԻՆ ՇԵՇՏԱԴՐՈՒՄ"
+      "neonAccent": "ՆԵՈՆԱՅԻՆ ՇԵՇՏԱԴՐՈՒՄ",
+      "neonGlow": "ՆԵՈՆԱՅԻՆ ՓԱՅԼ"
     },
     "water": {
       "bottom": "ՀԱՏԱԿ",

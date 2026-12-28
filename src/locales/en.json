@@ -603,7 +603,8 @@
       "neonWidth": "NEON WIDTH",
       "neonTint": "NEON TINT",
       "neonTintAmount": "TINT AMOUNT",
-      "neonAccent": "NEON ACCENT"
+      "neonAccent": "NEON ACCENT",
+      "neonGlow": "NEON GLOW"
     },
     "water": {
       "bottom": "BOTTOM",

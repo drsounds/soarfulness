@@ -603,7 +603,8 @@
       "neonWidth": "NEONIN LEVEYS",
       "neonTint": "NEONSÄVY",
       "neonTintAmount": "SÄVYN MÄÄRÄ",
-      "neonAccent": "NEONKOROSTE"
+      "neonAccent": "NEONKOROSTE",
+      "neonGlow": "NEONHEHKU"
     },
     "water": {
       "bottom": "POHJA",

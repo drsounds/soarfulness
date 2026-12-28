@@ -23,6 +23,7 @@ export function NeonPanel({ neon }: { neon: AppSettingsHandle<NeonSettings> }) {
     neonFrequency,
     neonEdgeFilter,
     neonAccentColor,
+    neonGlowFollow,
   } = neon.values;
   const {
     neonOn: setNeonOn,
@@ -36,6 +37,7 @@ export function NeonPanel({ neon }: { neon: AppSettingsHandle<NeonSettings> }) {
     neonFrequency: setNeonFrequency,
     neonEdgeFilter: setNeonEdgeFilter,
     neonAccentColor: setNeonAccentColor,
+    neonGlowFollow: setNeonGlowFollow,
   } = neon.setters;
   return (
     <>
@@ -168,6 +170,27 @@ export function NeonPanel({ neon }: { neon: AppSettingsHandle<NeonSettings> }) {
           />
         </label>
       </Findable>
+      {/* NEONGLÖD: the scene's own glowing materials use PRIMARY COLOR. The
+          picker is repeated here while NEON EDGES is off so it stays reachable. */}
+      <SettingRow
+        label={t("dial.env.neonGlow")}
+        value={onOff(neonGlowFollow)}
+        onDec={() => setNeonGlowFollow(false)}
+        onInc={() => setNeonGlowFollow(true)}
+      />
+      {neonGlowFollow && !neonOn && (
+        <label className="flex items-center gap-2 rounded-full border ui-line-1 ui-surface py-1 pl-3 pr-1 backdrop-blur-md">
+          <span className="text-[9px] font-light tracking-[0.28em] ui-ink-muted">
+            {t("dial.env.neonPrimary")}
+          </span>
+          <input
+            type="color"
+            value={neonPrimary}
+            onChange={(e) => setNeonPrimary(e.target.value)}
+            className="h-7 w-9 cursor-pointer rounded-full border ui-line-2 bg-transparent p-0"
+          />
+        </label>
+      )}
     </>
   );
 }
