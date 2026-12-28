@@ -33,6 +33,11 @@ export type NeonSettings = {
   // NEONACCENT: tint + emission (intensity 1.00) for every scene material
   // whose name ends in "-neon" — see apps/neon/neonAccent.ts.
   neonAccentColor: string;
+  // NEONGLÖD: the scene's own glowing materials (any material with an
+  // emission color, e.g. Coordlux's cyan platform strips and tower rings)
+  // take neonPrimary as tint + emission — see apps/neon/neonAccent.ts.
+  // Off restores the colors the scene was authored with.
+  neonGlowFollow: boolean;
 };
 
 export const NEON_DEFAULTS: NeonSettings = {
@@ -51,6 +56,7 @@ export const NEON_DEFAULTS: NeonSettings = {
   // NEONACCENT: color of every "-neon" scene material (tint + emission at
   // 1.00) — see apps/neon/neonAccent.ts.
   neonAccentColor: "#ff2bd6",
+  neonGlowFollow: true,
 };
 
 /** Every key NeonSettings owns, in declaration order (presets, sharing). */

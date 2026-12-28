@@ -603,7 +603,8 @@
       "neonWidth": "ШИРИНА НЕОНА",
       "neonTint": "ОТТЕНОК НЕОНА",
       "neonTintAmount": "СИЛА ОТТЕНКА",
-      "neonAccent": "НЕОНОВЫЙ АКЦЕНТ"
+      "neonAccent": "НЕОНОВЫЙ АКЦЕНТ",
+      "neonGlow": "НЕОНОВОЕ СВЕЧЕНИЕ"
     },
     "water": {
       "bottom": "ДНО",

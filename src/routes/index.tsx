@@ -206,7 +206,7 @@ import {
   type HoodStyle,
 } from "@/apps/hood/hoodLayers";
 import { collectIndoorAreas, isInsideIndoorArea } from "@/lib/indoorAreas";
-import { applyNeonAccent } from "@/apps/neon/neonAccent";
+import { applyNeonAccent, applyNeonGlow } from "@/apps/neon/neonAccent";
 import { relativeDaylightTint } from "@/apps/day-night/daylightTint";
 import { floorLightingAmount } from "@/lib/floorLighting";
 import {
@@ -3018,6 +3018,7 @@ export function Aquafulness() {
     neonFrequency,
     neonEdgeFilter,
     neonAccentColor,
+    neonGlowFollow,
   } = neon.values;
   const {
     neonOn: setNeonOn,
@@ -4170,6 +4171,7 @@ export function Aquafulness() {
     neonWidth,
     neonFrequency,
     neonAccentColor,
+    neonGlowFollow,
     auroraOn,
     auroraIntensity,
     auroraAmount,
@@ -4635,6 +4637,7 @@ export function Aquafulness() {
     neonWidth,
     neonFrequency,
     neonAccentColor,
+    neonGlowFollow,
     auroraOn,
     auroraIntensity,
     auroraAmount,
@@ -5859,6 +5862,11 @@ export function Aquafulness() {
   useEffect(() => {
     if (modelRef.current) applyNeonAccent(modelRef.current, neonAccentColor);
   }, [neonAccentColor]);
+  // NEONGLÖD: the scene's own glowing (emissive) materials follow the
+  // primary neon color, or go back to their authored colors when off.
+  useEffect(() => {
+    if (modelRef.current) applyNeonGlow(modelRef.current, neonGlowFollow ? neonPrimary : null);
+  }, [neonPrimary, neonGlowFollow]);
   useEffect(() => {
     auroraSettingsRef.current = aurora.values;
   }, [aurora.values]);
@@ -13948,6 +13956,11 @@ export function Aquafulness() {
           // NEONACCENT: "-neon" materials take the accent color as tint
           // and emission (intensity 1.00).
           applyNeonAccent(model, neonSettingsRef.current.neonAccentColor);
+          // NEONGLÖD: glowing (emissive) materials take the primary neon color.
+          applyNeonGlow(
+            model,
+            neonSettingsRef.current.neonGlowFollow ? neonSettingsRef.current.neonPrimary : null,
+          );
           // SWING HOOK: collect every object named "...-hook".
           const hookNames = new Set<string>();
           model.traverse((o) => {
