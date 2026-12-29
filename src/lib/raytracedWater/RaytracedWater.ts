@@ -3,8 +3,9 @@
  * (http://madebyevan.com/webgl-water/, https://github.com/evanw/webgl-water,
  * forked at https://github.com/drsounds/webgl-water).
  *
- *   Copyright 2011 Evan Wallace
- *   Released under the MIT license
+ *   Copyright (c) 2011 Evan Wallace
+ *   Released under the MIT license (full text in
+ *   src/third-party/licenses/webgl-water-MIT.txt and on /licenses).
  *
  * The original renders a 2×2 tiled pool with a sphere in it. Here the same
  * techniques are adapted to this app's open, camera-following ocean, and

@@ -126,6 +126,11 @@ export function LlmPanel({ voice }: { voice: AppSettingsHandle<VoiceSettings> })
                 : "dial.voice.llm.privacy",
             )}
           </p>
+          {/* The Llama 3.2 Community License asks products that use the model
+              to show "Built with Llama" and its copyright notice. */}
+          {resolved === "llama-3.2-1b" && (
+            <p className={hint}>{t("dial.voice.llm.builtWithLlama")}</p>
+          )}
         </>
       )}
     </>

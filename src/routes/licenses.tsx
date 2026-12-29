@@ -10,6 +10,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import thirdPartyPackages from "@/generated/third-party-licenses.json";
+import thirdPartyCredits from "@/third-party/credits.json";
+
+// Full copyright notices and license texts for everything below, written by
+// scripts/generate-third-party-licenses.mjs (`bun run licenses:generate`).
+const FULL_TEXT_URL = "/third-party-licenses.txt";
 
 export const Route = createFileRoute("/licenses")({
   component: LicensesPage,
@@ -54,7 +59,48 @@ function LicensesPage() {
           <p className="mt-2 text-xs text-muted-foreground">
             {t("licenses.count", { count: thirdPartyPackages.length })}
           </p>
+          <a
+            href={FULL_TEXT_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="mt-2 inline-block text-sm font-medium underline-offset-4 hover:underline"
+          >
+            {t("licenses.fullText")} →
+          </a>
         </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("licenses.creditsHeading")}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <p className="text-sm text-muted-foreground">{t("licenses.creditsIntro")}</p>
+            <ul className="flex flex-col gap-3">
+              {thirdPartyCredits.map((c) => (
+                <li key={c.id} className="text-sm leading-relaxed">
+                  <div className="font-medium">{c.name}</div>
+                  <div className="text-muted-foreground">{c.copyright}</div>
+                  <div className="text-muted-foreground">
+                    {c.license}
+                    {c.url && (
+                      <>
+                        {" · "}
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="hover:text-foreground hover:underline"
+                        >
+                          {t("licenses.source")}
+                        </a>
+                      </>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>
