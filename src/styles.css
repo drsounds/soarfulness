@@ -25,8 +25,13 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
-html, body {
-  font-family: "Bungalow Sans", system-ui, -apple-system, sans-serif;
+html,
+body {
+  font-family:
+    "Bungalow Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
   /* Prevents pull-to-refresh/rubber-banding at the page level. Not
      touch-action: none here — that would also block touch-scrolling in
      nested UI like the settings panel's scroll list, since touch-action
@@ -189,7 +194,8 @@ body:has(main[data-view-aspect]:not([data-view-aspect="screen"])) {
    shell): the buttons/menus/panels drawn over the 3D scene, as
    opposed to the shadcn/marketing-page tokens above. Selected via
    data-ui-theme on <html> (see src/lib/uiTheme.ts):
-     - "aqua"  (default, unset) — the original dark glass look.
+     - "aqua"  — the original dark glass look (also the CSS fallback
+       when data-ui-theme is unset; uiTheme.ts defaults to "glass").
      - "scifi" — glowing glass "diode" look, accent hue is
        user-adjustable via --ui-scifi-hue.
      - "spa"   — flat minimalist white/black (follows .dark),
@@ -449,13 +455,17 @@ button:not(:disabled):active,
 [data-ui-theme="glass"] {
   --ui-glass-hue: 200;
   --ui-glass-tint: 25%;
-  --ui-glass-alpha: 22%;
+  --ui-glass-alpha: 60%;
   --ui-glass-hl: 0.65;
   --ui-glass-radius: 24px;
-  --ui-glass-filter: blur(14px) saturate(170%);
+  --ui-glass-filter: none;
 
   --ui-accent: hsl(var(--ui-glass-hue) 85% 62%);
-  --ui-glass-tone: color-mix(in oklab, hsl(var(--ui-glass-hue) 70% 45%) var(--ui-glass-tint), rgb(12 16 24));
+  --ui-glass-tone: color-mix(
+    in oklab,
+    hsl(var(--ui-glass-hue) 70% 45%) var(--ui-glass-tint),
+    rgb(12 16 24)
+  );
   --ui-surface: color-mix(in oklab, var(--ui-glass-tone) var(--ui-glass-alpha), transparent);
   --ui-surface-strong: color-mix(
     in oklab,
@@ -498,7 +508,11 @@ button:not(:disabled):active,
 }
 /* Light variant: milky glass with dark ink, for bright daytime scenes. */
 :root[data-ui-theme="glass"]:not(.dark) {
-  --ui-glass-tone: color-mix(in oklab, hsl(var(--ui-glass-hue) 80% 70%) var(--ui-glass-tint), rgb(250 252 255));
+  --ui-glass-tone: color-mix(
+    in oklab,
+    hsl(var(--ui-glass-hue) 80% 70%) var(--ui-glass-tint),
+    rgb(250 252 255)
+  );
   --ui-surface-solid: color-mix(in oklab, var(--ui-glass-tone) 92%, transparent);
   --ui-tint-1: rgb(255 255 255 / 0.3);
   --ui-tint-2: rgb(255 255 255 / 0.55);
@@ -527,11 +541,13 @@ button:not(:disabled):active,
 }
 /* Everything the app already marks as glass (any backdrop-blur-* utility)
    plus the panel tokens gets this theme's own filter chain, consistently. */
-[data-ui-theme="glass"] :is([class*="backdrop-blur"], .ui-surface, .ui-surface-strong, .ui-icon-btn) {
+[data-ui-theme="glass"]
+  :is([class*="backdrop-blur"], .ui-surface, .ui-surface-strong, .ui-icon-btn) {
   -webkit-backdrop-filter: var(--ui-glass-filter);
   backdrop-filter: var(--ui-glass-filter);
 }
-[data-ui-theme="glass"] [class*="backdrop-blur"]:not(.ui-surface, .ui-surface-strong, .ui-surface-solid, .ui-icon-btn) {
+[data-ui-theme="glass"]
+  [class*="backdrop-blur"]:not(.ui-surface, .ui-surface-strong, .ui-surface-solid, .ui-icon-btn) {
   box-shadow: var(--ui-glass-rim);
 }
 /* Panels and dialogs take the chosen corner radius; pills/circles keep
@@ -582,6 +598,38 @@ button:not(:disabled):active,
       var(--ui-bevel-shade),
     inset 0 calc(var(--ui-bevel) * 9px) 10px -7px var(--ui-bevel-glint),
     0 4px 14px -8px rgb(0 0 0 / 0.4);
+}
+/* Push-button face: a top-to-bottom gradient (light catching the domed top,
+   darker toward the bottom lip) whose bright band rides --ui-bevel, so the
+   reflection slides down the face as the button scrolls through its list.
+   Layered under the button's own background color, so Tailwind bg-* tints
+   still show; buttons that paint their own gradient (bg-gradient-*) keep it. */
+[data-ui-theme="glass"]
+  :is(button, [role="button"], [role="tab"], .ui-btn):not([class*="bg-gradient"], [class*="bg-["]) {
+  --ui-push-top: rgb(255 255 255 / calc(0.06 + var(--ui-glass-hl) * 0.26));
+  --ui-push-bottom: rgb(0 0 0 / calc(0.04 + var(--ui-glass-hl) * 0.2));
+  background-image: linear-gradient(
+    180deg,
+    var(--ui-push-top) 0%,
+    rgb(255 255 255 / calc(var(--ui-glass-hl) * 0.08)) calc(42% - var(--ui-bevel) * 14%),
+    transparent calc(58% - var(--ui-bevel) * 12%),
+    var(--ui-push-bottom) 100%
+  );
+}
+/* Pressed: the gradient flips (shadow at the top, light pooling at the
+   bottom), the bevel inverts into a recessed rim and the drop shadow tightens,
+   the way a physical push button gives under a finger. */
+[data-ui-theme="glass"] :is(button, [role="button"], [role="tab"], .ui-btn):active:not(:disabled) {
+  background-image: linear-gradient(
+    180deg,
+    rgb(0 0 0 / calc(0.08 + var(--ui-glass-hl) * 0.24)) 0%,
+    transparent 45%,
+    rgb(255 255 255 / calc(var(--ui-glass-hl) * 0.16)) 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / calc(0.2 + var(--ui-glass-hl) * 0.3)),
+    inset 0 -1px 0 rgb(255 255 255 / calc(var(--ui-glass-hl) * 0.45)),
+    0 1px 2px -1px rgb(0 0 0 / 0.3);
 }
 /* Active tabs, selected chips and pressed toggles read as raised glass:
    a thicker, brighter bevel than an idle button. */
@@ -671,7 +719,9 @@ button:not(:disabled):active,
       rgba(255, 255, 255, 0.35) 0 75%,
       transparent 0
     );
-  background-size: 100% 100%, 10px 10px;
+  background-size:
+    100% 100%,
+    10px 10px;
 }
 .aqua-color-slider--alpha::-moz-range-track {
   background-image:
@@ -682,7 +732,9 @@ button:not(:disabled):active,
       rgba(255, 255, 255, 0.35) 0 75%,
       transparent 0
     );
-  background-size: 100% 100%, 10px 10px;
+  background-size:
+    100% 100%,
+    10px 10px;
 }
 .aqua-color-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -790,7 +842,6 @@ button:not(:disabled):active,
     animation: none !important;
   }
 }
-
 
 /* Settings search (src/components/settingsNav.tsx): SettingRow/Findable mark
    the matches with data-srow; hide result groups with none, and anything in

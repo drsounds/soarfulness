@@ -109,6 +109,7 @@ export type SettingsGroup = {
 // Order here is the order on the home screen and in the tab strip. Labels and
 // one-line descriptions are i18n keys settings.groups.<id>.label / .desc.
 export const SETTINGS_GROUPS: SettingsGroup[] = [
+  { id: "app", category: "top", icon: Settings2 },
   { id: "state", category: "top", icon: Save },
   { id: "time", category: "scene", icon: Clock },
   { id: "place", category: "scene", icon: MapPin },
@@ -137,7 +138,6 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
   { id: "pip", category: "system", icon: PictureInPicture2 },
   { id: "shortcuts", category: "system", icon: LayoutGrid },
   { id: "apps", category: "system", icon: Blocks },
-  { id: "app", category: "system", icon: Settings2 },
 ];
 
 const CATEGORY_ORDER: SettingsCategoryId[] = ["top", "scene", "sea", "bather", "system"];
@@ -459,10 +459,19 @@ function TabStrip({
   const { t } = useTranslation();
   const stripRef = useRef<HTMLDivElement>(null);
 
-  // Keep the active tab in view as the carousel is swiped.
+  // Keep the active tab in view as the carousel is swiped. Scroll only the
+  // strip itself: scrollIntoView also scrolls every ancestor, and for a tab
+  // near either end (which the strip can't center) it would shift the
+  // overflow-hidden app root sideways, pushing the whole screen off the left.
   useEffect(() => {
-    const el = stripRef.current?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
-    el?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const strip = stripRef.current;
+    const el = strip?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
+    if (!strip || !el) return;
+    const sr = strip.getBoundingClientRect();
+    const er = el.getBoundingClientRect();
+    const left = strip.scrollLeft + er.left - sr.left - (sr.width - er.width) / 2;
+    const max = strip.scrollWidth - strip.clientWidth;
+    strip.scrollTo({ left: Math.max(0, Math.min(max, left)), behavior: "smooth" });
   }, [active]);
 
   const idx = groups.findIndex((g) => g.id === active);
