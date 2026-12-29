@@ -1038,6 +1038,7 @@
         "timeout": "ЛИМИТ ВРЕМЕНИ ИИ",
         "timeoutHint": "Если к этому времени у ИИ нет ответа, используется ответ правил.",
         "privacy": "Конфиденциально: модель ИИ работает на этом устройстве, внутри самого приложения. То, что вы говорите, настройки и её ответы никогда не покидают устройство; во время работы её сеть закрыта. Скачивается только файл модели, один раз.",
+        "builtWithLlama": "Built with Llama. Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.",
         "modelAuto": "АВТО ({{name}})",
         "geminiNano": "GEMINI NANO (ANDROID)",
         "downloadNative": "СКАЧАТЬ GEMINI NANO",

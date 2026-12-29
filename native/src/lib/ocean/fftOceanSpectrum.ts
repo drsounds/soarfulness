@@ -2,7 +2,11 @@
 //
 //   OceanDemo — https://github.com/drsounds/OceanDemo
 //   "Port of the Unity Ocean demo https://github.com/gasgiant/FFT-Ocean in
-//   Babylon.js WebGPU", by Popov (evpopov.com). MIT licensed.
+//   Babylon.js WebGPU", by Popov (evpopov.com).
+//
+//   Copyright (c) 2020 Ivan Pensionerov
+//   Released under the MIT license (full text in
+//   src/third-party/licenses/fft-ocean-MIT.txt and on /licenses).
 //
 // That project drives the ocean surface with a real Tessendorf/JONSWAP FFT
 // simulation: a directional wave spectrum (local wind sea + distant swell,

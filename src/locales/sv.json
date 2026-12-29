@@ -1038,6 +1038,7 @@
         "timeout": "AI-TIDSGRÄNS",
         "timeoutHint": "Har AI:n inget svar till dess används reglernas svar.",
         "privacy": "Privat: AI-modellen körs på enheten, i appen själv. Det du säger, inställningarna och svaren lämnar aldrig enheten; dess nätverk är stängt medan den arbetar. Bara modellfilen laddas ner, en gång.",
+        "builtWithLlama": "Built with Llama. Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.",
         "modelAuto": "AUTO ({{name}})",
         "geminiNano": "GEMINI NANO (ANDROID)",
         "downloadNative": "LADDA NER GEMINI NANO",
@@ -1882,7 +1883,11 @@
     "count": "{{count}} program med öppen källkod",
     "intro": "Flera fantastiska gratis och öppna programvaror har gjort Aquafulness möjligt. Eftersom vissa av dem kräver att en länk eller licens inkluderas, vill vi hedra all den fantastiska mjukvara som gjort den här appen möjlig — här är hela listan.",
     "tableHeading": "Paket",
-    "title": "Tredjepartslicenser"
+    "title": "Tredjepartslicenser",
+    "creditsHeading": "Kod, typsnitt, modeller och ljud",
+    "creditsIntro": "Allt i appen kommer inte från paket. De här delarna kommer från andra projekt och upphovspersoner:",
+    "fullText": "Fullständiga licenstexter och upphovsrättsmeddelanden",
+    "source": "Källa"
   },
   "live": {
     "badge": "LIVE",

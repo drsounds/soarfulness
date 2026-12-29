@@ -797,7 +797,7 @@ export type SettingsPanelProps = {
   regularWaves: boolean;
   setRegularWaves: Dispatch<SetStateAction<boolean>>;
   // Realistic (JONSWAP/FFT-ocean) waveform, ported from
-  // https://github.com/drsounds/OceanDemo (MIT, Popov / evpopov.com) — see
+  // https://github.com/drsounds/OceanDemo (MIT, (c) 2020 Ivan Pensionerov) — see
   // src/lib/ocean/fftOceanSpectrum.ts.
   realisticWaves: boolean;
   setRealisticWaves: Dispatch<SetStateAction<boolean>>;

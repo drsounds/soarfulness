@@ -59,8 +59,8 @@ original Godot-based [`drsounds/aquafulness-2028`](https://github.com/drsounds/a
 The optional "REALISTISKA VÅGOR" (realistic waves) ocean waveform is ported
 from [drsounds/OceanDemo](https://github.com/drsounds/OceanDemo) — "Port of
 the Unity Ocean demo [gasgiant/FFT-Ocean](https://github.com/gasgiant/FFT-Ocean)
-in Babylon.js WebGPU", by Popov ([evpopov.com](http://www.evpopov.com/)),
-MIT licensed.
+in Babylon.js WebGPU", by Popov ([evpopov.com](http://www.evpopov.com/)).
+Copyright (c) 2020 Ivan Pensionerov, MIT licensed.
 
 That project drives its ocean surface with a full Tessendorf/JONSWAP FFT
 simulation running on WebGPU compute shaders. Since this project renders with
@@ -71,6 +71,22 @@ correction, short-wave fade, and the three length-scale cascades — is
 re-implemented in [`src/lib/ocean/fftOceanSpectrum.ts`](src/lib/ocean/fftOceanSpectrum.ts)
 as an analytic sum-of-sinusoids sampled from that same spectrum, rather than
 an inverse FFT. See that file's header comment for the full derivation.
+
+### Third-party notices
+
+Every third-party package, and the code, fonts, models and sounds that don't
+come from npm, is credited on the app's `/licenses` page. The full copyright
+notices and license texts are in
+[`public/third-party-licenses.txt`](public/third-party-licenses.txt), served
+at `/third-party-licenses.txt`.
+
+- Hand-kept credits (ported code, fonts, ML models, sounds) live in
+  [`src/third-party/credits.json`](src/third-party/credits.json), with their
+  license texts in `src/third-party/licenses/`. Add an entry there whenever
+  you bring in an asset or code from somewhere else.
+- After any dependency change, run `bun install` and then
+  `bun run licenses:generate` to rebuild the package list and the full text
+  file from `node_modules`.
 
 ## Self-hosting (soarfulness.app.spacify.se)
 

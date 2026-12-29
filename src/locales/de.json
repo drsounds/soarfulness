@@ -1038,6 +1038,7 @@
         "timeout": "KI-ZEITLIMIT",
         "timeoutHint": "Hat die KI bis dahin keine Antwort, wird stattdessen die Antwort der Regeln verwendet.",
         "privacy": "Privat: Das KI-Modell läuft auf diesem Gerät, in der App selbst. Was du sagst, die Einstellungen und seine Antworten verlassen nie das Gerät; sein Netzwerk ist geschlossen, während es arbeitet. Nur die Modelldatei wird einmal heruntergeladen.",
+        "builtWithLlama": "Built with Llama. Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.",
         "modelAuto": "AUTO ({{name}})",
         "geminiNano": "GEMINI NANO (ANDROID)",
         "downloadNative": "GEMINI NANO HERUNTERLADEN",
