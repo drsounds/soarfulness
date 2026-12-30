@@ -52,16 +52,13 @@ export type LiquidGlassSettings = {
   radius: number; // panel corner radius, px (0-40)
 };
 
-// Blur and refraction (both backdrop-filters, the GPU-heavy part) are off by
-// default, matching the app-wide blur-off default; the fill is a little
-// more opaque instead so text stays readable over a bright scene.
 export const DEFAULT_LIQUID_GLASS: LiquidGlassSettings = {
-  blur: 0,
-  refraction: 0,
+  blur: 14,
+  refraction: 30,
   saturation: 170,
   tintHue: 200,
   tintStrength: 25,
-  opacity: 60,
+  opacity: 22,
   highlight: 65,
   radius: 24,
 };
@@ -78,8 +75,7 @@ export const LIQUID_GLASS_LIMITS: Record<keyof LiquidGlassSettings, [number, num
 };
 
 export const DEFAULT_UI_THEME_SETTINGS: UiThemeSettings = {
-  // Liquid Glass is the default look (2026-12-29); aqua stays selectable.
-  theme: "glass",
+  theme: "aqua",
   scifiAccentHue: 195, // cyan
   spaAccentHue: 175, // turquoise
   colorScheme: "dark",
@@ -89,13 +85,6 @@ export const DEFAULT_UI_THEME_SETTINGS: UiThemeSettings = {
 };
 
 const STORAGE_KEY = "aquafulness:ui-theme:v1";
-
-// Bumped when the default theme changed from aqua to Liquid Glass. Every
-// save writes the whole settings object, so a stored theme of "aqua" from
-// before this revision usually just means "the old default" (the visitor
-// changed some other chrome setting, e.g. LOGOTYP). Those move to the new
-// default once; an "aqua" saved at this revision or later was a real pick.
-const DEFAULTS_REV = 2;
 
 function isUiThemeId(v: unknown): v is UiThemeId {
   return v === "aqua" || v === "scifi" || v === "spa" || v === "glass";
@@ -117,9 +106,8 @@ function sanitize(raw: unknown): UiThemeSettings {
   const p = raw as Record<string, unknown>;
   const hue = (v: unknown, fb: number) =>
     typeof v === "number" && Number.isFinite(v) ? ((v % 360) + 360) % 360 : fb;
-  const oldDefault = p.theme === "aqua" && p.defaultsRev !== DEFAULTS_REV;
   return {
-    theme: isUiThemeId(p.theme) && !oldDefault ? p.theme : DEFAULT_UI_THEME_SETTINGS.theme,
+    theme: isUiThemeId(p.theme) ? p.theme : DEFAULT_UI_THEME_SETTINGS.theme,
     scifiAccentHue: hue(p.scifiAccentHue, DEFAULT_UI_THEME_SETTINGS.scifiAccentHue),
     spaAccentHue: hue(p.spaAccentHue, DEFAULT_UI_THEME_SETTINGS.spaAccentHue),
     colorScheme: p.colorScheme === "light" ? "light" : "dark",
@@ -238,7 +226,7 @@ if (typeof document !== "undefined" && state.theme === "glass") {
 
 function persist(s: UiThemeSettings) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...s, defaultsRev: DEFAULTS_REV }));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
   } catch {
     /* private browsing / quota — the choice just won't survive reload */
   }
@@ -277,15 +265,15 @@ export function useUiTheme() {
 
 // Inlined verbatim into <head> by routes/__root.tsx so the saved theme
 // applies before React hydrates — otherwise every load would flash the
-// Liquid Glass default for a frame before a saved aqua/scifi/spa preference kicks in.
+// aqua default for a frame before a saved scifi/spa preference kicks in.
 export const UI_THEME_INIT_SCRIPT = `(function(){try{
   var raw = localStorage.getItem(${JSON.stringify(STORAGE_KEY)});
   var s = raw ? JSON.parse(raw) : {};
-  var theme = (s.theme === "scifi" || s.theme === "spa") ? s.theme : "glass";
-  if (s.theme === "aqua" && s.defaultsRev === ${DEFAULTS_REV}) theme = "aqua";
+  var theme = (s.theme === "scifi" || s.theme === "spa") ? s.theme : "aqua";
   var scheme = s.colorScheme === "light" ? "light" : "dark";
   var scifiHue = typeof s.scifiAccentHue === "number" ? s.scifiAccentHue : ${DEFAULT_UI_THEME_SETTINGS.scifiAccentHue};
   var spaHue = typeof s.spaAccentHue === "number" ? s.spaAccentHue : ${DEFAULT_UI_THEME_SETTINGS.spaAccentHue};
+  if (s.theme === "glass") theme = "glass";
   var blur = s.blurEnabled === true;
   var root = document.documentElement;
   root.setAttribute("data-ui-theme", theme);
