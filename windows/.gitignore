@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Copied in from the Capacitor web bundle at build time.
+web/

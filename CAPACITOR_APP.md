@@ -538,3 +538,11 @@ history) deliberately ship under **different** `applicationId`s
 keys, since they're two separate Play Store listings — see "Play Store
 signing" above. If you only want to maintain one going forward, this one
 carries far less risk.
+
+## Windows (Microsoft Store)
+
+The same web bundle also ships as a Windows app for the Microsoft Store:
+an Electron shell in `windows/`, packaged as an MSIX bundle by
+`.github/workflows/microsoft-store-build.yml` (manual runs, Aquafulness
+only so far). See `windows/README.md` for the Store identity variables and
+Partner Center secrets it needs.

@@ -1,0 +1,232 @@
+name: Microsoft Store build
+
+# Builds the Windows app (an Electron shell around the same offline web
+# bundle the Capacitor Android app ships, see windows/README.md) as an MSIX
+# bundle for the Microsoft Store, and optionally submits it through Partner
+# Center with the Microsoft Store Developer CLI (msstore).
+#
+# Manual only: a Store submission goes through certification (hours to
+# days), and a new one can't start while one is still in certification, so
+# submitting on every merge to main (as the Android workflow does) would
+# mostly fail. Run it from Actions > Microsoft Store build > Run workflow.
+#
+# Repository variables (Settings > Secrets and variables > Actions >
+# Variables), from Partner Center > the app > Product identity:
+#   MSSTORE_AQUAFULNESS_IDENTITY_NAME  Package/Identity/Name, e.g. 12345Spacify.Aquafulness
+#   MSSTORE_AQUAFULNESS_APP_ID         Store ID, e.g. 9NXXXXXXXXXX
+#   MSSTORE_PUBLISHER                  Package/Identity/Publisher, e.g. CN=XXXXXXXX-XXXX-...
+#   MSSTORE_PUBLISHER_DISPLAY_NAME     Package/Properties/PublisherDisplayName
+# Repository secrets, for submitting (Partner Center > Account settings >
+# User management > Microsoft Entra applications):
+#   PARTNER_CENTER_TENANT_ID, PARTNER_CENTER_SELLER_ID,
+#   PARTNER_CENTER_CLIENT_ID, PARTNER_CENTER_CLIENT_SECRET
+# Optional, to also get a signed bundle that installs outside the Store
+# (the certificate's subject must equal MSSTORE_PUBLISHER):
+#   WINDOWS_SIDELOAD_CERT_PFX_BASE64, WINDOWS_SIDELOAD_CERT_PASSWORD
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Which edition to build (only Aquafulness has a Store listing so far)"
+        required: false
+        default: aquafulness
+        type: choice
+        options:
+          - aquafulness
+      submit:
+        description: "none: build only. draft: upload a submission and leave it as a draft in Partner Center. commit: upload and send it to certification."
+        required: false
+        default: none
+        type: choice
+        options:
+          - none
+          - draft
+          - commit
+      version:
+        description: "Package version x.y.z (the MSIX version is x.y.z.0). Empty: 1.0.<run number>. Must be higher than the last one submitted."
+        required: false
+        default: ""
+
+concurrency:
+  group: microsoft-store-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  web-bundle:
+    name: Web bundle
+    uses: ./.github/workflows/build-capacitor-web-bundle.yml
+
+  msix:
+    name: Build MSIX bundle
+    needs: web-bundle
+    runs-on: windows-latest
+    env:
+      EDITION: ${{ github.event.inputs.edition || 'aquafulness' }}
+      APP_VERSION: ${{ github.event.inputs.version || format('1.0.{0}', github.run_number) }}
+      # Store identity: repository variables, looked up by edition.
+      MSSTORE_IDENTITY_NAME: ${{ vars[fromJSON('{"aquafulness":"MSSTORE_AQUAFULNESS_IDENTITY_NAME"}')[github.event.inputs.edition || 'aquafulness']] }}
+      MSSTORE_PUBLISHER: ${{ vars.MSSTORE_PUBLISHER }}
+      MSSTORE_PUBLISHER_DISPLAY_NAME: ${{ vars.MSSTORE_PUBLISHER_DISPLAY_NAME }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Store identity
+        run: |
+          if [ -z "$MSSTORE_IDENTITY_NAME" ] || [ -z "$MSSTORE_PUBLISHER" ]; then
+            echo "::warning::Store identity variables are not set, so this package uses test identity values. It installs for testing (after signing) but the Store will reject it. See windows/README.md."
+          fi
+          echo "Building $EDITION $APP_VERSION as ${MSSTORE_IDENTITY_NAME:-<test identity>}"
+
+      - name: Download web bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.web-bundle.outputs.artifact-name }}
+          path: ${{ runner.temp }}/web-bundle
+
+      # The tarball holds android/app/src/main/assets: public/ is the built
+      # web app (.output/public + index.html), which is all Windows needs.
+      - name: Extract web bundle
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/assets"
+          tar xzf "$RUNNER_TEMP/web-bundle/capacitor-android-assets.tar.gz" -C "$RUNNER_TEMP/assets"
+          test -f "$RUNNER_TEMP/assets/public/index.html"
+          rm -rf windows/web
+          cp -R "$RUNNER_TEMP/assets/public" windows/web
+          du -sh windows/web
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+
+      - name: Install dependencies
+        working-directory: windows
+        run: npm ci
+
+      # One .appx per architecture (x64, arm64); unsigned, which is what the
+      # Store wants (it signs the package itself).
+      - name: Build AppX packages
+        working-directory: windows
+        run: npx electron-builder --config electron-builder.config.cjs --win appx --publish never
+
+      # Both architectures in one .msixbundle, and that bundle zipped as an
+      # .msixupload for Partner Center / msstore.
+      - name: Make MSIX bundle
+        shell: pwsh
+        working-directory: windows
+        run: |
+          $ErrorActionPreference = "Stop"
+          $kits = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+          $makeappx = Get-ChildItem $kits -Recurse -Filter makeappx.exe |
+            Where-Object { $_.FullName -match '\\x64\\' } |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $makeappx) { throw "makeappx.exe not found under $kits" }
+          $dist = "dist\$env:EDITION"
+          $pkgs = New-Item -ItemType Directory -Force "$dist\packages"
+          Get-ChildItem $dist -Filter *.appx | ForEach-Object {
+            Copy-Item $_.FullName (Join-Path $pkgs ($_.BaseName + ".msix"))
+          }
+          Get-ChildItem $pkgs
+          $name = (node -p "require('./electron-builder.config.cjs').productName")
+          $out = New-Item -ItemType Directory -Force "$dist\store"
+          $bundle = Join-Path $out "$name-$env:APP_VERSION.msixbundle"
+          & $makeappx.FullName bundle /d $pkgs /p $bundle /bv "$env:APP_VERSION.0" /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed" }
+          $zip = Join-Path $out "$name-$env:APP_VERSION.zip"
+          Compress-Archive -Path $bundle -DestinationPath $zip -Force
+          Move-Item $zip (Join-Path $out "$name-$env:APP_VERSION.msixupload") -Force
+          Get-ChildItem $out
+
+      - name: Sign a sideload copy
+        shell: pwsh
+        working-directory: windows
+        env:
+          CERT_PFX_BASE64: ${{ secrets.WINDOWS_SIDELOAD_CERT_PFX_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_SIDELOAD_CERT_PASSWORD }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          if (-not $env:CERT_PFX_BASE64) { Write-Host "No sideload certificate set; skipping."; exit 0 }
+          $pfx = Join-Path $env:RUNNER_TEMP "sideload.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_PFX_BASE64))
+          $kits = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+          $signtool = Get-ChildItem $kits -Recurse -Filter signtool.exe |
+            Where-Object { $_.FullName -match '\\x64\\' } |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          $bundle = Get-ChildItem "dist\$env:EDITION\store" -Filter *.msixbundle | Select-Object -First 1
+          $signed = Join-Path $bundle.DirectoryName ($bundle.BaseName + "-sideload.msixbundle")
+          Copy-Item $bundle.FullName $signed
+          & $signtool.FullName sign /fd SHA256 /f $pfx /p $env:CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 $signed
+          if ($LASTEXITCODE -ne 0) { throw "signtool failed (does the certificate subject equal MSSTORE_PUBLISHER?)" }
+          Remove-Item $pfx
+
+      - name: Upload Store package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.EDITION }}-msix
+          path: windows/dist/${{ env.EDITION }}/store/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  submit:
+    name: Submit to Microsoft Store
+    needs: msix
+    if: github.event.inputs.submit == 'draft' || github.event.inputs.submit == 'commit'
+    runs-on: windows-latest
+    env:
+      EDITION: ${{ github.event.inputs.edition || 'aquafulness' }}
+      APP_ID: ${{ vars[fromJSON('{"aquafulness":"MSSTORE_AQUAFULNESS_APP_ID"}')[github.event.inputs.edition || 'aquafulness']] }}
+      IDENTITY_NAME: ${{ vars[fromJSON('{"aquafulness":"MSSTORE_AQUAFULNESS_IDENTITY_NAME"}')[github.event.inputs.edition || 'aquafulness']] }}
+      PUBLISHER: ${{ vars.MSSTORE_PUBLISHER }}
+      HAS_CREDENTIALS: ${{ secrets.PARTNER_CENTER_TENANT_ID != '' && secrets.PARTNER_CENTER_SELLER_ID != '' && secrets.PARTNER_CENTER_CLIENT_ID != '' && secrets.PARTNER_CENTER_CLIENT_SECRET != '' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check Store settings
+        run: |
+          missing=""
+          [ -n "$APP_ID" ] || missing="$missing Store app id variable,"
+          [ -n "$IDENTITY_NAME" ] || missing="$missing identity name variable,"
+          [ -n "$PUBLISHER" ] || missing="$missing MSSTORE_PUBLISHER,"
+          [ "$HAS_CREDENTIALS" = "true" ] || missing="$missing PARTNER_CENTER_* secrets,"
+          if [ -n "$missing" ]; then
+            echo "::error::Can't submit: missing${missing%,}. See windows/README.md."
+            exit 1
+          fi
+
+      - name: Download Store package
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.EDITION }}-msix
+          path: store
+
+      - name: Set up Microsoft Store Developer CLI
+        uses: microsoft/microsoft-store-apppublisher@v1.1
+
+      - name: Configure Microsoft Store Developer CLI
+        run: >-
+          msstore reconfigure
+          --tenantId "${{ secrets.PARTNER_CENTER_TENANT_ID }}"
+          --sellerId "${{ secrets.PARTNER_CENTER_SELLER_ID }}"
+          --clientId "${{ secrets.PARTNER_CENTER_CLIENT_ID }}"
+          --clientSecret "${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}"
+
+      # The submission keeps the Store listing, pricing and age rating set in
+      # Partner Center; only the packages are replaced. `draft` leaves it
+      # uncommitted so it can be checked in Partner Center first.
+      - name: Publish
+        run: |
+          set -euo pipefail
+          upload="$(ls store/*.msixupload | head -n 1)"
+          echo "Submitting $upload to $APP_ID"
+          args=(publish "$PWD/store" --inputFile "$upload" --appId "$APP_ID")
+          if [ "${{ github.event.inputs.submit }}" = "draft" ]; then args+=(--noCommit); fi
+          msstore "${args[@]}"
