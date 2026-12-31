@@ -1,6 +1,7 @@
 import type * as THREE from "three";
 import type { AppRuntime, FrameContext, SceneAppContext } from "@/core/apps/types";
 import { Fireworks } from "./Fireworks";
+import { onFireFirework } from "./fireTrigger";
 import type { FireworksSettings } from "./settings";
 
 /**
@@ -11,9 +12,22 @@ import type { FireworksSettings } from "./settings";
  */
 export class FireworksRuntime implements AppRuntime<FireworksSettings> {
   readonly fireworks: Fireworks;
+  private running = true;
+  private readonly offFire: () => void;
 
   constructor(ctx: SceneAppContext) {
     this.fireworks = new Fireworks(ctx.scene);
+    // AVFYRA (HUD button / panel row): one rocket per press, no cooldown.
+    this.offFire = onFireFirework(() => {
+      if (!this.running) return;
+      // The press is a user gesture: let the sound start right away.
+      this.fireworks.audio.unlockFromGesture();
+      this.fireworks.fireNow();
+    });
+  }
+
+  startup() {
+    this.running = true;
   }
 
   get lightPos(): readonly THREE.Vector4[] {
@@ -46,11 +60,13 @@ export class FireworksRuntime implements AppRuntime<FireworksSettings> {
   }
 
   shutdown() {
+    this.running = false;
     this.fireworks.clear();
     this.fireworks.audio.update(false, 0, 0);
   }
 
   dispose() {
+    this.offFire();
     this.fireworks.dispose();
   }
 }

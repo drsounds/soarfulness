@@ -574,6 +574,9 @@
       "fireworksLightStrength": "СИЛА СВЕТА",
       "fireworksSound": "ЗВУК ФЕЙЕРВЕРКА",
       "fireworksVolume": "ГРОМКОСТЬ",
+      "fireworksFire": "ЗАПУСК",
+      "fireworksFireHint": "Запустить ракету сейчас, сколько угодно раз",
+      "fireworksManualOnly": "ТОЛЬКО ВРУЧНУЮ",
       "snowGrayBackdrop": "СЕРЫЙ ФОН",
       "confetti": "КОНФЕТТИ",
       "confettiAmount": "КОЛИЧЕСТВО КОНФЕТТИ",
@@ -1852,7 +1855,8 @@
       "sky": "НЕБО",
       "level": "УРОВЕНЬ"
     },
-    "torusToggleAria": "Вкл./выкл. кольца бассейна"
+    "torusToggleAria": "Вкл./выкл. кольца бассейна",
+    "fireworksFireAria": "Запустить ракету фейерверка"
   },
   "interval": {
     "type": {

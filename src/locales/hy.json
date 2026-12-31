@@ -574,6 +574,9 @@
       "fireworksLightStrength": "ԼՈՒՅՍԻ ՈՒԺ",
       "fireworksSound": "ՀՐԱՎԱՌՈՒԹՅԱՆ ՁԱՅՆ",
       "fireworksVolume": "ՁԱՅՆԻ ՈՒԺԳՆՈՒԹՅՈՒՆ",
+      "fireworksFire": "ԱՐՁԱԿԵԼ",
+      "fireworksFireHint": "Արձակել հրթիռ հիմա, որքան ուզես",
+      "fireworksManualOnly": "ՄԻԱՅՆ ՁԵՌՔՈՎ",
       "snowGrayBackdrop": "ՄՈԽՐԱԳՈՒՅՆ ՖՈՆ",
       "confetti": "ԿՈՆՖԵՏԻ",
       "confettiAmount": "ԿՈՆՖԵՏԻԻ ՔԱՆԱԿ",
@@ -1852,7 +1855,8 @@
       "sky": "ԵՐԿԻՆՔ",
       "level": "ՄԱԿԱՐԴԱԿ"
     },
-    "torusToggleAria": "Միացնել/անջատել լողավազանի օղակները"
+    "torusToggleAria": "Միացնել/անջատել լողավազանի օղակները",
+    "fireworksFireAria": "Արձակել հրավառության հրթիռ"
   },
   "interval": {
     "type": {

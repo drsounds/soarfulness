@@ -574,6 +574,9 @@
       "fireworksLightStrength": "LYSSTYRKE",
       "fireworksSound": "FYRVERKERILYD",
       "fireworksVolume": "LYDVOLUM",
+      "fireworksFire": "AVFYR",
+      "fireworksFireHint": "Send opp en rakett nå, så ofte du vil",
+      "fireworksManualOnly": "BARE MANUELT",
       "snowGrayBackdrop": "GRÅ BAKGRUNN",
       "confetti": "KONFETTI",
       "confettiAmount": "KONFETTIMENGDE",
@@ -1852,7 +1855,8 @@
       "sky": "HIMMEL",
       "level": "NIVÅ"
     },
-    "torusToggleAria": "Slå baderinger av/på"
+    "torusToggleAria": "Slå baderinger av/på",
+    "fireworksFireAria": "Avfyr en fyrverkerirakett"
   },
   "interval": {
     "type": {

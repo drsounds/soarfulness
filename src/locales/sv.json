@@ -574,6 +574,9 @@
       "fireworksLightStrength": "LJUSSTYRKA",
       "fireworksSound": "FYRVERKERILJUD",
       "fireworksVolume": "LJUDVOLYM",
+      "fireworksFire": "AVFYRA",
+      "fireworksFireHint": "Skjut upp en raket nu, så ofta du vill",
+      "fireworksManualOnly": "BARA FÖR HAND",
       "snowGrayBackdrop": "GRÅ BAKGRUND",
       "confetti": "KONFETTI",
       "confettiAmount": "KONFETTIMÄNGD",
@@ -1852,7 +1855,8 @@
       "sky": "HIMMEL",
       "level": "NIVÅ"
     },
-    "torusToggleAria": "Slå på/av badringar"
+    "torusToggleAria": "Slå på/av badringar",
+    "fireworksFireAria": "Skjut upp en fyrverkeriraket"
   },
   "interval": {
     "type": {
