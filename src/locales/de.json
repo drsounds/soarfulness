@@ -574,6 +574,9 @@
       "fireworksLightStrength": "LICHTSTÄRKE",
       "fireworksSound": "FEUERWERKSGERÄUSCH",
       "fireworksVolume": "LAUTSTÄRKE",
+      "fireworksFire": "ZÜNDEN",
+      "fireworksFireHint": "Jetzt eine Rakete zünden, so oft du willst",
+      "fireworksManualOnly": "NUR VON HAND",
       "snowGrayBackdrop": "GRAUER HINTERGRUND",
       "confetti": "KONFETTI",
       "confettiAmount": "KONFETTIMENGE",
@@ -1852,7 +1855,8 @@
       "sky": "HIMMEL",
       "level": "PEGEL"
     },
-    "torusToggleAria": "Beckenringe ein/aus"
+    "torusToggleAria": "Beckenringe ein/aus",
+    "fireworksFireAria": "Eine Feuerwerksrakete zünden"
   },
   "interval": {
     "type": {

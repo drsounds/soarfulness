@@ -574,6 +574,9 @@
       "fireworksLightStrength": "СИЛА СВІТЛА",
       "fireworksSound": "ЗВУК ФЕЄРВЕРКА",
       "fireworksVolume": "ГУЧНІСТЬ",
+      "fireworksFire": "ЗАПУСК",
+      "fireworksFireHint": "Запустити ракету зараз, скільки завгодно разів",
+      "fireworksManualOnly": "ЛИШЕ ВРУЧНУ",
       "snowGrayBackdrop": "СІРИЙ ФОН",
       "confetti": "КОНФЕТІ",
       "confettiAmount": "КІЛЬКІСТЬ КОНФЕТІ",
@@ -1852,7 +1855,8 @@
       "sky": "НЕБО",
       "level": "РІВЕНЬ"
     },
-    "torusToggleAria": "Увімк./вимк. кільця басейну"
+    "torusToggleAria": "Увімк./вимк. кільця басейну",
+    "fireworksFireAria": "Запустити ракету феєрверку"
   },
   "interval": {
     "type": {

@@ -117,5 +117,45 @@
     "license": "CC0-1.0",
     "url": "https://freesound.org/s/796169/",
     "usedFor": "Wind sound (public/apps/wind/sounds)"
+  },
+  {
+    "id": "sound-single-firework-richwise",
+    "kind": "sound",
+    "name": "Single Firework",
+    "author": "richwise",
+    "copyright": "richwise (freesound.org)",
+    "license": "CC0-1.0",
+    "url": "https://freesound.org/s/455453/",
+    "usedFor": "FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-1)"
+  },
+  {
+    "id": "sound-single-firework-johnnyguitar01",
+    "kind": "sound",
+    "name": "single firework.wav",
+    "author": "johnnyguitar01",
+    "copyright": "johnnyguitar01 (freesound.org)",
+    "license": "CC0-1.0",
+    "url": "https://freesound.org/s/422079/",
+    "usedFor": "FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-2)"
+  },
+  {
+    "id": "sound-outdoor-clean-explosions-unfa",
+    "kind": "sound",
+    "name": "Outdoor Clean Explosions (Fireworks on New Year's Eve 2021)",
+    "author": "unfa",
+    "copyright": "unfa (freesound.org)",
+    "license": "CC0-1.0",
+    "url": "https://freesound.org/s/613672/",
+    "usedFor": "FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-3)"
+  },
+  {
+    "id": "sound-fireworks-exploding-soundmary",
+    "kind": "sound",
+    "name": "fireworks exploding 1.wav",
+    "author": "soundmary",
+    "copyright": "soundmary (freesound.org)",
+    "license": "CC0-1.0",
+    "url": "https://freesound.org/s/117616/",
+    "usedFor": "FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-4, boom-5)"
   }
 ]

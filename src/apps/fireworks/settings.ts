@@ -4,7 +4,7 @@
 
 export type FireworksSettings = {
   // FYRVERKERI (apps/fireworks/Fireworks.ts): intensity = burst size/brightness,
-  // rate = rockets per minute, distance = to the launch site (m). The light
+  // rate = rockets per minute (0 = only by hand, AVFYRA), distance = to the launch site (m). The light
   // and synthesized sound each have their own toggle and level.
   fireworksOn: boolean;
   fireworksIntensity: number;
@@ -22,7 +22,8 @@ export const FIREWORKS_DEFAULTS: FireworksSettings = {
   // count and brightness; fireworksRate is rockets per minute and
   // fireworksDistance the typical distance to the launch site (m).
   // FYRVERKERILJUS lights the scene and water in each burst's color by
-  // fireworksLightStrength; FYRVERKERILJUD is synthesized (no assets), heard
+  // fireworksLightStrength; FYRVERKERILJUD (recorded CC0 detonations plus a
+  // synthesized whoosh and crackle) is heard
   // only while LJUD is on, at fireworksVolume.
   fireworksOn: false,
   fireworksIntensity: 1,

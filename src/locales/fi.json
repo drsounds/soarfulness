@@ -574,6 +574,9 @@
       "fireworksLightStrength": "VALON VOIMAKKUUS",
       "fireworksSound": "ILOTULITUSÄÄNI",
       "fireworksVolume": "ÄÄNENVOIMAKKUUS",
+      "fireworksFire": "LAUKAISE",
+      "fireworksFireHint": "Laukaise raketti nyt, niin usein kuin haluat",
+      "fireworksManualOnly": "VAIN KÄSIN",
       "snowGrayBackdrop": "HARMAA TAUSTA",
       "confetti": "KONFETTI",
       "confettiAmount": "KONFETIN MÄÄRÄ",
@@ -1852,7 +1855,8 @@
       "sky": "TAIVAS",
       "level": "TASO"
     },
-    "torusToggleAria": "Uimarenkaat päälle/pois"
+    "torusToggleAria": "Uimarenkaat päälle/pois",
+    "fireworksFireAria": "Laukaise ilotulitusraketti"
   },
   "interval": {
     "type": {

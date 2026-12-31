@@ -199,6 +199,7 @@ import snowApp from "@/apps/snow/app";
 import { RAIN_DEFAULTS } from "@/apps/rain/settings";
 import { FIREWORKS_LIGHTS } from "@/apps/fireworks/Fireworks";
 import fireworksApp from "@/apps/fireworks/app";
+import { fireFirework } from "@/apps/fireworks/fireTrigger";
 import {
   sanitizeHoodLayers,
   sanitizeHoodLayerDetails,
@@ -255,7 +256,7 @@ import {
   type VerticalMode,
 } from "@/components/Joystick";
 import { CameraModeIcon, HudIconButton } from "@/components/HudControls";
-import { FerrisWheel, LifeBuoy, Mountain, Tornado, Wind } from "lucide-react";
+import { FerrisWheel, LifeBuoy, Mountain, Rocket, Tornado, Wind } from "lucide-react";
 import { hsvToRgb } from "@/lib/waterTint";
 import { sanitizeCustomWaterTypes } from "@/lib/waterTypes";
 import { lookSpinDeltas } from "@/lib/lookSpin";
@@ -3074,6 +3075,7 @@ export function Aquafulness() {
   const thereminAppOn = useAppEnabled(appFlags, "theremin");
   const synthAppOn = useAppEnabled(appFlags, "synth");
   const cameraViewsAppOn = useAppEnabled(appFlags, "camera-views");
+  const fireworksAppOn = useAppEnabled(appFlags, "fireworks");
   const pipActive = usePictureInPicture(pip.values, pipAppOn, {
     message: t("pip.placeholder"),
     back: t("pip.back"),
@@ -15796,6 +15798,19 @@ export function Aquafulness() {
                 onClick={() => setFreakOutOn((v) => !v)}
               >
                 <FerrisWheel className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+              </HudIconButton>
+            </Movable>
+          )}
+          {/* AVFYRA: fire a rocket by hand while FYRVERKERI is on. Every
+              press is a rocket, no cooldown (apps/fireworks/fireTrigger.ts). */}
+          {fireworksAppOn && fireworksOn && (
+            <Movable id="hud:fireworks-fire" label={t("dial.env.fireworksFire")}>
+              <HudIconButton
+                label={t("dial.env.fireworksFire")}
+                ariaLabel={t("hud.fireworksFireAria")}
+                onClick={fireFirework}
+              >
+                <Rocket className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
               </HudIconButton>
             </Movable>
           )}

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { SettingRow } from "@/components/SettingRow";
 import { limitMax, useExtremeLimits, type LimitedControl } from "@/lib/extremeLimits";
 import type { AppSettingsHandle } from "@/core/apps/useAppSettings";
+import { fireFirework } from "./fireTrigger";
 import type { FireworksSettings } from "./settings";
 
 // Fireworks dials (moved out of components/SettingsPanel.tsx). Reads and writes
@@ -42,6 +43,21 @@ export function FireworksPanel({ fireworks }: { fireworks: AppSettingsHandle<Fir
       />
       {fireworksOn && (
         <>
+          {/* AVFYRA: one rocket per press, no cooldown (also on the main view). */}
+          <div className="flex items-center justify-between gap-3 px-1 py-1.5">
+            <span className="text-[10px] font-light tracking-[0.15em] ui-ink-muted">
+              {t("dial.env.fireworksFireHint")}
+            </span>
+            <button
+              type="button"
+              onClick={fireFirework}
+              aria-label={t("hud.fireworksFireAria")}
+              className="rounded-full border px-3 py-1 text-[10px] font-light tracking-[0.15em] transition active:scale-95 ui-line-3 ui-tint-2 ui-ink"
+              style={{ touchAction: "manipulation" }}
+            >
+              {t("dial.env.fireworksFire")}
+            </button>
+          </div>
           <SettingRow
             label={t("dial.env.fireworksIntensity")}
             mode="number"
@@ -61,13 +77,15 @@ export function FireworksPanel({ fireworks }: { fireworks: AppSettingsHandle<Fir
           <SettingRow
             label={t("dial.env.fireworksRate")}
             mode="number"
-            value={`${Math.round(fireworksRate)}`}
+            value={
+              fireworksRate > 0 ? `${Math.round(fireworksRate)}` : t("dial.env.fireworksManualOnly")
+            }
             rawValue={fireworksRate}
-            onSet={(v) => setFireworksRate(Math.round(v))}
-            min={1}
+            onSet={(v) => setFireworksRate(Math.max(0, Math.round(v)))}
+            min={0}
             max={mx("fireworksRate")}
             step={1}
-            onDec={() => setFireworksRate((v) => Math.max(1, Math.round(v - 2)))}
+            onDec={() => setFireworksRate((v) => Math.max(0, Math.round(v - 2)))}
             onInc={() => setFireworksRate((v) => Math.min(mx("fireworksRate"), Math.round(v + 2)))}
           />
           <SettingRow

@@ -574,6 +574,9 @@
       "fireworksLightStrength": "LYSSTYRKE",
       "fireworksSound": "FYRVÆRKERILYD",
       "fireworksVolume": "LYDSTYRKE",
+      "fireworksFire": "AFFYR",
+      "fireworksFireHint": "Send en raket op nu, så tit du vil",
+      "fireworksManualOnly": "KUN MANUELT",
       "snowGrayBackdrop": "GRÅ BAGGRUND",
       "confetti": "KONFETTI",
       "confettiAmount": "KONFETTIMÆNGDE",
@@ -1852,7 +1855,8 @@
       "sky": "HIMMEL",
       "level": "NIVEAU"
     },
-    "torusToggleAria": "Slå baderinge til/fra"
+    "torusToggleAria": "Slå baderinge til/fra",
+    "fireworksFireAria": "Affyr en fyrværkeriraket"
   },
   "interval": {
     "type": {

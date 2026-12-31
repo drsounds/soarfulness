@@ -1076,6 +1076,38 @@ License: CC0-1.0
 Source: https://freesound.org/s/796169/
 Used for: Wind sound (public/apps/wind/sounds)
 
+==============================================================================
+Single Firework
+==============================================================================
+richwise (freesound.org)
+License: CC0-1.0
+Source: https://freesound.org/s/455453/
+Used for: FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-1)
+
+==============================================================================
+single firework.wav
+==============================================================================
+johnnyguitar01 (freesound.org)
+License: CC0-1.0
+Source: https://freesound.org/s/422079/
+Used for: FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-2)
+
+==============================================================================
+Outdoor Clean Explosions (Fireworks on New Year's Eve 2021)
+==============================================================================
+unfa (freesound.org)
+License: CC0-1.0
+Source: https://freesound.org/s/613672/
+Used for: FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-3)
+
+==============================================================================
+fireworks exploding 1.wav
+==============================================================================
+soundmary (freesound.org)
+License: CC0-1.0
+Source: https://freesound.org/s/117616/
+Used for: FYRVERKERI firework detonation sound (src/apps/fireworks/sounds/boom-4, boom-5)
+
 
 ==============================================================================
 PART 2: OPEN SOURCE PACKAGES

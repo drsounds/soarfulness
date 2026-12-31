@@ -4,7 +4,7 @@
   "name": "FYRVERKERI",
   "title": "Fireworks",
   "version": "1.0.0",
-  "description": "Rockets bursting over the water with colored lights reflected on the waves and synthesized sound.",
+  "description": "Rockets bursting over the water with colored lights reflected on the waves, recorded detonations and a FIRE button to launch by hand.",
   "kind": "scene-fx",
   "archetype": "celebration",
   "settingsGroup": "events",

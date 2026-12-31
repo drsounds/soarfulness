@@ -12,10 +12,12 @@ import { FireworksAudio } from "./FireworksAudio";
 //   They're fed both to a pool of THREE.PointLights (lit .glb scenes) and,
 //   through lightUniforms(), to the ocean shader so the bursts glint and
 //   reflect on the waves.
-// - Sound: FireworksAudio synthesizes the launch whoosh/whistle, the boom
-//   with its echo over the water and the crackle with WebAudio, so no audio
-//   assets are needed. Every sound is delayed by its distance (speed of
-//   sound), panned left/right and attenuated with distance.
+// - Sound: FireworksAudio plays recorded (CC0) detonations for the bursts
+//   and synthesizes the launch whoosh/whistle and the crackle with WebAudio.
+//   Every sound is delayed by its distance (speed of sound), panned
+//   left/right and attenuated with distance.
+// - AVFYRA: fireNow() launches a rocket by hand (fireTrigger.ts), with no
+//   cooldown, whether or not the automatic show is on.
 
 export const FIREWORKS_MAX_PARTICLES = 24000;
 export const FIREWORKS_LIGHTS = 4;
@@ -163,6 +165,8 @@ export class Fireworks {
   readonly lightCol: THREE.Vector3[] = [];
 
   private nextLaunch = 0.4;
+  /** Manual fire presses waiting for the next update(). */
+  private pendingManual = 0;
   private time = 0;
   private active = false;
   private lightsAttached = false;
@@ -264,7 +268,16 @@ export class Fireworks {
 
   /** True while anything (particles, lights) is still on screen. */
   get busy() {
-    return this.count > 0 || this.flashes.length > 0;
+    return this.count > 0 || this.flashes.length > 0 || this.pendingManual > 0;
+  }
+
+  /**
+   * AVFYRA: queue one rocket for the next update(), whether or not the
+   * automatic show is on. No cooldown: every call is a rocket (up to the
+   * particle budget).
+   */
+  fireNow() {
+    this.pendingManual = Math.min(this.pendingManual + 1, 32);
   }
 
   /**
@@ -294,6 +307,10 @@ export class Fireworks {
     } else {
       this.active = false;
     }
+    while (this.pendingManual > 0) {
+      this.pendingManual--;
+      this.launchVolley(cfg, true);
+    }
 
     this.simulate(step, cfg);
     this.updateFlashes(step, cfg);
@@ -303,11 +320,14 @@ export class Fireworks {
     this.points.visible = this.count > 0;
   }
 
-  private launchVolley(cfg: FireworksConfig) {
+  private launchVolley(cfg: FireworksConfig, single = false) {
     const k = Math.max(0, cfg.intensity);
-    // Occasionally a salvo of several rockets from neighbouring tubes.
+    // Occasionally a salvo of several rockets from neighbouring tubes (a
+    // manual press is always one rocket, straight away).
     const salvo =
-      Math.random() < 0.08 + 0.1 * Math.min(1, k) ? 2 + Math.floor(Math.random() * (2 + k)) : 1;
+      !single && Math.random() < 0.08 + 0.1 * Math.min(1, k)
+        ? 2 + Math.floor(Math.random() * (2 + k))
+        : 1;
     // Launch site: in front of the camera, within ±35° of the view.
     const fx = this.camFwd.x;
     const fz = this.camFwd.z;
@@ -796,6 +816,7 @@ export class Fireworks {
   /** Removes everything in flight (e.g. when the scene is torn down). */
   clear() {
     this.count = 0;
+    this.pendingManual = 0;
     this.shells = [];
     this.flashes.length = 0;
     for (const h of this.halos) h.visible = false;

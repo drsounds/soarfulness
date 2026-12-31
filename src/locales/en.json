@@ -574,6 +574,9 @@
       "fireworksLightStrength": "LIGHT STRENGTH",
       "fireworksSound": "FIREWORK SOUND",
       "fireworksVolume": "VOLUME",
+      "fireworksFire": "FIRE",
+      "fireworksFireHint": "Fire a rocket now, as often as you like",
+      "fireworksManualOnly": "ONLY BY HAND",
       "snowGrayBackdrop": "GRAY BACKDROP",
       "confetti": "CONFETTI",
       "confettiAmount": "CONFETTI AMOUNT",
@@ -1852,7 +1855,8 @@
       "sky": "SKY",
       "level": "LEVEL"
     },
-    "torusToggleAria": "Toggle pool rings"
+    "torusToggleAria": "Toggle pool rings",
+    "fireworksFireAria": "Fire a firework rocket"
   },
   "interval": {
     "type": {

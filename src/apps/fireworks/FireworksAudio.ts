@@ -1,6 +1,24 @@
 import type * as THREE from "three";
+import boom1 from "./sounds/boom-1.mp3?url";
+import boom2 from "./sounds/boom-2.mp3?url";
+import boom3 from "./sounds/boom-3.mp3?url";
+import boom4 from "./sounds/boom-4.mp3?url";
+import boom5 from "./sounds/boom-5.mp3?url";
 
 // FYRVERKERI's sound (see Fireworks.ts for the visuals and lights).
+//
+// The detonations are real recordings of firework shells (CC0, from
+// freesound.org; sources in src/third-party/credits.json and
+// sounds/SOURCES.md). The launch whoosh, whistle and crackle are still
+// synthesized, and so is the boom until the recordings have loaded (or if
+// they can't be decoded).
+
+/** Recorded detonations, one picked at random per burst. */
+export const FIREWORKS_BOOM_URLS: readonly string[] = [boom1, boom2, boom3, boom4, boom5];
+
+// Level of a recorded boom relative to the synthesized one (the files are
+// peak-normalized to -1 dBFS).
+const BOOM_GAIN = 0.95;
 
 // Speed of sound in air (m/s): every sound is delayed by its distance.
 const SPEED_OF_SOUND = 343;
@@ -15,7 +33,8 @@ function rand(a: number, b: number) {
 type AudioCtor = typeof AudioContext;
 
 /**
- * WebAudio-synthesized fireworks sound. Its own small AudioContext, separate
+ * Fireworks sound: recorded detonations plus a WebAudio-synthesized
+ * launch whoosh/whistle and crackle. Its own small AudioContext, separate
  * from the ambient water sound's graph. Created lazily the first time sound
  * is wanted and suspended again when it isn't, so it costs nothing while
  * FYRVERKERI or its sound is off.
@@ -30,6 +49,10 @@ export class FireworksAudio {
   private unlockBound = false;
   // Rough count of voices still sounding, to drop crackle when it's busy.
   private voices = 0;
+  // Decoded detonation recordings (filled in as they load).
+  private booms: AudioBuffer[] = [];
+  private boomsRequested = false;
+  private lastBoom = -1;
 
   private readonly onGesture = () => {
     if (this.enabled && this.ctx && this.ctx.state !== "running") {
@@ -79,7 +102,39 @@ export class FireworksAudio {
       window.addEventListener("keydown", this.onGesture, true);
       window.addEventListener("touchend", this.onGesture, true);
     }
+    this.loadBooms();
     return this.ctx;
+  }
+
+  /** Fetches and decodes the recorded detonations once, in the background. */
+  private loadBooms() {
+    const ctx = this.ctx;
+    if (!ctx || this.boomsRequested || typeof fetch !== "function") return;
+    this.boomsRequested = true;
+    for (const url of FIREWORKS_BOOM_URLS) {
+      fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((data) => ctx.decodeAudioData(data))
+        .then((buf) => {
+          if (this.ctx === ctx) this.booms.push(buf);
+        })
+        .catch(() => {
+          /* that one stays synthesized */
+        });
+    }
+  }
+
+  /**
+   * Called from a click/tap (AVFYRA): creates the context and resumes it
+   * while the gesture still counts, so the first manual rocket is heard.
+   */
+  unlockFromGesture() {
+    const ctx = this.ensure();
+    if (ctx && ctx.state !== "running") {
+      ctx.resume().catch(() => {
+        /* noop */
+      });
+    }
   }
 
   update(enabled: boolean, volume: number, underwater: number) {
@@ -219,6 +274,34 @@ export class FireworksAudio {
     const out = this.out(ctx, pl.pan, pl.cutoff);
     const amp = pl.gain * Math.max(0.2, size);
 
+    if (this.booms.length > 0) {
+      this.recordedBoom(ctx, out, t0, amp, size);
+    } else {
+      this.synthBoom(ctx, out, t0, amp);
+    }
+
+    if (extra && this.voices < 160) this.crackle(ctx, out, t0, amp, starLife, extra === "strobe");
+  }
+
+  // A recorded shell: a random take (never the same twice in a row), pitched
+  // a little at random and lower for bigger shells so repeats don't stand out.
+  private recordedBoom(ctx: AudioContext, out: AudioNode, t0: number, amp: number, size: number) {
+    let i = Math.floor(Math.random() * this.booms.length);
+    if (this.booms.length > 1 && i === this.lastBoom) i = (i + 1) % this.booms.length;
+    this.lastBoom = i;
+    const src = ctx.createBufferSource();
+    src.buffer = this.booms[i];
+    const big = Math.max(0, Math.min(1, (size - 0.6) / 1.4));
+    src.playbackRate.value = rand(0.92, 1.08) * (1.06 - 0.16 * big);
+    const g = ctx.createGain();
+    g.gain.value = BOOM_GAIN * Math.min(1.8, amp);
+    src.connect(g).connect(out);
+    src.start(t0);
+    this.track(src);
+  }
+
+  // The old synthesized boom, used until the recordings have loaded.
+  private synthBoom(ctx: AudioContext, out: AudioNode, t0: number, amp: number) {
     // Boom: a sharp crack of noise falling into a low rumble…
     const src = this.noiseSrc(ctx);
     const lp = ctx.createBiquadFilter();
@@ -264,8 +347,6 @@ export class FireworksAudio {
     echo.start(te, Math.random() * 1.5);
     echo.stop(te + 2.3);
     this.track(echo);
-
-    if (extra && this.voices < 160) this.crackle(ctx, out, t0, amp, starLife, extra === "strobe");
   }
 
   // Crackle (or a strobe's softer sizzle): many tiny clicks scattered over
@@ -308,5 +389,7 @@ export class FireworksAudio {
     }
     this.ctx?.close().catch(() => undefined);
     this.ctx = null;
+    this.booms = [];
+    this.boomsRequested = false;
   }
 }
