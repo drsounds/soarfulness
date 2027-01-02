@@ -137,6 +137,10 @@ import backdrop3dApp from "@/apps/backdrop-3d/app";
 import { ENV_PANO_SHADE_GLSL, ENV_PANO_UNIFORMS_GLSL } from "@/lib/envPanoShade";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
 import { WHIRLPOOL_CLEAR_DEFAULTS } from "@/apps/whirlpool-clear/settings";
+import { SCENE_MAP_DEFAULTS } from "@/apps/scene-map/settings";
+import { SceneMapOverlay, type SceneMapSnapshot } from "@/apps/scene-map/SceneMapOverlay";
+import { computeMapFrame } from "@/apps/scene-map/mapFrame";
+import { renderTopDown, sceneBoundsXZ, topSurfaceY } from "@/apps/scene-map/topDown";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
 import { ROAMING_DEFAULTS, sanitizeRoamingWaveSpeedTarget } from "@/apps/roaming/settings";
 import { GAMEPAD_DEFAULTS } from "@/apps/gamepad/settings";
@@ -1855,6 +1859,7 @@ const DEFAULTS: Persisted = {
   ...SCENE_TRANSFORM_DEFAULTS,
   ...COLLISION_DEFAULTS,
   ...WHIRLPOOL_CLEAR_DEFAULTS,
+  ...SCENE_MAP_DEFAULTS,
   ...ROAMING_DEFAULTS,
   ...GAMEPAD_DEFAULTS,
   ...VOICE_DEFAULTS,
@@ -2715,6 +2720,8 @@ export function Aquafulness() {
   const whirlpoolClear = useAppSettings(WHIRLPOOL_CLEAR_DEFAULTS, initial);
   const whirlpoolClearSettingsRef = useRef(whirlpoolClear.values);
   whirlpoolClearSettingsRef.current = whirlpoolClear.values;
+  // KARTA (apps/scene-map): top-down scene map with tap-to-move.
+  const sceneMap = useAppSettings(SCENE_MAP_DEFAULTS, initial);
   const {
     openDriftOn,
     openDriftCurve,
@@ -3638,6 +3645,7 @@ export function Aquafulness() {
   // currently loaded .glb model, so the scene-selector effect can swap models
   // in and out without tearing down the whole renderer.
   const sceneRef = useRef<THREE.Scene | null>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const modelRef = useRef<THREE.Object3D | null>(null);
   const indoorAreasRef = useRef<THREE.Box3[]>([]);
   // The recentered water/cloud planes, so the YTA (surface area) setting can
@@ -4114,6 +4122,7 @@ export function Aquafulness() {
     ...sceneTransform.values,
     ...collision.values,
     ...whirlpoolClear.values,
+    ...sceneMap.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -4582,6 +4591,7 @@ export function Aquafulness() {
     sceneTransform.values,
     collision.values,
     whirlpoolClear.values,
+    sceneMap.values,
     worldBoundaryOn,
     worldBoundarySize,
     worldBoundaryHeight,
@@ -6519,6 +6529,7 @@ export function Aquafulness() {
     backdrop3d.reset();
     collision.reset();
     whirlpoolClear.reset();
+    sceneMap.reset();
     roaming.reset();
     gamepad.reset();
     voice.reset();
@@ -6835,6 +6846,7 @@ export function Aquafulness() {
     sceneTransform.patch(patch);
     collision.patch(patch);
     whirlpoolClear.patch(patch);
+    sceneMap.patch(patch);
     roaming.patch(patch);
     gamepad.patch(patch);
     voice.patch(patch);
@@ -7570,6 +7582,58 @@ export function Aquafulness() {
     saveCameraPose({ x: loc.x, y: loc.y, z: loc.z, yaw: loc.yaw, pitch: 0 });
   };
 
+  // KARTA (apps/scene-map): the top-down scene map. Opening it draws the
+  // scene as it is placed now (SCENPLACERING, decorations) from straight
+  // above; picking a spot moves the player there like respawn does. World
+  // coordinates throughout, so spawn points and scene placement line up.
+  const sceneMapAppOn = useAppEnabled(appFlags, "scene-map");
+  const [sceneMapSnapshot, setSceneMapSnapshot] = useState<SceneMapSnapshot | null>(null);
+  const drawSceneMap = () => {
+    const scene = sceneRef.current;
+    const renderer = rendererRef.current;
+    const model = modelRef.current;
+    const deco = scene?.children.find((c) => c.name === "decorations") ?? null;
+    const keep = [model, deco].filter((o): o is THREE.Object3D => !!o);
+    const bounds = sceneBoundsXZ(keep);
+    const p = posRef.current;
+    const frame = computeMapFrame(bounds, [
+      { x: p.x, z: p.z },
+      ...spawnLocations.map((l) => ({ x: l.x, z: l.z })),
+    ]);
+    const url =
+      scene && renderer && model && bounds
+        ? renderTopDown(renderer, scene, keep, frame, bounds)
+        : null;
+    setSceneMapSnapshot({ url, frame });
+  };
+  const openSceneMap = () => {
+    setSettingsOpen(false);
+    drawSceneMap();
+  };
+  const getSceneMapPlayer = useCallback(
+    () => ({ x: posRef.current.x, z: posRef.current.z, yaw: yawRef.current }),
+    [],
+  );
+  const moveWithSceneMap = (to: { x: number; z: number; yaw?: number }) => {
+    collisionRef.current?.reset();
+    let y = posRef.current.y;
+    if (sceneMap.values.sceneMapHeight === "top") {
+      const objs = [modelRef.current, sceneRef.current?.getObjectByName("decorations")].filter(
+        (o): o is THREE.Object3D => !!o,
+      );
+      const top = topSurfaceY(objs, to.x, to.z);
+      // Eyes a standing height above the surface; the water line otherwise.
+      y = top === null ? 0 : top + 1.7;
+      camYRef.current = y;
+    }
+    posRef.current.x = to.x;
+    posRef.current.y = y;
+    posRef.current.z = to.z;
+    if (to.yaw !== undefined) yawRef.current = to.yaw;
+    saveCameraPose({ x: to.x, y, z: to.z, yaw: yawRef.current, pitch: pitchRef.current });
+    setSceneMapSnapshot(null);
+  };
+
   // Currently selected environment / era / time objects (null when unset).
   const curEnv = environments.find((e) => e.id === envId) ?? null;
   const curEra = curEnv?.eras.find((er) => er.id === envEra) ?? null;
@@ -8172,6 +8236,7 @@ export function Aquafulness() {
     scene.fog = new THREE.FogExp2(0x88aacc, 0);
     // Expose the scene graph so the scene-selector effect can add/remove models.
     sceneRef.current = scene;
+    rendererRef.current = renderer;
 
     // The ocean/sky are custom ShaderMaterials that compute their own
     // lighting from uSunDir/uSunColor and never touch scene lights — but
@@ -13854,6 +13919,7 @@ export function Aquafulness() {
       freakOutRig.dispose();
       freakOutRigRef.current = null;
       sceneRef.current = null;
+      rendererRef.current = null;
       oceanRef.current = null;
       farOceanRef.current = null;
       midCloudsMeshRef.current = null;
@@ -14418,6 +14484,8 @@ export function Aquafulness() {
     sceneManifestBase,
     collision,
     whirlpoolClear,
+    sceneMap,
+    onOpenSceneMap: openSceneMap,
     roaming,
     gamepad,
     voice,
@@ -15515,6 +15583,18 @@ export function Aquafulness() {
       {/* Only mounted while open, so its hooks don't run on every one of
           this large component's re-renders while the dialog is closed
           (i.e. almost always). */}
+      {sceneMapAppOn && sceneMapSnapshot && (
+        <SceneMapOverlay
+          snapshot={sceneMapSnapshot}
+          sceneName={sceneId ? (scenes.find((s) => s.id === sceneId)?.name ?? sceneId) : null}
+          spawns={spawnLocations}
+          confirm={sceneMap.values.sceneMapConfirm}
+          getPlayer={getSceneMapPlayer}
+          onMove={moveWithSceneMap}
+          onRedraw={drawSceneMap}
+          onClose={() => setSceneMapSnapshot(null)}
+        />
+      )}
       {!CLOCK_DISABLED_FOR_PERF_TEST && clockOn && timeTravelOpen && (
         <TimeTravelDialog
           open={timeTravelOpen}
@@ -15694,6 +15774,35 @@ export function Aquafulness() {
               </svg>
             </button>
             </Movable>
+
+            {sceneMapAppOn && sceneMap.values.sceneMapOn && (
+              <Movable id="topbar:map" label={t("sceneMap.hudAria")}>
+              <button
+                onClick={() => (sceneMapSnapshot ? setSceneMapSnapshot(null) : openSceneMap())}
+                className={`pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 ${
+                  sceneMapSnapshot ? "ui-line-3 ui-tint-2 ui-ink" : "ui-line-2 ui-surface ui-ink ui-press"
+                }`}
+                aria-label={t("sceneMap.hudAria")}
+                aria-pressed={!!sceneMapSnapshot}
+                title={t("sceneMap.hudAria")}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z" />
+                  <path d="M9 4v13.5M15 6.5V20" />
+                </svg>
+              </button>
+              </Movable>
+            )}
 
             <Movable id="topbar:phone" label={t("hud.phoneOpenAria")}>
             <button

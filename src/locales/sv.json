@@ -608,7 +608,10 @@
       "neonTint": "NEONTON",
       "neonTintAmount": "TONMÄNGD",
       "neonAccent": "NEONACCENT",
-      "neonGlow": "NEONGLÖD"
+      "neonGlow": "NEONGLÖD",
+      "sceneMap": "KARTA",
+      "sceneMapHeight": "KARTA HÖJD",
+      "sceneMapConfirm": "KARTA BEKRÄFTA"
     },
     "water": {
       "bottom": "BOTTEN",
@@ -2822,5 +2825,28 @@
       "scales": "FJÄLL"
     },
     "hintBody": "På webbplatsen bärs de av en astralkropp med kameran i huvudet."
+  },
+  "sceneMap": {
+    "title": "KARTA",
+    "open": "ÖPPNA KARTAN",
+    "close": "Stäng kartan",
+    "hudAria": "Öppna kartan över scenen",
+    "noScene": "Ingen scen",
+    "hintConfirm": "tryck på en plats, sedan FLYTTA HIT",
+    "hintInstant": "tryck på en plats för att flytta dit",
+    "redraw": "RITA OM",
+    "redrawHint": "Rita kartan igen från scenen som den ser ut nu",
+    "empty": "Ingen scen att rita: öppet vatten",
+    "spawnAria": "Startpunkt {{name}}",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "fit": "HELA",
+    "targetAt": "Mål x {{x}} m, z {{z}} m",
+    "pickSpot": "Tryck på kartan för att välja en plats",
+    "moveHere": "FLYTTA HIT",
+    "height": {
+      "keep": "BEHÅLL HÖJD",
+      "top": "LANDA OVANPÅ"
+    }
   }
 }

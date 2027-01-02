@@ -608,7 +608,10 @@
       "neonTint": "NEONTONE",
       "neonTintAmount": "TONEMÆNGDE",
       "neonAccent": "NEONACCENT",
-      "neonGlow": "NEONGLØD"
+      "neonGlow": "NEONGLØD",
+      "sceneMap": "KORT",
+      "sceneMapHeight": "KORT HØJDE",
+      "sceneMapConfirm": "KORT BEKRÆFT"
     },
     "water": {
       "bottom": "BUND",
@@ -2813,5 +2816,28 @@
       "scales": "SKÆL"
     },
     "hintBody": "På webstedet bæres de af en astralkrop med kameraet i hovedet."
+  },
+  "sceneMap": {
+    "title": "KORT",
+    "open": "ÅBN KORTET",
+    "close": "Luk kortet",
+    "hudAria": "Åbn kortet over scenen",
+    "noScene": "Ingen scene",
+    "hintConfirm": "tryk på et sted, derefter FLYT HERHEN",
+    "hintInstant": "tryk på et sted for at flytte dertil",
+    "redraw": "TEGN IGEN",
+    "redrawHint": "Tegn kortet igen ud fra scenen, som den er nu",
+    "empty": "Ingen scene at tegne: åbent vand",
+    "spawnAria": "Startpunkt {{name}}",
+    "zoomIn": "Zoom ind",
+    "zoomOut": "Zoom ud",
+    "fit": "HELE",
+    "targetAt": "Mål x {{x}} m, z {{z}} m",
+    "pickSpot": "Tryk på kortet for at vælge et sted",
+    "moveHere": "FLYT HERHEN",
+    "height": {
+      "keep": "BEHOLD HØJDE",
+      "top": "LAND OVENPÅ"
+    }
   }
 }

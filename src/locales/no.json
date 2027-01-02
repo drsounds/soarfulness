@@ -608,7 +608,10 @@
       "neonTint": "NEONTONE",
       "neonTintAmount": "TONEMENGDE",
       "neonAccent": "NEONAKSENT",
-      "neonGlow": "NEONGLØD"
+      "neonGlow": "NEONGLØD",
+      "sceneMap": "KART",
+      "sceneMapHeight": "KART HØYDE",
+      "sceneMapConfirm": "KART BEKREFT"
     },
     "water": {
       "bottom": "BUNN",
@@ -2813,5 +2816,28 @@
       "scales": "SKJELL"
     },
     "hintBody": "På nettstedet bæres de av en astralkropp med kameraet i hodet."
+  },
+  "sceneMap": {
+    "title": "KART",
+    "open": "ÅPNE KARTET",
+    "close": "Lukk kartet",
+    "hudAria": "Åpne kartet over scenen",
+    "noScene": "Ingen scene",
+    "hintConfirm": "trykk på et sted, så FLYTT HIT",
+    "hintInstant": "trykk på et sted for å flytte dit",
+    "redraw": "TEGN PÅ NYTT",
+    "redrawHint": "Tegn kartet på nytt fra scenen slik den er nå",
+    "empty": "Ingen scene å tegne: åpent vann",
+    "spawnAria": "Startpunkt {{name}}",
+    "zoomIn": "Zoom inn",
+    "zoomOut": "Zoom ut",
+    "fit": "HELE",
+    "targetAt": "Mål x {{x}} m, z {{z}} m",
+    "pickSpot": "Trykk på kartet for å velge et sted",
+    "moveHere": "FLYTT HIT",
+    "height": {
+      "keep": "BEHOLD HØYDE",
+      "top": "LAND OPPÅ"
+    }
   }
 }

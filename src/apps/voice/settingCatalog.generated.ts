@@ -260,6 +260,8 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "roamingWaveSlowTime", label: "dial.roaming.slowTime", min: 0.2, max: 30, step: 0.5 },
   { key: "roamingWavesOn", label: "dial.roaming.wavesOn", bool: true },
   { key: "roamingWavesSlowOn", label: "dial.roaming.slowOn", bool: true },
+  { key: "sceneMapConfirm", label: "dial.env.sceneMapConfirm", bool: true },
+  { key: "sceneMapOn", label: "dial.env.sceneMap", bool: true },
   { key: "selectedWaterOpacity", label: "common.opacity" },
   { key: "shadowsOn", label: "dial.camera.shadows", bool: true },
   { key: "shared", label: "dial.camera.hoodSuitLeg" },

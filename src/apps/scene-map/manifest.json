@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "scene-map",
+  "name": "KARTA",
+  "title": "Scene map",
+  "version": "1.0.0",
+  "description": "A top-down map of the whole scene, drawn from the loaded scene model as it is placed (SCENPLACERING included), with the player, spawn points and a tap-to-move target. Pick a spot and the player moves there. Off until KARTA is switched on under Place & world.",
+  "kind": "content",
+  "archetype": "camera",
+  "settingsGroup": "place",
+  "defaultEnabled": false,
+  "dependencies": {}
+}
