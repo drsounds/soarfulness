@@ -34,6 +34,7 @@ PR numbers are in `drsounds/soarfulness` (soar) and
 | [Sand fallback](../features/waves-and-water.md#bottom) | — | — | `lib/sandTexture.ts` | ✅ #25 | ✅ #234 |
 | [Imported scenes](../features/scenes-and-decorations.md#imported-scenes-egna-scener) | EGNA SCENER | `sceneId: "user:…"` | `lib/userScenes.ts` | ✅ #20 | ✅ #230 |
 | [Decorations](../features/scenes-and-decorations.md#decorations-dekorationer) | DEKORATIONER, PLACERA | `decorations` | `src/apps/decorations/decorations.ts`, `src/apps/decorations/DecorationLayer.ts`, `src/apps/decorations/useDecorations.ts`, `DecorationPanel.tsx` | ✅ #49 | 🟡 #248 |
+| [Scene map](../features/scenes-and-decorations.md#scene-map-karta) | KARTA, FLYTTA HIT | `sceneMapOn`, `sceneMapHeight`, `sceneMapConfirm` | `src/apps/scene-map/` | 🟡 PR | — |
 | [Snow](../features/snow.md) | SNÖ, SNÖTÄCKE | `snow*` | `src/apps/snow/Snowfall.ts` | ✅ #18 | ✅ #228 |
 | [Snow at night, grey backdrop, sinking](../features/snow.md) | GRÅ BAKGRUND | `snowGrayBackdropOn` | `snow.ts` | ✅ #26 | 🟡 #235 |
 | [Confetti](../features/confetti.md) | KONFETTI | `confetti*` | `src/apps/confetti/Confetti.ts` | ✅ #27 | 🟡 #236 |

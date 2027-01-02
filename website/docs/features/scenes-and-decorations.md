@@ -46,6 +46,28 @@ Spacify's Soarfulness app, through its `soarfulness-assets` GraphQL API
   service worker, so a picked asset still works when the API is down. A level or
   environment that is no longer published falls back to none.
 
+## Scene map (KARTA)
+
+App `src/apps/scene-map`, off by default. KARTA under Place & world shows a
+map button in the top bar (`topbar:map`, movable/hideable like the others)
+and an OPEN MAP button in settings.
+
+- Opening the map draws the scene from straight above (`topDown.ts`
+  `renderTopDown`): one off-screen render of the live scene with everything
+  but the scene model, the decorations and the lights hidden, so shader
+  programs are reused and SCENPLACERING is already applied. The linear
+  read-back is converted to sRGB and leveled so night scenes still read.
+  REDRAW draws it again.
+- `mapFrame.ts` picks the world rectangle (model + decoration bounds, the
+  player and every spawn point, padded, at least 40 m) and converts between
+  world x/z and the map (north = -z is up). Unit tested.
+- Drag pans, pinch or wheel zooms, tap picks a spot; tapping a spawn point
+  picks it with its facing. With KARTA BEKRÄFTA on (default) FLYTTA HIT moves
+  the player, off a tap moves straight away.
+- The move mirrors respawn: collision reset, pose saved. KARTA HÖJD `keep`
+  keeps the current height, `top` lands 1.7 m above the highest visible mesh
+  there (water line if there is none or it is under water).
+
 ## Decorations (DEKORATIONER)
 
 Place your own `.glb` models in the current scene, right after EGNA SCENER in

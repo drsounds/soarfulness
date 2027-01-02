@@ -608,7 +608,10 @@
       "neonTint": "NEONTÖNUNG",
       "neonTintAmount": "TÖNUNGSMENGE",
       "neonAccent": "NEONAKZENT",
-      "neonGlow": "NEONLEUCHTEN"
+      "neonGlow": "NEONLEUCHTEN",
+      "sceneMap": "KARTE",
+      "sceneMapHeight": "KARTE HÖHE",
+      "sceneMapConfirm": "KARTE BESTÄTIGEN"
     },
     "water": {
       "bottom": "GRUND",
@@ -2818,5 +2821,28 @@
       "scales": "SCHUPPEN"
     },
     "hintBody": "Auf der Website trägt sie ein Astralkörper mit der Kamera im Kopf."
+  },
+  "sceneMap": {
+    "title": "KARTE",
+    "open": "KARTE ÖFFNEN",
+    "close": "Karte schließen",
+    "hudAria": "Karte der Szene öffnen",
+    "noScene": "Keine Szene",
+    "hintConfirm": "tippe auf einen Ort, dann HIERHIN",
+    "hintInstant": "tippe auf einen Ort, um dorthin zu gehen",
+    "redraw": "NEU ZEICHNEN",
+    "redrawHint": "Die Karte aus der Szene, wie sie jetzt ist, neu zeichnen",
+    "empty": "Keine Szene zum Zeichnen: offenes Wasser",
+    "spawnAria": "Startpunkt {{name}}",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fit": "GANZ",
+    "targetAt": "Ziel x {{x}} m, z {{z}} m",
+    "pickSpot": "Tippe auf die Karte, um einen Ort zu wählen",
+    "moveHere": "HIERHIN",
+    "height": {
+      "keep": "HÖHE BEHALTEN",
+      "top": "OBEN LANDEN"
+    }
   }
 }

@@ -48,6 +48,8 @@ import { CollisionPanel } from "@/apps/collision/CollisionPanel";
 import type { CollisionSettings } from "@/apps/collision/settings";
 import { WhirlpoolClearPanel } from "@/apps/whirlpool-clear/WhirlpoolClearPanel";
 import type { WhirlpoolClearSettings } from "@/apps/whirlpool-clear/settings";
+import { SceneMapPanel } from "@/apps/scene-map/SceneMapPanel";
+import type { SceneMapSettings } from "@/apps/scene-map/settings";
 import type { OpenDriftSettings } from "@/apps/open-drift/settings";
 import type { StreamifySettings } from "@/apps/streamify/settings";
 import { AirResistancePanel } from "@/apps/air-resistance/AirResistancePanel";
@@ -678,6 +680,9 @@ export type SettingsPanelProps = {
   streamify: AppSettingsHandle<StreamifySettings>;
   collision: AppSettingsHandle<CollisionSettings>;
   whirlpoolClear: AppSettingsHandle<WhirlpoolClearSettings>;
+  sceneMap: AppSettingsHandle<SceneMapSettings>;
+  /** KARTA: opens the scene map (closes settings). */
+  onOpenSceneMap: () => void;
   roaming: AppSettingsHandle<RoamingSettings>;
   gamepad: AppSettingsHandle<GamepadSettings>;
   pip: AppSettingsHandle<PipSettings>;
@@ -2620,6 +2625,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
   const enabledModes = useEnabledModes();
   const tornadoAppOn = useTornadoAppOn();
   const whirlpoolClearAppOn = useAppEnabled(appFlags, "whirlpool-clear");
+  const sceneMapAppOn = useAppEnabled(appFlags, "scene-map");
   const rideAppOn = useRideAppOn();
   // EXTREME (src/lib/extremeLimits.ts): while it's off the strength/size
   // dials top out at ~25 % of their extreme max.
@@ -5832,6 +5838,11 @@ export function SettingsPanel(props: SettingsPanelProps) {
             onDec={() => cycleSpawnLocation(-1)}
             onInc={() => cycleSpawnLocation(1)}
           />
+        )}
+        {sceneMapAppOn && (
+          <Findable label={t("sceneMap.title")}>
+            <SceneMapPanel sceneMap={props.sceneMap} onOpen={props.onOpenSceneMap} />
+          </Findable>
         )}
       </G>
       <G id="time">

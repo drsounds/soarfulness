@@ -608,7 +608,10 @@
       "neonTint": "NEON TINT",
       "neonTintAmount": "TINT AMOUNT",
       "neonAccent": "NEON ACCENT",
-      "neonGlow": "NEON GLOW"
+      "neonGlow": "NEON GLOW",
+      "sceneMap": "MAP",
+      "sceneMapHeight": "MAP HEIGHT",
+      "sceneMapConfirm": "MAP CONFIRM"
     },
     "water": {
       "bottom": "BOTTOM",
@@ -2822,5 +2825,28 @@
       "scales": "SCALES"
     },
     "hintBody": "On the web site an astral body with the camera in its head wears them."
+  },
+  "sceneMap": {
+    "title": "MAP",
+    "open": "OPEN MAP",
+    "close": "Close map",
+    "hudAria": "Open the scene map",
+    "noScene": "No scene",
+    "hintConfirm": "tap a spot, then MOVE HERE",
+    "hintInstant": "tap a spot to move there",
+    "redraw": "REDRAW",
+    "redrawHint": "Draw the map again from the scene as it is now",
+    "empty": "No scene to draw: open water",
+    "spawnAria": "Spawn point {{name}}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "FIT",
+    "targetAt": "Target x {{x}} m, z {{z}} m",
+    "pickSpot": "Tap the map to pick a spot",
+    "moveHere": "MOVE HERE",
+    "height": {
+      "keep": "KEEP HEIGHT",
+      "top": "LAND ON TOP"
+    }
   }
 }

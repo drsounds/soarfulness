@@ -608,7 +608,10 @@
       "neonTint": "NEONSÄVY",
       "neonTintAmount": "SÄVYN MÄÄRÄ",
       "neonAccent": "NEONKOROSTE",
-      "neonGlow": "NEONHEHKU"
+      "neonGlow": "NEONHEHKU",
+      "sceneMap": "KARTTA",
+      "sceneMapHeight": "KARTAN KORKEUS",
+      "sceneMapConfirm": "KARTAN VAHVISTUS"
     },
     "water": {
       "bottom": "POHJA",
@@ -2813,5 +2816,28 @@
       "scales": "SUOMUT"
     },
     "hintBody": "Verkkosivustolla niitä kantaa astraaliruumis, jonka päässä kamera on."
+  },
+  "sceneMap": {
+    "title": "KARTTA",
+    "open": "AVAA KARTTA",
+    "close": "Sulje kartta",
+    "hudAria": "Avaa näkymän kartta",
+    "noScene": "Ei näkymää",
+    "hintConfirm": "napauta paikkaa ja sitten SIIRRY TÄNNE",
+    "hintInstant": "napauta paikkaa siirtyäksesi sinne",
+    "redraw": "PIIRRÄ UUDELLEEN",
+    "redrawHint": "Piirrä kartta uudelleen näkymästä sellaisena kuin se on nyt",
+    "empty": "Ei piirrettävää näkymää: avovettä",
+    "spawnAria": "Aloituspiste {{name}}",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "fit": "KOKO",
+    "targetAt": "Kohde x {{x}} m, z {{z}} m",
+    "pickSpot": "Valitse paikka napauttamalla karttaa",
+    "moveHere": "SIIRRY TÄNNE",
+    "height": {
+      "keep": "PIDÄ KORKEUS",
+      "top": "LASKEUDU PÄÄLLE"
+    }
   }
 }
