@@ -206,6 +206,7 @@ import {
   type HoodLayer,
   type HoodStyle,
 } from "@/apps/hood/hoodLayers";
+import { collectSpawnNodes, mergeSpawnLocations } from "@/lib/sceneSpawnNodes";
 import { collectIndoorAreas, isInsideIndoorArea } from "@/lib/indoorAreas";
 import { applyNeonAccent, applyNeonGlow } from "@/apps/neon/neonAccent";
 import { relativeDaylightTint } from "@/apps/day-night/daylightTint";
@@ -1511,7 +1512,9 @@ const DEFAULT_SPAWN_LOCATION: SpawnLocation = {
 // "yaw" is relative to the model's facing. y stays a world height (0 = the
 // water line) so a spawn point floats on the water rather than jumping by
 // the manifest's position[1], which only lifts/sinks the model itself.
-// A manifest with no locations spawns at the model's origin.
+// A manifest with no locations spawns at the model's origin — unless the
+// .glb has "Spawn"/"Start" nodes, which take over once the model has loaded
+// (sceneSpawnLocations below).
 function resolveSpawnLocations(manifest: SceneManifest | null | undefined): SpawnLocation[] {
   if (!manifest) return [DEFAULT_SPAWN_LOCATION];
   const raw = manifest.locations ?? manifest.places ?? [];
@@ -1544,6 +1547,13 @@ function resolveSpawnLocations(manifest: SceneManifest | null | undefined): Spaw
     .filter((loc) => loc.id.length > 0);
   if (resolved.length > 0) return resolved;
   return [{ ...DEFAULT_SPAWN_LOCATION, ...toWorld({ ...DEFAULT_SPAWN_LOCATION }) }];
+}
+
+// The full spawn list once the scene's model is loaded and placed: the
+// .glb's own "Spawn"/"Start" nodes first, then the manifest's locations.
+function sceneSpawnLocations(manifest: SceneManifest, model: THREE.Object3D): SpawnLocation[] {
+  const listed = (manifest.locations ?? manifest.places ?? []).length > 0;
+  return mergeSpawnLocations(collectSpawnNodes(model), resolveSpawnLocations(manifest), listed);
 }
 
 // Resolved bob settings the animation loop consumes; null means static.
@@ -13990,6 +14000,9 @@ export function Aquafulness() {
           }
           applyManifest(model, manifest);
           indoorAreasRef.current = collectIndoorAreas(model);
+          // A "Spawn"/"Start" node in the .glb is where the respawn button's
+          // default location goes (see src/lib/sceneSpawnNodes.ts).
+          setSpawnLocations(sceneSpawnLocations(manifest, model));
           // SKUGGOR: every mesh in the scene casts and receives the sun's
           // shadow — whether any shadow is drawn at all is decided per
           // frame by the light (see shadowsActive in animate()).
@@ -14054,11 +14067,14 @@ export function Aquafulness() {
     const own = sceneManifestRef.current;
     if (!own || !sceneId) return;
     const manifest = withTransformOverride(own, sceneTransformOverridesRef.current[sceneId]);
-    setSpawnLocations(resolveSpawnLocations(manifest));
     const model = modelRef.current;
-    if (!model) return;
+    if (!model) {
+      setSpawnLocations(resolveSpawnLocations(manifest));
+      return;
+    }
     applyManifest(model, manifest);
     model.updateMatrixWorld(true);
+    setSpawnLocations(sceneSpawnLocations(manifest, model));
     indoorAreasRef.current = collectIndoorAreas(model);
     const bob = resolveBob(manifest.bob);
     modelBobRef.current = bob ? { base: model.position.clone(), bob } : null;
