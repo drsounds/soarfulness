@@ -106,11 +106,35 @@ registerRoute(
 // visit each one before it becomes available offline. A plain browser tab
 // still gets these routes' lazy per-visit caching, just not that eager bulk
 // download.
+//
+// The list of apps itself comes from the network when there is one, so that
+// an app added in a new version shows up for returning players too.
+registerRoute(
+  ({ sameOrigin, url }) => sameOrigin && url.pathname === "/apps/apps.json",
+  new NetworkFirst({ cacheName: "aquafulness-content", networkTimeoutSeconds: 4 }),
+);
 registerRoute(
   ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith("/apps/"),
   new CacheFirst({
     cacheName: "aquafulness-content",
     plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 })],
+  }),
+);
+
+// The optional assets app's models and images (src/apps/assets), in
+// Spacify's public media bucket. An upload never changes under its address,
+// so what has been shown once works offline from then on.
+registerRoute(
+  ({ url }) => url.pathname.startsWith("/storage/v1/object/public/media/"),
+  new CacheFirst({
+    cacheName: "aquafulness-remote-assets",
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 40,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+        purgeOnQuotaError: true,
+      }),
+    ],
   }),
 );
 

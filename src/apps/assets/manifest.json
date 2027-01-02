@@ -1,0 +1,13 @@
+{
+  "$schema": "../../core/apps/manifest.schema.json",
+  "id": "assets",
+  "name": "ASSETS",
+  "title": "Assets",
+  "version": "1.0.0",
+  "description": "Loads the levels (.obj, .glb) and environments published in Spacify into the scene and environment lists, through Spacify's GraphQL API. Off until ASSETS APP is turned on next to the scene picker; nothing is requested before that. Its on/off choice and the last loaded list are kept on the device (remoteAssets.ts), not in the persisted settings.",
+  "kind": "content",
+  "archetype": "aspect",
+  "settingsGroup": "place",
+  "defaultEnabled": false,
+  "dependencies": {}
+}

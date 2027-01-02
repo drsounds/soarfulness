@@ -372,6 +372,9 @@ import {
   surfaceDir,
   appDir,
 } from "@/lib/appCatalog";
+import { isRemoteAssetId } from "@/apps/assets/remoteAssets";
+import { loadRemoteScene } from "@/apps/assets/loadRemoteScene";
+import { useAssets } from "@/apps/assets/useAssets";
 import {
   type SavedSceneryPreset,
   type AppSceneryPreset,
@@ -2794,22 +2797,39 @@ export function Aquafulness() {
   // shipped with (see ScenerySelectorDialog); apps are a packaging unit
   // only, so this never restricts which options are selectable.
   const [apps, setApps] = useState<AppEntry[]>([]);
+  const [sceneId, setSceneId] = useState<string | null>(initial.sceneId);
+  const [envId, setEnvId] = useState<string | null>(initial.envId);
+  const [envEra, setEnvEra] = useState<string | null>(initial.envEra);
+  const [envTime, setEnvTime] = useState<string | null>(initial.envTime);
+  // ASSETS: levels and environments published in Spacify, listed after the
+  // shipped ones while the app is on (src/apps/assets/useAssets.ts).
+  const { assets: remoteAssets, controls: assetsControls } = useAssets({
+    available: useAppEnabled(appFlags, "assets"),
+    sceneId,
+    envId,
+    clearScene: () => setSceneId(null),
+    clearEnv: () => {
+      setEnvId(null);
+      setEnvEra(null);
+      setEnvTime(null);
+    },
+  });
   // Loadable scenes discovered by walking every installed app's manifest.json.
   const [catalogScenes, setCatalogScenes] = useState<AppSceneEntry[]>([]);
   // EGNA SCENER: .glb files the player imported from their own device and
   // kept on it (src/lib/userScenes.ts). null until IndexedDB has answered.
   const [userScenes, setUserScenes] = useState<UserSceneMeta[] | null>(null);
   const [userSceneBusy, setUserSceneBusy] = useState(false);
-  // The scene list every picker shows: the shipped scenes, then the
-  // player's own imports.
+  // The scene list every picker shows: the shipped scenes, those of ASSETS,
+  // then the player's own imports.
   const scenes = useMemo<AppSceneEntry[]>(
     () => [
       ...catalogScenes,
+      ...(remoteAssets?.scenes ?? []),
       ...(userScenes ?? []).map((u) => ({ id: u.id, name: u.name, appId: USER_SCENE_APP_ID })),
     ],
-    [catalogScenes, userScenes],
+    [catalogScenes, remoteAssets, userScenes],
   );
-  const [sceneId, setSceneId] = useState<string | null>(initial.sceneId);
   // DEKORATIONER: the player's own .glb models placed in the current scene
   // (src/apps/decorations/useDecorations.ts, src/apps/decorations/DecorationPanel.tsx).
   const deco = useDecorations({
@@ -2830,10 +2850,11 @@ export function Aquafulness() {
   const [spawnLocations, setSpawnLocations] = useState<SpawnLocation[]>([DEFAULT_SPAWN_LOCATION]);
   const [spawnLocationId, setSpawnLocationId] = useState<string | null>(initial.spawnLocationId);
   // Real-skybox environments discovered by walking every installed app's manifest.json.
-  const [environments, setEnvironments] = useState<AppEnvironmentEntry[]>([]);
-  const [envId, setEnvId] = useState<string | null>(initial.envId);
-  const [envEra, setEnvEra] = useState<string | null>(initial.envEra);
-  const [envTime, setEnvTime] = useState<string | null>(initial.envTime);
+  const [catalogEnvironments, setCatalogEnvironments] = useState<AppEnvironmentEntry[]>([]);
+  const environments = useMemo(
+    () => [...catalogEnvironments, ...(remoteAssets?.environments ?? [])],
+    [catalogEnvironments, remoteAssets],
+  );
   // DATE & TIME TRAVEL — see src/lib/timeTravel.ts and the clock readout/
   // dialog below the persistent brand mark in the HUD.
   const [timeTravelBaseMs, setTimeTravelBaseMs] = useState(initial.timeTravelBaseMs);
@@ -7985,11 +8006,17 @@ export function Aquafulness() {
         setApps(catalog.apps);
         setCatalogScenes(catalog.scenes);
         // Drop a persisted selection that no longer exists. Imported scenes
-        // are checked against IndexedDB instead (see the effect below).
+        // are checked against IndexedDB instead (see the effect below), and
+        // those of ASSETS once its list has loaded (useAssets).
         setSceneId((cur) =>
-          cur && !isUserSceneId(cur) && !catalog.scenes.some((s) => s.id === cur) ? null : cur,
+          cur &&
+          !isUserSceneId(cur) &&
+          !isRemoteAssetId(cur) &&
+          !catalog.scenes.some((s) => s.id === cur)
+            ? null
+            : cur,
         );
-        setEnvironments(catalog.environments);
+        setCatalogEnvironments(catalog.environments);
         setSurfaces(catalog.surfaces);
         setSurfaceId((cur) => availableWaterReflection(cur, catalog.surfaces));
         setAppAudioTracks(catalog.audio);
@@ -7999,7 +8026,7 @@ export function Aquafulness() {
         if (!alive) return;
         setApps([]);
         setCatalogScenes([]);
-        setEnvironments([]);
+        setCatalogEnvironments([]);
         setSurfaces([]);
         setAppAudioTracks([]);
         setAppSounds([]);
@@ -8094,6 +8121,8 @@ export function Aquafulness() {
     if (environments.length === 0 || !envId) return;
     const env = environments.find((e) => e.id === envId);
     if (!env) {
+      // One of ASSETS', whose list isn't here (yet).
+      if (isRemoteAssetId(envId) && !remoteAssets) return;
       setEnvId(null);
       setEnvEra(null);
       setEnvTime(null);
@@ -13864,7 +13893,8 @@ export function Aquafulness() {
     return () => window.clearTimeout(id);
   }, [bootReady]);
 
-  const sceneAppId = (sceneId && scenes.find((s) => s.id === sceneId)?.appId) || null;
+  const sceneEntry = (sceneId && scenes.find((s) => s.id === sceneId)) || null;
+  const sceneAppId = sceneEntry?.appId ?? null;
   // Load / swap the selected scene into the live three.js scene graph. Runs
   // after the WebGL setup effect above has populated sceneRef, and re-runs
   // whenever the user picks a different scene.
@@ -13900,15 +13930,28 @@ export function Aquafulness() {
     let cancelled = false;
     const loader = new GLTFLoader();
     let manifestPromise: Promise<SceneManifest>;
-    let loadScene: () => Promise<GLTF>;
-    if (sceneAppId === USER_SCENE_APP_ID) {
+    let loadScene: () => Promise<THREE.Object3D>;
+    const shownNodes = (gltf: GLTF) => {
+      applyNodeVisibility(gltf);
+      return gltf.scene;
+    };
+    const remote = sceneEntry?.remote;
+    if (remote) {
+      // ASSETS: a level published in Spacify says itself where it goes.
+      manifestPromise = Promise.resolve({
+        position: remote.position,
+        rotation: remote.rotation,
+        scale: remote.scale,
+      });
+      loadScene = () => loadRemoteScene(remote);
+    } else if (sceneAppId === USER_SCENE_APP_ID) {
       // EGNA SCENER: an imported .glb is parsed straight from its stored
       // copy and placed as authored (no manifest, so the default spawn).
       manifestPromise = Promise.resolve({});
       loadScene = () =>
         getUserSceneData(sceneId).then((data) => {
           if (!data) throw new Error("imported scene is missing from storage");
-          return loader.parseAsync(data, "");
+          return loader.parseAsync(data, "").then(shownNodes);
         });
     } else {
       const base = sceneDir(sceneAppId, sceneId);
@@ -13922,7 +13965,10 @@ export function Aquafulness() {
       manifestPromise = fetch(`${base}/manifest.json`)
         .then((r) => (r.ok ? (r.json() as Promise<SceneManifest>) : {}))
         .catch(() => ({}) as SceneManifest);
-      loadScene = () => loadModel("glb").catch(() => loadModel("gltf"));
+      loadScene = () =>
+        loadModel("glb")
+          .catch(() => loadModel("gltf"))
+          .then(shownNodes);
     }
 
     manifestPromise.then((ownManifest: SceneManifest) => {
@@ -13937,13 +13983,11 @@ export function Aquafulness() {
       );
       setSpawnLocations(resolveSpawnLocations(manifest));
       loadScene()
-        .then((gltf) => {
+        .then((model) => {
           if (cancelled) {
-            disposeObject(gltf.scene);
+            disposeObject(model);
             return;
           }
-          const model = gltf.scene;
-          applyNodeVisibility(gltf);
           applyManifest(model, manifest);
           indoorAreasRef.current = collectIndoorAreas(model);
           // SKUGGOR: every mesh in the scene casts and receives the sun's
@@ -14040,6 +14084,9 @@ export function Aquafulness() {
   // the night one in envNightTextureRef) and the render loop picks/blends
   // them by TIMEOFDAY — so the picked time doesn't reload anything there.
   const envLoadTime = envDayNightPair ? null : envTime;
+  // The entry, not the list: the list also changes when ASSETS' environments
+  // arrive, which must not reload the skybox on screen.
+  const envEntry = (envId && environments.find((e) => e.id === envId)) || null;
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return;
@@ -14057,7 +14104,6 @@ export function Aquafulness() {
       }
     };
 
-    const envEntry = envId ? environments.find((e) => e.id === envId) : null;
     const times = envDayNightPair ? [DAY_TIME_ID, NIGHT_TIME_ID] : envLoadTime ? [envLoadTime] : [];
     // No environment (or an incomplete/not-yet-resolved selection) → procedural sky dome.
     if (!envId || !envEra || times.length === 0 || !envEntry) {
@@ -14069,28 +14115,34 @@ export function Aquafulness() {
     let cancelled = false;
     const loadSkybox = (time: string) => {
       const dir = environmentDir(envEntry.appId, envId, envEra, time);
-      return fetch(`${dir}/manifest.json`)
-        .then((r) => (r.ok ? (r.json() as Promise<EnvManifest>) : {}))
-        .catch(() => ({}) as EnvManifest)
-        .then(
-          (manifest: EnvManifest) =>
-            new Promise<{ tex: THREE.Texture; manifest: EnvManifest }>((resolve, reject) => {
-              const image = manifest.image ?? "skybox.png";
-              new THREE.TextureLoader().load(
-                `${dir}/${encodeURIComponent(image)}`,
-                (tex) => {
-                  tex.mapping = THREE.EquirectangularReflectionMapping;
-                  tex.wrapS = THREE.RepeatWrapping;
-                  tex.wrapT = THREE.ClampToEdgeWrapping;
-                  tex.colorSpace = THREE.SRGBColorSpace;
-                  tex.userData.envRotY = ((manifest.rotationY ?? 0) * Math.PI) / 180;
-                  resolve({ tex, manifest });
-                },
-                undefined,
-                reject,
-              );
-            }),
-        );
+      // A backdrop of ASSETS has its image elsewhere and no manifest file.
+      const remote = envEntry.eras
+        .find((e) => e.id === envEra)
+        ?.times.find((tm) => tm.id === time)?.remote;
+      const manifestReady: Promise<EnvManifest> = remote
+        ? Promise.resolve({ rotationY: remote.rotationY, timeOfDay: remote.timeOfDay })
+        : fetch(`${dir}/manifest.json`)
+            .then((r) => (r.ok ? (r.json() as Promise<EnvManifest>) : {}))
+            .catch(() => ({}) as EnvManifest);
+      return manifestReady.then(
+        (manifest) =>
+          new Promise<{ tex: THREE.Texture; manifest: EnvManifest }>((resolve, reject) => {
+            const image = manifest.image ?? "skybox.png";
+            new THREE.TextureLoader().load(
+              remote?.url ?? `${dir}/${encodeURIComponent(image)}`,
+              (tex) => {
+                tex.mapping = THREE.EquirectangularReflectionMapping;
+                tex.wrapS = THREE.RepeatWrapping;
+                tex.wrapT = THREE.ClampToEdgeWrapping;
+                tex.colorSpace = THREE.SRGBColorSpace;
+                tex.userData.envRotY = ((manifest.rotationY ?? 0) * Math.PI) / 180;
+                resolve({ tex, manifest });
+              },
+              undefined,
+              reject,
+            );
+          }),
+      );
     };
     const manifestTod = (manifest: EnvManifest) =>
       typeof manifest.timeOfDay === "number" ? ((manifest.timeOfDay % 1) + 1) % 1 : null;
@@ -14139,7 +14191,7 @@ export function Aquafulness() {
     };
     // envTime is deliberately read through envLoadTime: in a DYGNSBYTE pair
     // the picked time follows TIMEOFDAY and must not reload the skyboxes.
-  }, [envId, envEra, envLoadTime, envDayNightPair, environments]);
+  }, [envId, envEra, envLoadTime, envDayNightPair, envEntry]);
 
   // Load / swap the selected water-surface reflection photo into the water
   // shader. Re-runs whenever the surface selection changes.
@@ -14942,6 +14994,7 @@ export function Aquafulness() {
     setTorusViewDistance,
     torusFadeDistance,
     setTorusFadeDistance,
+    assets: assetsControls,
     scenes,
     sceneId,
     setSceneId,

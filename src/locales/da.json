@@ -459,6 +459,7 @@
       "tornadoReset": "NULSTIL HVIRVEL"
     },
     "env": {
+      "assetsApp": "ASSETS-APP",
       "backdrop": "BAGGRUND",
       "clock": "UR",
       "cloudFadeSpeed": "SKY-TONINGSHASTIGHED",

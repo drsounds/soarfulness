@@ -14,6 +14,9 @@
 //   public/apps/<appId>/scenary/manifest.json  shipped scenery presets (see sceneryPresets.ts)
 //   public/apps/<appId>/audio/*                per-app audio tracks
 //
+// "assets" ships no files: its manifest's "remote" names a GraphQL API to load
+// levels and environments from (see src/apps/assets/remoteAssets.ts).
+//
 // Apps are a packaging/shipping unit only, not a runtime silo: the flat
 // scenes/environments/surfaces/audio lists this module returns are meant to
 // be freely mixed regardless of which app an entry came from (each entry is
@@ -21,8 +24,21 @@
 
 export type AppEntry = { id: string; name: string; description?: string; icon?: string };
 
-export type AppEnvEra = { id: string; name: string; times: { id: string; name: string }[] };
-export type AppSceneEntry = { id: string; name: string; appId: string };
+// Where an entry's files are when they aren't under public/apps: absolute
+// URLs, with what a manifest.json next to them would have said.
+export type RemoteScene = {
+  format: "OBJ" | "GLB";
+  url: string;
+  textureUrl: string | null;
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: number;
+};
+export type RemoteSkybox = { url: string; rotationY: number; timeOfDay: number };
+
+export type AppEnvTime = { id: string; name: string; remote?: RemoteSkybox };
+export type AppEnvEra = { id: string; name: string; times: AppEnvTime[] };
+export type AppSceneEntry = { id: string; name: string; appId: string; remote?: RemoteScene };
 export type AppEnvironmentEntry = { id: string; name: string; appId: string; eras: AppEnvEra[] };
 export type AppSurfaceEntry = { id: string; name: string; appId: string };
 export type AppAudioEntry = { id: string; name: string; appId: string; url: string };
@@ -49,6 +65,7 @@ type AppContentManifest = {
   surfaces?: { id: string; name: string }[];
   audio?: { id: string; name: string; url: string }[];
   sounds?: { type: string; id: string; name: string; fileName: string }[];
+  remote?: { graphql?: string };
 };
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -80,6 +97,12 @@ export function scenaryManifestUrl(appId: string): string {
 export async function fetchApps(): Promise<AppEntry[]> {
   const data = await fetchJson<{ apps?: AppEntry[] }>("/apps/apps.json");
   return data?.apps ?? [];
+}
+
+// The GraphQL endpoint a remote app's manifest.json names, if it has one.
+export async function fetchRemoteEndpoint(appId: string): Promise<string | null> {
+  const endpoint = (await fetchAppManifest(appId))?.remote?.graphql;
+  return typeof endpoint === "string" ? endpoint : null;
 }
 
 async function fetchAppManifest(appId: string): Promise<AppContentManifest | null> {

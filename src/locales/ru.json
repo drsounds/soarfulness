@@ -459,6 +459,7 @@
       "tornadoReset": "СБРОСИТЬ ВОДОВОРОТ"
     },
     "env": {
+      "assetsApp": "ПРИЛОЖЕНИЕ ASSETS",
       "backdrop": "ФОН",
       "clock": "ЧАСЫ",
       "cloudFadeSpeed": "СКОРОСТЬ ПРОЯВЛЕНИЯ ОБЛАКОВ",

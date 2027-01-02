@@ -459,6 +459,7 @@
       "tornadoReset": "NOLLAA PYÖRRE"
     },
     "env": {
+      "assetsApp": "ASSETS-SOVELLUS",
       "backdrop": "TAUSTA",
       "clock": "KELLO",
       "cloudFadeSpeed": "PILVIEN HÄIVYTYSNOPEUS",

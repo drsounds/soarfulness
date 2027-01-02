@@ -459,6 +459,7 @@
       "tornadoReset": "ÅTERSTÄLL VIRVEL"
     },
     "env": {
+      "assetsApp": "APPEN ASSETS",
       "backdrop": "BAKGRUND",
       "clock": "KLOCKA",
       "cloudFadeSpeed": "MOLN-TONINGSHASTIGHET",
