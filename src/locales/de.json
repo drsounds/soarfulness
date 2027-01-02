@@ -609,9 +609,15 @@
       "neonTintAmount": "TÖNUNGSMENGE",
       "neonAccent": "NEONAKZENT",
       "neonGlow": "NEONLEUCHTEN",
-      "sceneMap": "KARTE",
+      "sceneMap": "KARTENKNOPF",
       "sceneMapHeight": "KARTE HÖHE",
-      "sceneMapConfirm": "KARTE BESTÄTIGEN"
+      "sceneMapConfirm": "KARTE BESTÄTIGEN",
+      "sceneMapButtonSpot": "KARTENKNOPF-POSITION",
+      "sceneMapMini": "MINIKARTE",
+      "sceneMapMiniSize": "MINIKARTE GRÖSSE",
+      "sceneMapMiniRange": "MINIKARTE REICHWEITE",
+      "sceneMapMiniHeadingUp": "MINIKARTE DREHT",
+      "sceneMapMiniShape": "MINIKARTE FORM"
     },
     "water": {
       "bottom": "GRUND",
@@ -2843,6 +2849,24 @@
     "height": {
       "keep": "HÖHE BEHALTEN",
       "top": "OBEN LANDEN"
+    },
+    "miniAria": "Minikarte: tippen, um die ganze Karte zu öffnen",
+    "spot": {
+      "topbar": "OBERE LEISTE",
+      "side": "SEITENSPALTE"
+    },
+    "size": {
+      "small": "KLEIN",
+      "medium": "MITTEL",
+      "large": "GROSS"
+    },
+    "turn": {
+      "north": "NORDEN OBEN",
+      "heading": "BLICKRICHTUNG OBEN"
+    },
+    "shape": {
+      "round": "RUND",
+      "square": "ECKIG"
     }
   }
 }

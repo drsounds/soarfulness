@@ -609,9 +609,15 @@
       "neonTintAmount": "TONMÄNGD",
       "neonAccent": "NEONACCENT",
       "neonGlow": "NEONGLÖD",
-      "sceneMap": "KARTA",
+      "sceneMap": "KARTKNAPP",
       "sceneMapHeight": "KARTA HÖJD",
-      "sceneMapConfirm": "KARTA BEKRÄFTA"
+      "sceneMapConfirm": "KARTA BEKRÄFTA",
+      "sceneMapButtonSpot": "KARTKNAPPENS PLATS",
+      "sceneMapMini": "MINIKARTA",
+      "sceneMapMiniSize": "MINIKARTANS STORLEK",
+      "sceneMapMiniRange": "MINIKARTANS RÄCKVIDD",
+      "sceneMapMiniHeadingUp": "MINIKARTAN VRIDS",
+      "sceneMapMiniShape": "MINIKARTANS FORM"
     },
     "water": {
       "bottom": "BOTTEN",
@@ -2847,6 +2853,24 @@
     "height": {
       "keep": "BEHÅLL HÖJD",
       "top": "LANDA OVANPÅ"
+    },
+    "miniAria": "Minikarta: tryck för att öppna hela kartan",
+    "spot": {
+      "topbar": "ÖVERSTA RADEN",
+      "side": "SIDOKOLUMNEN"
+    },
+    "size": {
+      "small": "LITEN",
+      "medium": "MELLAN",
+      "large": "STOR"
+    },
+    "turn": {
+      "north": "NORR UPPÅT",
+      "heading": "FÄRDRIKTNING UPPÅT"
+    },
+    "shape": {
+      "round": "RUND",
+      "square": "FYRKANTIG"
     }
   }
 }

@@ -609,9 +609,15 @@
       "neonTintAmount": "SÄVYN MÄÄRÄ",
       "neonAccent": "NEONKOROSTE",
       "neonGlow": "NEONHEHKU",
-      "sceneMap": "KARTTA",
+      "sceneMap": "KARTTAPAINIKE",
       "sceneMapHeight": "KARTAN KORKEUS",
-      "sceneMapConfirm": "KARTAN VAHVISTUS"
+      "sceneMapConfirm": "KARTAN VAHVISTUS",
+      "sceneMapButtonSpot": "KARTTAPAINIKKEEN PAIKKA",
+      "sceneMapMini": "MINIKARTTA",
+      "sceneMapMiniSize": "MINIKARTAN KOKO",
+      "sceneMapMiniRange": "MINIKARTAN ALUE",
+      "sceneMapMiniHeadingUp": "MINIKARTAN KÄÄNTÖ",
+      "sceneMapMiniShape": "MINIKARTAN MUOTO"
     },
     "water": {
       "bottom": "POHJA",
@@ -2838,6 +2844,24 @@
     "height": {
       "keep": "PIDÄ KORKEUS",
       "top": "LASKEUDU PÄÄLLE"
+    },
+    "miniAria": "Minikartta: avaa koko kartta napauttamalla",
+    "spot": {
+      "topbar": "YLÄPALKKI",
+      "side": "SIVUSARAKE"
+    },
+    "size": {
+      "small": "PIENI",
+      "medium": "KESKIKOKO",
+      "large": "SUURI"
+    },
+    "turn": {
+      "north": "POHJOINEN YLÖS",
+      "heading": "KULKUSUUNTA YLÖS"
+    },
+    "shape": {
+      "round": "PYÖREÄ",
+      "square": "NELIÖ"
     }
   }
 }

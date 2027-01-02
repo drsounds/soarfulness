@@ -65,7 +65,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | `live-update` | UPPDATERING | feature | app | | `LiveUpdatePanel.tsx`, `useLiveUpdate.ts`, `liveUpdateStatus.ts` (native: `LiveUpdatePlugin.java`) |
 | `gamepad` | GAMEPAD | feature | gamepad | | `bindings.ts`, `GamepadMapper.ts`, `gamepadInput.ts`, `GamepadPanel.tsx`, `GamepadDebugWindow.tsx` |
 | `scene-transform` | SCENPLACERING | content | place | | `sceneTransform.ts`, `SceneTransformPanel.tsx` (applied by the scene loader in `routes/index.tsx`) |
-| `scene-map` | KARTA | content | place | | `mapFrame.ts`, `topDown.ts`, `SceneMapOverlay.tsx`, `SceneMapPanel.tsx` (HUD button + move in `routes/index.tsx`). See [Scene map](../features/scenes-and-decorations.md#scene-map-karta) |
+| `scene-map` | KARTA | content | place | | `mapFrame.ts`, `topDown.ts`, `miniMapView.ts`, `SceneMapOverlay.tsx`, `SceneMiniMap.tsx`, `SceneMapPanel.tsx` (HUD buttons, mini map + move in `routes/index.tsx`). See [Scene map](../features/scenes-and-decorations.md#scene-map-karta) |
 | `shortcuts` | GENVÄGAR | feature | shortcuts | | `config.ts`, `store.ts`, `visibility.ts`, `rows.ts`, `Movable.tsx`, `ShortcutTray.tsx`, `ShortcutsHost.tsx`, `ShortcutsPanel.tsx` |
 | `voice` | VOICE | feature | voice | | `commands.ts`, `VoiceCommandRegistry.ts`, `settingTargets.ts`, `speechEngines.ts`, `VoiceRuntime.ts`, `VoicePanel.tsx` |
 | `theremin` | THEREMIN | feature | theremin | | `ThereminRuntime.ts` (`render()` after the last render), `RoamingFeed.ts` (native: `RoamingBodyPlugin.java`), `CameraFeed.ts`, `CameraLayer.ts`, `HandTracker.ts`, `PersonSegmenter.ts`, `ThereminPlayer.ts`, `ThereminAudio.ts`, `ThereminOverlay.tsx`, `ThereminPanel.tsx`. See [Theremin](../features/theremin.md) |

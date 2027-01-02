@@ -609,9 +609,15 @@
       "neonTintAmount": "ԵՐԱՆԳԻ ՉԱՓ",
       "neonAccent": "ՆԵՈՆԱՅԻՆ ՇԵՇՏԱԴՐՈՒՄ",
       "neonGlow": "ՆԵՈՆԱՅԻՆ ՓԱՅԼ",
-      "sceneMap": "ՔԱՐՏԵԶ",
+      "sceneMap": "ՔԱՐՏԵԶԻ ԿՈՃԱԿ",
       "sceneMapHeight": "ՔԱՐՏԵԶԻ ԲԱՐՁՐՈՒԹՅՈՒՆ",
-      "sceneMapConfirm": "ՔԱՐՏԵԶԻ ՀԱՍՏԱՏՈՒՄ"
+      "sceneMapConfirm": "ՔԱՐՏԵԶԻ ՀԱՍՏԱՏՈՒՄ",
+      "sceneMapButtonSpot": "ՔԱՐՏԵԶԻ ԿՈՃԱԿԻ ՏԵՂԸ",
+      "sceneMapMini": "ՓՈՔՐ ՔԱՐՏԵԶ",
+      "sceneMapMiniSize": "ՓՈՔՐ ՔԱՐՏԵԶԻ ՉԱՓԸ",
+      "sceneMapMiniRange": "ՓՈՔՐ ՔԱՐՏԵԶԻ ՇԱՌԱՎԻՂԸ",
+      "sceneMapMiniHeadingUp": "ՓՈՔՐ ՔԱՐՏԵԶԻ ՊՏՈՒՅՏԸ",
+      "sceneMapMiniShape": "ՓՈՔՐ ՔԱՐՏԵԶԻ ՁԵՎԸ"
     },
     "water": {
       "bottom": "ՀԱՏԱԿ",
@@ -2843,6 +2849,24 @@
     "height": {
       "keep": "ՊԱՀԵԼ ԲԱՐՁՐՈՒԹՅՈՒՆԸ",
       "top": "ԻՋՆԵԼ ՎՐԱՆ"
+    },
+    "miniAria": "Փոքր քարտեզ. հպեք՝ ամբողջ քարտեզը բացելու համար",
+    "spot": {
+      "topbar": "ՎԵՐԻՆ ՎԱՀԱՆԱԿ",
+      "side": "ԿՈՂԱՅԻՆ ՍՅՈՒՆԱԿ"
+    },
+    "size": {
+      "small": "ՓՈՔՐ",
+      "medium": "ՄԻՋԻՆ",
+      "large": "ՄԵԾ"
+    },
+    "turn": {
+      "north": "ՀՅՈՒՍԻՍԸ ՎԵՐԵՎՈՒՄ",
+      "heading": "ՈՒՂՂՈՒԹՅՈՒՆԸ ՎԵՐԵՎՈՒՄ"
+    },
+    "shape": {
+      "round": "ԿԼՈՐ",
+      "square": "ՔԱՌԱԿՈՒՍԻ"
     }
   }
 }

@@ -609,9 +609,15 @@
       "neonTintAmount": "СИЛА ОТТЕНКА",
       "neonAccent": "НЕОНОВЫЙ АКЦЕНТ",
       "neonGlow": "НЕОНОВОЕ СВЕЧЕНИЕ",
-      "sceneMap": "КАРТА",
+      "sceneMap": "КНОПКА КАРТЫ",
       "sceneMapHeight": "КАРТА: ВЫСОТА",
-      "sceneMapConfirm": "КАРТА: ПОДТВЕРЖДЕНИЕ"
+      "sceneMapConfirm": "КАРТА: ПОДТВЕРЖДЕНИЕ",
+      "sceneMapButtonSpot": "МЕСТО КНОПКИ КАРТЫ",
+      "sceneMapMini": "МИНИКАРТА",
+      "sceneMapMiniSize": "РАЗМЕР МИНИКАРТЫ",
+      "sceneMapMiniRange": "РАДИУС МИНИКАРТЫ",
+      "sceneMapMiniHeadingUp": "ПОВОРОТ МИНИКАРТЫ",
+      "sceneMapMiniShape": "ФОРМА МИНИКАРТЫ"
     },
     "water": {
       "bottom": "ДНО",
@@ -2843,6 +2849,24 @@
     "height": {
       "keep": "СОХРАНИТЬ ВЫСОТУ",
       "top": "НА ПОВЕРХНОСТЬ"
+    },
+    "miniAria": "Миникарта: нажмите, чтобы открыть всю карту",
+    "spot": {
+      "topbar": "ВЕРХНЯЯ ПАНЕЛЬ",
+      "side": "БОКОВАЯ КОЛОНКА"
+    },
+    "size": {
+      "small": "МАЛЕНЬКАЯ",
+      "medium": "СРЕДНЯЯ",
+      "large": "БОЛЬШАЯ"
+    },
+    "turn": {
+      "north": "СЕВЕР ВВЕРХУ",
+      "heading": "НАПРАВЛЕНИЕ ВВЕРХУ"
+    },
+    "shape": {
+      "round": "КРУГЛАЯ",
+      "square": "КВАДРАТНАЯ"
     }
   }
 }

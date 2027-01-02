@@ -609,9 +609,15 @@
       "neonTintAmount": "СИЛА ВІДТІНКУ",
       "neonAccent": "НЕОНОВИЙ АКЦЕНТ",
       "neonGlow": "НЕОНОВЕ СЯЙВО",
-      "sceneMap": "МАПА",
+      "sceneMap": "КНОПКА МАПИ",
       "sceneMapHeight": "МАПА: ВИСОТА",
-      "sceneMapConfirm": "МАПА: ПІДТВЕРДЖЕННЯ"
+      "sceneMapConfirm": "МАПА: ПІДТВЕРДЖЕННЯ",
+      "sceneMapButtonSpot": "МІСЦЕ КНОПКИ МАПИ",
+      "sceneMapMini": "МІНІМАПА",
+      "sceneMapMiniSize": "РОЗМІР МІНІМАПИ",
+      "sceneMapMiniRange": "РАДІУС МІНІМАПИ",
+      "sceneMapMiniHeadingUp": "ПОВОРОТ МІНІМАПИ",
+      "sceneMapMiniShape": "ФОРМА МІНІМАПИ"
     },
     "water": {
       "bottom": "ДНО",
@@ -2843,6 +2849,24 @@
     "height": {
       "keep": "ЗБЕРЕГТИ ВИСОТУ",
       "top": "НА ПОВЕРХНЮ"
+    },
+    "miniAria": "Мінімапа: торкніться, щоб відкрити всю мапу",
+    "spot": {
+      "topbar": "ВЕРХНЯ ПАНЕЛЬ",
+      "side": "БІЧНА КОЛОНКА"
+    },
+    "size": {
+      "small": "МАЛА",
+      "medium": "СЕРЕДНЯ",
+      "large": "ВЕЛИКА"
+    },
+    "turn": {
+      "north": "ПІВНІЧ УГОРІ",
+      "heading": "НАПРЯМОК УГОРІ"
+    },
+    "shape": {
+      "round": "КРУГЛА",
+      "square": "КВАДРАТНА"
     }
   }
 }
