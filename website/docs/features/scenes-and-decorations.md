@@ -49,8 +49,19 @@ Spacify's Soarfulness app, through its `soarfulness-assets` GraphQL API
 ## Scene map (KARTA)
 
 App `src/apps/scene-map`, off by default. KARTA under Place & world shows a
-map button in the top bar (`topbar:map`, movable/hideable like the others)
-and an OPEN MAP button in settings.
+map button on the main view and an OPEN MAP button in settings. KARTKNAPPENS
+PLATS (`sceneMapButtonSpot`) puts the button in the top bar (`topbar:map`) or
+as a labeled button in the right-hand column (`hud:map`); both are
+movable/hideable like the others.
+
+MINIKARTA (`sceneMapMini`, off by default) adds a small map window
+(`SceneMiniMap.tsx`, element `hud:minimap`, top left) that stays on screen
+even while the rest of the UI fades, centered on the player with spawn
+points. Tapping it opens the full map. Settings: size (small/medium/large),
+range (metres from the player to the edge, 10–1000), north up or heading up
+(`miniMapView.ts`, unit tested) and round or square. It shows the same
+top-down image as the full map, drawn once when the scene, its placement or
+its decorations change (REDRAW in the full map refreshes it too).
 
 - Opening the map draws the scene from straight above (`topDown.ts`
   `renderTopDown`): one off-screen render of the live scene with everything

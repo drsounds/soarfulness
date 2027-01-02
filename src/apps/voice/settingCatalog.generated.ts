@@ -261,6 +261,8 @@ export const SETTING_CATALOG: CatalogEntry[] = [
   { key: "roamingWavesOn", label: "dial.roaming.wavesOn", bool: true },
   { key: "roamingWavesSlowOn", label: "dial.roaming.slowOn", bool: true },
   { key: "sceneMapConfirm", label: "dial.env.sceneMapConfirm", bool: true },
+  { key: "sceneMapMini", label: "dial.env.sceneMapMini", bool: true },
+  { key: "sceneMapMiniHeadingUp", label: "dial.env.sceneMapMiniHeadingUp", bool: true },
   { key: "sceneMapOn", label: "dial.env.sceneMap", bool: true },
   { key: "selectedWaterOpacity", label: "common.opacity" },
   { key: "shadowsOn", label: "dial.camera.shadows", bool: true },

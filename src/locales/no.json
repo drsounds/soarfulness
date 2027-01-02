@@ -609,9 +609,15 @@
       "neonTintAmount": "TONEMENGDE",
       "neonAccent": "NEONAKSENT",
       "neonGlow": "NEONGLØD",
-      "sceneMap": "KART",
+      "sceneMap": "KARTKNAPP",
       "sceneMapHeight": "KART HØYDE",
-      "sceneMapConfirm": "KART BEKREFT"
+      "sceneMapConfirm": "KART BEKREFT",
+      "sceneMapButtonSpot": "KARTKNAPPENS PLASS",
+      "sceneMapMini": "MINIKART",
+      "sceneMapMiniSize": "MINIKARTETS STØRRELSE",
+      "sceneMapMiniRange": "MINIKARTETS REKKEVIDDE",
+      "sceneMapMiniHeadingUp": "MINIKARTET ROTERER",
+      "sceneMapMiniShape": "MINIKARTETS FORM"
     },
     "water": {
       "bottom": "BUNN",
@@ -2838,6 +2844,24 @@
     "height": {
       "keep": "BEHOLD HØYDE",
       "top": "LAND OPPÅ"
+    },
+    "miniAria": "Minikart: trykk for å åpne hele kartet",
+    "spot": {
+      "topbar": "ØVERSTE LINJE",
+      "side": "SIDEKOLONNEN"
+    },
+    "size": {
+      "small": "LITEN",
+      "medium": "MIDDELS",
+      "large": "STOR"
+    },
+    "turn": {
+      "north": "NORD OPP",
+      "heading": "RETNING OPP"
+    },
+    "shape": {
+      "round": "RUND",
+      "square": "FIRKANTET"
     }
   }
 }

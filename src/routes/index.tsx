@@ -137,8 +137,16 @@ import backdrop3dApp from "@/apps/backdrop-3d/app";
 import { ENV_PANO_SHADE_GLSL, ENV_PANO_UNIFORMS_GLSL } from "@/lib/envPanoShade";
 import { COLLISION_DEFAULTS } from "@/apps/collision/settings";
 import { WHIRLPOOL_CLEAR_DEFAULTS } from "@/apps/whirlpool-clear/settings";
-import { SCENE_MAP_DEFAULTS } from "@/apps/scene-map/settings";
 import { SceneMapOverlay, type SceneMapSnapshot } from "@/apps/scene-map/SceneMapOverlay";
+import { SceneMiniMap } from "@/apps/scene-map/SceneMiniMap";
+import {
+  miniRange,
+  pickOption,
+  SCENE_MAP_BUTTON_SPOTS,
+  SCENE_MAP_DEFAULTS,
+  SCENE_MAP_MINI_PX,
+  SCENE_MAP_MINI_SIZES,
+} from "@/apps/scene-map/settings";
 import { computeMapFrame } from "@/apps/scene-map/mapFrame";
 import { renderTopDown, sceneBoundsXZ, topSurfaceY } from "@/apps/scene-map/topDown";
 import { SceneCollision } from "@/apps/collision/SceneCollision";
@@ -261,7 +269,15 @@ import {
   type VerticalMode,
 } from "@/components/Joystick";
 import { CameraModeIcon, HudIconButton } from "@/components/HudControls";
-import { FerrisWheel, LifeBuoy, Mountain, Rocket, Tornado, Wind } from "lucide-react";
+import {
+  FerrisWheel,
+  LifeBuoy,
+  Map as MapIcon,
+  Mountain,
+  Rocket,
+  Tornado,
+  Wind,
+} from "lucide-react";
 import { hsvToRgb } from "@/lib/waterTint";
 import { sanitizeCustomWaterTypes } from "@/lib/waterTypes";
 import { lookSpinDeltas } from "@/lib/lookSpin";
@@ -7588,7 +7604,16 @@ export function Aquafulness() {
   // coordinates throughout, so spawn points and scene placement line up.
   const sceneMapAppOn = useAppEnabled(appFlags, "scene-map");
   const [sceneMapSnapshot, setSceneMapSnapshot] = useState<SceneMapSnapshot | null>(null);
-  const drawSceneMap = () => {
+  // The latest render, kept after the full map closes: the mini map shows it.
+  const [sceneMapLastSnapshot, setSceneMapLastSnapshot] = useState<SceneMapSnapshot | null>(null);
+  const sceneMapMiniOn = sceneMapAppOn && sceneMap.values.sceneMapMini;
+  const sceneMapButtonSpot = pickOption(
+    SCENE_MAP_BUTTON_SPOTS,
+    sceneMap.values.sceneMapButtonSpot,
+    "topbar",
+  );
+  const toggleSceneMap = () => (sceneMapSnapshot ? setSceneMapSnapshot(null) : openSceneMap());
+  const renderSceneMapSnapshot = (): SceneMapSnapshot => {
     const scene = sceneRef.current;
     const renderer = rendererRef.current;
     const model = modelRef.current;
@@ -7604,7 +7629,12 @@ export function Aquafulness() {
       scene && renderer && model && bounds
         ? renderTopDown(renderer, scene, keep, frame, bounds)
         : null;
-    setSceneMapSnapshot({ url, frame });
+    return { url, frame };
+  };
+  const drawSceneMap = () => {
+    const snap = renderSceneMapSnapshot();
+    setSceneMapSnapshot(snap);
+    setSceneMapLastSnapshot(snap);
   };
   const openSceneMap = () => {
     setSettingsOpen(false);
@@ -14150,6 +14180,26 @@ export function Aquafulness() {
     sceneTransformRevRef.current += 1;
   }, [sceneOverrideKey, sceneId]);
 
+  // MINI MAP: draw the map (without opening it) when the mini map is on and
+  // whenever the scene, its placement or its decorations change. Waits a
+  // moment so a scene that just loaded has settled; retries while the model
+  // is still loading.
+  useEffect(() => {
+    if (!sceneMapMiniOn) return;
+    let tries = 0;
+    let timer = 0;
+    const attempt = () => {
+      if (!modelRef.current && tries++ < 20) {
+        timer = window.setTimeout(attempt, 750);
+        return;
+      }
+      setSceneMapLastSnapshot(renderSceneMapSnapshot());
+    };
+    timer = window.setTimeout(attempt, 600);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sceneMapMiniOn, sceneId, sceneOverrideKey, sceneBootSettled, deco.decorations]);
+
   // Drop a persisted spawn-location selection that no longer exists once the
   // current scene's location list resolves (e.g. after switching scenes, or
   // the manifest's locations/places changed on disk).
@@ -15583,6 +15633,26 @@ export function Aquafulness() {
       {/* Only mounted while open, so its hooks don't run on every one of
           this large component's re-renders while the dialog is closed
           (i.e. almost always). */}
+      {/* KARTA MINI MAP: a small map window on the main view, centered on
+          the player; tap it for the full map. Movable like every element. */}
+      {sceneMapMiniOn && !settingsOpen && (
+        <Movable
+          id="hud:minimap"
+          label={t("dial.env.sceneMapMini")}
+          className="pointer-events-none absolute left-[calc(env(safe-area-inset-left,0px)+1rem)] top-[calc(env(safe-area-inset-top,0px)+5rem)] z-20"
+        >
+          <SceneMiniMap
+            snapshot={sceneMapLastSnapshot}
+            spawns={spawnLocations}
+            getPlayer={getSceneMapPlayer}
+            sizePx={SCENE_MAP_MINI_PX[pickOption(SCENE_MAP_MINI_SIZES, sceneMap.values.sceneMapMiniSize, "medium")]}
+            rangeM={miniRange(sceneMap.values.sceneMapMiniRange)}
+            headingUp={sceneMap.values.sceneMapMiniHeadingUp}
+            round={sceneMap.values.sceneMapMiniShape !== "square"}
+            onOpen={openSceneMap}
+          />
+        </Movable>
+      )}
       {sceneMapAppOn && sceneMapSnapshot && (
         <SceneMapOverlay
           snapshot={sceneMapSnapshot}
@@ -15775,10 +15845,10 @@ export function Aquafulness() {
             </button>
             </Movable>
 
-            {sceneMapAppOn && sceneMap.values.sceneMapOn && (
+            {sceneMapAppOn && sceneMap.values.sceneMapOn && sceneMapButtonSpot === "topbar" && (
               <Movable id="topbar:map" label={t("sceneMap.hudAria")}>
               <button
-                onClick={() => (sceneMapSnapshot ? setSceneMapSnapshot(null) : openSceneMap())}
+                onClick={toggleSceneMap}
                 className={`pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition active:scale-95 ${
                   sceneMapSnapshot ? "ui-line-3 ui-tint-2 ui-ink" : "ui-line-2 ui-surface ui-ink ui-press"
                 }`}
@@ -16040,6 +16110,23 @@ export function Aquafulness() {
               )}
             />
           </Movable>
+          {/* KARTA: the map button in this column instead of the top bar
+              (MAP BUTTON PLACE = SIDE COLUMN). */}
+          {sceneMapAppOn && sceneMap.values.sceneMapOn && sceneMapButtonSpot === "side" && (
+            <Movable id="hud:map" label={t("sceneMap.hudAria")}>
+              <HudIconButton
+                label={t("sceneMap.title")}
+                ariaLabel={t("sceneMap.hudAria")}
+                active={!!sceneMapSnapshot}
+                onClick={() => {
+                  setWindPanelOpen(false);
+                  toggleSceneMap();
+                }}
+              >
+                <MapIcon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+              </HudIconButton>
+            </Movable>
+          )}
         </div>
         {shortcutsAppOn && shortcutVisibility && (
           <ShortcutTray

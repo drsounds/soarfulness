@@ -609,9 +609,15 @@
       "neonTintAmount": "TINT AMOUNT",
       "neonAccent": "NEON ACCENT",
       "neonGlow": "NEON GLOW",
-      "sceneMap": "MAP",
+      "sceneMap": "MAP BUTTON",
       "sceneMapHeight": "MAP HEIGHT",
-      "sceneMapConfirm": "MAP CONFIRM"
+      "sceneMapConfirm": "MAP CONFIRM",
+      "sceneMapButtonSpot": "MAP BUTTON PLACE",
+      "sceneMapMini": "MINI MAP",
+      "sceneMapMiniSize": "MINI MAP SIZE",
+      "sceneMapMiniRange": "MINI MAP RANGE",
+      "sceneMapMiniHeadingUp": "MINI MAP TURNS",
+      "sceneMapMiniShape": "MINI MAP SHAPE"
     },
     "water": {
       "bottom": "BOTTOM",
@@ -2847,6 +2853,24 @@
     "height": {
       "keep": "KEEP HEIGHT",
       "top": "LAND ON TOP"
+    },
+    "miniAria": "Mini map: tap to open the full map",
+    "spot": {
+      "topbar": "TOP BAR",
+      "side": "SIDE COLUMN"
+    },
+    "size": {
+      "small": "SMALL",
+      "medium": "MEDIUM",
+      "large": "LARGE"
+    },
+    "turn": {
+      "north": "NORTH UP",
+      "heading": "HEADING UP"
+    },
+    "shape": {
+      "round": "ROUND",
+      "square": "SQUARE"
     }
   }
 }

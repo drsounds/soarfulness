@@ -609,9 +609,15 @@
       "neonTintAmount": "TONEMÆNGDE",
       "neonAccent": "NEONACCENT",
       "neonGlow": "NEONGLØD",
-      "sceneMap": "KORT",
+      "sceneMap": "KORTKNAP",
       "sceneMapHeight": "KORT HØJDE",
-      "sceneMapConfirm": "KORT BEKRÆFT"
+      "sceneMapConfirm": "KORT BEKRÆFT",
+      "sceneMapButtonSpot": "KORTKNAPPENS PLADS",
+      "sceneMapMini": "MINIKORT",
+      "sceneMapMiniSize": "MINIKORTETS STØRRELSE",
+      "sceneMapMiniRange": "MINIKORTETS RÆKKEVIDDE",
+      "sceneMapMiniHeadingUp": "MINIKORTET DREJER",
+      "sceneMapMiniShape": "MINIKORTETS FORM"
     },
     "water": {
       "bottom": "BUND",
@@ -2838,6 +2844,24 @@
     "height": {
       "keep": "BEHOLD HØJDE",
       "top": "LAND OVENPÅ"
+    },
+    "miniAria": "Minikort: tryk for at åbne hele kortet",
+    "spot": {
+      "topbar": "ØVERSTE LINJE",
+      "side": "SIDEKOLONNEN"
+    },
+    "size": {
+      "small": "LILLE",
+      "medium": "MELLEM",
+      "large": "STOR"
+    },
+    "turn": {
+      "north": "NORD OP",
+      "heading": "RETNING OP"
+    },
+    "shape": {
+      "round": "RUND",
+      "square": "FIRKANTET"
     }
   }
 }
