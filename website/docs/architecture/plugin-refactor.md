@@ -48,6 +48,7 @@ Swedish, like `NORRSKEN`) goes in the manifest's `name`.
 | id | name | kind | settings group | depends on | main files |
 | --- | --- | --- | --- | --- | --- |
 | `air-resistance` | LUFTMOTSTÅND | environment | weather | wind | `airResistance.ts`, `AirResistanceRuntime.ts`, `AirResistancePanel.tsx` |
+| `assets` | ASSETS | content | place | | `remoteAssets.ts` (Spacify's GraphQL API, own localStorage keys), `loadRemoteScene.ts`, `useAssets.ts`, `AssetsPanel.tsx`. See [Scenes](../features/scenes-and-decorations.md#levels-and-environments-from-spacify-assets) |
 | `aurora` | NORRSKEN | scene-fx | weather | day-night | `Aurora.ts`, `AuroraRuntime.ts` |
 | `backdrop-3d` | 3D-BAKGRUND | environment | time | day-night | `skyline.ts`, `cleanPlate.ts`, `objectGeometry.ts`, `BackdropObjects.ts`, `Backdrop3dRuntime.ts`, `Backdrop3dPanel.tsx` (shading shared with the env dome: `lib/envPanoShade.ts`) |
 | `clouds-3d` | 3D-MOLN | scene-fx | clouds | | `clouds3d.ts`, `cloudLayers.ts`, `Clouds3dRuntime.ts`, `CustomCloudLayerFx.ts`, `FlatCloudSheet.ts`, `CloudMaskTexture.ts`, `Clouds3dPanel.tsx`, `CloudMaskEditor.tsx` |

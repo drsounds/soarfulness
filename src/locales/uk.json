@@ -459,6 +459,7 @@
       "tornadoReset": "СКИНУТИ ВИР"
     },
     "env": {
+      "assetsApp": "ЗАСТОСУНОК ASSETS",
       "backdrop": "ФОН",
       "clock": "ГОДИННИК",
       "cloudFadeSpeed": "ШВИДКІСТЬ ПРОЯВУ ХМАР",

@@ -65,6 +65,8 @@ import type { RoamingSettings } from "@/apps/roaming/settings";
 import { GamepadPanel } from "@/apps/gamepad/GamepadPanel";
 import type { GamepadSettings } from "@/apps/gamepad/settings";
 import { PipPanel } from "@/apps/pip/PipPanel";
+import { AssetsPanel } from "@/apps/assets/AssetsPanel";
+import type { AssetsControls } from "@/apps/assets/useAssets";
 import { LiveUpdatePanel } from "@/apps/live-update/LiveUpdatePanel";
 import type { PipSettings } from "@/apps/pip/settings";
 import { BodyminPanel } from "@/apps/bodymin/BodyminPanel";
@@ -1434,6 +1436,8 @@ export type SettingsPanelProps = {
   // the ScenerySelectorDialog; apps never restrict which options are
   // selectable elsewhere in this panel.
   apps: { id: string; name: string }[];
+  // ASSETS: levels and environments published in Spacify (apps/assets).
+  assets: AssetsControls;
   scenes: NamedOption[];
   sceneId: string | null;
   setSceneId: Dispatch<SetStateAction<string | null>>;
@@ -1921,6 +1925,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
     exportLibraryFile,
     importLibraryFile,
     apps,
+    assets,
     savedSceneryPresets,
     appSceneryPresets,
     saveSceneryPresetAs,
@@ -5765,6 +5770,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
           onDec={() => setSurfaceArea((v) => Math.max(200, +(v - 1000).toFixed(0)))}
           onInc={() => setSurfaceArea((v) => Math.min(700000, +(v + 1000).toFixed(0)))}
         />
+        <AssetsPanel assets={assets} />
         {scenes.length > 0 && (
           <SettingRow
             label={t("dial.env.scene")}

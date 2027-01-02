@@ -459,6 +459,7 @@
       "tornadoReset": "ՎԵՐԱԿԱՅԵԼ ՋՐԱՊՏՈՒՅՏԸ"
     },
     "env": {
+      "assetsApp": "ASSETS ՀԱՎԵԼՎԱԾ",
       "backdrop": "ՖՈՆ",
       "clock": "ԺԱՄԱՑՈՒՅՑ",
       "cloudFadeSpeed": "ԱՄՊԵՐԻ ՄԱՐՄԱՆ ԱՐԱԳՈՒԹՅՈՒՆ",

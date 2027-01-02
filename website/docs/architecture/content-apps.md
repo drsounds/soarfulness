@@ -28,6 +28,10 @@ Installed packs on soarfulness `main`: `strandpark`, `lisch`, `coordlux`,
 `stockholm`, `bucharest`, `vanern`, `futuristic`, `sky`, `romanium`, plus
 `suit` (the bathing suit model used by RIDE seats, not listed in `apps.json`).
 
+`assets` is listed there too but ships no content: its manifest's `remote.graphql`
+is the address of the API that the [ASSETS](../features/scenes-and-decorations.md#levels-and-environments-from-spacify-assets)
+app loads published levels and environments from.
+
 `src/lib/appCatalog.ts` is the single source of truth for walking this tree:
 `fetchApps()`, `appDir()`, `sceneDir()`, `environmentDir()`, `surfaceDir()`,
 `scenaryManifestUrl()`. The live loaders in `index.tsx` and the offline

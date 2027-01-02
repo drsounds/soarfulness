@@ -28,6 +28,24 @@ IMPORTERA GLB / TA BORT under SCEN. The player imports a `.glb` as a scene.
   preset that names a user scene falls back to no scene on another device.
 - soarfulness #20 / aqua-wave-dream #230 (both merged).
 
+## Levels and environments from Spacify (ASSETS)
+
+`src/apps/assets/` loads the levels (`.obj`, `.glb`) and environments published in
+Spacify's Soarfulness app, through its `soarfulness-assets` GraphQL API
+(drsounds/spacify, `docs/soarfulness-assets.md`; the address is in
+`public/apps/assets/manifest.json`).
+
+- Off until ASSETS APP, above SCEN, is turned on; nothing is requested before
+  that. It also comes on by itself when a shared bath or preset uses one of its
+  levels or environments. Switching ASSETS off under APPS rules it out entirely.
+- The entries have ids `asset-<id>`, app id `assets` and a `remote` with their
+  files' addresses and placement. They appear in the same scene and environment
+  lists as the shipped ones, so day/night, eras and SCENPLACERING work on them.
+- The on/off choice (`aquafulness:assetsApp:v1`) and the last list
+  (`aquafulness:assetsCatalog:v1`) are kept in localStorage, and the files by the
+  service worker, so a picked asset still works when the API is down. A level or
+  environment that is no longer published falls back to none.
+
 ## Decorations (DEKORATIONER)
 
 Place your own `.glb` models in the current scene, right after EGNA SCENER in

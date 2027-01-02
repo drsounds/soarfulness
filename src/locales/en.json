@@ -459,6 +459,7 @@
       "tornadoReset": "RESET WHIRLPOOL"
     },
     "env": {
+      "assetsApp": "ASSETS APP",
       "backdrop": "BACKDROP",
       "clock": "CLOCK",
       "cloudFadeSpeed": "CLOUD FADE SPEED",

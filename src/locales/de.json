@@ -459,6 +459,7 @@
       "tornadoReset": "STRUDEL ZURÜCKSETZEN"
     },
     "env": {
+      "assetsApp": "ASSETS-APP",
       "backdrop": "HINTERGRUND",
       "clock": "UHR",
       "cloudFadeSpeed": "WOLKEN-ÜBERBLENDTEMPO",
